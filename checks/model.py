@@ -83,8 +83,8 @@ class Model:
         self.fps = sc.render.fps / sc.render.fps_base
         self.segments = json.loads(sc.get("segments", "{}"))
         cv = {fc.data_path: fc for fc in fcurves(self.master)}
-        self.frames = {f: {k: cv[f'["{p}"]'].evaluate(f) if f'["{p}"]' in cv else 0.0 for k, p in PROP.items()}
-                       for f in range(sc.frame_start, sc.frame_end + 1)} if cv else {}
+        self._cv = {k: cv[f'["{p}"]'] for k, p in PROP.items() if f'["{p}"]' in cv}
+        self.frames = {f: self.at(f) for f in range(sc.frame_start, sc.frame_end + 1)} if cv else {}
         if cv:
             self.master.animation_data.action = None
         # Blender 不對隱藏中的物件求值（姿態會停在上一次）；量測時全部顯示，看不看得見改查 hide_render 的曲線
@@ -201,6 +201,23 @@ class Model:
             return self.items[q]
         raise KeyError(f"{child or '?'} 指定的 {ref} 有 {len(c)} 件，請寫明編號")
 
+    # ── 時間軸 ───────────────────────────────────────────
+    def at(self, f):
+        """時間軸第 f 格（可帶小數）的主控值。"""
+        return {k: float(self._cv[k].evaluate(f)) if k in self._cv else 0.0 for k in PROP}
+
+    def when(self, ms, v):
+        """主控 ms 第一次到達 v 的格（帶小數）；各主控的曲線都是單調的。"""
+        q = self._cv[ms].keyframe_points
+        a, b = q[0].co.x, q[-1].co.x
+        for _ in range(48):
+            m = (a + b) / 2
+            if self._cv[ms].evaluate(m) < v:
+                a = m
+            else:
+                b = m
+        return b
+
     # ── 姿態 ─────────────────────────────────────────────
     def value(self, name, ch, state, over=None):
         """驅動通道的位移（吋）、轉角（度）或形狀鍵值，由檔案裡的函數曲線求出。"""
@@ -295,6 +312,18 @@ class Model:
             m = np.array(self.items[q].ob.matrix_world)
             out[q] = (m[:3, :3], m[:3, 3] / MM)
         return out
+
+    def matrices(self, state, names):
+        """names（同一個串列重複傳入時會記住順序）的世界矩陣：(R：N×3×3, t：N×3 吋)，一次取出，供逐格掃描使用。"""
+        self._set(state, {})
+        obs = bpy.data.objects
+        a = np.empty(16 * len(obs), np.float32)
+        obs.foreach_get("matrix_world", a)
+        if getattr(self, "_rows", (None,))[0] is not names:
+            at = {o.name: i for i, o in enumerate(obs)}
+            self._rows = names, np.array([at[n] for n in names])
+        m = a.reshape(-1, 4, 4)[self._rows[1]].astype(float)
+        return m[:, :3, :3].transpose(0, 2, 1), m[:, 3, :3] / MM
 
     def _own(self, it):
         return any(c in it.drv for c in MOVE) or bool(it.keys)

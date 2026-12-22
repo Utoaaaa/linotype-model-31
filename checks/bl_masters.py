@@ -4,63 +4,17 @@ K05 的量法：每個主凸輪動作選一個代表零件，量它的實際位�
 動作由零速度起步，直接用門檻判斷會晚報；起步時位移與角度的立方成正比，所以取位移 .02 %–5 % 的取樣點，外插回零位移的角度。
 停留段也要真的靜止：段內還在動的話，以離端點的角度計入誤差。
 """
-import csv
-import math
-import os
 import random
-import traceback
 from functools import lru_cache
 
 import bpy
 import numpy as np
-
-from linotype import collide, kin, measure
 from mathutils import Vector
 
-from .model import MM, Model, fcurves
+from linotype import collide, kin, measure
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BAD = 999.0
-
-
-def res(value, detail=""):
-    return {"value": value, "detail": detail}
-
-
-def head(items, n=6):
-    items = [str(i) for i in items]
-    return "；".join(items[:n]) + (f"…等 {len(items)} 項" if len(items) > n else "")
-
-
-@lru_cache(None)
-def model():
-    return Model()
-
-
-@lru_cache(None)
-def bom():
-    with open(os.path.join(ROOT, "parts.csv"), encoding="utf-8", newline="") as f:
-        return {r["物件名稱"]: r for r in csv.DictReader(f)}
-
-
-@lru_cache(None)
-def ends():
-    """(kbd, cam, dist) 三段流程的終點，取自檔案的時間軸。"""
-    f = [s for _, s in model().cycle()]
-    return {k: max(s[k] for s in f) for k in ("kbd", "cam", "dist")}
-
-
-def st(ms, v):
-    """單看某一段流程時的主控狀態：前面的流程在終點、後面的在起點。"""
-    e = ends()
-    base = {"kbd": dict(cam=0.0, dist=0.0), "cam": dict(kbd=e["kbd"], dist=0.0), "dist": dict(kbd=e["kbd"], cam=e["cam"])}[ms]
-    return {**base, ms: float(v), "drive": 0.0}
-
-
-def pieces():
-    """走完全程的字模（依行內順序）。"""
-    M = model()
-    return sorted((n for n in M.by_part.get("MG_Matrix", ()) if "order" in M.items[n].props), key=lambda n: M.items[n].props["order"])
+from .common import BAD, MM, band, bom, box, ends, first, head, model, pieces, res, runner, st, table
+from .model import fcurves
 
 
 # ── K01、K13、K03：動作的來源 ────────────────────────────────────
@@ -163,7 +117,7 @@ def k03():
         return seen
     seen = spread([M.find(c["roller"]).name for c in M.cams if M.find(c["roller"])])
     free = {f["item"] for f in M.frees}
-    line = pieces() + [M.by_part["AS_SBSleeve"][0], M.by_part["AS_SBWedge"][0]]
+    line = pieces() + band()
     work = {n for p in ("MG_Matrix", "AS_SBSleeve", "AS_SBWedge") for n in M.by_part.get(p, ())}
     cand, legal, pushed = [], [], []
     for n, it in M.items.items():
@@ -218,7 +172,7 @@ def k02():
 # ── K04：流程銜接 ────────────────────────────────────────────────
 def k04():
     M, e = model(), ends()
-    names = pieces() + [M.by_part["AS_SBSleeve"][0], M.by_part["AS_SBWedge"][0]]
+    names = pieces() + band()
     worst, who = 0.0, ""
 
     def note(d, text):
@@ -276,24 +230,11 @@ STILL = {"pos": .002, "rad": .002, "turn": .03}         # 停留段內允許的�
 TINY = {"pos": .0006 / MM, "rad": .0006 / MM, "turn": .0006}    # 單精度下可靠量到的最小位移
 
 
-def rows():
-    with open(os.path.join(ROOT, "timing.csv"), encoding="utf-8", newline="") as f:
-        return [r for r in csv.DictReader(f)]
-
-
-def _first(part):
-    M = model()
-    c = M.by_part.get(part)
-    if not c:
-        raise LookupError(f"沒有 {part}")
-    return c[0]
-
-
 @lru_cache(None)
 def _timing():
     """{變數: [(起, 訖, 起始值, 結束值)]}，只取主凸輪角。"""
     by = {}
-    for r in rows():
+    for r in table("timing.csv"):
         if r["主控"] == "cam_deg":
             by.setdefault(r["變數"], []).append(tuple(float(r[c]) for c in ("起始", "結束", "起始值", "結束值")))
     return {k: sorted(v) for k, v in by.items()}
@@ -310,7 +251,7 @@ def _tracks():
                 xs += [a + (b - a) * np.linspace(-.1, .25, 29), b + (b - a) * np.linspace(-.25, .1, 29)]
     xs = np.unique(np.round(np.clip(np.concatenate(xs), 0, 360), 4))
     name = {v: M.by_part[m[0]][0] for v, m in MAP.items() if m[0] in M.by_part}
-    ax = M.fk(st("cam", 0), [_first("DR_CamShaft")])[_first("DR_CamShaft")][1]
+    ax = M.fk(st("cam", 0), [first("DR_CamShaft")])[first("DR_CamShaft")][1]
     pose = [M.fk(st("cam", float(x)), list(name.values())) for x in xs]
     out = {}
     for v, n in name.items():
@@ -440,24 +381,16 @@ def k05():
 STAGES = ("按鍵", "字模落下", "組行", "傳送", "齊行", "鑄造", "修整", "推出鉛條", "字模回收", "分類歸位")
 
 
-def _box(name, s, R=None, t=None):
-    """物件在狀態 s 的世界包圍盒。"""
-    M = model()
-    R, t = M.fk(s, [name])[name]
-    v = M.items[name].final.v @ R.T + t
-    return v.min(0), v.max(0)
-
-
 def k16():
     """每個階段取「做完」的那一格，十格必須依序遞增。"""
     M = model()
     fr = M.cycle()
     line = pieces()
-    sb = M.by_part["AS_SBSleeve"][0]
+    sb = band()[0]
     keys = M.by_part["KB_KeyButton"]
-    slug = M.by_part["TR_Slug"][0]
-    plunger = _first("CA_Plunger")
-    jaw = _first("DL_FEJawFront")
+    slug = first("TR_Slug")
+    plunger = first("CA_Plunger")
+    jaw = first("DL_FEJawFront")
     knife = [n for p in ("TR_KnifeLeft", "TR_KnifeRight") for n in M.by_part.get(p, ())]
     if not knife:
         raise LookupError("沒有修刀")
@@ -467,10 +400,10 @@ def k16():
     F = [f for f, _ in fr]
     S = dict(fr)
     wid = {n: M.items[n].final.v @ np.array([1.0, 0, 0]) for n in line}
-    first = lambda ok: next((F[i] for i in range(len(F)) if ok(i)), None)
+    begin = lambda ok: next((F[i] for i in range(len(F)) if ok(i)), None)
     out = {}
-    out["按鍵"] = first(lambda i: max(np.linalg.norm(P[k][i] - P[k][0]) for k in keys) > .02)
-    out["字模落下"] = first(lambda i: max(np.linalg.norm(P[n][i] - P[n][0]) for n in line) > .5)
+    out["按鍵"] = begin(lambda i: max(np.linalg.norm(P[k][i] - P[k][0]) for k in keys) > .02)
+    out["字模落下"] = begin(lambda i: max(np.linalg.norm(P[n][i] - P[n][0]) for n in line) > .5)
 
     def span(i):
         lo = min(P[n][i][0] + wid[n].min() for n in line)
@@ -478,16 +411,16 @@ def k16():
         return lo, hi
     thick = sum(float(np.ptp(wid[n])) for n in line)
     together = lambda i: np.ptp([P[n][i][2] for n in line]) < .02 and span(i)[1] - span(i)[0] < thick + .30
-    out["組行"] = first(together)
-    lo, hi = _box(jaw, fr[0][1])
-    out["傳送"] = first(lambda i: out["組行"] and F[i] >= out["組行"] and lo[0] < span(i)[0] and span(i)[1] < hi[0] and np.ptp([P[n][i][2] for n in line]) < .02
+    out["組行"] = begin(together)
+    lo, hi = box(jaw, fr[0][1])
+    out["傳送"] = begin(lambda i: out["組行"] and F[i] >= out["組行"] and lo[0] < span(i)[0] and span(i)[1] < hi[0] and np.ptp([P[n][i][2] for n in line]) < .02
                       and np.linalg.norm(P[line[0]][i] - P[line[0]][min(i + 1, len(F) - 1)]) < .02)
     cast = [i for i in range(len(F)) if 0 < S[F[i]]["cam"] < 200]
     w = np.array([span(i)[1] - span(i)[0] for i in cast])
     out["齊行"] = F[cast[int(np.argmax(w > w.max() - .0008))]]
     z = np.array([P[plunger][i][2] for i in cast])
     out["鑄造"] = F[cast[int(np.argmax(z < z.min() + .01 * np.ptp(z)))]]
-    ky = min(_box(n, fr[0][1])[0][1] for n in knife)
+    ky = min(box(n, fr[0][1])[0][1] for n in knife)
     last = [i for i in range(len(F)) if S[F[i]]["cam"] > 280]
 
     def slug_max(i):
@@ -519,14 +452,4 @@ def g02():
                + ("；" + head(tilt) if tilt else ""))
 
 
-TABLE = {"K01": k01, "K02": k02, "K03": k03, "K04": k04, "K05": k05, "K13": k13, "K16": k16, "G02": g02}
-
-
-def run(ids):
-    out = {}
-    for i in ids:
-        try:
-            out[i] = TABLE[i]()
-        except Exception:
-            out[i] = res(None, "執行失敗：" + traceback.format_exc(limit=-3).strip().replace("\n", "｜"))
-    return out
+run = runner({"K01": k01, "K02": k02, "K03": k03, "K04": k04, "K05": k05, "K13": k13, "K16": k16, "G02": g02})
