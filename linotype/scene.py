@@ -48,11 +48,17 @@ def master():
     return ob
 
 
-def set_fcurve(fc, curve, scale, offset):
-    """把 Curve 寫進 F-curve（自由握把＝精確 Hermite）。"""
+# 驅動曲線的橫軸＝主控值 × 這個倍數。Blender 會合併橫軸距離小於 .01 的關鍵點、並把 .0001 之內的位置吸附到關鍵點上；
+# 以秒為單位時，鍵盤凸輪這類快動作（節點間距 .0025 秒）會被合併掉大半，所以放大到 1e-4 秒、1e-3 度為一單位。
+XK = {"cam_deg": 1000, "kbd_s": 10000, "dist_s": 10000, "drive_s": 10000, "disasm": 10000}
+
+
+def set_fcurve(fc, curve, scale, offset, k=1):
+    """把 Curve 寫進 F-curve（自由握把＝精確 Hermite）。k：橫軸倍數。"""
     while fc.modifiers:
         fc.modifiers.remove(fc.modifiers[0])
-    x = curve.x
+    x = curve.x * k
+    scale_s = scale / k
     y = curve.y * scale + offset
     n = len(x)
     kp = fc.keyframe_points
@@ -65,8 +71,8 @@ def set_fcurve(fc, curve, scale, offset):
     hl = np.concatenate([[h[0] if n > 1 else 1.0], h]) / 3
     hr = np.concatenate([h, [h[-1] if n > 1 else 1.0]]) / 3
     L, R = np.empty(2 * n), np.empty(2 * n)
-    L[0::2], L[1::2] = x - hl, y - curve.sl * scale * hl
-    R[0::2], R[1::2] = x + hr, y + curve.sr * scale * hr
+    L[0::2], L[1::2] = x - hl, y - curve.sl * scale_s * hl
+    R[0::2], R[1::2] = x + hr, y + curve.sr * scale_s * hr
     kp.foreach_set("co", co)
     free = np.zeros(n, np.int32)
     for a in ("handle_left_type", "handle_right_type"):
@@ -76,20 +82,24 @@ def set_fcurve(fc, curve, scale, offset):
     kp.foreach_set("handle_right", R)
     fc.extrapolation = "LINEAR" if curve.extend else "CONSTANT"
     fc.update()
+    if len(kp) != n:
+        raise ValueError(f"Blender 把 {n} 個關鍵點合併成 {len(kp)} 個：節點間距太小（{h.min() / k:.2e}）")
     kp.foreach_set("handle_left", L)
     kp.foreach_set("handle_right", R)
 
 
 def add_driver(idb, path, index, prop, curve, scale=1.0, offset=0.0):
+    """由 MASTER 的主控屬性驅動。運算式只有「m*倍數」，屬於 Blender 的簡單運算式，不需要允許執行 Python。"""
     fc = idb.driver_add(path, index) if index is not None else idb.driver_add(path)
     d = fc.driver
-    d.type = "AVERAGE"
+    d.type = "SCRIPTED"
     v = d.variables.new()
     v.name = "m"
     v.type = "SINGLE_PROP"
     v.targets[0].id = bpy.data.objects[MASTER]
     v.targets[0].data_path = f'["{prop}"]'
-    set_fcurve(fc, curve, scale, offset)
+    d.expression = f"m*{XK[prop]}"
+    set_fcurve(fc, curve, scale, offset, XK[prop])
     return fc
 
 

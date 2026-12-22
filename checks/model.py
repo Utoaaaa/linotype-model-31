@@ -7,6 +7,7 @@
 """
 import json
 import math
+import re
 from collections import OrderedDict
 
 import bpy
@@ -17,6 +18,7 @@ MASTER = "MASTER"
 PROP = {"cam": "cam_deg", "kbd": "kbd_s", "dist": "dist_s", "drive": "drive_s", "disasm": "disasm"}
 STAGE = "90_Stage"
 OTHER = ("00_Master", STAGE)
+MOVE = ("x", "y", "z", "rx", "ry", "rz")
 
 
 class Mesh:
@@ -27,7 +29,8 @@ class Mesh:
 
 
 class Part:
-    __slots__ = ("name", "part", "group", "props", "parent", "empty", "keys", "drv", "R", "t", "final", "ob", "loc", "mats")
+    """R、t：正常位置的世界姿態；loc：正常位置時的 location（mm，父座標）；now：主控全為 0 時實際的 location。"""
+    __slots__ = ("name", "part", "group", "props", "parent", "empty", "keys", "drv", "R", "t", "final", "ob", "loc", "now", "mats")
 
 
 def _array(me, co=None):
@@ -48,11 +51,14 @@ def _faces(me):
 
 
 def _channel(fc):
+    """驅動路徑 → 通道名稱；認不得的以 ? 開頭，hide_viewport 與 hide_render 成對，回傳 None。"""
     p, i = fc.data_path, fc.array_index
     if p == "location":
         return "xyz"[i]
     if p == "rotation_euler":
         return "r" + "xyz"[i]
+    if p == "delta_location":
+        return "d" + "xyz"[i]
     if p == "hide_render":
         return "hide"
     if p.startswith("key_blocks["):
@@ -70,7 +76,7 @@ class Model:
         txt = bpy.data.texts.get("asm_meta.json")
         self.meta = json.loads(txt.as_string()) if txt else {}
         self.items, self.by_part, self.count = OrderedDict(), {}, {}
-        self.strange = []           # 認不得的驅動通道（例如縮放），由 K01、K13 判定
+        self.strange = []           # [(物件, 說明)]：認不得的驅動通道或驅動來源，由 K01、K03、K13 判定
         self._load()
         self.contacts = [tuple(c) for c in self.meta.get("contacts", ())]
         for n in ("joints", "turns", "gears", "cams", "springs", "oils", "frees"):
@@ -90,6 +96,7 @@ class Model:
 
     def _load(self):
         skip = {o.name for c in OTHER for o in getattr(bpy.data.collections.get(c), "all_objects", ())}
+        home = self.meta.get("home", {})
         mesh = {}
         obs = [o for o in bpy.data.objects if o.name not in skip and o.type in ("MESH", "EMPTY")]
         for ob in self._order(obs):
@@ -100,9 +107,15 @@ class Model:
             it.parent = ob.parent.name if ob.parent and ob.parent.name not in skip else None
             it.empty = ob.type == "EMPTY"
             it.keys, it.drv, it.final, it.mats = {}, {}, None, []
-            M = np.array(ob.matrix_world)
-            it.R, it.t = M[:3, :3].copy(), M[:3, 3] / MM
-            it.loc = np.array(ob.location)
+            h = home.get(it.name)
+            if h:
+                it.R, it.t = np.array(h[:9]).reshape(3, 3), np.array(h[9:])
+            else:
+                M = np.array(ob.matrix_world)
+                it.R, it.t = M[:3, :3].copy(), M[:3, 3] / MM
+            p = self.items.get(it.parent)
+            it.loc = (it.t if p is None else p.R.T @ (it.t - p.t)) * MM
+            it.now = np.array(ob.location)
             for fc in (ob.animation_data.drivers if ob.animation_data else ()):
                 self._add(it, fc)
             if not it.empty:
@@ -138,13 +151,16 @@ class Model:
         if ch is None:
             return
         if ch[0] == "?" or it.drv.get(ch) is not None:
-            self.strange.append((it.name, fc.data_path))
+            self.strange.append((it.name, f"{fc.data_path}：不是允許的動作通道"))
             return
-        tg = [(v.type, t.id and t.id.name, t.data_path) for v in fc.driver.variables for t in v.targets]
+        d = fc.driver
+        tg = [(v.type, t.id and t.id.name, t.data_path) for v in d.variables for t in v.targets]
         ms = {f'["{p}"]': k for k, p in PROP.items()}.get(tg[0][2]) if len(tg) == 1 and tg[0][:2] == ("SINGLE_PROP", MASTER) else None
-        if ms is None or fc.driver.type != "AVERAGE":
-            self.strange.append((it.name, f"{fc.data_path}：驅動來源不是 MASTER 的主控屬性"))
-        it.drv[ch] = (ms, fc)
+        # 橫軸＝主控值 × 倍數；只接受「m」或「m*數字」這種不會夾帶其他相依的簡單運算式
+        q = re.fullmatch(r"m\*(\d+(?:\.\d+)?)", d.expression.replace(" ", "")) if d.type == "SCRIPTED" else None
+        if ms is None or not (q or d.type == "AVERAGE") or any(v.name != "m" for v in d.variables) or fc.modifiers:
+            self.strange.append((it.name, f"{fc.data_path}：驅動來源不是單一的 MASTER 主控屬性"))
+        it.drv[ch] = (ms, fc, float(q.group(1)) if q else 1.0)
 
     # ── 名稱 ─────────────────────────────────────────────
     def find(self, ref, child=""):
@@ -169,34 +185,39 @@ class Model:
         d = self.items[name].drv.get(ch)
         if d is None or d[0] is None:
             return 0.0
-        v = d[1].evaluate(float(state.get(d[0], 0.0)))
+        v = d[1].evaluate(float(state.get(d[0], 0.0)) * d[2])
         if ch in "xyz":
             return (v - self.items[name].loc["xyz".index(ch)]) / MM
-        return math.degrees(v) if ch[0] == "r" else v
+        return math.degrees(v) if ch in MOVE else v
+
+    def restore(self):
+        """取消情境覆寫，回到驅動控制。"""
+        for n in self._over:
+            it = self.items[n]
+            for d in it.drv.values():
+                d[1].mute = False
+            it.ob.location, it.ob.rotation_euler = it.now, (0, 0, 0)
+            it.ob.update_tag()
+        self._over, self._at = {}, None
 
     def _set(self, state, over):
         """over 的值與 Asm.fk 相同：父座標位移（吋）、繞自身軸（度）。先停用該通道的驅動，再直接寫值。"""
         key = tuple(float(state.get(k, 0.0)) for k in PROP)
         if self._over and self._over is not over:
-            for n in self._over:
-                it = self.items[n]
-                for ch, (_, fc) in it.drv.items():
-                    fc.mute = False
-                it.ob.location, it.ob.rotation_euler = it.loc, (0, 0, 0)
-            self._over, self._at = {}, None
+            self.restore()
         if over and self._over is not over:
             for n, chs in over.items():
                 it = self.items[n]
                 for ch, v in chs.items():
+                    if ch not in MOVE:
+                        raise KeyError(f"{n}.{ch}：情境測試只能覆寫位移與轉角")
                     if ch in it.drv:
                         it.drv[ch][1].mute = True
-                    if ch in ("x", "y", "z"):
+                    if len(ch) == 1:
                         k = "xyz".index(ch)
                         it.ob.location[k] = it.loc[k] + v * MM
-                    elif ch in ("rx", "ry", "rz"):
-                        it.ob.rotation_euler["xyz".index(ch[1])] = math.radians(v)
                     else:
-                        raise KeyError(f"{n}.{ch}：情境測試只能覆寫位移與轉角")
+                        it.ob.rotation_euler["xyz".index(ch[1])] = math.radians(v)
                 it.ob.update_tag()
             self._over, self._at = over, None
         if key != self._at:
@@ -211,11 +232,11 @@ class Model:
         self._set(state, over or {})
         out = {}
         if names is None:
-            n = len(bpy.data.objects)
-            a = np.empty(16 * n, np.float32)
-            bpy.data.objects.foreach_get("matrix_world", a)
-            a = a.reshape(n, 4, 4).astype(float)
-            for o, m in zip(bpy.data.objects, a):
+            obs = bpy.data.objects
+            a = np.empty(16 * len(obs), np.float32)
+            obs.foreach_get("matrix_world", a)
+            a = a.reshape(-1, 4, 4).astype(float)
+            for o, m in zip(obs, a):
                 if o.name in self.items:
                     out[o.name] = (m[:3, :3].T, m[3, :3] / MM)
             return out
@@ -225,7 +246,7 @@ class Model:
         return out
 
     def _own(self, it):
-        return any(c in it.drv for c in ("x", "y", "z", "rx", "ry", "rz")) or bool(it.keys)
+        return any(c in it.drv for c in MOVE) or bool(it.keys)
 
     def bodies(self):
         out = {}
@@ -246,4 +267,5 @@ class Model:
         return v
 
     def hidden(self, name, state):
+        """Blender 的隱藏只作用在物件本身，不會傳給子物件。"""
         return self.value(name, "hide", state) > .5
