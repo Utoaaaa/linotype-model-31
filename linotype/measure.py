@@ -1,0 +1,272 @@
+"""機構量測：自我檢查（tools/selfcheck.py）與驗收（checks/bl_*.py）共用。
+
+所有數值都由 Asm.fk() 的姿態與完成後的網格量得，不讀設計值。回傳值長度一律為 mm、角度為度。
+"""
+import math
+
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+from . import collide, kin
+
+MM = 25.4
+
+
+# ── 取樣 ─────────────────────────────────────────────────────────
+def states_of(cam=None, kbd=None, dist=None, drive=None):
+    """{主控: 取樣值序列} → [(標籤, 狀態)]；其餘主控依示範流程帶入。"""
+    from . import demo
+    out = []
+    for ms, xs in (("kbd", kbd), ("cam", cam), ("dist", dist), ("drive", drive)):
+        out += [(f"{ms}={float(x):g}", demo.state(ms, float(x))) for x in (xs if xs is not None else ())]
+    return out
+
+
+def _named(A, ref, child=""):
+    it = A.find(ref, child)
+    return None if it is None else it.name
+
+
+def carried(A, name, p, pose):
+    """零件 name 上（正常位置、世界座標）的點 p 在 pose 下的位置。"""
+    it = A.items[name]
+    R, t = pose[name]
+    return R @ (it.R.T @ (np.asarray(p, float) - it.t)) + t
+
+
+# ── 銷接、連桿長度、彈簧 ─────────────────────────────────────────
+def joints(A, states):
+    """[(名稱, a, b, 最大誤差 mm, 發生處)]；對方零件還沒建立時誤差為 None。"""
+    pairs = []
+    for j in A.joints:
+        a = _named(A, j["a"], j["b"])
+        b = _named(A, j["b"], j["a"])
+        pairs.append((j["name"] or f"{j['a']}–{j['b']}", a, b, j["p"]))
+    need = sorted({n for _, a, b, _ in pairs for n in (a, b) if n})
+    worst = [[0.0, ""] for _ in pairs]
+    for lab, st in states:
+        pose = A.fk(st, need)
+        for w, (_, a, b, p) in zip(worst, pairs):
+            if a and b:
+                e = float(np.linalg.norm(carried(A, a, p, pose) - carried(A, b, p, pose))) * MM
+                if e > w[0]:
+                    w[:] = [e, lab]
+    return [(n, a or "?", b or "?", w[0] if a and b else None, w[1]) for w, (n, a, b, _) in zip(worst, pairs)]
+
+
+def springs(A, states):
+    """[dict(name, end=兩端最大誤差 mm, lo, hi＝長度範圍 mm, pitch＝最短時每圈間距／線徑, moving)]。"""
+    out = []
+    for s in A.springs:
+        n = s["item"]
+        it = A.items[n]
+        a, b = _named(A, s["a"], n), _named(A, s["b"], n)
+        if not a or not b:
+            out.append(dict(name=n, end=None, lo=0, hi=0, pitch=None, moving=s["moving"]))
+            continue
+        err, lo, hi = 0.0, math.inf, 0.0
+        for _, st in states:
+            pose = A.fk(st, [n, a, b])
+            R, t = pose[n]
+            L = s["L"] + sum(A.value(n, "key:" + k, st) for k in it.keys)
+            pa, pb = carried(A, a, s["pa"], pose), carried(A, b, s["pb"], pose)
+            err = max(err, float(np.linalg.norm(t - pa)), float(np.linalg.norm(R @ np.array((0, 0, L)) + t - pb)))
+            lo, hi = min(lo, L), max(hi, L)
+        out.append(dict(name=n, end=err * MM, lo=lo * MM, hi=hi * MM, moving=s["moving"],
+                        pitch=None if not s.get("n") else lo / s["n"] / s["d"]))
+    return out
+
+
+# ── 齒輪 ─────────────────────────────────────────────────────────
+def _angle(R0, R1, axis):
+    """R0 → R1 繞 axis（世界方向）的轉角（−180…180 度）。"""
+    D = R1 @ R0.T
+    u = np.asarray(axis, float)
+    q = np.cross(u, [1, 0, 0] if abs(u[0]) < .8 else [0, 1, 0])
+    q /= np.linalg.norm(q)
+    w = D @ q
+    return math.degrees(math.atan2(float(np.dot(np.cross(q, w), u)), float(np.dot(q, w))))
+
+
+def gears(A, at=((0.13, 0.61, 1.37))):
+    """[(a, b, 齒數比要求, 實測比, 相對誤差)]。在嚙合區間內取幾個位置，量兩輪相對軸承的轉角比。"""
+    from . import demo
+    span = {"drive": 30.0, "cam": 360.0, "kbd": demo.schedule()["kbd_end"], "dist": demo.schedule()["dist_end"]}
+    out = []
+    for q in A.gears:
+        a, b = _named(A, q["a"], q["b"]), _named(A, q["b"], q["a"])
+        c = _named(A, q["carrier"], q["a"]) if q["carrier"] else None
+        if not a or not b:
+            out.append((q["a"], q["b"], None, None, None))
+            continue
+        ms, want = q["master"], q["sense"] * q["ta"] / q["tb"]
+        zones = q["when"] or [(0.0, span[ms])]
+        zones = [zones] if np.ndim(zones) == 1 else zones
+        worst, got = 0.0, None
+        names = [n for n in (a, b, c) if n]
+
+        def rel(v):
+            pose = A.fk(demo.state(ms, v), names)
+            C = pose[c][0] @ A.items[c].R.T if c else np.eye(3)
+            return [C.T @ pose[n][0] for n in (a, b)]
+        for z0, z1 in zones:
+            for u in at:
+                v = z0 + (z1 - z0) * (u % 1.0)
+                h = (z1 - z0) * 1e-6
+                r0, r1 = rel(v), rel(v + h)
+                sp = max(abs(_angle(r0[0], r1[0], q["axis_a"])), abs(_angle(r0[1], r1[1], q["axis_b"]))) / h
+                if sp < 1e-9:
+                    continue
+                h = min(40.0 / sp, (z1 - v) * .9)       # 較快的輪轉約 40 度
+                r1 = rel(v + h)
+                da, db = _angle(r0[0], r1[0], q["axis_a"]), _angle(r0[1], r1[1], q["axis_b"])
+                if abs(da) < 1e-6 and abs(db) < 1e-6:
+                    continue
+                g_ = db / da if abs(da) > 1e-12 else math.inf
+                e = abs(g_ / want - 1)
+                if got is None or e > worst:
+                    worst, got = e, g_
+        out.append((a, b, want, got, worst if got is not None else None))
+    return out
+
+
+def count_teeth(A, name, axis, r):
+    """由網格數齒：以垂直於軸的平面切開，數節圓 r（吋）上由空到實的次數。"""
+    it = A.items[name]
+    B = it.R.T @ (np.asarray(axis, float) / np.linalg.norm(axis))
+    v, f = it.final.v, it.final.f
+    z = v @ B
+    e1 = np.cross(B, [1, 0, 0] if abs(B[0]) < .8 else [0, 1, 0])
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(B, e1)
+    xy = np.stack([v @ e1, v @ e2], 1)
+    rad = np.hypot(*xy.T)
+    ring = np.abs(rad - r) < .35 * r
+    lo, hi = z[ring].min(), z[ring].max()
+    best = 0
+    for u in (.35, .5, .65):
+        h = lo + (hi - lo) * u + 1e-5
+        cross = []
+        for p in f:
+            s = [z[i] - h for i in p]
+            pts = []
+            for i in range(len(p)):
+                j = (i + 1) % len(p)
+                if (s[i] > 0) != (s[j] > 0):
+                    w = s[i] / (s[i] - s[j])
+                    pts.append(xy[p[i]] * (1 - w) + xy[p[j]] * w)
+            for k in range(0, len(pts) - 1, 2):
+                a, b = pts[k], pts[k + 1]
+                d = b - a
+                q = np.roots([d @ d, 2 * a @ d, a @ a - r * r]) if d @ d > 0 else []
+                cross += [1 for t in q if abs(np.imag(t)) < 1e-12 and 0 <= np.real(t) < 1]
+        best = max(best, len(cross) // 2)
+    return best
+
+
+# ── 轉軸 ─────────────────────────────────────────────────────────
+def turns(A):
+    """有轉動驅動的物件：(名稱, 原點偏離宣告軸線的距離 mm, 驅動方向與宣告方向的夾角)。沒有宣告 turn() 的回傳 None。"""
+    decl = {t["item"]: t for t in A.turns}
+    out = []
+    for n, it in A.items.items():
+        ch = [c for c in ("rx", "ry", "rz") if c in it.drv]
+        if it.empty or not ch:
+            continue
+        t = decl.get(n)
+        if t is None:
+            out.append((n, None, None))
+            continue
+        d = it.t - t["p"]
+        off = float(np.linalg.norm(d - t["axis"] * float(d @ t["axis"]))) * MM
+        ax = it.R[:, "xyz".index(ch[0][1])]
+        a =math.degrees(math.acos(min(1.0, abs(float(ax @ t["axis"]))))) if len(ch) == 1 else 0.0
+        out.append((n, off, a))
+    return out
+
+
+# ── 凸輪網格與滾子 ───────────────────────────────────────────────
+def cams(A, step=2.0):
+    """[(凸輪編號, 接觸區間最大間隙 mm, 角度, 全程最深穿入 mm, 角度)]，由網格量測（滾子軸線上三點到凸輪網格的最短距離）。"""
+    out = []
+    for c in A.cams:
+        cam, rol = _named(A, c["cam"]), _named(A, c["roller"])
+        if not cam or not rol:
+            out.append((c["k"], None, None, None, None))
+            continue
+        ic, ir = A.items[cam], A.items[rol]
+        tree = BVHTree.FromPolygons(ic.final.v.tolist(), [tuple(int(i) for i in p) for p in ic.final.f])
+        ax = np.zeros(3)
+        t = next((q for q in A.turns if q["item"] == rol), None)
+        ax = t["axis"] if t else ir.R[:, 2]
+        al = ir.R.T @ ax
+        s = ir.final.v @ al
+        pts = [al * (s.min() + (s.max() - s.min()) * u) for u in (.3, .5, .7)]
+        gap, ga, pen, pa = 0.0, 0.0, 0.0, 0.0
+        for q in np.arange(0, 360, step):
+            pose = A.fk({"cam": float(q)}, [cam, rol])
+            (Rc, tc), (Rr, tr) = pose[cam], pose[rol]
+            d = min(tree.find_nearest(Vector(Rc.T @ (Rr @ p + tr - tc)))[3] for p in pts)
+            g_ = (d - c["r"]) * MM
+            if -g_ > pen:
+                pen, pa = -g_, q
+            if not kin.free(c["k"], float(q)) and g_ > gap:
+                gap, ga = g_, q
+        out.append((c["k"], gap, ga, pen, pa))
+    return out
+
+
+# ── 懸空檢查 ─────────────────────────────────────────────────────
+def connected(A, roots=("FR_Base",), state=None, gap=0.3, names=None):
+    """回傳與 roots 沒有任何接觸路徑（間隙 ≤ gap mm）的物件清單。代塊不算。"""
+    st = state or {"kbd": 0.0, "cam": 0.0, "dist": 0.0, "drive": 0.0}
+    W = collide.World(A, proxies=False)
+    ns = W.names
+    pose = A.fk(st)
+    V, lo, hi = [], np.empty((len(ns), 3)), np.empty((len(ns), 3))
+    for i, n in enumerate(ns):
+        R, t = pose[n]
+        v = W.small(n, st, -gap / 2 / MM) @ R.T + t
+        V.append(v)
+        lo[i], hi[i] = v.min(0), v.max(0)
+    vis = np.array([not A.hidden(n, st) for n in ns])
+    up = list(range(len(ns)))
+
+    def root(i):
+        while up[i] != i:
+            up[i] = up[up[i]]
+            i = up[i]
+        return i
+    trees = {}
+
+    def tree(i):
+        if i not in trees:
+            trees[i] = collide._tree(V[i], W.solid(ns[i]).f)
+        return trees[i]
+    for a, b in W._pairs(lo, hi, np.nonzero(vis)[0], None):
+        ra, rb = root(a), root(b)
+        if ra != rb and tree(a).overlap(tree(b)):
+            up[ra] = rb
+    ok = {root(i) for i, n in enumerate(ns) if n in roots}
+    return [n for i, n in enumerate(ns) if vis[i] and root(i) not in ok and (names is None or n in names)]
+
+
+# ── 零件清單與網格 ───────────────────────────────────────────────
+def bom(A, groups=None):
+    """[(零件, 清單數量, 已建立數量)]，只列不一致的。"""
+    return [(k, int(r["數量"]), A.count.get(k, 0)) for k, r in A.bom.items()
+            if (groups is None or r["編號"][:2] in groups) and A.count.get(k, 0) != int(r["數量"])]
+
+
+def tally(A, groups=None):
+    """小零件類別統計：螺絲、銷、軸承、油孔、操作桿。"""
+    it = [i for i in A.items.values() if i.part and (groups is None or i.group[:2] in groups)]
+    names = {i.name for i in it}
+    return {"screw": sum(i.props.get("kind") == "screw" for i in it),
+            "pin": sum(i.props.get("kind") == "pin" for i in it),
+            "bearing": sum(bool(i.props.get("bearing")) for i in it),
+            "handle": sum(bool(i.props.get("handle")) for i in it),
+            "oil_hole": sum((_named(A, o["item"]) or o["item"]) in names for o in A.oils),
+            "spring": sum(i.props.get("kind") == "spring" for i in it),
+            "objects": len(it)}

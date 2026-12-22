@@ -356,15 +356,17 @@ class Asm:
         self._work(item, "cut", tools)
 
     def touch(self, a, b, reason, depth=0.02):
-        """宣告正常接觸或嚙合（零件名稱，不含編號）。depth 為允許的重疊深度（mm），上限見 checks/registry.py TOL。
+        """宣告正常接觸或嚙合（零件名稱，不含編號）。depth 為允許的重疊深度（mm）：剛性件最多 .10，
+        其中一件是橡膠、皮革、纖維、毛氈時最多 .60（上限的依據是 checks/registry.py TOL）。
 
         只給真的會接觸的零件對：凸輪與滾子、齒面、座面、彈性件。單純貼合（重疊 ≤ .02 mm）不必宣告。
         """
         for q in (a, b):
             if q not in self.bom:
                 raise KeyError(f"touch：parts.csv 沒有 {q}")
-        if not reason or depth > 0.60:
-            raise ValueError(f"touch({a}, {b})：要有理由，深度不得超過 .60 mm")
+        soft = any(self.bom[q]["材質"] in ("橡膠", "皮革", "纖維", "毛氈") for q in (a, b))
+        if not reason or depth > (0.60 if soft else 0.10):
+            raise ValueError(f"touch({a}, {b})：要有理由；深度上限剛性件 .10 mm、彈性材料 .60 mm")
         self.contacts.append((a, b, reason, depth))
 
     # ── 機構宣告：驗收程式依這些資料量測（K05–K09、G02、M17） ──────
@@ -511,7 +513,8 @@ class Asm:
         it.props["kind"] = "spring"
         it.smooth = 80.0
         self.shape(it, "len", g.helix_spring(L + 1.0, D, d, n, ends))
-        self.springs.append(dict(item=it.name, a=self._ref(a), pa=pa, b=self._ref(b), pb=pb, L=L, ends=ends, moving=bool(xs)))
+        self.springs.append(dict(item=it.name, a=self._ref(a), pa=pa, b=self._ref(b), pb=pb, L=L, D=D, d=d, n=n,
+                                 ends=ends, moving=bool(xs)))
         if xs:
             self.aims.append(dict(item=it.name, b=self._ref(b), pb=pb, xs=dict(xs), spring=(D, d, n, ends, L)))
         self.dirty = True

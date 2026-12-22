@@ -124,6 +124,41 @@ SE_PIVOT = (21.44, 32.85)       # 第二升降臂支點（Y, Z）
 FE_SHAFT = (16.86, 9.66)        # 第一升降臂與推出桿軸（Y, Z）
 JUST_SHAFT = (18.8, 21.0)       # 齊行與夾口閉合桿軸（Y, Z）
 
+# ── 馬達、中間軸與皮帶（多個機構共用；推導與證據見 docs/module_contract.md 第 6 節） ──
+# 轉向以「繞 +X（或 +Y）為正」表示。馬達裝在右凸輪軸支架與上蓋上（EP31 p.14），與主凸輪軸幾乎同心（EP31 Fig. 6、11）
+MOTOR_C = (MOTOR_T + PULLEY_T) / PULLEY_DP / 2      # 馬達小齒輪與驅動輪的中心距 8.656
+MOTOR_AXIS = (DRIVE_AXIS[0] + MOTOR_C * math.cos(math.radians(93)),
+              DRIVE_AXIS[1] + MOTOR_C * math.sin(math.radians(93)))     # (11.50, 29.47) B
+MOTOR_OD = 11.0                 # 馬達外徑 B：EP31 Fig. 6、11 照片；C52 p.144 背蓋
+MOTOR_X = (10.15, 12.85)        # 馬達機身的 X 範圍（主凸輪軸右端 9.95 與驅動齒圈之間） C
+PULLEY_GEAR_X = (13.06, 14.00)  # 驅動輪齒圈（面寬 15/16 A）
+MOTOR_PIN_X = (13.00, 14.0625)  # 馬達小齒輪（面寬 1 1/16 A）
+PULLEY_FACE_D = 14.5            # 驅動輪平皮帶面直徑 C
+BELT_MAIN_X = 14.75             # 平皮帶中心面 X；寬 1.2、厚 .18 C
+BELT_MAIN = (1.20, 0.18)
+RPM = dict(motor=MOTOR_RPM, pulley=-MOTOR_RPM * MOTOR_T / PULLEY_T, inter=-240.0)       # 驅動輪 −69.73、中間軸 −240（C：由分類螺桿轉速反推）
+INTER_PULLEY_D = (PULLEY_FACE_D + BELT_MAIN[1]) * RPM["pulley"] / RPM["inter"] - BELT_MAIN[1]    # 中間軸驅動輪直徑 4.09 C
+INTER_X = (14.05, 36.425)       # 中間軸兩端：長 22⅜ A
+# 分類器皮帶：交叉 V 帶（EP31 Fig. 11），1：1，分類器離合器輪 +240 rpm
+BELT_DIST_X = 35.90             # 皮帶中心面 X（拱架右腿外側）
+DIST_PULLEY_D = (4.50, 4.05)    # 外徑 A、節圓徑 C；中間軸端與分類器端相同
+RPM["dist_clutch"] = -RPM["inter"]
+# 鍵盤皮帶：中間軸 → 後滾筒軸，同向
+BELT_KB_X = 31.20               # 皮帶中心面 X
+KB_PULLEY_D = (3.50, 3.00)      # 中間軸端、滾筒軸端節圓徑 C
+RPM["kb_roll"] = RPM["inter"] * KB_PULLEY_D[0] / KB_PULLEY_D[1]         # 後滾筒 −280（HL p.17）；前滾筒 +280
+KB_ROLL_REAR = (-9.21, 27.50)   # 後滾筒軸 Y, Z B：EP31 Fig. 6
+KB_ROLL_FRONT = (-12.36, 27.80)     # 前滾筒軸 B
+KB_ROLL_D = 1.0                 # 滾筒直徑 A（HL p.5）
+KB_GEAR_X = (27.0, 27.9)        # 兩滾筒的嚙合齒輪 X 範圍 B
+# 組字器傳動：中間軸 → 螺旋傘齒輪 → 前後向短軸 → 圓皮帶 → 組字皮帶輪軸
+ASM_SHAFT = (28.95, 37.04)      # 組字器皮帶輪軸 X, Z（沿 Y 方向；鍵桿都在 X ≤ 28.4）
+AS_BEVEL = (28, 15, 10)         # 主動齒數、從動齒數、徑節 C；主動輪在軸的 +X 側，從動輪在中間軸前方
+RPM["asm_shaft"] = -240.0 * AS_BEVEL[0] / AS_BEVEL[1]                   # 繞 +Y：−448（正面看逆時針）
+BELT_ASM_Y = -12.10             # 圓皮帶中心面 Y（鍵桿前方、面板架後方）
+ASM_PULLEY_D = (3.75, 3.00)     # 節圓徑：DR_AssemblerPulley（外徑 4 1/16 A）、AS_LoosePulley／AS_TightPulley C
+RPM["as_pulley"] = RPM["asm_shaft"] * ASM_PULLEY_D[0] / ASM_PULLEY_D[1]     # −560（正面看逆時針） B：HL p.83 建議低於 600
+
 # ── X 向配置（主凸輪軸一帶；證據與推導見 research/notes/09_cam_lane_layout.md） ──
 # 凸輪 1 在左支架外側：C52 p.136 總圖（軸頸在凸輪 1 與 3 之間）、EP31 Fig. 1（下軸伸出左支架外）
 # 齒環的齒朝右（LMP Fig. 5-12 後視圖、EP31 Fig. 1）；傘齒輪與方塊位在齒環（3）與凸輪 4 之間的槽內
@@ -201,6 +236,7 @@ CHANNELS = [
     ("emdash", .090),
 ]
 assert len(CHANNELS) == CH_N
+KEY_CHANNEL = [0] + list(range(2, CH_N))    # 90 個鍵（逐行由上到下、由左到右）→ 槽道號；鍵 0「e」輪流放 0、1 號槽
 
 DEMO_TEXT = "ETAOIN SHRDLU"
 _CAP = {c: i for i, (c, _) in enumerate(CHANNELS) if i >= 61}
