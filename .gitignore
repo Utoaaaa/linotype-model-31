@@ -1,0 +1,19 @@
+# 下載的原始資料：只留清單（research/manifest.json 記錄網址與 sha256），不散布掃描檔
+research/raw/
+research/refimg/
+
+# 建置產物：由腳本重建
+build/
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+.DS_Store
+
+# 驗收過程的暫存輸出（正式結果 results.json、history.jsonl 會提交）
+verification/logs/
+verification/results_partial.json
+verification/tmp/
+
+# 影片影格暫存
+renders/_frames/
