@@ -102,6 +102,7 @@ def main():
                   A, out=os.path.join(base, "shots"))
         if st:
             scene.set_state(kbd=0, cam=0, dist=0, drive=0)
+    scene.timeline()
     for f in list(bpy.data.fonts):      # 文字都已轉成網格；留著會讓工程檔依賴系統字型
         if f.users == 0:
             bpy.data.fonts.remove(f)

@@ -197,8 +197,45 @@ def export(A, materials):
 
 
 def set_state(**kw):
+    """直接指定主控值（算圖、檢查用）。時間軸會在求值時蓋掉手動值，所以先在記憶體中拿掉；不影響磁碟上的檔案。"""
     ob = bpy.data.objects[MASTER]
+    if ob.animation_data and ob.animation_data.action:
+        ob.animation_data.action = None
     for k, v in kw.items():
         ob[PROP.get(k, k)] = float(v)
     ob.update_tag()
     bpy.context.view_layer.update()
+
+
+def timeline():
+    """示範流程的時間軸：整個檔案只有 MASTER 有時間關鍵影格，其他物件都由主控變數驅動。
+
+    各主控對影片時間都是直線，只在起訖點打關鍵影格。第 1 格＝0 秒；區段名稱與格數記在場景屬性 segments。
+    """
+    from . import demo
+    s, sc, ob = demo.schedule(), bpy.context.scene, bpy.data.objects[MASTER]
+    fps = sc.render.fps
+    keys = {"kbd_s": [(demo.T_KBD0, 0.0), (demo.T_KBD0 + s["kbd_end"], s["kbd_end"])],
+            "cam_deg": [(s["cam0"], 0.0), (s["cam0"] + demo.CYCLE_S, 360.0)],
+            "dist_s": [(s["dist0"], 0.0), (s["dist0"] + s["dist_end"], s["dist_end"])],
+            "drive_s": [(0.0, 0.0), (s["end"], s["end"])]}
+    for p, pts in keys.items():
+        for t, v in pts:
+            ob[p] = float(v)
+            ob.keyframe_insert(f'["{p}"]', frame=1 + t * fps)
+    ac = ob.animation_data.action
+    ac.name = "Timeline"
+    for ly in ac.layers:
+        for st in ly.strips:
+            for bag in st.channelbags:
+                for fc in bag.fcurves:
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "LINEAR"
+                    fc.extrapolation = "CONSTANT"
+    last = 1 + math.ceil(s["end"] * fps)
+    sc.frame_start, sc.frame_end = 1, last
+    for t, name in ((demo.T_KBD0, "鍵盤組字"), (demo.T_KBD0 + s["del0"], "傳送"), (s["cam0"], "鑄造循環"), (s["dist0"], "分類歸位")):
+        sc.timeline_markers.new(name, frame=round(1 + t * fps))
+    sc["segments"] = json.dumps({"cycle": [1, last]})
+    sc.frame_set(1)
+    return last

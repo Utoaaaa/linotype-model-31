@@ -66,6 +66,17 @@ def main():
     check(val < .003, f"位移通道最大差 {val:.5f} mm")
     check(hid == 0, f"隱藏狀態不同 {hid} 次")
     print(f"一次求值平均 {th / len(sts) * 1000:.0f} ms")
+    # 只對少數物件求值，結果要和全部求值相同；交替切換也不可以殘留
+    few = [n for n, it in A.items.items() if it.drv and not it.empty][::17][:24]
+    t, e = 0.0, 0.0
+    for st in sts:
+        a = M.fk(st)
+        t0 = time.time()
+        b = M.fk(st, few)
+        t += time.time() - t0
+        e = max([e] + [float(np.abs(a[n][1] - b[n][1]).max()) * MM for n in few] + [float(np.abs(a[n][0] - b[n][0]).max()) for n in few])
+    # 容許值是單精度座標在 2,000 mm 處的一個最小刻度；姿態殘留的話差距會大好幾個數量級
+    check(e < 1.3e-4, f"只對 {len(few)} 件求值與全部求值的差 {e:.2e}；一次 {t / len(sts) * 1000:.1f} ms")
     # 覆寫與還原
     pick = [n for n, it in A.items.items() if it.drv and set(it.drv) & {"rx", "ry", "rz", "x", "y", "z"} and not it.empty][::97][:12]
     over = {n: {ch: (.35 if len(ch) == 1 else 7.0) for ch in A.items[n].drv if ch in model.MOVE} for n in pick}

@@ -66,9 +66,33 @@ def _channel(fc):
     return None if p == "hide_viewport" else "?" + p
 
 
+def fcurves(ob):
+    """物件（或其他資料塊）時間軸動作裡的函數曲線；Blender 5 的動作分層存放。"""
+    ad = ob.animation_data
+    if not ad or not ad.action:
+        return []
+    return [fc for ly in ad.action.layers for st in ly.strips for bag in st.channelbags
+            if bag.slot == ad.action_slot for fc in bag.fcurves]
+
+
 class Model:
     def __init__(self):
         self.master = bpy.data.objects[MASTER]
+        # 時間軸：先把各主控的曲線取樣存起來，再從記憶體中拿掉，之後手動指定的主控值才不會被蓋掉
+        sc = bpy.context.scene
+        self.fps = sc.render.fps / sc.render.fps_base
+        self.segments = json.loads(sc.get("segments", "{}"))
+        cv = {fc.data_path: fc for fc in fcurves(self.master)}
+        self.frames = {f: {k: cv[f'["{p}"]'].evaluate(f) if f'["{p}"]' in cv else 0.0 for k, p in PROP.items()}
+                       for f in range(sc.frame_start, sc.frame_end + 1)} if cv else {}
+        if cv:
+            self.master.animation_data.action = None
+        # Blender 不對隱藏中的物件求值（姿態會停在上一次）；量測時全部顯示，看不看得見改查 hide_render 的曲線
+        for o in bpy.data.objects:
+            for fc in (o.animation_data.drivers if o.animation_data else ()):
+                if fc.data_path == "hide_viewport":
+                    fc.mute = True
+                    o.hide_viewport = False
         for k in PROP.values():
             self.master[k] = 0.0
         self.master.update_tag()
@@ -82,8 +106,8 @@ class Model:
         for n in ("joints", "turns", "gears", "cams", "springs", "oils", "frees"):
             setattr(self, n, [self._arrays(d) for d in self.meta.get(n, ())])
         self.aims = [{"item": n} for n in self.meta.get("aimed", ())]
-        self._at = None
         self._over = {}
+        self._layers = OrderedDict({None: [bpy.context.view_layer, None]})      # 量測範圍 → [檢視層, 目前的主控值]
 
     # ── 載入 ─────────────────────────────────────────────
     @staticmethod
@@ -198,9 +222,34 @@ class Model:
                 d[1].mute = False
             it.ob.location, it.ob.rotation_euler = it.now, (0, 0, 0)
             it.ob.update_tag()
-        self._over, self._at = {}, None
+        self._over = {}
+        self._stale()
 
-    def _set(self, state, over):
+    def _stale(self):
+        for q in self._layers.values():
+            q[1] = None
+
+    def _layer(self, names):
+        """只含 names 與其父物件的小場景：求值的範圍小，大量取樣時快幾十倍。全部物件用原來的場景。"""
+        key = None if names is None or len(names) > 800 else frozenset(names)
+        q = self._layers.get(key)
+        if q is None:
+            sc = bpy.data.scenes.new("_focus")
+            need = {MASTER}
+            for n in key:
+                ob = self.items[n].ob
+                while ob:
+                    need.add(ob.name)
+                    ob = ob.parent
+            for n in need:
+                sc.collection.objects.link(bpy.data.objects[n])
+            q = self._layers[key] = [sc.view_layers[0], None]
+            if len(self._layers) > 24:
+                old = next(k for k in self._layers if k is not None)
+                bpy.data.scenes.remove(self._layers.pop(old)[0].id_data)
+        return q
+
+    def _set(self, state, over, names=None):
         """over 的值與 Asm.fk 相同：父座標位移（吋）、繞自身軸（度）。先停用該通道的驅動，再直接寫值。"""
         key = tuple(float(state.get(k, 0.0)) for k in PROP)
         if self._over and self._over is not over:
@@ -219,17 +268,19 @@ class Model:
                     else:
                         it.ob.rotation_euler["xyz".index(ch[1])] = math.radians(v)
                 it.ob.update_tag()
-            self._over, self._at = over, None
-        if key != self._at:
+            self._over = over
+            self._stale()
+        q = self._layer(names)
+        if key != q[1]:
             for k, v in zip(PROP.values(), key):
                 self.master[k] = v
             self.master.update_tag()
-            bpy.context.view_layer.update()
-            self._at = key
+            q[0].update()
+            q[1] = key
 
     def fk(self, state, names=None, over=None):
         """{物件: (R, t)} 世界姿態（吋），由 Blender 求值。"""
-        self._set(state, over or {})
+        self._set(state, over or {}, names)
         out = {}
         if names is None:
             obs = bpy.data.objects
@@ -256,6 +307,11 @@ class Model:
 
     def moving(self):
         return {n for n, b in self.bodies().items() if b != "GROUND"}
+
+    def cycle(self):
+        """完整循環每一格的 [(格, 主控狀態)]。"""
+        a, b = self.segments["cycle"]
+        return [(f, self.frames[f]) for f in range(a, b + 1)]
 
     def verts(self, name, state):
         it = self.items[name]
