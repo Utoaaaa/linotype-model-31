@@ -193,10 +193,11 @@ def teeth(A):
 def turns(A):
     """有轉動驅動的物件：(名稱, 原點偏離宣告軸線的距離 mm, 驅動方向與宣告方向的夾角)。沒有宣告 turn() 的回傳 None。
 
-    用 aim()／spring() 對準的連桿與彈簧不列（原點就是父零件上的銷，由 joints／springs 量兩端）。
+    用 aim()／spring() 對準的連桿與彈簧不列（原點就是父零件上的銷，由 joints／springs 量兩端）；
+    用 free() 宣告的自由件沒有固定轉軸，也不列（BOM 運動方式必須是「自由件」）。
     """
     decl = {t["item"]: t for t in A.turns}
-    aimed = {a["item"] for a in A.aims}
+    aimed = {a["item"] for a in A.aims} | {f["item"] for f in A.frees}
     out = []
     for n, it in A.items.items():
         ch = [c for c in ("rx", "ry", "rz") if c in it.drv]

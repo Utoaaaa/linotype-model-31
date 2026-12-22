@@ -235,52 +235,66 @@ def matrix_mesh(ch, keep=None, text=True):
 
 
 # ── 間隔楔：短套片（局部原點同字模）與長楔 ───────────────────────
-BAND_SLV_T = 0.0145             # 套片厚 C
-BAND_TAPER = (P.BAND_T[1] - P.BAND_T[0]) / P.BAND_RISE
+# 套片右面 x＝0；長楔在最低位置時左面 x＝−.0375，兩面都垂直。中間共用的斜面 x＝band_in(z)：套片往下漸薄、長楔往下漸厚。
+# 長楔上升 h 時沿斜面滑動，同時往左移 BAND_TAPER·h：左面仍然垂直，整支厚度變成 band_t(h)。
+WIN = (0.115, -1.40, 0.595)     # 長楔中央窗：半寬、下緣、上緣 B：LMP Fig. 1-6、7-1
+TONGUE = (0.100, 0.012)         # 套片背面鳩尾榫：半寬、凸出量 C（INT p.3「套片以鳩尾滑在長楔的槽內」）
+PIN = (0.545, 0.050)            # 停止銷 J-180：高度、半徑 C；窗的上緣掛在銷上，長楔就不會掉出套片
 
 
-def wedge_t(d):
-    """長楔在套片底端以下 d 處（楔在最低位置時量）的厚度。上升 h 後，行內厚度＝套片＋wedge_t(h)。"""
-    return P.BAND_T[0] - BAND_SLV_T + BAND_TAPER * d
+def band_in(z):
+    """套片內面（＝長楔在最低位置時的右面）在高度 z 的 x。"""
+    return -(P.BAND_SLV_T + P.BAND_TAPER * z)
 
 
 def band_t(h):
     """長楔上升 h 時整支間隔楔在行內的厚度。"""
-    return P.BAND_T[0] + BAND_TAPER * h
+    return P.BAND_T[0] + P.BAND_TAPER * h
+
+
+def _shear(m):
+    """(到斜面的距離, y, z) → 局部座標：沿斜面方向剪切。"""
+    v = m.v.copy()
+    v[:, 0] += [band_in(z) for z in v[:, 2]]
+    return g.Mesh(v, m.f, m.m)
+
+
+def _mirror(half):
+    return _dedupe(half + [(-y, z) for y, z in half[::-1] if y > 1e-9])
 
 
 def sleeve_mesh():
-    """短套片：平面朝右（x＝0），內面沿楔的斜度；上端兩側有耳，中央 V 缺口讓開第二升降齒條。"""
-    H, E, B, N2 = P.BAND_SLEEVE, P.BAND_EARS / 2, P.MAT_BODY / 2, 0.34
-    r = [(0, 0), (B - 0.05, 0), (B, 0.05), (B, 0.90), (N2, 0.95), (N2, H - P.BAND_EAR_H), (E, H - P.BAND_EAR_H), (E, H),
-         (0.225, H), (0.085, 0.76), (0.0, 0.73)]
-    pts = _dedupe(r + [(-y, z) for y, z in r[::-1] if y > 0])
-    return g.ex("x", pts, -BAND_SLV_T, 0)
+    """短套片：右面平、內面沿斜面漸厚，上端兩臂伸出耳，中央 V 缺口讓開第二升降齒條；背面有鳩尾榫與停止銷。"""
+    H, E, B = P.BAND_SLEEVE, P.BAND_EARS / 2, P.BAND_W / 2
+    ze = H - P.BAND_EAR_H                                       # 耳底
+    zc = (P.BAND_EAR_T - P.BAND_SLV_T) / P.BAND_TAPER           # 往上厚到 BAND_EAR_T 為止
+    low = [(B * k / 8, 0.08 * (k / 8) ** 2) for k in range(9)]  # 底緣中央略低
+    half = low + [(B, .987), (.364, 1.108), (.364, ze), (E, ze), (E, H), (.233, H), (.233, 1.108), (.036, .839), (0, .839)]
+    m = g.ex("x", _mirror(half), -.2, 0)
+    m = g.cut(m, g.ex("y", g.ccw([(-1, -.1), (band_in(-.1), -.1), (-P.BAND_EAR_T, zc), (-P.BAND_EAR_T, H + .1), (-1, H + .1)]), -1, 1))
+    w, d = TONGUE
+    t = _shear(g.ex("z", g.ccw([(.004, -w + d), (-d, -w), (-d, w), (.004, w - d)]), .05, .52))      # 根部較窄的鳩尾
+    z, r = PIN
+    pin = g.cyl((-P.BAND_T[0] + .0005, 0, z), (-.004, 0, z), r, 24)
+    m = g.union(m, t, pin)
+    head = g.cut(g.cyl((-.0025, 0, z), (.01, 0, z), r, 24), g.cyl((-.01, 0, z), (.02, 0, z), r - .005, 24))      # 銷頭與套片右面磨平，只留一圈細縫
+    return g.cut(m, head)
 
 
 def wedge_mesh():
-    """長楔：厚度由上往下漸增；底端圓頭開槽（跨在通道下軌上），前後邊由套片的平面定位。
-
-    局部原點同套片（楔在最低位置）。左面為斜面，右面貼住套片（或在套片範圍外與套片外面齊平）。
-    """
+    """長楔：往下漸厚；中央窗容納套片的榫與停止銷，窗以下是只開在右面的淺槽，底端的槽跨在通道下軌上。"""
     W, zb, zt = P.BAND_W / 2, -P.BAND_DOWN, P.BAND_L - P.BAND_DOWN
-    r = 0.20
-    pts = [(0.05, zb), (W - r, zb)] + g.arc(W - r, zb + r, r, -90, 0, 6)[1:] + \
-          [(W, zt - 0.14), (0.20, zt - 0.10), (0.16, zt), (0.0, zt)]
-    slot = [(0.0, zb + 0.36), (0.035, zb + 0.35), (0.05, zb + 0.32)]
-    half = slot + pts
-    prof = _dedupe(half + [(-y, z) for y, z in half[::-1] if y > 1e-9])
-    m = g.ex("x", prof, -1.0, -BAND_SLV_T)
-    # 楔面：x_左 = −(套片厚 + wedge_t(d))，d 為最低位置時低於套片中段的距離
-    n = 24
-    zs = np.linspace(zb - 0.1, zt + 0.1, n)
-    face = [(-(BAND_SLV_T + max(0.012, wedge_t(P.BAND_SLEEVE / 2 - z - P.BAND_SLEEVE / 2 + 0.0))), z) for z in zs]
-    poly = [(-2.0, zs[0])] + face + [(-2.0, zs[-1])]
-    cutter = g.extrude([(x, z) for x, z in poly], -1, 1).xf(np.array([[1, 0, 0], [0, 0, 1], [0, 1, 0]], float))
-    if g.signed_volume(cutter) < 0:
-        cutter = cutter.flip()
-    win = g.box(-2, 1, -0.077, 0.077, -0.30, 1.35)      # 中央長窗（LMP Fig. 7-1）
-    return g.boolean(m, [cutter, win])
+    r = .20
+    half = [(0, zb + .36), (.035, zb + .347), (.06, zb + .30), (.06, zb + .02), (.08, zb), (W - r, zb)] + \
+        g.arc(W - r, zb + r, r, -90, 0, 6)[1:] + [(W, zt - .06), (W - .06, zt), (.150, zt), (.110, zt - .05), (0, zt - .05)]
+    m = g.ex("x", _mirror(half), -P.BAND_T[0], .5)
+    m = g.cut(m, g.ex("y", g.ccw([(band_in(zb - .1), zb - .1), (1, zb - .1), (1, zt + .1), (band_in(zt + .1), zt + .1)]), -1, 1))
+    w, z0, z1 = WIN
+    d = TONGUE[1] + .004
+    side = [(.02, -w + d), (-d, -w), (-d, w), (.02, w - d)]     # 與套片的榫同一個鳩尾斷面，四周留隙
+    groove = _shear(g.ex("z", g.ccw(side), zb + .33, z1))
+    win = g.ex("x", g.fillet([(-w, z0), (w, z0), (w, z1), (-w, z1)], [.05, .05, 0, 0]), -1, 1)
+    return g.cut(m, groove, win)
 
 
 # ── 鉛條 ─────────────────────────────────────────────────────────

@@ -118,7 +118,7 @@ def _fallen(kind):
 
 SB_LIFT = .25               # 約定表 33
 SB_LAND = .0150             # 間隔楔凸輪落到滾筒的時刻
-SB_DOWN = .149
+SB_DOWN = W.SB_BACK - .001   # 與 path.sb_lift 的落回同步
 
 
 class CamSolution:

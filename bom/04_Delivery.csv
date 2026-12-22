@@ -4,7 +4,7 @@ DL_ChannelBack,傳送通道後板,D-5563,1,30 em,FR_FacePlate,固定,鋼,C51-2 p
 DL_ChannelRailFront,傳送通道前軌,D-1123,1,承托下耳,DL_ChannelFront,固定,鋼,C51-2 p.257,B,,
 DL_ChannelRailBack,傳送通道後軌,D-2296,1,承托下耳,DL_ChannelBack,固定,鋼,C51-2 p.257,B,,
 DL_AligningPiece,通道對位塊,D-1302,1,約 1 吋,DL_ChannelBack,固定,鋼,C51-2 p.257,B,,
-DL_SlideBar,傳送滑座橫桿,D-5487,1,缺口間距 1 em；長約 11.6 吋,DL_ChannelFront,左右平移約 12.8 吋,鋼,C51-2 p.255；LMP p.100,B,,
+DL_SlideBar,傳送滑座橫桿,D-5487,1,缺口間距 1 em；長約 11.6 吋,DL_ChannelFront,左右平移約 12.87 吋,鋼,C51-2 p.255；LMP p.100,B,,
 DL_ShortFingerBlock,短手指座,D-1637,1,約 1 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.255,B,,
 DL_ShortFinger,短手指,D-847,1,左端停在夾口內 13/32 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP p.101,B,,
 DL_LongFingerBlock,長手指座,D-5496,1,約 1.2 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.255,B,,

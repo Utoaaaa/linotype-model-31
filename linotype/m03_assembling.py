@@ -72,8 +72,30 @@ X_LW, X_RW = (XA - .45, XA - .15), (XB + .09, XB + .35)     # 左、右側牆
 
 
 def spans():
-    """91 個槽道的字模在入口內佔用的 X 範圍。"""
-    return [(P.ch_x_lo(c) + P.ear_t(c) / 2 - P.mat_w(c), P.ch_x_lo(c) + P.ear_t(c) / 2) for c in range(P.CH_N)]
+    """91 個槽道的字模在入口內（離開字模庫、轉正之後）佔用的 X 範圍。"""
+    return [(W.fall_x(c) + P.ear_t(c) / 2 - P.mat_w(c), W.fall_x(c) + P.ear_t(c) / 2) for c in range(P.CH_N)]
+
+
+def guide_dx(x, p):
+    """導片在 p＝(Y, Z) 處的側移：靠字模庫的一段順著槽道的斜度，字模才能直直滑出槽口（path.EXIT_LO）。"""
+    c = (P.CH_N - 1) / 2
+    c += (x - W.fall_x(c)) / (W.fall_x(c + 1) - W.fall_x(c))        # 導片所在的槽道號（小數）
+    return W.ch_x(c, float((np.asarray(p) - W.C0) @ W.ES)) - W.fall_x(c)
+
+
+def guide_mesh(x, a, b, n=36):
+    """導片的板身；a、b 為後緣、前緣由上往下的 (Y, Z) 點列。"""
+    def arc(w):
+        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(w, axis=0), axis=1))])
+        return s / s[-1]
+    ua, ub = arc(a), arc(b)
+    u = np.unique(np.round(np.concatenate([ua, ub, np.linspace(0, 1, n)]), 7))      # 保留原來的折點，邊緣才不會切進底板
+    even = lambda w, s: np.stack([np.interp(u, s, w[:, k]) for k in (0, 1)], 1)
+    ring = []
+    for p, q in zip(even(a, ua), even(b, ub)):
+        d = x + guide_dx(x, (p + q) / 2)
+        ring.append([(d - GT / 2, *p), (d + GT / 2, *p), (d + GT / 2, *q), (d - GT / 2, *q)])
+    return g.loft(ring)
 
 
 def guide_x():
@@ -183,13 +205,13 @@ def entrance(A):
         if x > C2[0] - 2.9:
             z = max(z, C2[1] + R1 + P.BELT_T + .35)
         a, b = cut_wall(lo[1:], z, True), cut_wall(hi[1:], z, True)            # 上端：字模庫下緣之後 .25
-        m = g.ex("x", g.ccw([*offset(a, -.003), *offset(b, .003)[::-1]]), x - GT / 2, x + GT / 2)
-        m = g.union(m, *[g.ex("x", g.ccw(p), x - GT / 2, x + GT / 2) for p in tabs])
+        xt = [x + guide_dx(x, np.mean(p, 0)) for p in tabs]
+        m = g.union(guide_mesh(x, offset(a, -.003), offset(b, .003)), *[g.ex("x", g.ccw(p), q - GT / 2, q + GT / 2) for p, q in zip(tabs, xt)])
         m = g.cut(m, *[g.hole((x - 1, *c), (x + 1, *c), r + .002, 16) for c in rods])
         A.add("AS_Guide", m, at=(x, *rods[1]), bevel=0)
-        for p in tabs:
+        for p, q in zip(tabs, xt):
             pc = np.mean(p, 0)
-            slot.append(g.ex("x", g.ccw([pc + (np.array(q) - pc) * 1.06 for q in p]), x - GT / 2 - .004, x + GT / 2 + .004))
+            slot.append(g.ex("x", g.ccw([pc + (np.array(k) - pc) * 1.06 for k in p]), q - GT / 2 - .004, q + GT / 2 + .004))
     A.cut(lowr, *slot)
     A.cut(up, *slot)
     for c, nm, L in zip(rods, ("AS_GuideRodUpper", "AS_GuideRodLower"), (15.875, 15.375)):
@@ -393,6 +415,7 @@ def drive_train(A):
     f2 = ang(CI, STAR)
     dl = (f2 - ri) % (360 / T)
     # 星輪軸總成：小齒輪由彈簧壓在摩擦片上，摩擦片鎖在軸上（LMP Fig. 1-5 的 3、5、6、7）
+    # 小齒輪永遠隨齒輪轉；間隔楔落下擋住星輪臂時，摩擦片打滑，星輪軸落後一格（path.star_slip）
     x, z = STAR
     y0 = YL + .42
     y1 = y0 + 2.440
@@ -400,9 +423,12 @@ def drive_train(A):
     sm = [ycyl(STAR, YL + .59, y1, .170), g.box(x - .10, x + .10, y0, YL + .62, z - .10, z + .10), ycyl(STAR, c0, c0 + .09, .30)]
     ss = A.add("AS_StarShaft", g.union(*sm), at=(x, YL, z), bevel=0)
     A.drive(ss, "ry", "drive", lambda t: -6 * P.STAR_RPM * t, ONE, extend=True)
+    A.drive(ss, "ry", "kbd", lambda t: -W.star_slip(t), W.star_knots())
     A.turn(ss, AY)
     A.add("AS_StarWheel", star_mesh(), at=(x, YL, z), bevel=0)
-    A.add("AS_StarPinion", spur(STAR, TG[2], f2 + 180 + dl + 180 / TG[2], (YG[0], YG[1] - .003), .173), at=(x, YG[0], z), parent=ss, bevel=0)
+    pn = A.add("AS_StarPinion", spur(STAR, TG[2], f2 + 180 + dl + 180 / TG[2], (YG[0], YG[1] - .003), .173), at=(x, YG[0], z), parent=blk, bevel=0)
+    A.drive(pn, "ry", "drive", lambda t: -6 * P.STAR_RPM * t, ONE, extend=True)
+    A.turn(pn, AY)
     A.add("AS_FrictionDisk", g.cut(ycyl(STAR, YG[0] - .11, YG[0] - .003, .40, ch=.01), yhole(STAR, YG[0] - 1, y1, .1705)), at=(x, YG[0], z), bevel=0)
     A.spring("AS_FrictionSpring", ss, (x, c0 - .002, z), "AS_StarPinion", (x, YG[1] + .002, z), .50, .10, 1, {}, ends="closed")
     A.gear("AS_PulleyGear", "AS_IntermediateGear", TG[0], TG[1], RG[0], RG[1], AY, AY)
@@ -766,17 +792,7 @@ ROD = (11.75, FY[1] + .30, P.Z_TRF - 5.87)  # KB_SpacebandRod 上端（約定表
 ROD_LIFT = .25
 
 
-def sb_u(t):
-    """pawl 抬起的進度：與 path.kbd_pose(間隔楔) 同步，放開後隨直立連桿落回（與 m01 的連桿同一條曲線）。"""
-    k = t - demo.schedule()["keys"][W.I_SB]
-    if k <= W.SB_FREE:
-        return kin_cyc((k - W.SB_T0) / (W.SB_FREE - W.SB_T0))
-    return kin_cyc(1 - (k - W.SB_FREE) / (W.SB_BACK - .001 - W.SB_FREE))
-
-
-def kin_cyc(u):
-    from . import kin
-    return kin.cyc(min(max(u, 0.0), 1.0))
+sb_u = W.sb_lift                            # pawl 抬起的進度：與 path.kbd_pose(間隔楔)、m01 的直立連桿同一條曲線
 
 
 def sb_marks():
@@ -798,25 +814,27 @@ def spaceband(A):
         A.screw("AS_Screw", .19, .5, (SBX[1] - .13, YL - BXY[1], z), AY, "fil", through=[front], into=back)
     # 斜軌：右端的斜肩擋住最前面那支，pawl 抬起時沿斜肩滑出
     tn = math.tan(W.SB_SLOPE * D)
-    xl, zf = W.SB_X1 - .0145 - .012, P.Z_TRF + EARZ - .003
-    ln = lambda x: ze - .003 - (x - (W.SB_X0 - .0145)) * tn
-    p = [(SBX[0] + .01, zf), (xl, min(zf, ln(xl))), (W.SB_X0 + .005, ln(W.SB_X0 + .005)), (W.SB_LANE - .025, ze + .078), (W.SB_LANE - .025, ze - .16),
+    et = P.BAND_EAR_T
+    xl, zf = W.SB_X1 - et - .012, P.Z_TRF + EARZ - .003
+    ln = lambda x: ze - .003 - (x - (W.SB_X0 - et)) * tn
+    xs = W.SB_LANE - et - .004              # 落道左側：擋肩的垂直面
+    p = [(SBX[0] + .01, zf), (xl, min(zf, ln(xl))), (W.SB_X0 + .005, ln(W.SB_X0 + .005)), (xs, ze + .070), (xs, ze - .16),
          (W.SB_X0 - .1, ze - .16), (xl, ln(xl) - .22), (SBX[0] + .01, zf - .22)]
     for s, nm, par in ((-1, "AS_SBRailFront", front), (1, "AS_SBRailBack", back)):
-        y = sorted((YL + s * .392, YL + s * (BXY[0] - .001)))
+        y = sorted((YL + s * .408, YL + s * (BXY[0] - .001)))      # 套片臂外緣 .364、耳外緣 .45：內側給 pawl，外側給軌
         A.add(nm, g.ex("y", p, *y), at=(xm, YL + s * .47, ze), parent=par, bevel=0)
     # pawl：尖端在最前面那支的耳下，柱身往下到橫銷
-    xt, x1 = W.SB_X0 - .075, W.SB_LANE - .0145 - .0035
+    xt, x1 = W.SB_X0 - .075, W.SB_LANE - et - .0035
     pin = (x1 - .24, zb + .40)
     q = [(xt, ze - .002), (x1, ze - .002), (x1, pin[1] - .16), (x1 - .44, pin[1] - .16), (x1 - .44, ze - .8), (xt, ze - .5)]
     marks = sb_marks()
     lift = lambda t: W.SB_LIFT * sb_u(t)
     for s, par in ((-1, front), (1, back)):
-        y = sorted((YL + s * .347, YL + s * .387))
+        y = sorted((YL + s * .368, YL + s * .404))
         pw = A.add("AS_SBPawl", g.ex("y", q, *y), at=(pin[0], sum(y) / 2, pin[1]), parent=par, bevel=0)
         A.drive(pw, "z", "kbd", lift, marks)
         A.cut(pw, g.ex("y", g.hull_circles([(pin[0] - .015, pin[1], .062), (pin[0] + .015, pin[1], .062)], 16), YL - 1, YL + 1))
-        y = sorted((YL + s * .389, YL + s * .405))
+        y = sorted((YL + s * .406, YL + s * .422))
         A.add("AS_SBPawlSpring", g.box(pin[0] - .10, pin[0] + .06, *y, pin[1] + .15, pin[1] + 1.5), at=(pin[0], y[0], pin[1] + .3), parent=pw, bevel=0)
     # pawl 桿：盒前的擺桿，橫銷穿過前、後板同時帶動兩個 pawl
     pv = (SBX[0] + .55, pin[1])
@@ -830,15 +848,16 @@ def spaceband(A):
     A.cut(front, sl, yhole(pv, YL - 1, YL, .102))
     A.cut(back, sl)
     # 中央板：落道右側，間距只容一支通過
-    A.add("AS_SBCenterBar", g.union(g.box(W.SB_LANE + .012, W.SB_LANE + .06, YL - .25, YL + .25, zb + 1.0, ze - .1),
-                                    g.box(W.SB_LANE + .012, W.SB_LANE + .30, YL + .20, YL + .26, zb + 2.0, zb + 3.0),
-                                    g.box(W.SB_LANE + .24, W.SB_LANE + .30, YL + .20, YL + BXY[0] - .002, zb + 2.0, zb + 3.0)),
-          at=(W.SB_LANE + .03, YL + BXY[0], zb + 2.5), parent=back, bevel=0)
+    lw = W.SB_LANE + P.BAND_RIGHT           # 落下時長楔尾端右緣
+    A.add("AS_SBCenterBar", g.union(g.box(lw + .008, lw + .056, YL - .25, YL + .25, zb + 1.0, ze - .1),
+                                    g.box(lw + .008, lw + .30, YL + .20, YL + .26, zb + 2.0, zb + 3.0),
+                                    g.box(lw + .24, lw + .30, YL + .20, YL + BXY[0] - .002, zb + 2.0, zb + 3.0)),
+          at=(lw + .03, YL + BXY[0], zb + 2.5), parent=back, bevel=0)
     # 滑槽：前片由盒底到星輪上方，後片在盒內（盒底以下是傳送滑座的通路）
-    a, b = W.SB_LANE + .014, W.SB_LANE + .10
+    a, b = lw + .010, lw + .10
     z0 = ZA + P.BAND_SLEEVE + .62
     A.add("AS_SBChuteFront", g.union(g.box(max(a, EX1 + .008), b, YL - .53, YL - .305, z0, zb - .02),          # 右壁在升降架右端之外
-g.box(W.SB_LANE - .035, b, YL - .53, YL - BEAR - .003, z0, zb - .02),
+                                     g.box(W.SB_LANE - et - .020, b, YL - .53, YL - BEAR - .003, z0, zb - .02),
                                      g.box(a, b + .3, YL - .53, YL - .47, zb - .4, zb - .02), g.box(a, b + .3, YL - .64, YL - BXY[1] - .002, zb - .4, zb + .3),
                                      g.box(a, b + .3, YL - .64, YL - .50, zb - .4, zb - .3)),
           at=(b, YL - BXY[1], zb), parent=front, bevel=0)

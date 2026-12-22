@@ -6,7 +6,7 @@
 """
 import numpy as np
 
-from . import demo, matrix as M, params as P, path as W
+from . import demo, geom as g, matrix as M, params as P, path as W
 
 CH = ("x", "y", "z", "rx", "ry", "rz")
 
@@ -66,19 +66,20 @@ def build(A):
                 it = A.add("MG_Matrix", mesh, at, None, parent, mat=["MatrixBrass", "InkBlack"], local=True, bevel=0, idx=idx,
                            channel=ch, letter=P.CHANNELS[ch][0], order=i)
                 _drive(A, it, "kbd", lambda t, i=i: W.kbd_pose(i, t), W.kbd_knots(i), np.array([*at, 0, 0, 0]))
+                A.free(it, "沿導槽、皮帶、滑槽落下，姿態由導引面與重力決定")
             else:
                 A.add("MG_Matrix", mesh, p, R, stack.name if stack is not None else None, mat=["MatrixBrass", "InkBlack"],
                       local=True, bevel=0, idx=idx, channel=ch, letter=P.CHANNELS[ch][0])
     _bands(A, s)
     A.touch("MG_Matrix", "MG_Matrix", "同槽字模上下端面相接、行內字模側面相貼", 0.02)
-    A.touch("MG_Matrix", "AS_SBSleeve", "間隔楔套片夾在字模之間，齊行時撐緊", 0.05)
-    A.touch("MG_Matrix", "AS_SBWedge", "長楔斜面撐緊相鄰字模", 0.05)
-    A.touch("AS_SBWedge", "AS_SBSleeve", "長楔在套片內滑動", 0.05)
-    A.touch("AS_SBWedge", "AS_SBWedge", "盒內相鄰間隔楔的厚端互相靠住", 0.05)
+    A.touch("MG_Matrix", "AS_SBSleeve", "間隔楔套片夾在字模之間，齊行時撐緊", 0.02)
+    A.touch("MG_Matrix", "AS_SBWedge", "長楔左面撐緊相鄰字模", 0.02)
+    A.touch("AS_SBWedge", "AS_SBSleeve", "長楔沿套片的斜面滑動，最低時掛在停止銷上", 0.02)
+    A.touch("AS_SBWedge", "AS_SBWedge", "盒內相鄰間隔楔的厚端互相靠住", 0.02)
 
 
 def _bands(A, s):
-    """12 支間隔楔：0 號為示範行所用，其餘在盒內往前遞補一格。"""
+    """12 支間隔楔：0 號為示範行所用，其餘在盒內往前遞補一格。長楔沿斜面上升時同時往左移，整支兩側保持平行。"""
     slv, wdg = M.sleeve_mesh(), M.wedge_mesh()
     i = W.I_SB
     for k in range(P.BAND_N):
@@ -88,13 +89,16 @@ def _bands(A, s):
             _drive(A, e, "cam", lambda t: W.cam_pose(i, t), W.cam_knots(i), c0)
             b = A.add("AS_SBSleeve", slv, c0[:3], None, e.name, local=True, bevel=0, idx=1)
             _drive(A, b, "kbd", lambda t: W.kbd_pose(i, t), W.kbd_knots(i), np.array([*c0[:3], 0, 0, 0]))
+            A.free(b, "由盒內傾斜的掛姿擺正後自由落下")
             w = A.add("AS_SBWedge", wdg, c0[:3], None, b.name, local=True, bevel=0, idx=1)
-            xs = np.unique(np.concatenate([np.arange(0, 361, 1.0), np.arange(35, 60, 0.25), np.arange(W.DROP_AT, W.DROP_AT + 3, 0.05)]))
+            xs = np.unique(np.concatenate([np.arange(0, 361, 1.0), np.arange(31, 61, 0.25), np.arange(W.DROP_AT, W.DROP_AT + 4, 0.05)]))
             A.drive(w, "z", "cam", W.rise, xs)
+            A.drive(w, "x", "cam", lambda c: -P.BAND_TAPER * W.rise(c), xs)
         else:
             p0 = np.array(W.sb_queue_pose(k, 0.0))
+            R = g.rotm("y", p0[4])
             key = s["keys"][i]
             xs = np.concatenate([[0, s["kbd_end"]], np.linspace(key + W.SB_BACK, key + W.SB_BACK + 0.06, 13)])
-            b = A.add("AS_SBSleeve", slv, p0[:3], None, None, local=True, bevel=0, idx=k + 1)
+            b = A.add("AS_SBSleeve", slv, p0[:3], R, None, local=True, bevel=0, idx=k + 1)
             _drive(A, b, "kbd", lambda t, k=k: W.sb_queue_pose(k, t), xs, p0)
-            A.add("AS_SBWedge", wdg, p0[:3], None, b.name, local=True, bevel=0, idx=k + 1)
+            A.add("AS_SBWedge", wdg, p0[:3], R, b.name, local=True, bevel=0, idx=k + 1)

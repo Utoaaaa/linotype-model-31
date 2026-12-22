@@ -23,7 +23,9 @@ from . import params as P
 G = 386.0886                # 重力加速度 in/s²
 MU = 0.20                   # 黃銅對黃銅／鋼 C
 D = math.pi / 180
-HALF = 0.50                 # 兩個導引點離字模中心的距離（上下耳附近）
+EAR_LO, EAR_UP = P.MAT_LEAR / 2, P.MAT_H - P.MAT_UEAR / 2       # 導槽只托兩耳：姿態由下耳、上耳中心兩點決定
+G_LO, G_UP = P.MAT_H / 2 - EAR_LO, EAR_UP - P.MAT_H / 2         # 兩個導引點離字模中心的距離 .5625、.492
+G_MID = (EAR_LO + EAR_UP) / 2                                   # 兩點中央的高度
 GAP_STACK = 0.0005          # 字模庫內相鄰字模端面的間隙
 TIP_S = 0.016               # 落到皮帶上後倒平所需時間 C：底端被皮帶帶走 35 吋／秒，半高 .625 吋
 
@@ -144,6 +146,15 @@ def frame(B, T, off):
     return (T + B) / 2 - R @ np.array([off[0], 0, off[1]]), R
 
 
+def guided(pt, s, x):
+    """兩耳中心都在導槽中心線 pt(弧長) 上、字模中心在弧長 s 時的 (參考點, R)；x 為耳中心的局部 X。"""
+    c = 1.0
+    for _ in range(2):                      # 字模有偏擺時，兩耳沿導槽的距離要乘上 cos
+        B, T = pt(s + G_LO * c), pt(s - G_UP * c)
+        c = math.sqrt(1 - ((T - B)[0] / np.linalg.norm(T - B)) ** 2)
+    return frame(B, T, (x, G_MID))
+
+
 def pose_of(p, R):
     return (*map(float, p), *g.euler(R))
 
@@ -162,10 +173,38 @@ def tilt(ch):
     return math.atan2(P.ch_x_up(ch) - P.ch_x_lo(ch), P.MAG_L) / D
 
 
+# 槽道是斜的（上寬下窄），字模進出字模庫時要沿槽道方向走，直到上耳（或下耳）完全離開槽口才能擺正。
+# (a, b)：離槽口 a 以內照槽道方向走，a 到 b 之間逐漸轉正；整段側移＝斜率 ×(a+b)/2
+EXIT_LO, EXIT_UP = (0.50, 1.50), (0.10, 0.55)
+
+
+def _ramp(e, a, b):
+    e = min(e, b)
+    return e if e <= a else e - (e - a) ** 2 / (2 * (b - a))
+
+
+def ch_slope(ch):
+    """槽道側移的斜率 dX/d(沿坡距離)；ch 可為小數（導片所在位置）。"""
+    return (P.ch_x_up(ch) - P.ch_x_lo(ch)) / P.MAG_L
+
+
 def ch_x(ch, d):
-    """離下緣 d（沿坡）處的槽道中心 X；字模庫外保持端點值。"""
-    u = min(max(d / P.MAG_L, 0.0), 1.0)
-    return P.ch_x_lo(ch) + (P.ch_x_up(ch) - P.ch_x_lo(ch)) * u
+    """離下緣 d（沿坡；槽口外沿導槽中心線量）處字模耳中心的 X。"""
+    if d < 0:
+        return P.ch_x_lo(ch) - ch_slope(ch) * _ramp(-d, *EXIT_LO)
+    if d > P.MAG_L:
+        return P.ch_x_up(ch) + ch_slope(ch) * _ramp(d - P.MAG_L, *EXIT_UP)
+    return P.ch_x_lo(ch) + ch_slope(ch) * d
+
+
+def fall_x(ch):
+    """組字入口內（轉正後）字模耳中心的 X；導片以此為準。"""
+    return ch_x(ch, -9.0)
+
+
+def top_x(ch):
+    """槽道入口內（轉斜前）字模耳中心的 X。"""
+    return ch_x(ch, P.MAG_L + 9.0)
 
 
 def slot_d(ch, k):
@@ -208,13 +247,10 @@ def belt_z(x):
 
 def _ent_pose(ch, s, dx=0.0):
     """字模中心在 ENT 弧長 s 時的 (參考點, R)。"""
-    e = P.ear_t(ch)
-
     def pt(q):
         p, _ = ENT.at(q)
-        d = float((p - C0) @ ES) if q < ENT_S0 + 0.1 else 0.0
-        return np.array([ch_x(ch, max(d, 0.0)), p[0], p[1]])
-    return frame(pt(s + HALF), pt(s - HALF), (-e / 2, P.MAT_H / 2))
+        return np.array([ch_x(ch, ENT_S0 - q), p[0], p[1]])
+    return guided(pt, s, -P.ear_t(ch) / 2)
 
 
 @lru_cache(None)
@@ -267,12 +303,12 @@ def _ride(ch):
 def transit(ch):
     """釋放（按鍵 + KEY_REL）→ 站在升降架下軌上的秒數。
 
-    間隔楔（None）：SB_FREE 是「按鍵 → 放開」，換成以 KEY_REL 為起點，再加上自由落下到星輪高度的時間。
+    間隔楔（None）：SB_FREE 是「按鍵 → 放開」，換成以 KEY_REL 為起點，再加上自由落下的時間。耳坐到軌上的那一刻，
+    星輪臂正好抵著套片右面（SB_PUSH 度）；到站時刻以臂在 90 + STAR_ARRIVE 度為準，所以往前扣掉這段轉角。
     """
     if ch is None:
         from . import demo
-        drop = SB_Z0 + SB_LIFT - (P.Z_ASM + P.BAND_DOWN + 0.45)
-        return SB_FREE - demo.KEY_REL + math.sqrt(2 * drop / G)
+        return SB_FREE - demo.KEY_REL + SB_FALL - (SB_PUSH - 90.0 - demo.STAR_ARRIVE) / demo.STAR_DEG_S
     return _ride(ch)[3]
 
 
@@ -291,21 +327,44 @@ def drop_pose(ch, t):
 
 
 # ── 間隔楔盒 ─────────────────────────────────────────────────────
+# 間隔楔以兩耳掛在往右下傾斜的盒軌上，下端偏左，被扣留板（LMP Fig. 1-6 件 6）鉤住。pawl 由耳下抬起最前面那支，
+# 下端離開扣留板後往外擺正，在擋肩與中央板之間垂直落下（LMP pp.85–89）。
+EAR_Z = P.BAND_SLEEVE - P.BAND_EAR_H        # 耳底離參考點的高度 1.260
 SB_SLOPE = 33.0             # 導軌傾角 B：LMP Fig. 1-6
-SB_X0 = 10.46               # 排在最前面那支的右面（導軌右端的擋肩） C
-SB_PITCH = 0.095            # 盒內相鄰間隔楔的 X 距離（下端較厚，互相靠住）
-SB_LANE = 10.575            # 放開後垂直落下時的右面 X C：在停於右端的傳送短指（左面 10.594）與行尾（10.52）之間通過
-SB_LIFT = 0.12              # pawl 抬過擋肩的高度 C
-SB_T0, SB_FREE = 0.030, 0.090       # 按鍵 → 開始抬、按鍵 → 放開（SB_FREE 之後自由落下；以 KEY_REL 為起點時要扣掉）
-SB_BACK = 0.150             # 按鍵 → pawl 回位，後面的往前遞補
-SB_X1 = K.TR.PAWL_HOME + 0.0145     # 被 pawl 拉回時的右面：由此進入斜軌
-SB_Z0 = P.Z_TRF - (SB_X0 - SB_X1) * math.tan(SB_SLOPE * D)      # 第一支的參考高度
+SB_TILT = 4.5               # 盒內間隔楔的傾角（下端偏左） B：LMP Fig. 1-6 放大圖量得 3.4–6 度
+SB_X0 = 10.46               # 排在最前面那支的耳右面（導軌右端的擋肩） C
+SB_PITCH = 0.0956           # 盒內相鄰間隔楔的 X 距離：傾斜時下端厚 .0999 的部分剛好互相靠住
+SB_LANE = 10.575            # 放開後垂直落下時的右面 X C：長楔佔 10.5375–10.6374，在行尾（10.52）與停於右端的傳送短指（10.664）之間通過
+SB_LIFT = 0.14              # pawl 抬起的高度 C：抬到一半時長楔下端已離開扣留板（鉤住 3/64–1/16 吋，LMP p.89）
+SB_SWING = 0.5              # 抬升進度過了這裡才開始擺正、移向落道
+SB_T0, SB_FREE = 0.030, 0.165       # 按鍵 → 開始抬、按鍵 → 放開（SB_FREE 之後自由落下；以 KEY_REL 為起點時要扣掉） C
+SB_BACK = 0.215             # 按鍵 → pawl 回位，後面的往前遞補 C：鍵盤凸輪 .255 秒轉完一圈，要留 .03 秒讓凸輪架落回
+SB_X1 = K.TR.PAWL_HOME + P.BAND_EAR_T       # 被 pawl 拉回時的右面：由此進入斜軌
+SB_Z0 = P.Z_TRF - (SB_X0 - SB_X1) * math.tan(SB_SLOPE * D)      # 第一支擺正時的參考高度
+SB_FALL = math.sqrt(2 * (SB_Z0 + SB_LIFT - P.Z_ASM) / G)        # 放開 → 耳坐到升降架軌上的時間
+SB_PUSH = math.degrees(math.acos((SB_LANE - P.STAR[0]) / P.STAR[2]))        # 星輪臂抵到落道中套片右面時的角度 152.9
+
+
+def _sb_pose(x, z, tilt):
+    """耳的左下角在 (x − 耳厚, z + EAR_Z)、往右傾 tilt 度的姿態。盒軌由左上往右下斜，所以耳以左下角著軌。"""
+    s, c = math.sin(tilt * D), math.cos(tilt * D)
+    e = P.BAND_EAR_T
+    return (x - e - (-e * c + EAR_Z * s), P.Y_L, z + EAR_Z - (e * s + EAR_Z * c), 0.0, tilt, 0.0)
 
 
 def sb_slot(k):
-    """盒內第 k 支（0＝最前面）的 (x, z)。"""
+    """盒內第 k 支（0＝最前面）耳的位置，換算成擺正時的 (x, z)。"""
     x = SB_X0 - k * SB_PITCH
     return x, SB_Z0 + k * SB_PITCH * math.tan(SB_SLOPE * D)
+
+
+def sb_lift(t):
+    """pawl 抬起的進度 0–1（kbd 時刻 t）：抬起、放開、落回。"""
+    from . import demo
+    k = t - demo.schedule()["keys"][I_SB]
+    if k <= SB_FREE:
+        return K.cyc(min(max((k - SB_T0) / (SB_FREE - SB_T0), 0.0), 1.0))
+    return K.cyc(1 - min((k - SB_FREE) / (SB_BACK - .001 - SB_FREE), 1.0))
 
 
 def _sb_adv(t):
@@ -318,10 +377,47 @@ def _sb_adv(t):
 def sb_queue_pose(k, t):
     """盒內第 k 支（k ≥ 1）在 kbd 時刻 t 的姿態。"""
     from . import demo
-    key = demo.schedule()["keys"][P.DEMO_CHANNELS.index(None)]
+    key = demo.schedule()["keys"][I_SB]
     u = _sb_adv(t - key - SB_BACK)
     (x0, z0), (x1, z1) = sb_slot(k), sb_slot(k - 1)
-    return (x0 + (x1 - x0) * u, P.Y_L, z0 + (z1 - z0) * u, 0.0, 0.0, 0.0)
+    return _sb_pose(x0 + (x1 - x0) * u, z0 + (z1 - z0) * u, SB_TILT)
+
+
+# ── 星輪打滑 ─────────────────────────────────────────────────────
+def _star_stop(t):
+    """間隔楔落下途中，星輪臂被長楔右面擋住的角度（度）；長楔尾端還沒落到臂尖高度時不擋。"""
+    from . import demo
+    r = t - demo.schedule()["keys"][I_SB] - SB_FREE
+    if r <= 0:
+        return math.inf
+    z = max(P.Z_ASM, SB_Z0 + SB_LIFT - G * r * r / 2)
+    a = SB_PUSH * D
+    for _ in range(8):
+        h = P.STAR[1] + P.STAR[2] * math.sin(a) - z             # 臂尖離套片底的高度
+        out = max(0.0, -P.BAND_SLV_T - P.BAND_TAPER * max(h, -P.BAND_DOWN))
+        a = math.acos((SB_LANE + out - P.STAR[0]) / P.STAR[2])
+    return a / D if h >= -P.BAND_DOWN else math.inf
+
+
+@lru_cache(65536)
+def star_slip(t):
+    """星輪落後傳動齒輪的角度（度，≤ 0）。
+
+    間隔楔的長尾由星輪旁直落，臂轉過來就抵住長楔，小齒輪與摩擦片之間打滑（LMP Fig. 1-5），直到耳坐到軌上，
+    同一支臂才把它推進行尾。這時星輪剛好落後一格 90 度，後面各件的相位不變。
+    """
+    from . import demo
+    q = 180.0 + demo.STAR_ARRIVE + demo.STAR_DEG_S * (t - demo.schedule()["arrive"][I_SB])      # 沒打滑時，被擋住那支臂的角度
+    if q >= 90.0 + SB_PUSH:
+        return -90.0
+    return min(0.0, _star_stop(t) - q) if q > 90.0 else 0.0
+
+
+def star_knots():
+    from . import demo
+    s = demo.schedule()
+    a = s["arrive"][I_SB]
+    return np.unique(np.concatenate([[0.0, s["kbd_end"]], np.linspace(a - .045, a + .020, 131)]))
 
 
 # ── kbd：整段姿態 ────────────────────────────────────────────────
@@ -429,8 +525,11 @@ def kbd_pose(i, t):
         x, z = sb_slot(0)
         r = t - key - SB_FREE
         if r <= 0:
-            u = K.cyc(min(max((t - key - SB_T0) / (SB_FREE - SB_T0), 0.0), 1.0))
-            return (x + (SB_LANE - x) * u, P.Y_L, z + SB_LIFT * u, 0.0, 0.0, 0.0)
+            u = min(max((t - key - SB_T0) / (SB_FREE - SB_T0), 0.0), 1.0)
+            w = K.cyc(max(0.0, (u - SB_SWING) / (1 - SB_SWING)))
+            h = SB_LIFT * K.cyc(u)
+            x += h * math.tan(SB_TILT * D)      # 還傾斜時順著與下一支相貼的面往上滑
+            return _sb_pose(x + (SB_LANE - x) * w, z + h, SB_TILT * (1 - w))
         z = max(P.Z_ASM, z + SB_LIFT - G * r * r / 2)
         if t < s["arrive"][i]:
             return (SB_LANE, P.Y_L, z, 0.0, 0.0, 0.0)
@@ -472,28 +571,32 @@ def _sb_x():
     return rest_x(I_SB)
 
 
-@lru_cache(None)
-def _wedge_foot():
-    """長楔底面左、右兩稜的 X。"""
-    from . import matrix
-    x = _sb_x() - matrix.BAND_SLV_T
-    return x - matrix.wedge_t(P.BAND_DOWN), x
+def _wedge_foot(h):
+    """長楔上升 h 時，底面左、右兩稜的 X。整行往固定邊移、長楔沿斜面往左移都算在內。"""
+    x = _sb_x() + (P.X_RJAW - END_X) * h / P.BAND_H - P.BAND_TAPER * h
+    return x - P.BAND_T[0], x + P.BAND_RIGHT
+
+
+def _lifted(c):
+    """齊行桿在凸輪角 c 把長楔頂起的高度。桿面傾斜時由底面較高的那一稜接觸；鑄造前整行比鑄造位置低 .010 吋。"""
+    base = P.Z_DEL + K.FE.s(c) - P.BAND_DOWN
+    h = 0.0
+    for _ in range(12):
+        h = max(0.0, *(jbar_z(c, x) - base for x in _wedge_foot(h)))
+    return h
 
 
 @lru_cache(65536)
 def rise(c):
-    """長楔相對套片的上升量：被齊行桿頂起後靠摩擦停住，鑄造後自由落回。桿面傾斜時由楔底較高的那一稜接觸。"""
+    """長楔相對套片的上升量：被齊行桿頂起後靠摩擦停在最高處，鑄造後自由落回。"""
     if c >= DROP_AT:
         d = (c - DROP_AT) / CAM_DEG_S
         return max(0.0, P.BAND_H - G * d * d / 2)
-    base = P.Z_CAST - P.BAND_DOWN
-
-    def h(q):
-        return max(0.0, *(jbar_z(q, x) - base for x in _wedge_foot()))
-    if c <= 35.0:
+    a, b = K.moves("vise_closing"), K.moves("justification")
+    if c <= a[0][0]:
         return 0.0
-    top = K.moves("justification")[0][1]
-    return min(h(min(c, top)), P.BAND_H) if c < top else P.BAND_H
+    h = _lifted(min(c, b[0][1]))                        # 第一次齊行
+    return max(h, _lifted(min(c, b[2][1]))) if c > a[2][0] else h
 
 
 def _swell(c):
@@ -532,16 +635,16 @@ def cam_pose(i, c):
     y, z = P.Y_L, P.Z_DEL + (K.FE.s(c) if c < TRANSFER_AT else P.Z_TRF - P.Z_DEL)
     if i == I_SB:
         if c > 300.0:
-            q = K.TR.pawl_x(c) + 0.0145 if c > 321.0 else -1e9
+            q = K.TR.pawl_x(c) + P.BAND_EAR_T if c > 321.0 else -1e9
             x = max(x, q)
             t0 = P.TIMING["transfer"][-2][1]            # pawl 回到正常位置的角度
-            if c > t0:                                  # 沿斜軌滑到盒內隊伍的末端
+            if c > t0:                                  # 沿斜軌滑到盒內隊伍的末端，靠上前一支而跟著傾斜
                 d = (c - t0) / CAM_DEG_S
                 a = G * (math.sin(SB_SLOPE * D) - MU * math.cos(SB_SLOPE * D))
                 xe, ze = sb_slot(P.BAND_N - 1)
                 L = (xe - SB_X1) / math.cos(SB_SLOPE * D)
                 k = min(1.0, a * d * d / 2 / L)
-                x, z = SB_X1 + (xe - SB_X1) * k, P.Z_TRF + (ze - P.Z_TRF) * k
+                return _sb_pose(SB_X1 + (xe - SB_X1) * k, P.Z_TRF + (ze - P.Z_TRF) * k, SB_TILT * k)
         return (x, y, z, 0.0, 0.0, 0.0)
     if c > 284.0:
         dy, dz = K.SE.bar(c)
@@ -587,9 +690,7 @@ IN = Lane([(_yc, P.Z_DIST + P.MAT_H / 2), (_yc, float(_top[1] + (_yc - _top[0]) 
           [0, IN_R, 0])
 
 
-def _in_x(ch, d, xr):
-    """槽道入口內字模中心的 X：xr 為仍在移動中的值，進入字模庫後照槽道走。"""
-    return ch_x(ch, d) if d < P.MAG_L else xr
+IN_MOUTH = IN.s[-1] - (P.MAG_L - 12.0)      # 字模庫上緣在 IN 上的弧長
 
 
 @lru_cache(None)
@@ -646,15 +747,12 @@ def dist_pose(i, t):
         return (x, P.Y_DIST, P.Z_BOX + z, 0.0, 0.0, 0.0)
     er = P.ear_t(ch)
     s = e["mo"](min(t, e["land"]))
-    aim = P.ch_x_up(ch) + er / 2                        # 導片把字模導到槽道中心
-    xr = min(x, aim) - er / 2
+    xr = min(x - er / 2, top_x(ch))                     # 隔片把字模導到對準槽道的位置
 
     def pt(q):
         p, _ = IN.at(q)
-        d = float((p - C0) @ ES)
-        on = q > IN.s[-1] - (P.MAG_L - 12.0)            # 已進入字模庫
-        return np.array([ch_x(ch, d) if on else xr, p[0], p[1]])
-    p, R = frame(pt(s + HALF), pt(s - HALF), (-er / 2, P.MAT_H / 2))
+        return np.array([ch_x(ch, P.MAG_L + IN_MOUTH - q) if q > IN_MOUTH - EXIT_UP[1] else xr, p[0], p[1]])
+    p, R = guided(pt, s, -er / 2)
     f = s
     k = K.cyc(min(max((f - GUARD_F[0]) / (GUARD_F[1] - GUARD_F[0]), 0.0), 1.0))
     p = p + np.array([0, -GUARD_DY * (1 - k), 0])
@@ -675,8 +773,8 @@ def kbd_knots(i, dt=1 / 240):
         xs += [base + k[0] for k in mo.k] + [base + k[0] for k in m.k] + [base + t0 + TIP_S, base + t1]
         end = base + t1
     else:
-        end = key + SB_FREE + math.sqrt(2 * (SB_Z0 + SB_LIFT - P.Z_ASM) / G)
-        xs += [key + SB_FREE, end]
+        end = key + SB_FREE + SB_FALL
+        xs += [key + SB_T0 + SB_SWING * (SB_FREE - SB_T0), key + SB_FREE, end]
     xs += list(np.arange(rel, end, dt))
     w = 63.0 / demo.STAR_DEG_S
     for j in range(i, demo.N_KEYS):
@@ -707,8 +805,7 @@ def dist_knots(i, dt=1 / 240):
     for x in (0.03, 0.06, *(q - P.X_SHOULDER for q in RAMP)):
         xs.append(e["pick"] + x / SCREW_V)
     xs += [k[0] for k in e["mo"].k] + list(np.arange(e["drop"], e["land"], dt))
-    aim = P.ch_x_up(e["ch"]) + P.ear_t(e["ch"]) / 2
-    xs.append(e["pick"] + (aim - P.X_SHOULDER) / SCREW_V)
+    xs.append(e["pick"] + (top_x(e["ch"]) + P.ear_t(e["ch"]) / 2 - P.X_SHOULDER) / SCREW_V)
     return np.unique(np.round([x for x in xs if 0 <= x], 9))
 
 
@@ -722,7 +819,8 @@ def phases():
         if ch is None:
             r = k + SB_FREE
             out += [(i, "kbd", k + SB_T0, r, "driven", "pawl 抬過擋肩"),
-                    (i, "kbd", r, r + math.sqrt(2 * (SB_Z0 + SB_LIFT - P.Z_ASM) / G), "gravity", "間隔楔自由落下")]
+                    (i, "kbd", r, r + SB_FALL, "gravity", "間隔楔自由落下"),
+                    (i, "kbd", r + SB_FALL, s["arrive"][i] + 63 / demo.STAR_DEG_S, "driven", "星輪推入行尾")]
             continue
         r = k + demo.KEY_REL
         mo = _fall(ch)[0]
@@ -861,9 +959,12 @@ def report():
             q = np.array(dist_pose(i, 1e3)) - np.array(pose_of(p, R))
             worst = max(worst, np.abs(b).max(), np.abs(q).max())
         else:
-            x, z = sb_slot(P.BAND_N - 1)
-            q = np.array(cam_pose(i, 360.0))[:3] - np.array([x, P.Y_L, z])
+            q = np.array(cam_pose(i, 360.0)) - np.array(_sb_pose(*sb_slot(P.BAND_N - 1), SB_TILT))
             worst = max(worst, np.abs(q).max())
+            f = s["keys"][i] + SB_FREE + SB_FALL
+            out.append("間隔楔：放開 %.3fs、坐到軌上 %.3fs、推到行尾 %.3fs；星輪打滑 %.2f° 起於 %.4fs；齊行上升 %.4f（第一次）%.4f（鑄造），應為 %.4f" % (
+                s["keys"][i] + SB_FREE, f, s["arrive"][i] + 63 / demo.STAR_DEG_S, star_slip(f + .001),
+                next((float(t) for t in np.arange(f - .1, f, 1e-4) if star_slip(float(t)) < 0), f), rise(66.0), rise(150.0), P.BAND_H))
     out.append("段落端點最大差 %.2e" % worst)
     j = jumps()
     out.append("位置瞬跳 %d 處 %s" % (len(j), [(P.DEMO_TEXT[a], *b) for a, *b in j][:12]))

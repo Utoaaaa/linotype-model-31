@@ -17,7 +17,8 @@ sys.path.insert(0, ROOT)
 
 import numpy as np  # noqa: E402
 
-LIMIT_ONE, LIMIT_MANY = 25000, 300      # 單件頂點上限；≥ 90 件的零件每件上限
+LIMIT_ONE, LIMIT_MANY = 25000, 300      # 單件頂點上限；≥ 90 件的零件每件上限（算圖與檢視效能的預算，不是驗收門檻）
+LIMIT_PART = {"MG_Matrix": 1200}        # 字模身 ≤ 300，其餘是兩個字面凹字與側面印字；1,820 件共用 91 個網格，相異頂點共約 5.4 萬
 
 
 def report(A, own, fast=False, say=print):
@@ -74,7 +75,8 @@ def report(A, own, fast=False, say=print):
         say(f"      {r[0]}×{r[1]} " + ("對方還沒做" if r[2] is None else f"比 {r[2]:+.5f} 實測 {r[3]}"))
     many("由網格數到的齒數＝宣告齒數", [t for t in M.teeth(A) if t[0] in mine and t[1] != t[2]], lambda t: f"{t[0]} 宣告 {t[1]} 數到 {t[2]}")
     tn = [r for r in M.turns(A) if r[0] in mine]
-    many("轉動件都宣告了軸線 turn()", [r for r in tn if r[1] is None], lambda r: r[0], info=f"{len(tn)} 件")
+    many("轉動件都宣告了軸線 turn()", [r for r in tn if r[1] is None], lambda r: r[0],
+         info=f"{len(tn)} 件，另有自由件 {sum(f['item'] in mine for f in A.frees)} 件沒有固定轉軸")
     many("轉動件原點在真實軸線上 ≤ .01 mm、轉向軸平行", [r for r in tn if r[1] is not None and (r[1] > .01 or r[2] > .01)],
          lambda r: f"{r[0]} 偏 {r[1]:.3f} mm、夾角 {r[2]:.2f}°")
     if not fast:
@@ -93,8 +95,9 @@ def report(A, own, fast=False, say=print):
                  f"{len(fl)} 件沒接上（部分機構還沒做，僅供參考）：" + "；".join(fl[:30]) if fl else "0 項")
         else:
             many("與底座有接觸路徑（間隙 ≤ .3 mm）", fl, lim=40)
-    many("頂點數在上限內", [(n, len(A.items[n].final.v)) for n in mine
-                       if len(A.items[n].final.v) > (LIMIT_MANY if A.count[A.items[n].part] >= 90 else LIMIT_ONE)],
+    def limit(p):
+        return LIMIT_PART.get(p, LIMIT_MANY if A.count[p] >= 90 else LIMIT_ONE)
+    many("頂點數在上限內", [(n, len(A.items[n].final.v)) for n in mine if len(A.items[n].final.v) > limit(A.items[n].part)],
          lambda b: f"{b[0]} {b[1]}", lim=8)
     say(f"      小零件統計 {M.tally(A, own)}；沒有拆出方向 A.out 的 {sum('out' not in A.items[n].props for n in mine)} 件")
     if getattr(A, "failed", None):

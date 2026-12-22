@@ -70,6 +70,7 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 - `A.spring(零件, a, pa, b, pb, 平均直徑, 線徑, 圈數, {主控: 取樣點}, ends="hook|closed")`：兩端跟著零件走的彈簧，長度真的會變。
 - 宣告（驗收程式靠它們量測，漏了會 FAIL）：
   - `A.turn(item, 軸向[, 軸上一點])`：每個有轉動驅動的零件（`A.aim` 的連桿不必宣告）。
+  - `A.free(item, "理由")`：沒有固定轉軸的自由件（字模、間隔楔）。BOM 運動方式必須寫「自由件」，否則會報錯。
   - `A.joint(a, b, 點, "名稱")`：每個銷接（`aim` 會自動宣告自己那一端；連桿原點那一端若掛在會動的父零件上不必宣告）。
   - `A.gear(a, b, 齒數a, 齒數b, 節圓半徑a, 節圓半徑b, 軸向a, 軸向b, sense=-1, master=, when=, carrier=, na=, nb=)`：程式會由網格數齒；扇形齒輪用 na、nb 寫實際齒數；傘齒輪的半徑取齒面中段。
   - `A.cam(k, 凸輪零件, 滾子零件, 滾子半徑)`：由從動件（滾子）的模組宣告。滾子的原點要在它的軸心上；自轉用 `kin.spin(k, t)`。
@@ -77,7 +78,7 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
   - `A.out(零件, 拆出方向, step)`：每一件的真實拆出方向（見第 8 節）。
   - 軸承、軸套加屬性 `bearing=1`；操作桿、手柄、旋鈕加 `handle=1`（`A.add(..., handle=1)`）。
 - 材質名稱見 `linotype/materials.py`。鑄鐵件預設 `CastIronPaint`；加工面要不同材質時用 `g.Mesh` 的 `m` 索引或拆成零件。
-- 大量重複件（≥ 90 件）每件 ≤ 300 頂點，同形狀共用網格（同一個 Mesh 物件，用 `local=True` 放不同位置）；一般件 ≤ 3,000；大鑄件 ≤ 25,000（調 `voxel`、`adaptivity`）。
+- 大量重複件（≥ 90 件）每件 ≤ 300 頂點，同形狀共用網格（同一個 Mesh 物件，用 `local=True` 放不同位置）；一般件 ≤ 3,000；大鑄件 ≤ 25,000（調 `voxel`、`adaptivity`）。例外：`MG_Matrix` ≤ 1,200（字面凹字與側面印字；1,820 件共用 91 個網格）。
 - 同心配合：軸 `inscribed`（`g.cyl`、`g.circle`）、孔 `circumscribed`（`g.hole`、`g.hcircle`），孔徑加 .002–.004 吋間隙；同一根軸上轉動的件之間留 ≥ .005 吋軸向間隙。
 - 齒輪：`g.gear_profile`（漸開線，給 backlash）、`g.bevel_teeth`；嚙合相位要對好（不可互穿、不可分開），兩輪齒數比＝轉速比。
 

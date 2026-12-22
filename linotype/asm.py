@@ -118,6 +118,7 @@ class Asm:
         self.contacts = []      # (part_a, part_b, reason, depth_mm)
         self.joints = []        # 銷接點：兩件在任何姿態都要重合
         self.turns = []         # 轉動件的真實軸線
+        self.frees = []         # 自由件：沒有固定轉軸（字模、間隔楔、鉛條）
         self.gears = []         # 嚙合的齒輪對
         self.cams = []          # 主凸輪與滾子
         self.springs = []       # 彈簧兩端的接點
@@ -270,7 +271,7 @@ class Asm:
         self.later.setdefault(name, []).append((kind, list(solids)))
         self.dirty = True
 
-    LISTS = ("contacts", "joints", "turns", "gears", "cams", "springs", "oils", "aims")
+    LISTS = ("contacts", "joints", "turns", "frees", "gears", "cams", "springs", "oils", "aims")
 
     KEEP = ("cuts", "fuses", "minus", "props", "drv", "keys", "pivots", "want")
 
@@ -385,6 +386,13 @@ class Asm:
         it = self.find(item)
         q = it.t if p is None else np.asarray(p, float)
         self.turns.append(dict(item=it.name, p=q, axis=np.asarray(axis, float) / np.linalg.norm(axis)))
+
+    def free(self, item, reason):
+        """宣告自由件：姿態由重力與導槽決定，沒有固定轉軸。只有 BOM 運動方式寫「自由件」的零件才能用，不能拿來略過轉軸檢查。"""
+        it = self.find(item)
+        if not reason or "自由件" not in self.bom[it.part]["運動方式"]:
+            raise ValueError(f"free({it.name})：BOM 的運動方式不是「自由件」，或沒有寫理由")
+        self.frees.append(dict(item=it.name, reason=reason))
 
     def joint(self, a, b, p, name=""):
         """宣告銷接：a、b 兩件上的 p 點（世界座標、正常位置）在任何姿態都必須重合（誤差 ≤ .01 mm）。"""

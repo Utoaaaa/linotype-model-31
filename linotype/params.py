@@ -290,21 +290,26 @@ def ch_x_lo(ch):
     return m + (ch_x_up(ch) - m) * MAG_LO_RATIO
 
 
-# 間隔楔（LMP Fig. 7-1、p.85）：以兩耳寬 .90 校正照片比例
-BAND_T = (0.0375, 0.1035)       # 最薄、最厚 A
-BAND_RISE = 1.80                # 由最薄到最厚的長楔滑動量 C（S020）
+# 間隔楔：雙楔。套片在右、長楔在左，外側兩面永遠平行，內側共用一個斜面；長楔往上擠，整支變厚（LMP p.87、INT p.3、Swan p.32）
+# 尺寸由 LMP Figs. 1-10、5-17、6-17、7-11、8-11 的剖面與 INT p.3 換算，見 research/notes/11
+BAND_T = (0.0375, 0.1035)       # 行內最薄、最厚 A
+BAND_RISE = 2.70                # 由最薄到最厚的長楔滑動量 C（S020）：必須小於 BAND_DOWN；太小則長楔頂端會沒有厚度
 BAND_EARS = 0.90                # 兩耳外緣寬 B
 BAND_EAR_H = 0.091              # 耳高 A
+BAND_EAR_T = 0.037              # 耳與兩臂的厚度 C：不超過最薄的 .0375
+BAND_SLV_T = 0.0085             # 套片底端的厚度（往上漸厚到 BAND_EAR_T） C
 BAND_W = 0.560                  # 長楔寬 B：照片比例 .575；必須不寬於字模體 .562，鎖緊時後緣才不會頂進鑄模正面
-BAND_SLEEVE = 1.243             # 套片高（底到耳頂） B
-BAND_DOWN = 1.90                # 正常時長楔底端低於套片底端的距離 B
-BAND_L = 3.52                   # 長楔全長 B
+BAND_SLEEVE = 1.351             # 套片高（底到耳頂） B：耳底 1.260，剛好高過字模頂 1.25
+BAND_DOWN = 2.90                # 正常時長楔底端低於套片底端的距離 B
+BAND_L = 3.775                  # 長楔全長 B：頂端在 .875，低於第二升降齒條的底 .904
 BAND_N = 12                     # 盒內支數（含示範行用掉的一支）
+BAND_TAPER = (BAND_T[1] - BAND_T[0]) / BAND_RISE        # 每吋斜 .0244
+BAND_RIGHT = BAND_TAPER * BAND_DOWN - BAND_SLV_T        # 正常時長楔底端右緣突出套片右面的距離 .0624
 
 LINE_W = sum(mat_w(c) for c in DEMO_CHANNELS if c is not None)      # 示範行字模總寬 1.017
 BAND_JUST = MEASURE - LINE_W    # 齊行後間隔楔厚度 .0623
-BAND_H = BAND_RISE * (BAND_JUST - BAND_T[0]) / (BAND_T[1] - BAND_T[0])     # 齊行時長楔上升量 .676
-Z_JBAR = Z_CAST - BAND_DOWN + BAND_H    # 齊行桿頂面升到頂（撐緊示範行）的高度 32.26
+BAND_H = (BAND_JUST - BAND_T[0]) / BAND_TAPER       # 齊行時長楔上升量 1.013
+Z_JBAR = Z_CAST - BAND_DOWN + BAND_H    # 齊行桿頂面升到頂（撐緊示範行）的高度 31.593
 
 
 def teeth_of(channel):
@@ -379,7 +384,7 @@ X_TRF_FINGER = -7.375           # 移轉滑座手指右面（正常位置，距�
 X_CHANNEL = -1.75               # 中間通道（前板 31）左端 B
 X_SE_BAR = (-1.74, 3.90)        # 第二升降齒條左右端 B：左端緊接中間桿 pawl；長度容得下 30 em
 DELIVERY_TRAVEL = stroke("delivery")[1]
-X_DEL_FINGER = X_JAW[1] - 13 / 32 + DELIVERY_TRAVEL     # 傳送短指左面（右端等待位置）10.594；左端時在夾板右端內側 13/32 A
+X_DEL_FINGER = X_JAW[1] - 13 / 32 + DELIVERY_TRAVEL     # 傳送短指左面（右端等待位置）10.664；左端時在夾板右端內側 13/32 A
 X_SHOULDER = 8.10               # 分類箱軌肩（抬升位置，字模右面貼住） B
 
 
