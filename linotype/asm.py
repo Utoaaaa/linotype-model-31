@@ -523,7 +523,11 @@ class Asm:
         it = self.add(part, g.helix_spring(L, D, d, n, ends), pa, g.basis(pb - pa), a, local=True, bevel=0, **kw)
         it.props["kind"] = "spring"
         it.smooth = 80.0
-        self.shape(it, "len", g.helix_spring(L + 1.0, D, d, n, ends))
+        if xs:                              # 兩端都不動的彈簧沒有長度形狀鍵（留著會以預設值 1 被算圖成長 1 吋）
+            # 掃掠的截面座標會隨長度累積扭轉，直接內插兩個長度會把線材撐粗；只取各截面中心的位移，截面保持原樣
+            k, v0 = g.WSEG, np.asarray(it.mesh.v)
+            c = g.helix_spring(L + 1.0, D, d, n, ends).v.reshape(-1, k, 3).mean(1) - v0.reshape(-1, k, 3).mean(1)
+            self.shape(it, "len", g.Mesh(v0 + np.repeat(c, k, 0), it.mesh.f, it.mesh.m))
         self.springs.append(dict(item=it.name, a=self._ref(a), pa=pa, b=self._ref(b), pb=pb, L=L, D=D, d=d, n=n,
                                  ends=ends, moving=bool(xs)))
         if xs:

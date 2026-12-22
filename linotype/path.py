@@ -190,9 +190,9 @@ def mag_step(ch):
 
 
 # ── 組字入口：字模庫 → 斜板 → 轉彎 → 垂直落下（Y–Z 平面） ────────
-BEND_R = 1.60               # 導槽中心線的轉彎半徑 C
-ENT = Lane([C0 + ES * 2.0, C0, (P.Y_L, P.ENT_BEND_Z), (P.Y_L, 30.0)], [0, 5.0, BEND_R, 0])
-ENT_S0 = 2.0                # 字模庫下緣在 ENT 上的弧長（近似；C0 的小圓角使弧長略短）
+BEND_R = 5.00               # 導槽中心線的轉彎半徑 C：由字模庫中心線直接轉成垂直，離下緣 .98 才開始彎（上限 7.0）
+ENT = Lane([C0 + ES * 2.0, (P.Y_L, P.ENT_BEND_Z), (P.Y_L, 30.0)], [0, BEND_R, 0])
+ENT_S0 = 2.0                # 字模庫下緣在 ENT 上的弧長
 BELT_DIR = np.array([-math.cos(P.BELT_ANGLE * D), -math.sin(P.BELT_ANGLE * D)])     # 上帶行進方向（X, Z）
 BELT_N = np.array([-math.sin(P.BELT_ANGLE * D), math.cos(P.BELT_ANGLE * D)])        # 帶面法向
 _R1 = P.BELT_LO[2] + P.BELT_T
@@ -292,9 +292,9 @@ def drop_pose(ch, t):
 
 # ── 間隔楔盒 ─────────────────────────────────────────────────────
 SB_SLOPE = 33.0             # 導軌傾角 B：LMP Fig. 1-6
-SB_X0 = 10.54               # 排在最前面那支的右面（導軌右端的擋肩） C
+SB_X0 = 10.46               # 排在最前面那支的右面（導軌右端的擋肩） C
 SB_PITCH = 0.095            # 盒內相鄰間隔楔的 X 距離（下端較厚，互相靠住）
-SB_LANE = 10.66             # 放開後垂直落下時的右面 X
+SB_LANE = 10.575            # 放開後垂直落下時的右面 X C：在停於右端的傳送短指（左面 10.594）與行尾（10.52）之間通過
 SB_LIFT = 0.12              # pawl 抬過擋肩的高度 C
 SB_T0, SB_FREE = 0.030, 0.090       # 按鍵 → 開始抬、按鍵 → 放開（SB_FREE 之後自由落下；以 KEY_REL 為起點時要扣掉）
 SB_BACK = 0.150             # 按鍵 → pawl 回位，後面的往前遞補
@@ -472,16 +472,24 @@ def _sb_x():
     return rest_x(I_SB)
 
 
+@lru_cache(None)
+def _wedge_foot():
+    """長楔底面左、右兩稜的 X。"""
+    from . import matrix
+    x = _sb_x() - matrix.BAND_SLV_T
+    return x - matrix.wedge_t(P.BAND_DOWN), x
+
+
 @lru_cache(65536)
 def rise(c):
-    """長楔相對套片的上升量：被齊行桿頂起後靠摩擦停住，鑄造後自由落回。"""
+    """長楔相對套片的上升量：被齊行桿頂起後靠摩擦停住，鑄造後自由落回。桿面傾斜時由楔底較高的那一稜接觸。"""
     if c >= DROP_AT:
         d = (c - DROP_AT) / CAM_DEG_S
         return max(0.0, P.BAND_H - G * d * d / 2)
     base = P.Z_CAST - P.BAND_DOWN
 
     def h(q):
-        return max(0.0, jbar_z(q, _sb_x()) - base)
+        return max(0.0, *(jbar_z(q, x) - base for x in _wedge_foot()))
     if c <= 35.0:
         return 0.0
     top = K.moves("justification")[0][1]

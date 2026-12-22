@@ -203,8 +203,8 @@ class SE:
     TOP = (P.Y_DIST, P.Z_BOX + HINGE_H)
     LOW = (P.Y_L, P.Z_TRF + HINGE_H)
     R = dist(TOP, PIVOT)
-    ARM = 4.30                          # 凸輪臂長 C：凸輪最大半徑 10.0，不碰本軸（軸距凸輪軸 10.88）；INT Fig. 170 為 9.77
-    ARM_UP = 64.0                       # 上位時凸輪臂仰角（由正面水平算起；INT Fig. 170 為 65.5） C
+    ARM = 4.30                          # 凸輪臂長 C：凸輪最大半徑 10.06，不碰本軸（軸距凸輪軸 11.04）；INT Fig. 170 為 9.77
+    ARM_UP = 54.0                       # 上位時凸輪臂仰角（由正面水平算起） C：與「支點→凸輪軸」連線的夾角維持 INT Fig. 170 的 79–82°
     ROLL_R = 1.0
     GAP = 0.05                          # 坐在移轉通道上時滾子離開凸輪（LMP p.242）
     FREE = holds("second_elevator", 1.0)
@@ -430,17 +430,32 @@ class EJ:
     @classmethod
     @lru_cache(8192)
     def lever(cls, t):
-        """正＝上端往前。"""
+        """正＝上端往前。
+
+        圓頭滾過凸塊尖端時，間隙對桿轉角不是單調的（一個角度區間內為負，兩側為正）：
+        推出時桿在負區間的上緣（被推在前面），退回時在負區間的下緣，所以先掃描找出負區間，再解對應的那個根。
+        """
         am = cls.a_max()
         if t <= cls.ON or t >= cls.home():
             return 0.0
-        if t < cls.off():
-            return solve(lambda a: cls._clear(rot(cls.NOSE0, a, cls.PIVOT), cls.NOSE_R, cls.lug() + t, cls.tip()),
-                         0.0, am)
-        if t <= cls.BACK:
+        if cls.off() <= t <= cls.BACK:
             return am
-        return solve(lambda a: cls._clear(rot(cls.SHOE0, a, cls.PIVOT), cls.SHOE_R, cls.lug_back() + t, cls.tip_back()),
-                     0.0, am)
+        fwd = t < cls.off()
+        c0, r, az, tip = (cls.NOSE0, cls.NOSE_R, cls.lug(), cls.tip()) if fwd else (cls.SHOE0, cls.SHOE_R, cls.lug_back(), cls.tip_back())
+
+        def f(a):
+            return cls._clear(rot(c0, a, cls.PIVOT), r, az + t, tip)
+        q = np.linspace(0.0, am, 241)
+        neg = [i for i, a in enumerate(q) if f(float(a)) < 0]
+        if fwd:
+            if not neg:
+                return 0.0 if t < cls.ON + 1 else am
+            k = neg[-1]
+            return am if k == len(q) - 1 else solve(f, float(q[k]), float(q[k + 1]))
+        if not neg:
+            return am if t < cls.BACK + 1 else 0.0
+        k = neg[0]
+        return 0.0 if k == 0 else solve(f, float(q[k - 1]), float(q[k]))
 
     @classmethod
     def pin(cls, t):
@@ -644,7 +659,7 @@ class DL:
 # ── 2 分類推桿（軸沿 Y） ─────────────────────────────────────────
 class SH:
     HUB = (-16.40, 34.60)               # 推桿轂軸：鑄模齒輪臂上的軸承（EP31 #53） B：L49 照片（桿由此斜向右上 7.4°）
-    LEVER = 38.20                       # 長扁桿 B：L49 照片，桿端到分類器高度
+    LEVER = P.Z_DIST + 1.10 - HUB[1]    # 長扁桿 37.20 B：桿端到分類器推桿連桿的高度
     STROKE = 10.40                      # 推桿滑座行程 C（S025；T17）；與照片中桿的傾角 7.4° 相符
     NOSE = (-13.18, 35.95)              # rider 圓頭中心（推桿在右側） C
     NOSE_R = 0.45

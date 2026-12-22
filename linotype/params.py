@@ -1,8 +1,9 @@
 """中央參數（單位：吋、度）。建立 Blender 物件時才乘上 MM。
 
-座標：X 向右（站在正面看）、Y 向後、Z 向上；原點在底座圓環中心的地面。
-證據表：research/notes/07_layout_levels.md；衝突取捨：sources.md 第四節。
-每一行的 A／B／C 是可信度等級。高度只有一個絕對基準 Z_CAP，其餘都由它推得。
+座標：X 向右（站在正面看）、Y 向後、Z 向上。原點是核心機構（鑄造、齊行、傳送、凸輪軸）的製圖基準；
+地面在 FLOOR_Z，廠方底座平面圖的原點（圓環中心的地面）在 PLAN0。兩者的平移量由五張實機照片聯合解算（tools/photo3d.py）。
+證據表：research/notes/07_layout_levels.md、verification/photo3d.json；衝突取捨：sources.md 第四節。
+每一行的 A／B／C 是可信度等級。核心高度只有一個絕對基準 Z_CAP，其餘都由它推得。
 """
 import csv
 import math
@@ -50,23 +51,33 @@ V_TIP_GAP = 1 / 32      # V 底兩側齒尖距 B
 V_DEPTH = 0.36          # V 口深 B
 N_TEETH = 7
 
+# ── 地面與底座平面圖（EP31 p.3）原點 ─────────────────────────────
+FLOOR_Z = -1.30                                 # 地面 B：照片解算的核心各點都比底座圖低 1.30（殘差 ≤ .12）；總高 79 A → 機頂 77.70
+PLAN0 = (0.50, -0.90, FLOOR_Z)                  # 底座圖原點在模型座標的位置：模型＝底座圖＋PLAN0 B
+
+
+def plan(x, y, z=0.0):
+    """底座平面圖座標（EP31 p.3；verification/photo3d.json 也用這組座標）→ 模型座標。"""
+    return x + PLAN0[0], y + PLAN0[1], z + PLAN0[2]
+
+
 # ── 高度鏈 ───────────────────────────────────────────────────────
-Z_CAP = 34.72                                   # 夾口蓋頂面，唯一絕對基準 B
+Z_CAP = 34.72                                   # 夾口蓋頂面，核心高度的唯一基準 B
 Z_CAST_REST = Z_CAP - MAT_H                     # 坐在夾口蓋上時的字模底
 Z_DEL = Z_CAST_REST - stroke("first_elevator")[0]   # 傳送高度 38.67
 Z_CAST = Z_DEL + sorted({r[2] for r in TIMING["first_elevator"]})[1]  # 對齊後 33.48
 Z_TRF = Z_DEL + stroke("first_elevator")[1]     # 移轉高度 46.47
 Z_ASM = Z_DEL - stroke("assembling_elevator")[1]    # 組字低位 34.40
-Z_DIST = 71.70                                  # 分類器梁上字模底 B（手輪軸 72.43）
+Z_DIST = 70.70                                  # 分類器梁上字模底 B：三張照片交會前方上、下螺桿中心 Z 72.07／70.82（殘差 ≤ .15）
 BOX_SHOULDER = 0.22                             # 分類箱上軌肩高（字模耳要抬過的高度） B：LMP Fig. 4-18 比例
 BOX_LIFT = BOX_SHOULDER + 1 / 32                # 抬升行程：耳底高過軌肩 1/32 A（LMP p.255）
 BOX_DROP = 0.40                                 # 分類箱內字模低於分類器梁的高度（肩高＋上軌斜面） B：LMP Fig. 4-18、6-18 比例
-Z_BOX = Z_DIST - BOX_DROP                       # 第二升降臂上位與分類箱內的字模底 71.30
+Z_BOX = Z_DIST - BOX_DROP                       # 第二升降臂上位與分類箱內的字模底 70.30
 
 # ── 字模平面（Y） ────────────────────────────────────────────────
 Y_L = -17.0                                     # 組字、傳送、鑄造、移轉共用的字模中心面 B
 Y_FACE = Y_L + MAT_BODY / 2                     # 鑄模正面＝字模鑄字邊 −16.719
-Y_DIST = 12.60                                  # 分類器梁上字模中心面 B
+Y_DIST = 6.80                                   # 分類器梁上字模中心面 B：前方螺桿中心 Y 6.05（±.35）加 SCREW_DY
 
 # ── 鑄造（LMP Fig. 1-13、4-2、7-10） ─────────────────────────────
 MOLD_T = 0.875                  # 鑄模前後厚 A
@@ -119,8 +130,8 @@ PULLEY_T = 256                  # A
 MOTOR_T = 21                    # B
 PULLEY_DP = 16
 MOTOR_RPM = 850.0               # A
-INTER_AXIS = (-5.04, 37.04)     # 中間軸（Y, Z）
-SE_PIVOT = (21.44, 32.85)       # 第二升降臂支點（Y, Z）
+INTER_AXIS = (-9.07, 37.16)     # 中間軸（Y, Z）：四張照片交會；在塔的前方，由塔前的托架承住（EP31 p.24）
+SE_PIVOT = (21.01, 34.46)       # 第二升降臂支點（Y, Z）：EP31 Fig. 6 照片解算
 FE_SHAFT = (16.86, 9.66)        # 第一升降臂與推出桿軸（Y, Z）
 JUST_SHAFT = (18.8, 21.0)       # 齊行與夾口閉合桿軸（Y, Z）
 
@@ -138,24 +149,24 @@ BELT_MAIN_X = 14.75             # 平皮帶中心面 X；寬 1.2、厚 .18 C
 BELT_MAIN = (1.20, 0.18)
 RPM = dict(motor=MOTOR_RPM, pulley=-MOTOR_RPM * MOTOR_T / PULLEY_T, inter=-240.0)       # 驅動輪 −69.73、中間軸 −240（C：由分類螺桿轉速反推）
 INTER_PULLEY_D = (PULLEY_FACE_D + BELT_MAIN[1]) * RPM["pulley"] / RPM["inter"] - BELT_MAIN[1]    # 中間軸驅動輪直徑 4.09 C
-INTER_X = (14.05, 36.425)       # 中間軸兩端：長 22⅜ A
+INTER_X = (13.25, 35.625)       # 中間軸兩端：長 22⅜ A；右端與皮帶輪外面齊平（照片外面 X 35.67）
 # 分類器皮帶：交叉 V 帶（EP31 Fig. 11），1：1，分類器離合器輪 +240 rpm
-BELT_DIST_X = 35.90             # 皮帶中心面 X（拱架右腿外側）
+BELT_DIST_X = 35.10             # 皮帶中心面 X（拱架右腿外側面 34.4 之外） B：照片
 DIST_PULLEY_D = (4.50, 4.05)    # 外徑 A、節圓徑 C；中間軸端與分類器端相同
 RPM["dist_clutch"] = -RPM["inter"]
 # 鍵盤皮帶：中間軸 → 後滾筒軸，同向
 BELT_KB_X = 31.20               # 皮帶中心面 X
 KB_PULLEY_D = (3.50, 3.00)      # 中間軸端、滾筒軸端節圓徑 C
 RPM["kb_roll"] = RPM["inter"] * KB_PULLEY_D[0] / KB_PULLEY_D[1]         # 後滾筒 −280（HL p.17）；前滾筒 +280
-KB_ROLL_REAR = (-9.21, 27.50)   # 後滾筒軸 Y, Z B：EP31 Fig. 6
-KB_ROLL_FRONT = (-12.36, 27.80)     # 前滾筒軸 B
+KB_ROLL_REAR = (-12.07, 28.71)  # 後滾筒軸 Y, Z B：EP31 Fig. 6 與博物館照片聯合解算
+KB_ROLL_FRONT = (-14.97, 28.75)     # 前滾筒軸 B：同上
 KB_ROLL_D = 1.0                 # 滾筒直徑 A（HL p.5）
-KB_GEAR_X = (27.0, 27.9)        # 兩滾筒的嚙合齒輪 X 範圍 B
+KB_GEAR_X = (29.0, 29.9)        # 兩滾筒的嚙合齒輪 X 範圍 B：照片外面 X 29.9
 # 組字器傳動：中間軸 → 螺旋傘齒輪 → 前後向短軸 → 圓皮帶 → 組字皮帶輪軸
-ASM_SHAFT = (28.95, 37.04)      # 組字器皮帶輪軸 X, Z（沿 Y 方向；鍵桿都在 X ≤ 28.4）
+ASM_SHAFT = (28.00, INTER_AXIS[1])      # 組字器皮帶輪軸 X, Z（沿 Y 方向） B：照片 Z 36.87；傘齒輪兩軸必須相交，故與中間軸同高 37.16
 AS_BEVEL = (28, 15, 10)         # 主動齒數、從動齒數、徑節 C；主動輪在軸的 +X 側，從動輪在中間軸前方
 RPM["asm_shaft"] = -240.0 * AS_BEVEL[0] / AS_BEVEL[1]                   # 繞 +Y：−448（正面看逆時針）
-BELT_ASM_Y = -12.10             # 圓皮帶中心面 Y（鍵桿前方、面板架後方）
+BELT_ASM_Y = -14.80             # 圓皮帶中心面 Y（鍵桿前方、面板架後方） B：照片皮帶輪前面 Y −15.29
 ASM_PULLEY_D = (3.75, 3.00)     # 節圓徑：DR_AssemblerPulley（外徑 4 1/16 A）、AS_LoosePulley／AS_TightPulley C
 RPM["as_pulley"] = RPM["asm_shaft"] * ASM_PULLEY_D[0] / ASM_PULLEY_D[1]     # −560（正面看逆時針） B：HL p.83 建議低於 600
 
@@ -190,27 +201,30 @@ LANE_DLLEV = (-15.05, -14.45)   # 傳送長桿
 COL = dict(x0=2.30, x1=9.60, y0=-12.50, y1=0.20, z1=44.60)      # 立柱主箱外形 B
 FACE_Y = (-16.20, -15.50)       # 面板架前後面 B
 BASE_TOP = 18.80                # 底座台面 B
-ARM_TOP = 20.50                 # 底座右臂頂面 B：EP31 Fig. 6
+ARM_TOP = 22.80                 # 底座右臂頂面 B：EP31 Fig. 6 與博物館照片聯合解算
+ARCH_BACK = 3.90                # 拱架上梁背面的 Y＝分類器梁托架的座面 B：兩張照片的上梁前緣交會、側面照後緣
 
 # ── 分類器 ───────────────────────────────────────────────────────
-DIST_KNOB = (40.73, 10.90, 72.43)               # 手輪中心 B
+# 手輪中心 B：X 由照片；Y、Z 取前方上、下螺桿的正中間高、往前 .91（同一支離合器軸齒輪要等距咬到兩螺桿齒輪）。
+# 照片直接量得 (4.79, 71.16)，差 .31／.27，列入偏離紀錄
+DIST_KNOB = (39.49, Y_DIST - 1.70, Z_DIST + 0.73)
 SCREW_LEAD = 0.5                # 導程 A
 SCREW_OD = 1.0
 SCREW_CORE = 0.78
 SCREW_DY = 0.79                 # 上、後螺桿到梁中心 B：LMP Fig. 6-18 剖面量得 .77；取 .79 讓牙頂只咬字模耳、不碰字模身
 SCREW_LAND = 0.18               # 牙頂寬；牙槽寬＝導程 − 牙頂寬＝.32 C：LMP Fig. 6-18 比例
-SCREW_UP_Z = Z_DIST + 1.29      # 上螺桿、後螺桿高 72.99
-SCREW_LO_Z = Z_DIST + 0.17      # 下螺桿高 71.87
+SCREW_UP_Z = Z_DIST + 1.29      # 上螺桿、後螺桿高 71.99（照片 72.07）
+SCREW_LO_Z = Z_DIST + 0.17      # 下螺桿高 70.87（照片 70.82）
 
 # ── 字模庫與槽道 ─────────────────────────────────────────────────
 CH_N = 91                       # 槽道 0–90 A
 CH_X0 = 9.25                    # 0 號槽中心 X（上緣） B
 CH_PITCH_UP = 0.25              # 上緣槽距 A
-MAG_SLOPE = 37.0                # 傾角 B
-MAG_LO = (-11.3, 53.1)          # 操作中字模庫（最上層）下端的上表面（Y, Z） B
+MAG_SLOPE = 38.5                # 傾角 B：上板 20 顆鉚釘的三維位置擬合 38.48°（離散 .03 吋）
+MAG_LO = (-14.66, 52.16)        # 操作中字模庫（最上層）下端的上表面（Y, Z） B：鉚釘面；下緣取最下排鉚釘再往下 1.70 C
 MAG_L = 25.30                   # 長 B：20 個字模 × 1.25 ＝ 25.0，加兩端餘量（資料只說略大於 24.5）
 MAG_UP = (MAG_LO[0] + MAG_L * math.cos(math.radians(MAG_SLOPE)),
-          MAG_LO[1] + MAG_L * math.sin(math.radians(MAG_SLOPE)))    # 上端的上表面 (8.91, 68.33)
+          MAG_LO[1] + MAG_L * math.sin(math.radians(MAG_SLOPE)))    # 上端的上表面 (5.14, 67.91)；照片槽道入口橫條 (4.95, 67.75)
 MAG_GAP = 2.5                   # 庫距 A
 MAG_LO_RATIO = 0.68             # 下緣與上緣寬度比 B
 MAG_T = 1.0
@@ -281,7 +295,7 @@ BAND_T = (0.0375, 0.1035)       # 最薄、最厚 A
 BAND_RISE = 1.80                # 由最薄到最厚的長楔滑動量 C（S020）
 BAND_EARS = 0.90                # 兩耳外緣寬 B
 BAND_EAR_H = 0.091              # 耳高 A
-BAND_W = 0.575                  # 長楔寬 B
+BAND_W = 0.560                  # 長楔寬 B：照片比例 .575；必須不寬於字模體 .562，鎖緊時後緣才不會頂進鑄模正面
 BAND_SLEEVE = 1.243             # 套片高（底到耳頂） B
 BAND_DOWN = 1.90                # 正常時長楔底端低於套片底端的距離 B
 BAND_L = 3.52                   # 長楔全長 B
@@ -311,9 +325,44 @@ BELT_LEN = 43.75                # A
 BELT_T = 0.10                   # 皮帶厚 C
 BELT_W = 0.50                   # 皮帶寬 C（S018）
 BELT_R2 = 1.60                  # 惰輪半徑 B：C51 p.204 與主動輪同款三輻；以 3/8-16 軸柱校正
-BELT_C = (BELT_LEN - 2 * math.pi * (BELT_LO[2] + BELT_T / 2)) / 2      # 兩輪中心距（等徑） 16.70
-IDLER = (BELT_LO[0] + BELT_C * math.cos(math.radians(BELT_ANGLE)),
-         BELT_LO[1] + BELT_C * math.sin(math.radians(BELT_ANGLE)))     # 惰輪中心 (26.9, 46.4)；C51 p.202 長槽換算 (27.0, 47.8)
+BELT_TENSION = (-0.58, -2.80, 0.86)     # 張力輪：中心相對惰輪的 X、Z，半徑；壓在下行帶外側 B：EP31 Fig. 12（步驟 152）、博物館照片
+
+
+def belt_loop(c):
+    """主動輪到惰輪中心距 c 時的皮帶中線：(總長, [(起點, 終點)×3], 惰輪中心, 張力輪中心)。
+
+    走向：主動輪 → 上帶 → 惰輪 → 張力輪（帶外側，反向繞） → 主動輪；正面看順時針描述，實際行進相反。
+    """
+    a = math.radians(BELT_ANGLE)
+    i = (BELT_LO[0] + c * math.cos(a), BELT_LO[1] + c * math.sin(a))
+    t = (i[0] + BELT_TENSION[0], i[1] + BELT_TENSION[1])
+    h = BELT_T / 2
+    cs = [(BELT_LO[:2], BELT_LO[2] + h), (i, BELT_R2 + h), (t, -(BELT_TENSION[2] + h))]     # 負半徑＝帶從另一側繞
+    seg = []
+    for k in range(3):
+        (c1, q1), (c2, q2) = cs[k], cs[(k + 1) % 3]
+        d = (c2[0] - c1[0], c2[1] - c1[1])
+        phi = math.atan2(d[1], d[0]) - math.asin((q1 - q2) / math.hypot(*d))
+        n = (-math.sin(phi), math.cos(phi))
+        seg.append(((c1[0] + n[0] * q1, c1[1] + n[1] * q1), (c2[0] + n[0] * q2, c2[1] + n[1] * q2), phi))
+    total = sum(math.dist(s[0], s[1]) for s in seg)
+    for k in range(3):
+        q = cs[(k + 1) % 3][1]
+        turn = seg[k][2] - seg[(k + 1) % 3][2]
+        total += abs(q) * ((turn if q > 0 else -turn) % (2 * math.pi))
+    return total, [s[:2] for s in seg], i, t
+
+
+def _belt_c():
+    a, b = 15.0, 17.5
+    for _ in range(60):
+        m = (a + b) / 2
+        a, b = (m, b) if belt_loop(m)[0] < BELT_LEN else (a, m)
+    return (a + b) / 2
+
+
+BELT_C = _belt_c()              # 兩輪中心距 16.60：由皮帶總長 43.75 與張力輪繞路解出
+IDLER, TENSION = belt_loop(BELT_C)[2:]      # 惰輪中心 (26.86, 46.35)、張力輪中心 (26.28, 43.55)（照片 26.34, 43.60）；C51 p.202 長槽換算惰輪 (27.0, 47.8)
 BELT_RPM = 560.0                # 主動輪轉速 B：HL p.83 建議低於 600
 AS_GEARS = (24, 28, 28)         # 皮帶輪齒輪、中間齒輪、星輪小齒輪的齒數 C（目錄只有料號，沒有齒數）
 AS_GEAR_DP = 16                 # C
@@ -322,7 +371,9 @@ STAR = (11.02, 34.60, 0.50)     # 星輪 X, Z, 半徑（外徑 1 吋 A） B
 STAR_ARMS = 4                   # A
 X_LINE_ASM = STAR[0] - STAR[2]  # 組字中行右端面的 X（星輪推到底的位置）10.52
 ELEV_X = (5.20, 10.65)          # 組字升降架左右端 B
-ENT_BEND_Z = 48.87              # 入口板轉彎處（字模中心面）的高度 B：LINE49 蓋板鉸鏈 Z 49.06
+# 入口板轉彎處（字模庫中心線延長到 Y_L）的高度 49.66 B；LINE49 蓋板鉸鏈 Z 49.06
+ENT_BEND_Z = MAG_LO[1] - MAG_T / 2 * math.cos(math.radians(MAG_SLOPE)) \
+    + (Y_L - MAG_LO[0] - MAG_T / 2 * math.sin(math.radians(MAG_SLOPE))) * math.tan(math.radians(MAG_SLOPE))
 X_JAW = (-7.40, -1.80)          # 第一升降夾板左右端 B
 X_TRF_FINGER = -7.375           # 移轉滑座手指右面（正常位置，距通道左端 5⅝ 吋） A
 X_CHANNEL = -1.75               # 中間通道（前板 31）左端 B

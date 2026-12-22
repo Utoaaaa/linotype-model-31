@@ -1,4 +1,5 @@
 """相機、快速灰模算圖與照片標定相機。"""
+import json
 import math
 import os
 
@@ -6,15 +7,23 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+from . import params as P
+
 MM = 25.4
 
-# 照片標定相機：research/notes/07_layout_levels.md
-PHOTO = {
-    "photo_front": dict(img="research/refimg/ep31/line49_p4.jpg", W=1581, H=2200, f=2342.77,
-                        loc=(2.34, -16.375 - 121.25, 45.4), pp=(654.64, 661.65), view="front"),
-    "photo_right": dict(img="research/refimg/ep31/fig_p016.jpg", W=1234, H=1600, f=2262.48,
-                        loc=(138.65, 1.07, 50.2), pp=(649.27, 626.07), view="right"),
-}
+
+def _photos():
+    """照片相機（tools/photo3d.py 解算）：photo_front／left／right＝博物館三張、photo_l49＝LINE49 正面、photo_f6／f11／f12＝EP31 圖 6、11、12。"""
+    with open(os.path.join(P.ROOT, "verification", "photo3d.json"), encoding="utf-8") as fh:
+        d = json.load(fh)["cameras"]
+    out = {}
+    for k, c in d.items():
+        r, dn, fw = (np.array(a) for a in c["axes"])
+        out["photo_" + k] = dict(img=c["img"], W=c["size"][0], H=c["size"][1], f=c["f"], pp=c["pp"], loc=P.plan(*c["loc"]), axes=(r, -dn, -fw))
+    return out
+
+
+PHOTO = _photos()
 AXES = {  # 相機座標的 X、Y、Z（朝後）在世界中的方向
     "front": ((1, 0, 0), (0, 0, 1), (0, -1, 0)),
     "back": ((-1, 0, 0), (0, 0, 1), (0, 1, 0)),
@@ -52,7 +61,7 @@ def photo_camera(name):
     cu.lens = p["f"] * 36 / p["W"]
     cu.shift_x = (p["W"] / 2 - p["pp"][0]) / p["W"]
     cu.shift_y = (p["pp"][1] - p["H"] / 2) / p["W"]
-    _place(ob, AXES[p["view"]], p["loc"])
+    _place(ob, p["axes"], p["loc"])
     return ob, (p["W"], p["H"])
 
 

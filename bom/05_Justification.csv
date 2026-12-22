@@ -2,7 +2,7 @@
 JU_ViseFrame,夾口架,E-2047,1,寬約 18 吋；高約 19 吋,JU_ViseShaft,固定（可前傾）,鑄鐵,C52 p.11；LMP p.123；LINE49 照片,B,,
 JU_ViseCap,夾口蓋,E-4729,1,約 15×2.4 吋,JU_ViseFrame,固定,鑄鐵,C52 p.11；LMP p.123；LINE49 照片,B,,
 JU_ViseCapScrew,夾口蓋螺絲,E-3,4,3/8-16×2 1/8 吋,JU_ViseCap,固定,鋼,C52 p.11；LMP p.123,A,,
-JU_ViseShaft,夾口架軸（兼鍋腳軸）,E-131,1,長約 24 吋,FR_Base,固定,鋼,C52 p.11；LMP p.123；EP31 Fig. 6,B,,
+JU_ViseShaft,夾口架軸（兼鍋腳軸）,E-131,1,長約 16 1/2 吋,FR_Base,固定,鋼,C52 p.11；LMP p.123；EP31 Fig. 6,B,,長度由鍋腳與夾口架轂的位置算出
 JU_ViseLockScrew,夾口鎖緊螺絲與手柄,E-1875,2,左右各一；手柄長約 3 吋,JU_ViseFrame,旋轉（停在鎖緊位置）,鋼,C52 p.11；LMP p.123；LINE49 照片,B,,
 JU_ViseLockStud,夾口鎖緊柱,E-133,2,約 1 吋,FR_Column,固定,鋼,C52 p.11；LMP p.123,B,,左件料號 E-135
 JU_ViseBalanceSpring,夾口平衡彈簧,E-1260,1,外徑 1 1/2 吋；線徑 .250；長 13 1/4；53 圈,JU_ViseFrame,伸縮,鋼,C52 p.163,A,,
@@ -19,11 +19,11 @@ JU_AdjustRod,行長調整桿,E-1876,1,每 1/2 em 一槽,JU_ViseFrame,固定（�
 JU_AdjustBar,行長副桿,E-1965,1,直徑 3/16 吋,JU_ViseFrame,固定,鋼,C52 p.15,A,,
 JU_LockPin,行長定位銷,E-1879,1,直徑 1/8 吋,JU_ViseFrame,固定,鋼,C52 p.15；LMP p.125,A,,
 JU_AdjustBushing,偏心微調套,E-582,1,約 0.8 吋,JU_ViseFrame,固定,鋼,C52 p.15；LMP p.132,B,,
-JU_AdjustKnob,行長調整旋鈕,,1,直徑約 1 吋,JU_AdjustRod,固定,鋼,LMP Fig. 2-11；LINE49 照片,B,,料號查不到
+JU_AdjustKnob,行長調整旋鈕,,1,直徑約 1 吋,JU_WedgeBracket,固定,鋼,LMP Fig. 2-11；LINE49 照片,B,,料號查不到；軸裝在支架的偏心襯套內
 JU_EmScale,行長刻度尺,E-1897,1,30 em,JU_ViseFrame,固定,黃銅,C52 p.15,B,,
-JU_RodFirst,第一齊行推桿（左）,E-71,1,長約 17 吋,JU_ViseFrame,上下平移,鋼,C52 p.19；LMP p.125,B,,
-JU_RodSecond,第二齊行推桿（右）,E-2028,1,長約 17 吋,JU_ViseFrame,上下平移,鋼,C52 p.19；LMP p.125,B,,
-JU_Bar,齊行橫桿,E-3615,1,長約 7 吋,JU_RodFirst,上下平移,鋼,C52 p.21；LMP p.125,B,,推間隔楔下端
+JU_RodFirst,第一齊行推桿（左）,E-71,1,長約 21 吋,JU_ViseFrame,上下平移,鋼,C52 p.19；LMP p.125,B,,長度由橫桿與長桿托墊的高度算出
+JU_RodSecond,第二齊行推桿（右）,E-2028,1,長約 21 吋,JU_ViseFrame,上下平移,鋼,C52 p.19；LMP p.125,B,,長度由橫桿與長桿托墊的高度算出
+JU_Bar,齊行橫桿,E-3615,1,長約 7 吋,JU_RodSecond,上下平移與傾斜,鋼,C52 p.21；LMP p.125,B,,推間隔楔下端；右端銷在右推桿、左端長孔浮動
 JU_Brace,齊行斜撐桿,E-3614,1,約 5 吋,JU_RodSecond,上下平移,鋼,C52 p.21；LMP p.125,B,,
 JU_BarStudBlock,橫桿右端座,,1,約 0.9 吋,JU_RodSecond,上下平移,鋼,LMP Fig. 2-11,B,,料號查不到
 JU_ViseClosingLever,夾口閉合桿,BB-629,1,約 33 吋,JU_LeverShaft,繞軸擺動,鑄鐵,C52 p.19；LMP p.127；EP31 Fig. 6,B,,
@@ -37,11 +37,14 @@ JU_SpringAdjuster,齊行彈簧調整座,F-35,2,7/8-9×1 7/16 吋,FR_Base,固定,
 JU_VAStopRod,安全停機桿,E-1094,1,被滑座壓低約 1/32 吋,JU_ViseFrame,上下平移,鋼,C52 p.22–23；LMP p.113,B,,
 JU_VAPawl,安全停機 pawl,E-59,1,間隙約 .010 吋,JU_VAStopRod,隨桿,鋼,C52 p.22–23；LMP p.113,B,,
 JU_VASpring,安全停機桿彈簧,E-62,1,尺寸推定,JU_VAStopRod,伸縮,鋼,C52 p.22–23,C,S034,
-JU_VADog,模盤安全 dog,E-350,1,約 1.5 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.22、162；LMP p.114,B,,
+JU_VADog,模盤安全 dog,E-350,1,約 2.5 吋,JU_ViseFrame,被模盤推前,鋼,C52 p.22–23；LMP p.113,B,,LMP p.113：裝在夾口架內、由模盤推前
 JU_VALever,安全停機搖桿,E-201,1,約 4 吋,JU_ViseFrame,擺動,鋼,C52 p.22–23,B,,
 JU_VABar,安全停機連接桿,E-406,1,長約 10 吋,JU_VALever,平移,鋼,C52 p.22–23、127,B,,
 JU_VAScrew,安全停機調整螺絲,E-204,1,3/8-16×1 7/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5、23,A,,
-JU_VABracket,安全停機搖桿支架,E-2091,1,約 1.5 吋,JU_ViseFrame,固定,鑄鐵,C52 p.22–23,B,,
+JU_VABracket,安全停機壓桿鐘形臂支架,E-2091,1,約 1.5 吋,JU_ViseFrame,固定,鑄鐵,C52 p.22–23；LMP p.115 Fig. 4-10,B,,型錄名為 stop rod lever bracket：支撐鐘形臂；JU_VALever 的樞軸銷（B-222）座在夾口架上
+JU_VARodLever,安全停機壓桿鐘形臂,E-2090,1,臂長約 .6 與 .9 吋,JU_VABracket,擺動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 62,B,,推出時壓低停機桿；料號 A、尺寸依圖比例
+JU_VARodRoll,安全停機鐘形臂滾子,D-5738,1,外徑約 1/2 吋,JU_VARodLever,滾動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 63,B,,滾在第一升降滑座背面；料號 A（D-5738 為滾珠軸承式，另有實心 D-6397）、尺寸依圖比例
+JU_VADogSpring,模盤安全 dog 彈簧,E-64,1,外徑約 .21 吋；長約 1.3 吋,JU_VADog,伸縮,鋼,C52 p.22–23,B,,料號 A；尺寸依照片比例
 JU_PumpStopLong,泵安全停止長桿,BB-561,1,間隙 1/32 吋,JU_ViseFrame,擺動,鋼,C52 p.107；LMP p.156–158,B,,
 JU_PumpStopShort,泵安全停止短桿,BB-564,1,約 5 吋,JU_PumpStopLong,擺動,鋼,C52 p.107,B,,
 JU_PumpStopRod,泵安全停止桿,BB-567,1,長約 14 吋,JU_PumpStopShort,平移,鋼,C52 p.107,B,,

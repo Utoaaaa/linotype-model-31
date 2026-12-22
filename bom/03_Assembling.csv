@@ -8,15 +8,18 @@ AS_EntranceCover,組字入口蓋,D-5024,1,約 16.9×17 吋,AS_CoverHinge,固定�
 AS_CoverHinge,入口蓋鉸鏈條,D-5023,1,長約 16 吋,FR_FacePlate,固定,鋼,C51-1 p.209,B,,
 AS_CoverBuffer,入口蓋彈性緩衝片,D-4488,2,約 14×1 吋,AS_EntranceCover,固定,橡膠,C51-1 p.209,B,,
 AS_CoverLatch,入口蓋鎖扣,D-1483,1,約 1.5 吋,AS_EntranceCover,固定,鋼,C51-1 p.205,B,,
-AS_Belt,字模輸送帶,D-4059,1,長 43 3/4 吋；寬推定 0.5 吋,AS_BeltPulley,隨輪循環,皮革,C51-1 p.231–233,C,S018,長度為 A 級；寬度查不到
+AS_Belt,字模輸送帶,D-4059,1,長 43 3/4 吋；寬推定 0.5 吋,AS_BeltPlate,隨輪循環,皮革,C51-1 p.231–233,C,S018,長度為 A 級；寬度查不到；父零件改為固定件，否則整條會跟著輪轉
 AS_BeltPlate,輸送帶支撐板,D-829,1,長 14 15/64 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205,B,,
 AS_BeltPulley,輸送帶驅動輪,D-3245,1,三輻；直徑推定 3.2 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.230–231；LMP Fig. 1-5,C,S018,
 AS_IdlerPulley,輸送帶惰輪,D-5410,1,直徑推定 3.2 吋（與驅動輪相同，皮帶長 43 3/4 吋才吻合）,AS_IdlerStud,連續旋轉,黃銅,C51-1 p.205；LMP Fig. 3-5,C,S018,
 AS_IdlerStud,惰輪軸柱,D-5411,1,3/8-16,AS_BeltPlate,固定（可調張力）,鋼,C51-1 p.205,B,,
+AS_TensionPulley,輸送帶張力輪,,1,直徑 1.72 吋（照片換算）,AS_TensionStud,連續旋轉,鋼,EP31 Fig. 12 #2、步驟 152,B,,壓在下行帶外側，調整皮帶張力
+AS_TensionStud,張力輪軸,,1,直徑約 3/8 吋,AS_TensionBracket,固定,鋼,EP31 Fig. 12 #2、步驟 152,B,,直徑比照惰輪軸柱
+AS_TensionBracket,張力輪托座,,1,約 1.6×1.8 吋,FR_FacePlate,固定（可調張力）,鑄鐵,EP31 Fig. 12 #2、步驟 152,B,,外形為推定
 AS_Block,組字座,D-6435,1,約 6×5 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.231；LMP Fig. 1-5,B,,
 AS_PulleyShaft,組字驅動軸,D-6650,1,直徑約 1/2 吋,AS_Block,連續旋轉,鋼,C51-1 p.231,B,,
 AS_TightPulley,固定驅動輪,D-1896,1,直徑約 3 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,
-AS_LoosePulley,空轉輪,D-6653,1,直徑約 3 吋,AS_PulleyShaft,停在軸上,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,皮帶移到此輪時組字器停止
+AS_LoosePulley,空轉輪,D-6653,1,直徑約 3 吋,AS_Block,停在軸上,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,皮帶移到此輪時組字器停止；空轉不隨軸轉，父零件改為組字座
 AS_PulleyGear,組字驅動齒輪,D-3043,1,24 齒（推定）,AS_PulleyShaft,連續旋轉,鋼,C51-1 p.230–231,C,S019,
 AS_IntermediateGear,組字中間齒輪,D-5657,1,28 齒（推定）,AS_Block,連續旋轉,鋼,C51-1 p.230–231,C,S019,
 AS_StarPinion,星輪小齒輪,D-5761,1,28 齒（推定）,AS_StarShaft,經摩擦片帶動星輪軸,鋼,C51-1 p.232–233；LMP p.80,C,S019,
@@ -52,6 +55,7 @@ AS_RailShort,短 duplex rail,D-3047,1,長約 0.8 吋,AS_ElevFront,隨升降架,�
 AS_RailLever,duplex rail 操作桿,D-3142,2,長約 2 吋,AS_ElevFront,隨升降架,鋼,C51-2 p.249,B,,短軌桿料號 D-571
 AS_RailBack,升降架後軌,D-5144,1,30 em,AS_ElevBack,隨升降架,鋼,C51-2 p.247,B,,
 AS_ElevPawl,升降架右端擋 pawl,D-5142,1,約 0.5 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.247,B,,
+AS_ElevPawlPin,擋 pawl 樞銷,,1,直徑約 .045 吋,AS_RailBack,隨升降架,鋼,C51-2 p.247,C,S021,pawl 必須有樞軸；尺寸為推定
 AS_ElevLatch,升降架鎖扣,D-72,1,間隙不超過 .010 吋,AS_ElevBack,擺動,鋼,C51-2 p.247；FP -25-,B,,
 AS_ElevStopBar,升降架停止條,D-4207,1,約 2 吋,FR_FacePlate,固定,鋼,C51-2 p.249,B,,
 AS_GibL,升降架左導條,D-93,1,30 em,FR_FacePlate,固定,鋼,C51-2 p.249,B,,
@@ -59,7 +63,7 @@ AS_GibR,升降架右導條,D-5964,1,長 5 3/4 吋,FR_FacePlate,固定,鋼,C51-2 
 AS_BufferFront,字模緩衝塊（前）,D-646,1,約 0.9×0.1 吋,AS_ElevFront,隨升降架,纖維,C51-2 p.249；LMP p.95,B,,尺寸依通道
 AS_BufferBack,字模緩衝塊（後）,D-3345,1,約 0.9×0.1 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249；LMP p.95,B,,尺寸依通道
 AS_ReleasePin,傳送滑座觸發銷,D-87,1,直徑約 1/8 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249,B,,
-AS_ElevLever,升降架槓桿,BB-478,1,臂長約 10.7 吋（由軸位與升降行程推得）,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251,C,S021,在軸左端；由鍵盤左側往後上方伸到升降架下方
+AS_ElevLever,升降架槓桿,BB-478,1,臂長約 9.6 吋（由軸位、升降行程與連桿孔距 6 吋推得）,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251,C,S021,在軸左端；由鍵盤左側往後上方伸到升降架下方
 AS_ElevLeverShaft,升降架槓桿軸,BB-434,1,長約 20 吋,KB_Body,擺動,鋼,C51-2 p.250–251；LINE49,B,,沿鍵盤前緣
 AS_ElevShaftSleeve,升降架槓桿軸套管,BB-713,1,直徑約 0.6 吋；長約 15 吋,AS_ElevLeverShaft,套在軸上,鋼,C51-2 p.250–251；LINE49,B,,正面照中鍵盤前緣的亮圓桿
 AS_ElevHandle,升降架手柄,BB-423,1,長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251；LINE49,B,,在鍵盤右側；往下壓使升降架上升
@@ -75,7 +79,7 @@ AS_SBPawlLever,盒 pawl 桿,D-462,1,長約 3.3 吋,AS_SBBoxFront,擺動,鋼,C51-
 AS_SBCenterBar,盒中央板,D-487,1,只容一支間隔楔,AS_SBBoxBack,固定,鋼,C51-1 p.225,B,,
 AS_SBChuteFront,間隔楔滑槽（前）,D-2414,1,長約 6 吋,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
 AS_SBChuteBack,間隔楔滑槽（後）,D-2415,1,長約 6 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-AS_SBKeyLever,間隔楔橫桿,H-874,1,長約 9 吋,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86,B,,
+AS_SBKeyLever,間隔楔橫桿,H-874,1,模型長 4.2 吋（目錄圖換算約 9 吋）,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86,B,,左側是移轉通道，放不下 9 吋；長度與支點為偏離，待查
 AS_SBKeyBracket,橫桿支架,H-3795,1,約 1.5 吋,FR_FacePlate,固定,鋼,C51-1 p.227,B,,
 AS_SBWedge,間隔楔長楔,J-3556,12,總長約 4 吋；連套片厚 .0375–.1035 吋,,自由件；長楔相對套片滑動,鋼,LMP p.85；C56 p.23–24；INT p.41；CM-C,B,,料號為整支；盒內 12 支
 AS_SBSleeve,間隔楔短套片,J-3554,12,耳高 .091 吋；耳寬約 .90 吋,,自由件,鋼,C56 p.24；HL p.91；LMP p.238；CM-C,B,,

@@ -9,12 +9,12 @@ MG_GuardStrip,槽道護條,I-336,4,長約 23 吋,MG_PlateUpper,固定,鋼,C51-1 
 MG_Matrix,字模（91 種齒形）,,1820,高 1.25×寬 .750 吋；上耳 .266；下耳 .125；體寬 .562；字面凹深 .043,,自由件；依重力與導槽移動,黃銅,LMP p.38–40、269–271；UMI66 p.4–19,A,,每槽 20 片（C56 p.19）；厚度依槽寬−.010 吋
 MG_EscapementBar,擒縱座,J-1183,4,長約 17.5 吋,MG_Frame,固定,鋼,C51-1 p.76–77；LMP p.58,B,,每框一組（EP31 p.20）
 MG_Verge,擒縱叉（verge）,J-1317,364,厚 .085–.150 吋分五級,MG_HingeRod,繞鉸桿擺動,鋼,C51-1 p.76–78；CMM p.7,B,,
-MG_PawlFront,前擋 pawl,J-1314,364,厚 .035–.095 吋,MG_Verge,隨 verge 上下,鋼,C51-1 p.76–78；CMM p.7,B,,薄件料號 J-6290
-MG_PawlRear,後擋 pawl,,364,厚 .035–.095 吋,MG_Verge,隨 verge 上下,鋼,C51-1 p.76–78；CMM p.7,B,,與前擋同型
+MG_PawlFront,前擋 pawl,J-1314,364,厚 .035–.095 吋,MG_EscapementBar,隨 verge 上下,鋼,C51-1 p.76–78；CMM p.7,B,,薄件料號 J-6290；由擒縱座的孔導向故父零件為座；擋第一個字模的下耳
+MG_PawlRear,後擋 pawl,,364,厚 .035–.095 吋,MG_EscapementBar,隨 verge 上下,鋼,C51-1 p.76–78；CMM p.7,B,,與前擋同型；由擒縱座的孔導向故父零件為座；擋第二個字模的上耳
 MG_VergeSpring,verge 復位彈簧,J-1273,364,尺寸推定,MG_EscapementBar,隨 verge 彎曲,鋼,C51-1 p.76–77,C,S017,
 MG_Plunger,擒縱推桿,J-5700,364,長約 1.1 吋,MG_PlungerBar,前後平移,鋼,C51-1 p.76–77,B,,
-MG_PlungerBar,推桿導條,J-1319,4,長約 17.5 吋,MG_EscapementBar,固定,鋼,C51-1 p.76–77,B,,
-MG_HingeRod,verge 鉸桿,J-362,4,直徑略大於 1/8 吋,MG_EscapementBar,固定,鋼,C51-1 p.76–77；HL p.7,B,,
+MG_PlungerBar,推桿導條,J-1319,4,長約 17.5 吋,MG_EscEndPiece,固定,鋼,C51-1 p.76–77,B,,兩端鎖在端塊
+MG_HingeRod,verge 鉸桿,J-362,4,直徑略大於 1/8 吋,MG_EscEndPiece,固定,鋼,C51-1 p.76–77；HL p.7,B,,兩端穿在端塊
 MG_EscEndPiece,擒縱端塊,J-5527,8,約 1.3×0.8 吋,MG_EscapementBar,固定,鋼,C51-1 p.76–77,B,,右件料號 J-3146
 MG_OperatingLever,擒縱操作桿,J-3321,90,力臂 1：1,MG_OperatingRod,繞支桿擺動,鋼,C51-1 p.72–73；LMP p.70–71,B,,
 MG_OperatingRod,操作桿支桿,J-3322,1,長約 17.5 吋,MG_LeverSupport,固定,鋼,C51-1 p.72–73,B,,
@@ -24,18 +24,18 @@ MG_LeverSupport,擒縱桿支架,J-4807,2,約 6×4 吋,FR_FacePlate,固定,鑄鐵
 MG_LeverComb,擒縱桿梳板,J-4806,2,每桿一槽,MG_LeverSupport,固定,鋼,C51-1 p.72–73,B,,短桿導板料號 J-4814
 MG_Frame,字模庫框,,4,框距 2.5 吋,MG_ElevatingShaft,隨升降滑柱沿庫面垂直方向移動,鑄鐵,EP31 p.20、Fig. 8；LMP p.344–346,B,,本體料號查不到（S038）
 MG_FrameGuide,字模庫框導軌,I-5892,2,左右各一,FR_Arch,固定,鑄鐵,C51-1 p.96–97；EP31 Fig. 8,B,,左件料號 I-5893
-MG_ElevatingShaft,字模庫升降滑柱,I-5890,1,帶齒條；約 3 吋方,FR_Column,沿庫面垂直方向升降,鑄鐵,C51-1 p.119；EP31 Fig. 8；LMP p.344–346,B,,
-MG_ElevatingBracket,升降滑柱座,,1,約 6×6 吋,FR_Column,固定,鑄鐵,EP31 Fig. 8,B,,料號查不到（S038）
-MG_Sector,升降齒輪,I-5867,1,與齒條嚙合,MG_DrumShaft,旋轉,鋼,C51-1 p.119、133；LMP p.344,C,S016,齒數推定
+MG_ElevatingShaft,字模庫升降滑柱,I-5890,1,帶齒條；約 3 吋方,FR_ElevSupport,沿庫面垂直方向升降,鑄鐵,C51-1 p.119；EP31 Fig. 8；LMP p.344–346,B,,
+MG_ElevatingBracket,升降滑柱座,,1,約 6×6 吋,FR_ElevSupport,固定,鑄鐵,EP31 Fig. 8,B,,料號查不到（S038）
+MG_Sector,升降齒輪,I-5867,1,與齒條嚙合,MG_DrumShaft,旋轉,鋼,C51-1 p.119、133；LMP p.344,C,S016,齒數推定：15 齒、周節 .5；一圈＝三個庫距
 MG_DrumShaft,彈簧鼓軸,I-4935,1,長約 14 吋,MG_ElevatingBracket,旋轉,鋼,C51-1 p.133,B,,
 MG_SpringDrum,平衡彈簧鼓,I-5635,2,每鼓兩條發條,MG_DrumShaft,旋轉,鑄鐵,C51-1 p.119、133,B,,左件料號 I-5636
-MG_WormGear,升降蝸輪,I-4973,1,曲柄一圈轉約 1/3 圈,MG_DrumShaft,旋轉,黃銅,C51-1 p.133；LMP p.344,B,,齒數推定 3
+MG_WormGear,升降蝸輪,I-4973,1,曲柄一圈轉約 1/3 圈,MG_DrumShaft,旋轉,黃銅,C51-1 p.133；LMP p.344,C,S016,齒數推定：蝸輪 18、蝸桿 6 頭
 MG_Worm,升降蝸桿,I-4962,1,與蝸輪嚙合,MG_CrankShaftLower,旋轉,鋼,C51-1 p.133,B,,
-MG_CrankShaftLower,曲柄下接軸,I-5847,1,長約 20 吋,FR_Column,旋轉,鋼,C51-1 p.125,B,,
+MG_CrankShaftLower,曲柄下接軸,I-5847,1,長約 20 吋,FR_ElevSupport,旋轉,鋼,C51-1 p.125,B,,
 MG_UniversalJoint,萬向接頭,,2,直徑約 1.1 吋,MG_CrankShaftLower,旋轉,鋼,LMP p.344–346,C,S016,
-MG_CrankShaft,曲柄軸,I-4913,1,長約 6 吋,MG_CrankBracket,旋轉,鋼,C51-1 p.118–121,B,,
+MG_CrankShaft,曲柄軸,I-4913,1,長約 10.7 吋,MG_CrankBracket,旋轉,鋼,C51-1 p.118–121,C,S016,長度依空間推定：由組字器皮帶輪與中間軸下方穿過
 MG_Crank,換庫曲柄,I-5150,1,臂長約 5.5 吋,MG_CrankShaft,旋轉,鋼,C51-1 p.118–121；LINE49 照片,B,,
-MG_CrankBracket,曲柄座,I-4918,1,約 4×4 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.118,B,,
+MG_CrankBracket,曲柄座,I-4918,1,約 4×4 吋,FR_DistSupport,固定,鑄鐵,C51-1 p.118,B,,鎖在右側分類器支座前面（一螺栓二定位銷；位置由主控以照片量測提供）
 MG_StopShoe,定位停止片,I-5848,1,四個缺口；間距 2 1/2 吋,MG_ElevatingShaft,隨滑柱,鋼,EP31 Fig. 8；C51-1 p.131,A,,
 MG_StopPawl,定位 pawl,I-7991,1,約 3.5 吋,MG_ElevatingBracket,擺動,鋼,C51-1 p.131；LMP p.345,B,,
 MG_LiftBar,字模庫抬升條,I-3299,4,長約 18 吋,MG_Frame,固定,鋼,C51-1 p.96–97,B,,下框料號 I-3296

@@ -63,6 +63,9 @@ _DIRS = [Vector(d).normalized() for d in ((.5773, .5211, .6286), (-.4142, .7321,
                                           (-.6123, -.3310, -.7181), (.8112, .1034, -.5751))]
 
 
+_STEP = 1e-4        # 射線穿過一個面之後的前進量（吋）；BVHTree 以 float32 儲存，座標 80 吋時間距 7.6e-6，太小會重複命中同一面
+
+
 def _inside(tree, p):
     """奇偶數射線：p 是否在封閉網格內。五個方向表決，避免射線擦過邊線時誤判。"""
     votes = 0
@@ -73,7 +76,7 @@ def _inside(tree, p):
             if hit[0] is None:
                 break
             n += 1
-            o = hit[0] + d * 1e-6
+            o = hit[0] + d * _STEP
         votes += n % 2
     return votes >= 3
 

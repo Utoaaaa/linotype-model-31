@@ -1,7 +1,7 @@
 """快速灰模算圖。可由 build.py --shots 呼叫，或單獨對 .blend 執行：
 
 blender -b build/work.blend --python-exit-code 1 --python tools/shots.py -- front,iso_front [輸出資料夾]
-名稱：標準視角（render.STD）、photo_front、photo_right、g01..g11（單一機構）、
+名稱：標準視角（render.STD）、photo_front／left／right／l49／f6／f12（照片同視角，用 tools/overlay.py 疊圖）、g01..g11（單一機構）、
       v:ex,ey,ez:tx,ty,tz:lens[:群組.群組]（自訂相機，吋）
 """
 import os

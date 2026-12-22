@@ -392,9 +392,9 @@ def revolve(prof, n=None, a0=0.0, a1=360.0):
             q = [x for t, x in enumerate(q) if x != q[t - 1]]
             if len(q) > 2:
                 f.append(tuple(q))
-    if not full:
-        f.append(tuple(idx[p][0] for p in range(m))[::-1])
-        f.append(tuple(idx[p][-1] for p in range(m)))
+    if not full:                # 兩個端蓋的繞向要和側面共用的邊相反
+        f.append(tuple(idx[p][0] for p in range(m)))
+        f.append(tuple(idx[p][-1] for p in range(m))[::-1])
         f = [tuple(x for t, x in enumerate(q) if x != q[t - 1]) for q in f]
     out = Mesh(v, f)
     return out if signed_volume(out) > 0 else out.flip()
@@ -519,7 +519,10 @@ def strap(path, w, t, bend=0.0, ref=None):
     return sweep(p, rect(-w / 2, -t / 2, w / 2, t / 2), ref)
 
 
-def helix_spring(L, D, d, n, ends="closed", seg=14, wseg=7):
+WSEG = 7                # 彈簧線材截面的點數（asm.spring 依這個數把頂點分成一圈一圈）
+
+
+def helix_spring(L, D, d, n, ends="closed", seg=14, wseg=WSEG):
     """沿 +Z 的線圈彈簧，總長 L（含端部），平均直徑 D，線徑 d，有效圈 n。
 
     ends：closed＝壓縮彈簧並圈端；hook＝拉伸彈簧，兩端為半圓鉤，L 為兩鉤內側中心距。

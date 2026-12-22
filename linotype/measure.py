@@ -215,8 +215,29 @@ def turns(A):
 
 
 # ── 凸輪網格與滾子 ───────────────────────────────────────────────
+def _track(m, axis, axial):
+    """凸輪網格中能當輪廓的面：徑向凸輪取法線接近垂直於軸的面，端面凸輪取法線接近平行於軸的面。
+
+    只取這些面，滾子端面旁邊的側板、溝槽底板就不會被當成輪廓（側板與滾子的互穿由 collide 檢查）。
+    """
+    keep = []
+    for p in m.f:
+        q = m.v[list(p)]
+        n = np.cross(q, np.roll(q, -1, 0)).sum(0)
+        k = abs(float(n @ axis)) / max(float(np.linalg.norm(n)), 1e-15)
+        if k > .3 if axial else k < .7:
+            keep.append(tuple(int(i) for i in p))
+    return BVHTree.FromPolygons(m.v.tolist(), keep)
+
+
 def cams(A, step=2.0):
-    """[(凸輪編號, 接觸區間最大間隙 mm, 角度, 全程最深穿入 mm, 角度)]，由網格量測（滾子軸線上三點到凸輪網格的最短距離）。"""
+    """[(凸輪編號, 接觸區間最大間隙 mm, 角度, 全程最深穿入 mm, 角度)]，由兩個網格量測。
+
+    滾子：軸線上三點到凸輪輪廓面的最短距離，減去由網格量得的滾子半徑。
+    凸輪 2 的從動件是搖臂上的圓頭（零件原點在球心）：由球心朝凸輪最近點的方向射線，量到搖臂網格表面的距離當半徑。
+    其餘主控依示範流程帶入（kbd 在終值）：傳送滑座由鍵盤側送到左端後才開始主凸輪循環，凸輪 10 的滾子要在這個狀態才會貼著凸輪。
+    """
+    from . import demo
     out = []
     for c in A.cams:
         cam, rol = _named(A, c["cam"]), _named(A, c["roller"])
@@ -224,18 +245,27 @@ def cams(A, step=2.0):
             out.append((c["k"], None, None, None, None))
             continue
         ic, ir = A.items[cam], A.items[rol]
-        tree = BVHTree.FromPolygons(ic.final.v.tolist(), [tuple(int(i) for i in p) for p in ic.final.f])
+        axial = kin.CAMS[c["k"]][2] == "axial"
+        tree = _track(ic.final, ic.R.T @ np.array((1.0, 0.0, 0.0)), axial)
         # 滾子軸：端面凸輪沿 Y，其餘沿 X（正常位置）；滾子零件的原點必須在軸上
-        al = ir.R.T @ np.array((0.0, 1.0, 0.0) if kin.CAMS[c["k"]][2] == "axial" else (1.0, 0.0, 0.0))
+        al = ir.R.T @ np.array((0.0, 1.0, 0.0) if axial else (1.0, 0.0, 0.0))
         s = ir.final.v @ al
+        nose = c["k"] == 2
         pts = [al * (s.min() + (s.max() - s.min()) * u) for u in (.3, .5, .7)]
-        # 滾子半徑由網格量（凸輪 2 的從動件是圓頭，不是整圈滾子，用宣告值）
-        r = c["r"] if c["k"] == 2 else float(np.linalg.norm(ir.final.v - np.outer(s, al), axis=1).max())
+        r = float(np.linalg.norm(ir.final.v - np.outer(s, al), axis=1).max())
+        skin = BVHTree.FromPolygons(ir.final.v.tolist(), [tuple(int(i) for i in p) for p in ir.final.f]) if nose else None
         gap, ga, pen, pa = 0.0, 0.0, 0.0, 0.0
         for q in np.arange(0, 360, step):
-            pose = A.fk({"cam": float(q)}, [cam, rol])
+            pose = A.fk(demo.state("cam", float(q)), [cam, rol])
             (Rc, tc), (Rr, tr) = pose[cam], pose[rol]
-            d = min(tree.find_nearest(Vector(Rc.T @ (Rr @ p + tr - tc)))[3] for p in pts)
+            if nose:
+                o = Rc.T @ (tr - tc)
+                at, _, _, d = tree.find_nearest(Vector(o))
+                u = Rr.T @ (Rc @ (np.array(at) - o))
+                hit = skin.ray_cast(Vector((0, 0, 0)), Vector(u))[3]        # 球心在網格外就沒有交點
+                r = 0.0 if hit is None else hit
+            else:
+                d = min(tree.find_nearest(Vector(Rc.T @ (Rr @ p + tr - tc)))[3] for p in pts)
             g_ = (d - r) * MM
             if -g_ > pen:
                 pen, pa = -g_, q

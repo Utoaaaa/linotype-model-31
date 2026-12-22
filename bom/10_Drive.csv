@@ -4,10 +4,10 @@ DR_MotorRotor,馬達轉軸,,1,直徑約 5/8 吋,DR_Motor,連續旋轉 850 rpm,�
 DR_MotorPinion,馬達小齒輪,,1,21 齒；面寬 1 1/16 吋,DR_MotorRotor,連續旋轉,鋼,C56 p.33；C52 p.147,B,,21 齒料號查不到；目錄列 19、22、28 齒
 DR_MotorBracket,馬達座,,1,約 8×6 吋,FR_CamBracketR,固定,鑄鐵,C52 p.144–145 圖；EP31 p.14,B,,料號查不到；鎖在右凸輪軸支架與上蓋
 DR_MotorGuard,馬達齒輪護罩,,1,約 7×9 吋,DR_MotorBracket,固定,鋼,C52 p.144–145 圖；LINE49,B,,料號查不到
-DR_PulleyGear,驅動齒輪輪,C-1188,1,256 齒；寬 15/16 吋,DR_DriveShaft,連續旋轉,鑄鐵,C52 p.128–129,A,,內緣為離合器摩擦面
+DR_PulleyGear,驅動齒輪輪,C-1188,1,256 齒；寬 15/16 吋,DR_DriveBearing,連續旋轉,鑄鐵,C52 p.128–129,A,,內緣為離合器摩擦面
 DR_PulleyBushing,驅動輪軸套,C-2202,1,約 2.5 吋,DR_PulleyGear,連續旋轉,黃銅,C52 p.128–129,B,,
 DR_DriveShaft,驅動軸,C-1477,1,長約 20 吋,DR_DriveBearing,離合器接合時旋轉,鋼,C52 p.128–129,B,,
-DR_DriveBearing,驅動軸承座,A-600,1,約 9 吋,FR_Column,固定,鑄鐵,C52 p.130–131,B,,
+DR_DriveBearing,驅動軸承座,A-600,1,約 9 吋,FR_Base,固定,鑄鐵,C52 p.130–131,B,,
 DR_DrivePinion,驅動軸小齒輪,C-230,1,12 齒,DR_DriveShaft,離合器接合時旋轉,鋼,C52 p.128–129；LMP p.287,B,,由 132 齒與 11：1 推得
 DR_PinionCollar,小齒輪擋圈,C-10,1,約 1.5 吋,DR_DriveShaft,離合器接合時旋轉,鋼,C52 p.128–129,B,,
 DR_PinionPin,小齒輪銷,C-98,2,5/16×1 7/8 吋,DR_DrivePinion,離合器接合時旋轉,鋼,C52 p.129,A,,
@@ -24,7 +24,7 @@ DR_ClutchSpring,離合器彈簧,C-4,1,張力 16 磅；尺寸推定,DR_ClutchRod,
 DR_ClutchRodCollar,離合器桿擋圈,C-117,1,約 1.2 吋,DR_ClutchRod,軸向平移,鋼,C52 p.128–129,B,,
 DR_ClutchFlange,離合器凸緣,C-8,1,間隙 15/32 與 1/32 吋,DR_ClutchRod,軸向平移,鋼,C52 p.129；LMP p.277,B,,
 DR_ForkedLever,停機叉桿,BB-13,1,約 6 吋,DR_ForkedPin,擺動,鑄鐵,C52 p.127；LMP ch.21,B,,
-DR_ForkedPin,停機叉桿銷,B-289,1,約 3/8 吋,FR_Column,固定,鋼,C52 p.127,B,,
+DR_ForkedPin,停機叉桿銷,B-289,1,約 3/8 吋,FR_Base,固定,鋼,C52 p.127,B,,
 DR_StopLeverUpper,自動停機桿（上）,BB-197,1,約 7 吋,DR_StopLeverShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
 DR_StopLeverLower,自動停機桿（下）,BB-198,1,約 7 吋,DR_StopLeverShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
 DR_StopLeverShaft,停機桿支軸,,1,約 4 吋,FR_Column,固定,鋼,C52 p.127 圖,B,,料號查不到
@@ -34,7 +34,7 @@ DR_VerticalLever,直立啟動桿,BB-392,1,約 14 吋,DR_VerticalShaft,擺動,鋼
 DR_VerticalShaft,直立啟動桿軸,BB-199,1,約 5 吋,FR_Column,固定,鋼,C52 p.127,B,,
 DR_StartLever,啟動與停止手柄,E-147,1,約 6 吋,FR_Column,擺動,鋼,C52 p.127；LINE49 照片；EP31 #13–14,B,,座在立柱前面
 DR_StartLink,啟動手柄連桿,E-149,1,約 3 吋,DR_StartLever,平面運動,鋼,C52 p.127,B,,
-DR_StartRod,啟動連接桿,E-152,1,約 16 吋,DR_StartLink,平移,鋼,C52 p.127,B,,
+DR_StartRod,啟動連接桿,E-152,1,約 16 吋,FR_Column,平移,鋼,C52 p.127,B,,
 DR_CamShaft,主凸輪軸,C-26,1,直徑約 3 1/4 吋；長約 29 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP Fig. 1-13,B,,直徑以大齒輪外徑校正圖面比例量得
 DR_CamCollar,主凸輪軸擋圈,C-91,2,長 1.995–2.020 吋（選配）,DR_CamShaft,隨凸輪軸,鋼,C52 p.142–143,A,,長度用來調軸向間隙
 DR_CamBearing,主凸輪軸承,,2,內徑約 3 1/4 吋,FR_CamBracketL,固定,黃銅,LMP ch.22；EP31 Fig. 7,C,S039,
@@ -64,7 +64,8 @@ DR_PawlSpring,pawl 彈簧,C-52,2,外徑 19/32 吋；長 1 1/2；線徑 .045；10
 DR_PawlPin,pawl 鉸銷,C-122,2,約 3/8 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.142–143,B,,
 DR_CamBolt,凸輪固定螺栓,C-1567,3,長 7 15/16 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.137,A,,
 DR_InterShaft,中間軸,C-1400,1,長 22 3/8 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133,A,,
-DR_InterBracket,中間軸座,,2,約 4 吋,FR_Column,固定,鑄鐵,C52 p.132–133 圖；EP31 Fig. 6,B,,料號查不到
+DR_InterBracket,中間軸左軸承托架,,1,約 6 1/2×3 1/4 吋,FR_Column,固定,鑄鐵,EP31 Fig. 13 #6；C52 p.132–133 圖,B,,料號查不到；鎖在立柱右壁
+DR_InterBushing,中間軸與組字器短軸襯套,,3,內徑 1 與 3/4 吋,DR_InterBracket,固定,黃銅,EP31 Fig. 13 #6 名稱 Bushing Bracket,C,,尺寸推定；右側兩件裝在 FR_DistSupport
 DR_InterPulley,中間軸驅動輪,C-584,1,直徑約 4 1/16 吋（由中間軸 240 rpm 推得）,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；EP31 Fig. 11,C,S027,
 DR_DistPulley,分類器驅動輪,C-1402,1,外徑 4 1/2 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
 DR_AssemblerPulley,組字器驅動輪,D-2627,1,外徑 4 1/16 吋,DR_AssemblerShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,

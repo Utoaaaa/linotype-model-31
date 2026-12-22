@@ -1,10 +1,11 @@
 """照片比對圖：左＝參考照片、中＝同相機算圖、右＝疊合（照片灰階＋模型邊線紅色）。
 
 用法：python3 tools/overlay.py photo_front build/shots/photo_front.jpg out.jpg [x0,y0,x1,y1]
-裁切座標為照片像素。相機由 linotype/render.py 的 PHOTO 標定。只用 ffmpeg。
+名稱：photo_front、photo_left、photo_right（博物館三張）、photo_l49（LINE49 正面）、photo_f6、photo_f12（EP31 圖 6、12）。
+裁切座標為照片像素。相機由 tools/photo3d.py 解算（verification/photo3d.json）。只用 ffmpeg。
 """
+import json
 import os
-import re
 import subprocess
 import sys
 
@@ -12,9 +13,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def photo(name):
-    src = open(os.path.join(ROOT, "linotype", "render.py"), encoding="utf-8").read()
-    m = re.search(rf'"{name}": dict\(img="([^"]+)", W=(\d+), H=(\d+)', src)
-    return os.path.join(ROOT, m.group(1)), int(m.group(2)), int(m.group(3))
+    with open(os.path.join(ROOT, "verification", "photo3d.json"), encoding="utf-8") as fh:
+        c = json.load(fh)["cameras"][name.removeprefix("photo_")]
+    return os.path.join(ROOT, c["img"]), *c["size"]
 
 
 def run(name, shot, out, crop=None, h=1100):

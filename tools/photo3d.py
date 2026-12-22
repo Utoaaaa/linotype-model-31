@@ -26,6 +26,11 @@ VIEW = {
     "l49": ("research/refimg/ep31/line49_p4.jpg", 1581, 2200, None, (2.3, -137.6, 45.4), (0.0, 0.0), 2343.0, (654.6, 661.7)),
     "f6": ("research/refimg/ep31/fig_p016.jpg", 1234, 1600, None, (138.6, 1.1, 50.2), (-90.0, 0.0), 2262.0, (649.3, 626.1)),
 }
+# 事後定位的照片：不參與共同求解，只用上面解出的點反推相機（後方交會），供疊圖比對
+EXTRA = {
+    "f12": ("research/refimg/ep31/fig_p028.jpg", 1234, 1600, None, (5.0, -100.0, 55.0), (10.0, 12.0), 1900.0, (645.0, 715.0)),
+    "f11": ("research/refimg/ep31/fig_p026.jpg", 1234, 1600, None, (102.0, 88.0, 70.0), (-137.0, 8.0), 2900.0, (640.0, 730.0)),
+}
 
 CROPS = {   # 名稱: (視角, x0, y0, 放大倍率)
     "wf": ("front", 0, 0, 1.0), "wl": ("left", 0, 0, 1.0), "wr": ("right", 0, 0, 1.0), "l": ("l49", 0, 0, 1.0), "s": ("f6", 0, 0, 1.0),
@@ -40,14 +45,16 @@ CROPS = {   # 名稱: (視角, x0, y0, 放大倍率)
     "wr8": ("right", 1240, 180, 2.0), "wr9": ("right", 1160, 1520, 2.5),
     "wr11": ("right", 1220, 1020, 2.5),
     "s6c": ("f6", 560, 80, 2.0), "s6d": ("f6", 300, 820, 2.0), "s6j": ("f6", 600, 640, 3.5),
+    "f12a": ("f12", 440, 350, 2.5), "f12b": ("f12", 440, 680, 2.0), "f12c": ("f12", 140, 330, 2.5),
     "wf8": ("front", 500, 1380, 3.0), "wl8": ("left", 640, 1240, 2.5), "wr12": ("right", 150, 1200, 2.5),
     "lf1": ("l49", 260, 560, 1300 / 560), "lf2": ("l49", 760, 820, 1300 / 560), "lf3": ("l49", 700, 90, 1300 / 620),
     "lf4": ("l49", 310, 1160, 1300 / 900),
     "s6a": ("f6", 640, 60, 2.5), "s6b": ("f6", 100, 740, 2.5),
+    "f11a": ("f11", 290, 80, 2.5), "f11b": ("f11", 130, 840, 1400 / 480),
 }
 
 # 未知主點的先驗：印刷圖框的中心，標準差（px）。照片若未大幅裁切，主點應在圖框中央附近
-PP = {"f6": ((620, 735), 80.0), "l49": ((790, 900), 200.0)}
+PP = {"f6": ((620, 735), 80.0), "l49": ((790, 900), 200.0), "f12": ((645, 715), 200.0), "f11": ((640, 730), 80.0)}
 
 FOOT_Z = 2.10       # 腳面高（C）
 FIXED = {"foot_FL": (-13.75, -11.0, FOOT_Z), "foot_RL": (-14.75, 13.75, FOOT_Z), "foot_FR": (26.5, -16.375, FOOT_Z),
@@ -74,7 +81,7 @@ OBS = {     # 點名: [(裁切名, x, y), …]
     "key_TR": [("wf3", 761, 645), ("wr3", 568, 275), ("lf2", 825, 458)],
     "key_BL": [("wf3", 232, 815), ("wr3", 91, 335)],
     "key_BR": [("wf3", 845, 808), ("wr3", 525, 430), ("lf2", 905, 612)],
-    "idler_hub": [("wf", 1380.8, 1271), ("wr4", 102, 174), ("l", 1116.6, 696.3)],
+    "tension_pulley": [("wf", 1380.8, 1271), ("wr4", 102, 174), ("l", 1116.6, 696.3)],
     "belt_knob": [("wf3", 728, 305), ("wr4", 43, 702), ("lf2", 790, 95)],
     "plate_TL": [("wf4", 341, 216), ("wl4", 357, 278), ("wr5", 367, 222), ("lf1", 303, 222)],
     "plate_BL": [("wf4", 342, 358), ("wl4", 364, 459), ("wr5", 373, 398), ("lf1", 303, 400)],
@@ -134,6 +141,14 @@ OBS = {     # 點名: [(裁切名, x, y), …]
     # 槽道入口前緣的淺色壓條兩端
     "entr_strip_L": [("wf7", 90, 50), ("wr7", 430, 143)],
     "entr_strip_R": [("wf7", 1216, 37), ("wl7", 636, 103), ("wr1", 706, 357)],
+}
+
+EXTRA_OBS = {   # 事後定位照片的讀點：{視角: {點名: (裁切名, x, y)}}；搖把與橫桿左端在這張照片中位置不同，不用
+    "f12": {"belt_knob": ("f12a", 1062, 1007), "box_hub": ("f12c", 715, 372), "key_TL": ("f12b", 147, 662), "key_TR": ("f12b", 946, 620),
+            "key_BL": ("f12b", 305, 905), "key_BR": ("f12b", 1155, 841), "kbar_R": ("f12b", 1243, 885), "crank_hub": ("f12b", 1222, 222)},
+    "f11": {"dist_knob": ("f11a", 140, 393), "inter_pulley_face": ("f11b", 318, 747), "kb_pulley": ("f11b", 462, 1175),
+            "pad_rear_top": ("f11a", 367, 1380), "pad_rear_bot": ("f11a", 373, 1575), "pad_front_bot": ("f11a", 188, 1570),
+            "pad2_front_top": ("f11b", 662, 180), "pad2_front_bot": ("f11b", 660, 396)},
 }
 
 
@@ -299,6 +314,28 @@ def solve(views=tuple(VIEW), verbose=True):
     return cams, pts, use
 
 
+def resect(v, pts):
+    """後方交會：三維點固定，只解照片 v 的相機。回傳 (相機, {點名: 誤差 px})。"""
+    img, w, h, _, loc, (az, el), f0, pp0 = EXTRA[v]
+    obs = {k: px(*q)[1] for k, q in EXTRA_OBS[v].items()}
+
+    def cam(p):
+        return dict(c=np.array(loc) + p[:3] * 10.0, R=rot(p[3:6]) @ base_axes(az, el), size=(w, h),
+                    f=f0 * np.exp(p[6]), pp=np.array(pp0) + p[7:9] * 100.0)
+
+    def res(p, loss=4.0):
+        c = cam(p)
+        r = [p * 1e-3, (c["pp"] - PP[v][0]) / PP[v][1]]
+        for k, uv in obs.items():
+            e = project(c, pts[k]) - uv
+            m = np.linalg.norm(e)
+            r.append(e if m <= loss else e * np.sqrt(2 * loss * m - loss ** 2) / m)
+        return np.concatenate(r)
+
+    c = cam(lm(res, np.zeros(9), 400))
+    return c, {k: float(np.linalg.norm(project(c, pts[k]) - uv)) for k, uv in obs.items()}
+
+
 def angles(R):
     f = R[2]
     return (np.degrees(np.arctan2(f[0], f[1])), -np.degrees(np.arcsin(f[2])),
@@ -316,12 +353,14 @@ def report(cams, pts, obs):
             err[v].append(x)
         print(f"{k:18s} {np.round(pts[k], 2)}  px " + " ".join(f"{v}:{x:.1f}" for v, x in e))
     for v, e in err.items():
-        print(f"{v:6s} 均方根 {np.sqrt(np.mean(np.square(e))):.2f} px，最大 {max(e):.2f}，點數 {len(e)}")
+        if e:
+            print(f"{v:6s} 均方根 {np.sqrt(np.mean(np.square(e))):.2f} px，最大 {max(e):.2f}，點數 {len(e)}")
 
 
 def write(cams, pts, obs):
-    d = {"_note": "由 tools/photo3d.py 產生；單位吋、像素。axes 三列＝相機的右、下、前方向（機器座標）。",
-         "cameras": {v: {"img": VIEW[v][0], "size": list(c["size"]), "f": round(float(c["f"]), 3),
+    img = {v: q[0] for v, q in {**VIEW, **EXTRA}.items()}
+    d = {"_note": "由 tools/photo3d.py 產生；單位吋、像素；底座平面圖座標（模型座標＝本檔座標＋params.PLAN0）。axes 三列＝相機的右、下、前方向。",
+         "cameras": {v: {"img": img[v], "size": list(c["size"]), "f": round(float(c["f"]), 3),
                          "pp": [round(float(x), 3) for x in c["pp"]], "loc": [round(float(x), 4) for x in c["c"]],
                          "axes": [[round(float(x), 7) for x in row] for row in c["R"]]} for v, c in cams.items()},
          "points": {k: {"xyz": [round(float(x), 3) for x in pts[k]],
@@ -336,5 +375,10 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     drop = a[a.index("--drop") + 1].split(",") if "--drop" in a else []
     got = solve(tuple(v for v in VIEW if v not in drop))
+    for v in EXTRA:
+        if v not in drop:
+            got[0][v], e = resect(v, got[1])
+            report({v: got[0][v]}, {}, {})
+            print(f"{v:6s} 後方交會誤差 px " + " ".join(f"{k}:{x:.1f}" for k, x in e.items()))
     if "--write" in a:
         write(*got)
