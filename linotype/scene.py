@@ -127,6 +127,7 @@ def export(A, materials):
     master()
     tx = bpy.data.texts.new("asm_meta.json")
     tx.write(json.dumps(A.meta(), ensure_ascii=False))
+    s["note_molten_metal"] = "熔鉛流動為示意：液面與流道內的熔鉛只依柱塞位置顯示，不是流體模擬；凝固以鉛條出現表示。"
     cols = {}
     for n in GROUPS:
         c = bpy.data.collections.new(n)

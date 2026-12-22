@@ -15,7 +15,7 @@ import numpy as np
 from linotype import collide, matrix, path
 from linotype import params as P
 
-from .common import BAD, MM, ROOT, carried, ends, head, model, pieces, res, runner, st
+from .common import BAD, MM, ROOT, band, carried, ends, head, model, pieces, res, runner, solid, st
 
 LOWER = .012                    # 吋（.3 mm）：試著往下移的距離
 G = 386.0886                    # 重力加速度，吋／秒²
@@ -114,10 +114,21 @@ def v04():
     return res(round(100.0 * (len(r) - len(bad)) / P.CH_N, 2), head(bad) or f"{len(r)} 種齒形由網格逐一沿分類軌走過，全部落在自己的槽；落點離槽中央最多 {max(d) * MM:.2f} mm（槽寬 {P.CH_PITCH_UP * MM:.2f}）")
 
 
+def code(keep):
+    """只看齒碼表：留下的齒全部屬於某一槽的齒時，就在那一槽失去支撐。沒有齒＝軌的起點就掉（−1）；沒有這種槽＝走到末端（None）。"""
+    if not any(keep):
+        return -1
+    return next((c for c in range(P.CH_N) if all(t or not k for k, t in zip(keep, P.teeth_of(c)))), None)
+
+
 def v05():
-    """每種齒形的七個齒逐一改錯（有的拿掉、沒有的補上），再走一次分類軌。"""
+    """每種齒形改錯一齒再走一次分類軌，落點不可以是原來的槽。
+
+    改錯的規則固定、和結果無關：拿掉編號最小的齒（齒崩掉）。另外把 7 個齒逐一改錯（有的拿掉、沒有的補上）全部走一次，
+    每一種由網格量到的落點都要等於齒碼表推得的位置；有一種不符，數值就低於 100。
+    """
     home = landed()
-    bad, n, end = [], 0, 0
+    same, odd, stay, n, end = [], [], [], 0, 0
     for ch in range(P.CH_N):
         keep = list(P.teeth_of(ch))
         for k in range(7):
@@ -128,9 +139,14 @@ def v05():
             s = None if x is None else slot(m, x)
             n += 1
             end += s is None
+            if s != code(q):
+                odd.append(f"第 {ch} 槽改第 {k + 1} 齒：網格落在 {s}，齒碼表推得 {code(q)}")
             if s == home.get(ch, (0, None))[1]:
-                bad.append(f"第 {ch} 槽改第 {k + 1} 齒仍落在同一槽")
-    return res(round(100.0 * (n - len(bad)) / n, 2), head(bad) or f"{P.CH_N} 種 × 7 齒＝{n} 種改錯的齒形，全部落到別處，其中 {end} 種一直走到軌的末端")
+                (same if k == keep.index(True) else stay).append(f"第 {ch} 槽改第 {k + 1} 齒")
+    v = min(100.0 * (P.CH_N - len(same)) / P.CH_N, 100.0 * (n - len(odd)) / n)
+    why = f"；仍落在原槽的 {len(stay)} 種（{head(stay)}）是原廠齒碼本身的性質：剩下的齒在該槽本來就全部放行" if stay else ""
+    return res(round(v, 2), head([q + " 仍落在原槽" for q in same] + odd) or
+               f"{P.CH_N} 種各拿掉一齒，全部落到別處；{P.CH_N} 種 × 7 齒＝{n} 種改法的落點都和齒碼表推得的相同，其中 {end} 種走到軌的末端{why}")
 
 
 # ── K12 ──────────────────────────────────────────────────────────
@@ -228,7 +244,7 @@ def k11():
     """重力段：每一步增加的動能不可超過重力在這一步作的功（容許 3 % 的取樣誤差）。位置取檔案裡字模重心的實際位置。"""
     M = model()
     line = {int(M.items[n].props["order"]): n for n in pieces()}
-    line[path.I_SB] = M.by_part["AS_SBSleeve"][0]
+    line[path.I_SB] = band()[0]
     h = 1 / 96
     bad, steps, free = [], 0, []
     for i, ms, a, b, kind, why in path.phases():
@@ -240,7 +256,7 @@ def k11():
             bad.append(f"{n}：{why} 只有 {b - a:.3f} 秒")
             continue
         it = M.items[n]
-        c = it.R @ it.final.v.mean(0) + it.t
+        c = it.R @ solid(n)[1] + it.t               # 質心（由網格體積積分）；用頂點平均會偏向齒與字面，轉彎時速度高估
         p = np.array([carried(n, c, M.fk(st(ms, t), [n])) for t in T])
         v = np.linalg.norm(np.diff(p, axis=0), axis=1) / h
         gain = np.diff(v ** 2) / 2

@@ -112,12 +112,23 @@ class Motion:
             self.t, self.x, self.v = t + dt, xe, ve
         return self
 
-    def fall(self, lane, s1, mu=MU):
-        """沿導槽自由滑落到 s1。"""
+    def fall(self, lane, s1, mu=MU, side=None, span=(0.0, 0.0)):
+        """沿導槽自由滑落到 s1。
+
+        side(s)：在 span 這一段裡，字模被擋板撥離導槽中心線的側移。側移也佔動能，所以同樣的落差下沿中心線的速度會變慢。
+        """
         br = lane.breaks(self.x, s1)
+        if side:
+            br = sorted(set(br) | set(np.linspace(*span, 25).tolist()))
         for a, b in zip(br[:-1], br[1:]):
             _, u = lane.at((a + b) / 2)
-            self.run(b, G * -u[1] - mu * G * abs(u[0]))
+            acc = G * -u[1] - mu * G * abs(u[0])
+            if side and span[0] - 1e-9 <= a and b <= span[1] + 1e-9:
+                h = 1e-5
+                ka, kb = ((side(q + h) - side(q - h)) / (2 * h) for q in (a, b))
+                e = self.v ** 2 * (1 + ka * ka) + 2 * (acc * (b - a) - mu * G * abs(side(b) - side(a)))
+                acc = (e / (1 + kb * kb) - self.v ** 2) / (2 * (b - a))
+            self.run(b, acc)
         return self
 
     def __call__(self, t):
@@ -253,14 +264,24 @@ def _ent_pose(ch, s, dx=0.0):
     return guided(pt, s, -P.ear_t(ch) / 2)
 
 
+def _seat(ch, R):
+    """字模以姿態 R 靠在上帶時，最低的一角貼著帶面，參考點要比帶面高多少。
+
+    剛落下時字模還前後斜著，底面的前緣或後緣先碰到；只讓參考點（底面前後中央）貼著帶面，那一角會陷進皮帶。
+    """
+    e, k = P.MAT_EARS / 2, math.tan(P.BELT_ANGLE * D)
+    q = np.array([(u, v, h) for v in (-e, e) for u, h in ((0.0, 0.0), (-P.mat_w(ch), 0.0), (0.0, P.MAT_H))]) @ R.T
+    return float((k * q[:, 0] - q[:, 2]).max())
+
+
 @lru_cache(None)
 def _fall(ch):
     """釋放 → 碰到皮帶。回傳 (Motion, 落點姿態, 落點速度)。"""
     s0 = ENT_S0 - slot_d(ch, 0)
 
     def h(s):
-        p, _ = _ent_pose(ch, s)
-        return p[2] - belt_z(min(p[0], BELT_END[0]))
+        p, R = _ent_pose(ch, s)
+        return p[2] - belt_z(min(p[0], BELT_END[0])) - _seat(ch, R)
     a, b = s0, ENT.s[-1]
     for _ in range(80):
         m = (a + b) / 2
@@ -281,7 +302,7 @@ CHUTE_L = (_dx - CHUTE_R * (1 - math.sin(_t))) / math.cos(_t)                   
 def _ride(ch):
     """皮帶與滑槽段。回傳 (Lane, Motion, 倒平角函數, 站定時刻)。t 由釋放起算。"""
     mo, (p, R), v = _fall(ch)
-    a = np.array([p[0], p[2]])
+    a = np.array([p[0], p[2] - _seat(ch, R)])
     q = BELT_TAN + BELT_DIR * CHUTE_L
     end = np.array([STAND_X, P.Z_ASM])
     n = np.array([BELT_DIR[1] * -1, BELT_DIR[0]])       # 行進方向的左側
@@ -322,8 +343,9 @@ def drop_pose(ch, t):
     q, u = lane.at(m(min(t, t1)))
     full = 90 - math.degrees(math.atan2(-u[1], -u[0]))
     k = min(1.0, (t - t0) / TIP_S)
-    rx0 = math.atan2(R1[2, 1], R1[2, 2]) / D
-    return (float(q[0]), float(p1[1] + (P.Y_L - p1[1]) * k), float(q[1]), rx0 * (1 - k), full * k, 0.0)
+    rx = math.atan2(R1[2, 1], R1[2, 2]) / D * (1 - k)
+    z = float(q[1]) + (_seat(ch, g.rotm("y", full * k) @ g.rotm("x", rx)) if k < 1 else 0.0)
+    return (float(q[0]), float(p1[1] + (P.Y_L - p1[1]) * k), z, rx, full * k, 0.0)
 
 
 # ── 間隔楔盒 ─────────────────────────────────────────────────────
@@ -709,8 +731,13 @@ def _dist(i):
     td = pick + (xd - P.X_SHOULDER) / SCREW_V
     d1 = slot_d(ch, P.MAG_PER_CH - 1)
     s1 = float((IN.s[-1]) - (d1 - 12.0))
-    mo = Motion(td, 0.0, 0.0).fall(IN, s1)
+    mo = Motion(td, 0.0, 0.0).fall(IN, s1, side=guard, span=GUARD_F)
     return dict(ch=ch, t0=t0, pick=pick, drop=td, xd=xd, land=mo.t, mo=mo, s1=s1)
+
+
+def guard(s):
+    """落下 s 吋時，被護板 48 往後撥開的量（0 → GUARD_DY）。"""
+    return GUARD_DY * K.cyc(min(max((s - GUARD_F[0]) / (GUARD_F[1] - GUARD_F[0]), 0.0), 1.0))
 
 
 def dist_end():
@@ -756,10 +783,7 @@ def dist_pose(i, t):
         p, _ = IN.at(q)
         return np.array([ch_x(ch, P.MAG_L + IN_MOUTH - q) if q > IN_MOUTH - EXIT_UP[1] else xr, p[0], p[1]])
     p, R = guided(pt, s, -er / 2)
-    f = s
-    k = K.cyc(min(max((f - GUARD_F[0]) / (GUARD_F[1] - GUARD_F[0]), 0.0), 1.0))
-    p = p + np.array([0, -GUARD_DY * (1 - k), 0])
-    return pose_of(p, R)
+    return pose_of(p + np.array([0, guard(s) - GUARD_DY, 0]), R)
 
 
 # ── 取樣節點與動作段 ─────────────────────────────────────────────

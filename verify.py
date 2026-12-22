@@ -38,11 +38,11 @@ def run_blender(module, ids, ctx):
     fd, tmp = tempfile.mkstemp(suffix=".json", prefix="linocheck_")
     os.close(fd)
     os.unlink(tmp)
-    cmd = [BLENDER, "-b", "--factory-startup", "--python-exit-code", "1"]
-    if os.path.exists(ctx["blend"]):
-        cmd.insert(2, ctx["blend"])
-    cmd += ["--python", os.path.join(ROOT, "checks", "blender_entry.py"), "--",
-            "--module", module, "--ids", ",".join(ids), "--out", tmp]
+    if not os.path.exists(ctx["blend"]):
+        return {i: {"value": None, "detail": f"找不到檔案 {os.path.relpath(ctx['blend'], ROOT)}"} for i in ids}
+    cmd = [BLENDER, "-b", ctx["blend"], "--factory-startup", "--python-exit-code", "1",
+           "--python", os.path.join(ROOT, "checks", "blender_entry.py"), "--",
+           "--module", module, "--ids", ",".join(ids), "--out", tmp]
     t = time.time()
     p = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     log = os.path.join(OUT, "logs", f"bl_{module}.log")

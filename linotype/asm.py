@@ -126,6 +126,7 @@ class Asm:
         self.aims = []          # 對準另一個零件上的點的連桿與彈簧
         self.later = OrderedDict()      # 目標還沒建立的加工（模組順序無關）
         self.orphans = []       # 找不到父零件的物件（該模組還沒做）
+        self.cases = {}         # 驗收用的情境（cases.collect()）：安全停機、逐鍵動作
         self.dirty = True
 
     # ── 建立物件 ──────────────────────────────────────────
@@ -311,6 +312,7 @@ class Asm:
         z = self.fk({})
         out["home"] = {n: [*it.R.ravel().tolist(), *it.t.tolist()] for n, it in self.items.items()
                        if max(np.abs(z[n][0] - it.R).max(), np.abs(z[n][1] - it.t).max()) > 1e-9}
+        out.update(plain(self.cases))
         return out
 
     def fuse(self, item, *solids):

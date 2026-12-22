@@ -64,6 +64,10 @@ def assemble(only=None, finalize=True, own=None):
         t = time.time()
         bad = A.finalize()
         print(f"[build] finalize {time.time() - t:.1f} s, bad meshes {len(bad)}", flush=True)
+        from linotype import cases
+        A.cases = cases.collect()
+        for q in A.cases["missing"][:12]:
+            print("[build] 缺驗收情境 " + q)
     return A
 
 

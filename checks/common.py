@@ -76,10 +76,29 @@ def pieces():
     return sorted((n for n in M.by_part.get("MG_Matrix", ()) if "order" in M.items[n].props), key=lambda n: M.items[n].props["order"])
 
 
+@lru_cache(None)
 def band():
-    """走完全程的間隔楔：[套筒, 楔]。"""
+    """走完全程的間隔楔：[套筒, 楔]——鑄造流程（cam）會帶著走的那一支；其餘的只在盒內往前遞補。"""
     M = model()
-    return [M.by_part["AS_SBSleeve"][0], M.by_part["AS_SBWedge"][0]]
+
+    def goes(n):
+        while n:
+            if any(d[0] == "cam" for d in M.items[n].drv.values()):
+                return True
+            n = M.items[n].parent
+        return False
+    return [next(n for n in M.by_part[p] if goes(n)) for p in ("AS_SBSleeve", "AS_SBWedge")]
+
+
+@lru_cache(None)
+def solid(name):
+    """封閉網格的 (體積, 質心)（零件座標，吋）：各三角面與原點組成的四面體加總。"""
+    m = model().items[name].final
+    v = np.asarray(m.v, float)
+    t = np.array([(f[0], f[i], f[i + 1]) for f in m.f for i in range(1, len(f) - 1)])
+    a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]
+    q = np.einsum("ij,ij->i", a, np.cross(b, c)) / 6
+    return abs(float(q.sum())), (q[:, None] * (a + b + c) / 4).sum(0) / q.sum()
 
 
 def first(part):
@@ -110,5 +129,5 @@ def carried(name, p, pose):
     return R @ (it.R.T @ (np.asarray(p, float) - it.t)) + t
 
 
-__all__ = ["ROOT", "BAD", "MM", "res", "head", "runner", "model", "table", "bom", "ends", "st", "frames", "pieces", "band", "first", "box",
+__all__ = ["ROOT", "BAD", "MM", "res", "head", "runner", "model", "table", "bom", "ends", "st", "frames", "pieces", "band", "solid", "first", "box",
            "world", "carried"]

@@ -284,9 +284,10 @@ def connected(A, roots=("FR_Base",), state=None, gap=0.3, names=None):
     ns = W.names
     pose = A.fk(st)
     V, lo, hi = [], np.empty((len(ns), 3)), np.empty((len(ns), 3))
+    blank = [n for n in ns if not len(A.items[n].final.v)]          # 被加工切光的零件：網格是空的，一定列為沒有接觸
     for i, n in enumerate(ns):
         R, t = pose[n]
-        v = W.small(n, st, -gap / 2 / MM) @ R.T + t
+        v = W.small(n, st, -gap / 2 / MM) @ R.T + t if n not in blank else np.full((1, 3), np.inf)
         V.append(v)
         lo[i], hi[i] = v.min(0), v.max(0)
     vis = np.array([not A.hidden(n, st) for n in ns])
