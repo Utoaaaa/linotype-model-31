@@ -4,11 +4,13 @@
 - 每個網格先把所有面往內縮 e（預設 .01 mm，兩件合計 .02 mm＝登錄表的接觸容許值），
   縮完仍相交的零件對，就是重疊超過 .02 mm 的真正互穿；單純貼合不會被誤報。
 - 相交用 Blender BVHTree 的三角形對三角形測試；一件完全包在另一件實體內時，用射線奇偶數判斷。
-- 深度：逐級加大內縮量再測，直到不再相交，得到深度的上下界。
+- 深度：逐級加大內縮量再測，直到不再相交，得到深度的上下界。內縮量不超過當地材料厚度的 .45 倍，
+  薄處才不會翻面（字模筆畫之間的材料只有約 .1 mm）。
 - 彼此沒有相對運動的零件對只算一次；其餘每個取樣姿態都算。
 """
 import math
 
+import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -18,15 +20,40 @@ EPS = 0.01 / MM
 LEVELS = [0.01, 0.025, 0.05, 0.10, 0.15, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]      # 單側內縮量（mm）
 
 
+def _tess(v, poly):
+    """五邊以上的面與凹四邊形先依未變形的形狀切成三角形，其餘照舊。
+
+    布林運算會留下上百邊、帶搭橋邊的凹多邊形；若等內縮之後才切，搭橋處稍微錯開就會切錯，把凹字、孔口蓋住。
+    """
+    big, keep = [], []
+    for p in poly:
+        if len(p) == 4:
+            q = v[list(p)]
+            c = np.cross(np.roll(q, -1, 0) - q, np.roll(q, -2, 0) - np.roll(q, -1, 0))
+            (big if (c @ c.sum(0) < 0).any() else keep).append(p)
+        else:
+            (big if len(p) > 4 else keep).append(p)
+    if not big:
+        return poly
+    me = bpy.data.meshes.new("_tess")
+    me.from_pydata(v.tolist(), [], big)
+    me.calc_loop_triangles()
+    t = np.empty(3 * len(me.loop_triangles), np.int32)
+    me.loop_triangles.foreach_get("vertices", t)
+    bpy.data.meshes.remove(me)
+    return keep + [tuple(q) for q in t.reshape(-1, 3).tolist()]
+
+
 class Solid:
     """單一網格（局部座標、吋）與其內縮版本。"""
 
     def __init__(self, mesh):
-        self.f = [tuple(int(i) for i in p) for p in mesh.f]
-        self.nv = len(mesh.v)
-        idx = np.fromiter((i for p in self.f for i in p), np.int64)
-        ln = np.fromiter((len(p) for p in self.f), np.int64)
+        poly = [tuple(int(i) for i in p) for p in mesh.f]
+        self.nv, self.T = len(mesh.v), None
+        idx = np.fromiter((i for p in poly for i in p), np.int64)
+        ln = np.fromiter((len(p) for p in poly), np.int64)
         self._loops(idx, ln)
+        self.f = _tess(np.asarray(mesh.v, float), poly)         # 建樹用的面；法向仍由原本的多邊形算
 
     def _loops(self, idx, ln):
         self.idx, self.ln = idx, ln
@@ -52,7 +79,22 @@ class Solid:
         d = np.sum(fn[self.face] * n[self.idx], 1)
         lo = np.full(len(v), 1.0)
         np.minimum.at(lo, self.idx, d)
-        return v - n * (e / np.clip(lo, 0.25, 1.0))[:, None]
+        s = e / np.clip(lo, 0.25, 1.0)
+        if e > EPS * 1.001:         # 縮得比較多時，不可超過當地材料厚度的一半，否則薄處會翻面，變成假的交集
+            s = np.minimum(s, .45 * self.thick(v, n))
+        return v - n * s[:, None]
+
+    def thick(self, v, n):
+        """每個頂點沿內法向到對面的距離（材料厚度）；量不到的當作無限厚。變形件只量第一次。"""
+        if self.T is None:
+            t = _tree(v, self.f)
+            T = np.full(len(v), np.inf)
+            for i, (p, q) in enumerate(zip(v, -n)):
+                hit = t.ray_cast(Vector(p + q * 2 * _STEP), Vector(q))
+                if hit[0] is not None and hit[1].dot(Vector(q)) > 0:       # 由裡往外穿出才是厚度；由外往內表示起點不在材料裡
+                    T[i] = hit[3] + 2 * _STEP
+            self.T = T
+        return self.T
 
 
 def _tree(v, f):

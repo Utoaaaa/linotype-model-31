@@ -58,6 +58,48 @@ def inside_test():
     check("內外判斷錯誤（1,400 點，座標約 70）", wrong, 0)
 
 
+def comb(gap, web, n=6):
+    """凹模（n 道深 .02、寬 gap 的槽，槽間材料厚 web）與填滿它的凸件；兩者表面完全相同。"""
+    w = n * gap + (n + 1) * web
+    slots = [g.box(web + i * (gap + web), web + i * (gap + web) + gap, -.02, .1, -.2, .2) for i in range(n)]
+    die = g.cut(g.box(0, w, -.10, 0, -.15, .15), *slots)
+    ribs = [g.box(web + i * (gap + web), web + i * (gap + web) + gap, -.02, .1, -.15, .15) for i in range(n)]
+    return die, g.union(g.box(0, w, 0, .1, -.15, .15), *ribs)
+
+
+def depth_test():
+    """重疊深度：筆畫間只剩 .1 mm 材料的凹凸面剛好貼合時不可誤報，真的壓進去時也不可漏報。
+
+    薄處的內縮量受材料厚度限制，壓進去時會多報（偏嚴）；厚件不可多報。
+    """
+    def level(m1, m2, dy, dx=0.0):
+        a, b, prev = collide.Solid(m1), collide.Solid(m2), 0.0
+        for e in collide.LEVELS:
+            va, vb = a.shrink(m1.v, e / 25.4), b.shrink(m2.v, e / 25.4) + (dx, dy, 0)
+            ta, tb = collide._tree(va, a.f), collide._tree(vb, b.f)
+            if not collide.World._hit(ta, tb, va, vb, va.min(0), va.max(0), vb.min(0), vb.max(0)):
+                return prev
+            prev = 2 * e
+        return prev
+    die, slug = comb(.012, .004)
+    mm = 1 / 25.4
+    check("薄壁凹凸面貼合時的重疊（mm）", level(die, slug, 0.0), 0.0)
+    check("薄壁壓進 .30 mm 時少報的量（mm）", max(0.0, .20 - level(die, slug, -.30 * mm)), 0.0)
+    check("薄壁側移 .06 mm 時少報的量（mm）", max(0.0, .05 - level(die, slug, 0.0, .06 * mm)), 0.0)
+    bad = ""
+    for ch in "ETAOINSHRDLUÆ&8":        # 凹字面是帶搭橋邊的上百邊凹多邊形，切三角形切錯就會誤報
+        t = g.text_mesh(ch, .14, .05)
+        lo, hi = t.v.min(0), t.v.max(0)
+        t = t.move(0, 0, -.043)
+        face = g.cut(g.box(lo[0] - .02, hi[0] + .02, lo[1] - .3, hi[1] + .2, -.2, 0), t)
+        bad += ch * (level(face, g.union(g.box(lo[0], hi[0], lo[1] - .02, hi[1] + .02, 0, .1), t), 0.0) > 0)
+    check(f"凹字面與凸字面貼合時誤報的字{'：' + bad if bad else ''}", len(bad), 0)
+    lo, hi = g.box(0, 1, -1, 0, -.5, .5), g.box(.2, .8, 0, 1, -.3, .3)
+    for d, a, b in ((0.0, 0.0, 0.0), (.04, .02, .04), (.30, .20, .30), (3.0, 2.0, 3.0)):
+        q = level(lo, hi, -d * mm)
+        check(f"厚件壓進 {d:.2f} mm，回報 {q:.2f} 超出容許區間的量", max(a - q, q - b, 0.0), 0.0)
+
+
 def main():
     scene.reset()
     A, crank, link, slide, pin, (p0, p1, p2) = toy()
@@ -112,6 +154,7 @@ def main():
     vol = g.signed_volume(crank.mesh) - g.signed_volume(crank.final)
     check("銷孔與油孔體積（立方吋，少切的量）", max(0.0, .0865 - vol), 0)
     inside_test()
+    depth_test()
     sys.stdout.flush()
     if not all(OK):
         os._exit(1)
