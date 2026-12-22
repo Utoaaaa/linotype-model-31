@@ -27,18 +27,15 @@
 
 ### 階段 2（進行中，尚未驗收）：整機靜態粗模
 - 進度：機架鑄件、1,820 個字模與間隔楔的全程路徑、鉛條幾何、中央運動學、自我檢查與干涉檢查工具已完成；十個機構的零件模組 `linotype/m01`–`m10` 已完成第一次交件（會動的骨架），整機可建出 5,950 個項目；機架依 EP31 拆件並依照片重建。全部是檢查點，**沒有任何一項通過階段 2 驗收**。
-- 發現的問題（2026-12-22）：
-  - 機架互穿檢查（5,899 件 × 253 姿態）結果為 FAIL，7 對未宣告；其中拱架 2 對已改程式但尚未重建重跑。
-  - 各路回報仍有未宣告互穿（m01／m02 13 對、m04／m08 10 對、m05／m07 2 對），主控尚未複驗；m02 的 MG_Matrix 另有 2 項 selfcheck FAIL。
-  - 間隔楔垂長、移轉第二行程、移轉桿與間隔楔桿的軸位都與原廠圖或照片不符；新數值寫在 `research/notes/11_frame_levers_spaceband.md`，**程式尚未套用**。
-  - 中央檔案改動後，test_asm、test_geom、test_selfcheck、kin／path 自我測試與 verify.py 都還沒重跑。
-- 舊的照片疊圖差異（機架重建前，重建後要重新比對）：拱架上緣高約 .3 吋；右塔後緣下段偏前約 1 吋；照片中第一升降臂軸右端約多出 .8 吋；前右腳上緣輪廓目視有落差（未量測）；面板架右段上緣與照片不同（為讓字模通過而降低，需在報告說明）。機架仍缺：右側與凸輪側護蓋、雜件盤與托臂、雜字管與雜字盒、踏板、工作燈、冷卻水管、油杯、護蓋螺絲，螺栓少 1 支、定位銷少 17 支。
+- 中央基準（2026-12-23 定案）：間隔楔改為真正的一對楔；移轉第二行程、三支長桿的軸位與前後次序、第二升降臂末端連桿、起停與安全停機機構都依原廠圖重做中央運動學（`kin.ST`、`kin.SE`、`kin.TR`）。機架單獨檢查（1,941 件 × 253 姿態）未宣告互穿 0 對；kin、path、demo、matrix、test_asm、test_geom、test_selfcheck、selfcheck 11 全部結束碼 0。
+- 發現的問題：
+  - 整機互穿檢查（commit 879a367，5,899 件 × 253 姿態）為 FAIL：22 對未宣告，細掃再多 2 對，全部已指派到各路（`docs/modules/03.md` 列出組字相關的部分）。
+  - 起停機構舊模型有五處誤讀（`research/notes/12_start_stop.md`），m10、m05 的對應零件要重做；m08、m04 引用的舊常數已移除，這幾個模組在第二次交件前**無法建立**。
+  - 機架仍缺：雜件盤與托臂、雜字管與雜字盒、踏板、工作燈、冷卻水管、油杯、部分螺絲。
 - 後續優化（接手順序）：
-  1. 先查清楚間隔楔耳軌高度，再把筆記 11 的定案一次套用到 `params.py`、`kin.py`、`path.py`、`matrix.py`、`timing.csv`、`m11_frame.py`，重跑自我測試、整機建模與互穿檢查。
-  2. 通知 A–G 七路依新基準做第二次交件（補齊零件、螺絲、油孔與照片比對）；每件交回後由主控重跑 `tools/selfcheck.py`、`tools/collide.py` 再整合。
-  3. 修正上列機架差異、補齊機架零件，做 ≥ 10 項差異的照片比對紀錄。
-  4. 補寫尚不存在的檢查程式：py_compare、py_rebuild、py_deliverables、py_sabotage、bl_structure、bl_assembling、bl_cycle、bl_safety、bl_masters、bl_linkage、bl_falling、bl_slug、bl_disassembly、bl_collision。
-  5. `verification/CHANGES.md` 補記設計資料異動（傳送行程、分類螺桿轉速、字模庫長度、升降架與組字滑座回程時間、零件清單更正）。
+  1. A–G 七路依新基準做第二次交件（補齊零件、螺絲、油孔、拆解方向與照片比對）；每件交回後由主控重跑 `tools/selfcheck.py`、`tools/collide.py` 再整合。
+  2. 主控同時補齊機架零件，並補寫尚不存在的檢查程式：py_compare、py_rebuild、py_deliverables、py_sabotage、bl_structure、bl_assembling、bl_cycle、bl_safety、bl_masters、bl_linkage、bl_falling、bl_slug、bl_disassembly、bl_collision。
+  3. 整機三輪照片比對，每輪列 ≥ 10 項差異並修正；專業審查；階段 2 驗收。
 
 ## 每輪紀錄
 | 輪 | 階段 | 通過／總數 | 改善 | 剩餘失敗 | 下一步 |

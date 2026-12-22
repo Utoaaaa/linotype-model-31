@@ -278,9 +278,9 @@ def cams(A, step=2.0):
 
 # ── 懸空檢查 ─────────────────────────────────────────────────────
 def connected(A, roots=("FR_Base",), state=None, gap=0.3, names=None):
-    """回傳與 roots 沒有任何接觸路徑（間隙 ≤ gap mm）的物件清單。代塊不算。"""
+    """回傳與 roots 沒有任何接觸路徑（間隙 ≤ gap mm）的物件清單。"""
     st = state or {"kbd": 0.0, "cam": 0.0, "dist": 0.0, "drive": 0.0}
-    W = collide.World(A, proxies=False)
+    W = collide.World(A)
     ns = W.names
     pose = A.fk(st)
     V, lo, hi = [], np.empty((len(ns), 3)), np.empty((len(ns), 3))

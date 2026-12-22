@@ -43,13 +43,16 @@ SPRING_AT = ((-10.05, 11.9), (-0.85, 12.0))     # 齊行、夾口閉合彈簧座
 SPRING_SEAT = 4.90
 ARM_X = (15.85, 32.40)              # 右臂墊高段
 ARM_Y = (-11.00, -0.97)
-P_TR, P_DL, P_SB = (4.50, 33.40), (5.60, 25.60), (4.00, 21.30)     # 與 kin.TR／DL 的軸心一致（build 時核對）
+P_TR, P_DL, P_SB = (8.50, 32.40), (5.60, 25.60), (6.10, 19.90)     # 與 kin.TR／DL 的軸心一致（build 時核對）
 
-# 面板架的三個鎖點（X, Z）：右、左下由照片與 C51-1 p.220 量得；左上看不到，位置 C 級
+# 面板架的三個鎖點（X, Z）：右、左下由照片與 C51-1 p.220 量得。左上（D-361，5/8×3，C51-1 p.221）在立柱左前上角的長凸台：
+# EP31 Fig. 2 量得 Z 44.0、半徑約 .45；X 由左壁位置與移轉長桿的淨空決定，C 級
 FP_X = (-11.10, 27.52)              # 面板架左右緣
 FP_RH, FP_RH_PIN = (25.92, 32.70), (26.93, 32.28)
 FP_LL = (1.94, 34.27)
-FP_UL, FP_UL_PIN = (9.70, 44.06), (9.70, 42.75)
+FP_UL, FP_UL_PIN = (1.70, 44.06), (1.70, 42.90)
+FP_UL_Y = -14.20                    # 左上鎖點的接合面 C：照片約 −13.4，但 2 3/8 吋的定位銷（EP5）要能進到立柱
+FP_UL_R = (0.44, 0.34)              # 螺絲、定位銷凸台半徑：右緣離移轉長桿 .12
 VISE_STUD_R = (1.25, 33.60)         # 右夾口鎖柱軸心（柱本身屬模組 05）
 
 # 拱架腿在各高度的前、後緣（Y, Z）：三張照片的輪廓平滑後
@@ -195,7 +198,7 @@ def column():
     ring = lambda a, b: g.ex("z", g.rect(x0, y0, x1, y1), a, b, [g.rect(x0 + 1.4, y0 + 1.4, x1 - 1.4, y1 - 1.4)])
     s = [g.box(x0, x1, y0, y0 + w, TOP, z1), g.box(x0, x1, y1 - w, y1 + .06, TOP, z1), g.box(x0, x0 + w, y0, y1, TOP, z1),
          g.box(x1 - w, x1, y0, y1, TOP, z1), g.box(x0, x1, y0, y1, z1 - .8, z1 + .06),
-         g.box(x0 - .25, x1 + 1.35, y0 - .35, y1 + 1.0, TOP - .06, TOP + .95), ring(23.0, 23.6), ring(31.6, 32.1)]
+         g.box(x0 - .25, x1 + 1.35, y0 - .35, y1 + 1.0, TOP - .06, TOP + .95), ring(23.0, 23.6), ring(30.85, 31.35)]
     # 三支桿軸的軸承凸台（前、後壁）
     for (x, z), r in ((P_TR, 1.05), (P_DL, 1.05), (P_SB, .98)):
         s += [g.cyl((x, y0 - .30, z), (x, y0 + 1.6, z), r), g.cyl((x, y1 - 1.6, z), (x, y1 + .35, z), r)]
@@ -210,10 +213,10 @@ def column():
     for x, z in ARCH_BOLT_L:
         s.append(g.cyl((x, y1 - (.78 if x < 8.5 and z > 45 else 1.55), z), (x, y1 - .2, z), .72))        # 左上那支前面是拱架左腿的翼板
     s.append(g.cyl((ARCH_PIN_L[0], y1 - 1.5, ARCH_PIN_L[1]), (ARCH_PIN_L[0], y1 - .2, ARCH_PIN_L[1]), .52))
-    # 面板架的兩個鎖點與右夾口鎖柱的凸台
+    # 面板架的兩個鎖點與右夾口鎖柱的凸台。左上的長凸台突出在左壁外側，靠立柱前角的實心肋連住
     ux, uz = FP_UL
-    s += [g.cyl((ux, -10.6, uz), (ux, -15.06, uz), .52), g.cyl((FP_UL_PIN[0], -10.6, FP_UL_PIN[1]), (FP_UL_PIN[0], -15.06, FP_UL_PIN[1]), .34),
-          g.ex("x", [(-10.6, 41.15), (-12.6, 41.15), (-14.85, 42.75), (-14.85, uz), (-10.6, uz)], ux - .26, ux + .26)]     # 下緣讓開中間軸軸承的座板
+    s += [g.ex("y", g.hull_circles([(ux, uz, FP_UL_R[0]), (*FP_UL_PIN, FP_UL_R[1])]), FP_UL_Y - .06, -9.4),
+          g.box(ux, x0 + .5, y0 + .06, -9.5, FP_UL_PIN[1] - .2, uz + .4)]
     lx, lz = FP_LL
     vx, vz = VISE_STUD_R
     s += [g.cyl((lx, -10.9, lz), (lx, -15.56, lz), .55), g.cyl((vx, -10.9, vz), (vx, -14.06, vz), .62),
@@ -234,9 +237,10 @@ def _column(A):
     c = A.add("FR_Column", s, minus=m, cast=dict(fillet=.34, round_=.11, voxel=.12), parent="FR_Base")
     y0, y1, z1 = C["y0"], C["y1"], C["z1"]
     wx, wz0, wz1 = WING
-    A.cut(c, g.box(1.0, 12.0, -14.0, 3.0, TOP - .3, TOP), g.box(1.0, 7.27, -13.2, 1.5, z1, z1 + .4),
+    A.cut(c, g.box(1.0, 12.0, -14.0, 3.0, TOP - .3, TOP), g.box(1.0, 7.80, -13.2, 1.5, z1, z1 + .4),
           g.box(1.0, wx + .5, y1, y1 + .4, wz0 - .4, wz1 + .4),
-          g.box(FP_UL[0] - .8, FP_UL[0] + .8, -16.0, -15.0, FP_UL_PIN[1] - .6, FP_UL[1] + .8),
+          g.box(FP_UL[0] - .8, FP_UL[0] + .8, FP_UL_Y - .6, FP_UL_Y, FP_UL_PIN[1] - .6, FP_UL[1] + .8),
+          g.cyl((P_TR[0], y0 + 1.6, P_TR[1]), (P_TR[0], y1 - 1.6, P_TR[1]), P.SHAFT_D["tr"] / 2 + .12),      # 移轉軸貼著右壁，沿軸開槽讓位
           g.box(FP_LL[0] - .8, FP_LL[0] + .8, -16.0, P.FACE_Y[1], FP_LL[1] - .8, FP_LL[1] + .8),
           g.cyl((VISE_STUD_R[0], -14.4, VISE_STUD_R[1]), (VISE_STUD_R[0], -14.0, VISE_STUD_R[1]), .9))
     for (x, z), d in ((P_TR, P.SHAFT_D["tr"]), (P_DL, P.SHAFT_D["dl"]), (P_SB, P.SHAFT_D["sb"])):
@@ -276,7 +280,7 @@ def _elev_support(A):
     s, m = elev_support()
     it = A.add("FR_ElevSupport", s, minus=m, cast=dict(fillet=.30, round_=.10, voxel=.11), parent="FR_Base")
     x0, x1, y0, y1, zt = BAR15
-    A.cut(it, g.box(15, 32, -11, 0, ARM - .4, ARM), g.box(15.0, 27.0, PAD15_Y, PAD15_Y + .4, 31.0, 38.4),
+    A.cut(it, g.box(15, 32, -11, 0, ARM - .4, ARM), g.box(15.0, 20.0, PAD15_Y, -2.2, 31.35, 38.4), g.box(20.0, 27.0, PAD15_Y, -2.2, 32.25, 38.4),
           g.box(28.6, 31.6, y0 - .4, y0, ARM - .1, zt + .3), g.hole((30.0, -1.74, 26.09), (31.4, -1.74, 26.09), .16, 20))
     # #18：承座。兩片側板夾住升降軸托架的耳（EP31 Fig. 8 前視圖），輪廓由同圖側視量得
     sil = g.fillet([(-3.2, 32.8), (-1.6, 32.8), (2.5, 36.7), (3.4, 38.0), (3.5, 39.3), (-1.55, 45.1), (-2.4, 44.7), (-2.4, 38.1), (-3.2, 37.6)],
@@ -372,7 +376,7 @@ def face_plate():
     m = g.ex("y", g.fillet(out, r), y0, y1)
     rib = lambda a, b, z0, z1, d=.5: g.box(a, b, y1 - .05, y1 + d, z0, z1)
     m = g.union(m, rib(-10.2, -8.2, 47.45, 47.85), rib(9.95, x1 - .1, 47.35, 47.85),
-                g.cyl((*FP_UL[:1], y1 - .05, FP_UL[1]), (FP_UL[0], y1 + .5, FP_UL[1]), .62), g.cyl((FP_UL_PIN[0], y1 - .05, FP_UL_PIN[1]), (FP_UL_PIN[0], y1 + .5, FP_UL_PIN[1]), .40))
+                g.ex("y", g.hull_circles([(*FP_UL, FP_UL_R[0]), (*FP_UL_PIN, FP_UL_R[1])]), y1 - .05, FP_UL_Y))
     t = [g.ex("y", g.fillet([(-2.4, 46.62), (4.9, 46.62), (4.9, 51), (-2.4, 51)], [.3, .3, 0, 0]), y0 - 1, y1 + 1),  # 第二升降臂帶字模後擺的缺口
          g.box(x0 - .2, 13.2, y0 - 1, y1 + 1, 40.20, 41.14),               # 傳送滑座滑道
          g.box(-10.6, 10.0, y0 - 1, y1 + 1, 46.62, 47.40),                 # 移轉滑座與間隔楔 pawl 的滑道
@@ -543,14 +547,16 @@ def _brackets(A):
             A.screw("FR_BoltLarge", .75, L, (px[q], yy, 19.75), (0, 0, -1), "hex", through=[name], into="FR_Base", hh=.48, spot=1.0)
         for q, yy, L in ft["pin"]:
             _dowel(A, .3125, L, (px[q], yy, 19.73), (0, 0, -1), name, "FR_Base")
-    # 右支架上蓋（C52 p.142）：主軸承由中心水平面分開
+    # 右支架上蓋 A-180（C52 p.142）：主軸承由中心水平面分開；拱頂往上收成一支直立的耳，拉桿由耳上的孔穿過
     r = out["FR_CamBracketR"]
     x0, x1 = P.BRK_R
+    xm = (x0 + x1) / 2
+    zt = z + 4.10                                                 # 拉桿高 B：同頁照片以軸孔 3.25 校正得 4.2
     half = g.box(x0 - .6, x1 + .6, y - 3.1, y + 3.36, z, z + 4)
     A.cut(r, half)
     cap = [g.cut(g.cyl((x0, y, z), (x1, y, z), 2.35, 64), g.box(x0 - 1, x1 + 1, y - 4, y + 4, z - 4, z - .06)),
            g.box(x0 + .25, x1 - .25, y - 3.0, y + 3.0, z - .06, z + .95),
-           g.ex("x", g.hull_circles([(y - 1.2, z + 2.3, .55), (y + .3, z + 2.0, .7)]), x0 + 1.0, x1 - 1.0)]
+           g.ex("x", [(y - 2.1, z + 1.3), (y - .62, z + 3.1), (y - .56, zt + .82), (y + .56, zt + .82), (y + .62, z + 3.1), (y + 2.1, z + 1.3)], xm - .6, xm + .6)]
     A.add("FR_CamBracketCap", cap, at=((x0 + x1) / 2, y, z), cast=dict(fillet=.3, round_=.08, voxel=.09))
     A.cut("FR_CamBracketCap", g.box(x0 - 1, x1 + 1, y - 4, y + 4, z - .4, z), g.cyl((x0 - 1, y, z), (x1 + 1, y, z), rb, 64),
           g.box(x0 - 1, x0, y - 4, y + 4, z - 1, z + 4), g.box(x1, x1 + 1, y - 4, y + 4, z - 1, z + 4),
@@ -561,14 +567,15 @@ def _brackets(A):
                 into="FR_CamBracketR", hh=.48, hd=1.0, spot=1.2)
     _dowel(A, .25, .875, (x1 - 1.0, y - 2.68, z + .45), (0, 0, -1), "FR_CamBracketCap", "FR_CamBracketR")
     A.cut("FR_CamBracketCap", g.hole((x1 - 1.0, y - 2.68, z + .3), (x1 - 1.0, y - 2.68, z + 1.2), .127, 16))
-    # 拉桿：由上蓋前緣往前旋入立柱後壁
-    zt = z + 2.3
-    xm = (x0 + x1) / 2
-    A.add("FR_CapTieRod", g.union(g.cyl((xm, C["y1"] - .75, zt), (xm, y - .75, zt), .3125, 28, ch=.04),
-                                  g.nut_ring((xm, y - 2.05, zt), (0, 1, 0), .3125, .55, .5)), (xm, 4.0, zt))
-    A.fuse("FR_Column", g.cyl((xm, C["y1"] - 1.1, zt), (xm, C["y1"] + .3, zt), .8))
-    A.cut("FR_Column", g.hole((xm, C["y1"] - 1.2, zt), (xm, C["y1"] + 1.0, zt), .3145, 28), g.box(xm - 1.1, xm + 1.1, C["y1"] + .25, C["y1"] + .7, zt - 1.1, zt + 1.1))
-    A.cut("FR_CamBracketCap", g.hole((xm, y - 2.6, zt), (xm, y - .7, zt), .3145, 28), g.box(xm - 1.2, xm + 1.2, y - 2.4, y - 1.50, zt - .8, zt + .8))
+    # 拉桿 A-14：長六角螺栓，由耳的後面穿過、往前旋入立柱後壁；上方一支 1/4-24×1/2 的小螺絲鎖住（EP5 步驟 10）
+    yc, yb = C["y1"], y + .50
+    A.add("FR_CapTieRod", g.union(g.cyl((xm, yc - .95, zt), (xm, yb + .06, zt), .25, 28, ch=.03),
+                                  g.ex("y", g.circle(xm, zt, .505, 6), yb, yb + .40, ch=.04)), (xm, 5.0, zt))
+    A.fuse("FR_Column", g.cyl((xm, yc - 1.2, zt), (xm, yc + .35, zt), .62))
+    A.cut("FR_Column", g.hole((xm, yc - 1.1, zt), (xm, yc + 1.0, zt), .252, 28), g.box(xm - .8, xm + .8, yc + .30, yc + .7, zt - .8, zt + .8))
+    A.cut("FR_CamBracketCap", g.hole((xm, y - 1.0, zt), (xm, y + 1.0, zt), .26, 28), g.box(xm - 1, xm + 1, yb, yb + .5, zt - .9, zt + 1.0),
+          g.box(xm - 1, xm + 1, y - 1, y + 1, zt + .76, zt + 1.2))
+    A.screw("FR_Screw", .25, .5, (xm, y, zt + .76), (0, 0, -1), "round", into="FR_CamBracketCap", parent="FR_CamBracketCap")
 
 
 # ── 軸承座、螺栓、護蓋 ───────────────────────────────────────
@@ -581,7 +588,7 @@ def _vise_bearings(A):
         A.cut(it, g.box(x - 1, x + 1, -13.80, -13.4, VZ - 3, VZ + 3), g.box(x - .8, x - .58, -17, -13, VZ - 3, VZ + 3),
               g.box(x + .58, x + .8, -17, -13, VZ - 3, VZ + 3), g.hole((x - 1, VY, VZ), (x + 1, VY, VZ), d / 2 + .002, 40))
         for zz in (VZ - 1.36, VZ + 1.62):
-            A.screw("FR_BoltLarge", .5, 1.9, (x, -14.32, zz), (0, 1, 0), "hex", through=[it.name], into="FR_Base", hh=.33, spot=2.0)
+            A.screw("FR_BoltLarge", .5, 1.9, (x, -14.26, zz), (0, 1, 0), "hex", through=[it.name], into="FR_Base", hh=.33, spot=2.0)
 
 
 def _dowel(A, d, L, p, n, through, into):
@@ -616,6 +623,7 @@ def _covers(A):
     w = tx.v[:, 0].max()
     tx = tx.xf([[7.45 / w, 0, 0], [0, 0, -1], [0, 1, 0]]).move((xa + xb) / 2 - 7.45 / 2, yf - .12, 75.62)
     np_ = add("FR_Nameplate", g.union(pl, rim, tx), bevel=0, mat="NamePlate")
+    A.cut("FR_Arch", g.box(xa - .06, xb + .06, yf - .4, yf, za - .06, zb + .06))         # 銘牌座面
     for x in (xa + .75, xb - .75):
         A.screw("FR_Screw", .164, .5, (x, yf - .13, (za + zb) / 2), (0, 1, 0), "flat", through=[np_.name], into="FR_Arch", parent=np_.name)
     # 銘板與鑄模名牌（A-826）：左半廠名、右半 MOLD 1–4 與兩條夾片。版面由實機照片 DSC05534（縮成 1500 px 寬）的

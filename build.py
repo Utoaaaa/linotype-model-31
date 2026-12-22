@@ -1,7 +1,7 @@
 """從頭建立 linotype.blend。
 
 用法：blender -b --factory-startup --python-exit-code 1 --python build.py -- [選項]
-  --only 11,06      只建立指定機構（開發用）；LN＝字模與間隔楔，PX＝還沒做的機構的代塊
+  --only 11,06      只建立指定機構（開發用）；LN＝字模與間隔楔
   --own 06          自己負責的機構：其他機構建立失敗時只印出錯誤並退回，不中斷（多人同時修改時用）
   --tag 名稱        輸出到 build/<名稱>/work.blend 與 build/<名稱>/shots/，避免互相覆寫
   --out 檔案        輸出 .blend（正式輸出用 --out linotype.blend）
@@ -20,7 +20,7 @@ sys.path.insert(0, ROOT)
 ORDER = [("11", "m11_frame"), ("10", "m10_drive"), ("06", "m06_casting"), ("05", "m05_justify"),
          ("07", "m07_eject"), ("04", "m04_delivery"), ("08", "m08_recovery"), ("09", "m09_distributor"),
          ("02", "m02_magazine"), ("01", "m01_keyboard"), ("03", "m03_assembling"),
-         ("LN", "lines"), ("PX", "proxy")]
+         ("LN", "lines")]
 
 
 def options(argv):

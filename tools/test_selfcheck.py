@@ -95,7 +95,7 @@ def plant(bad=""):
     A.fuse(base, g.box(19.0, 19.5, .1, 1.5, 0, 7))
     A.spring("DR_ClutchSpring", base, (19.0, .4, c[2]), block, (e0[0] + .5, .4, c[2]), .5, .06, 60 if bad == "coil" else 12,
              {} if bad == "stiff" else {"cam": CAMS}, ends="closed")
-    A.pin("DR_StopLeverShaft", .3, (8, .19, 6), (8, .9, 6), through=(crank, base), parent=base)
+    A.pin("DR_StartPin", .3, (8, .19, 6), (8, .9, 6), through=(crank, base), parent=base)
     if bad == "float":
         A.add("DR_StopPawl", g.box(-6, -5, -4, -3, 20, 21), parent=base, bevel=0)
     if bad == "open":
@@ -127,7 +127,7 @@ def rollback():
     A.cut("FR_Base", g.box(0, 1, 0, 1, -1, 0))
     A.fuse("FR_Column", g.box(0, 1, 0, 1, 0, 1))
     A.add("FR_Column", g.box(3, 4, 3, 4, 0, 5))
-    A.drive("DR_StopLeverShaft", "rx", "cam", lambda t: t, [0, 360])
+    A.drive("DR_StartPin", "rx", "cam", lambda t: t, [0, 360])
     A.out("FR_Base", (0, 0, 1))
     A.fk({"cam": 10.0})
     A.restore(snap)

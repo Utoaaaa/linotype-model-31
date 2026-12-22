@@ -6,18 +6,18 @@ FR_Column,立柱,,1,箱形約 7.3×12.7×25.8 吋,FR_Base,固定,鑄鐵,EP31 Fig
 FR_ElevSupport,升降軸托架支座,,1,約 15×8.4×15 吋,FR_Base,固定,鑄鐵,EP31 Figs. 6、8 的 15 號,B,,Magazine Elevating Shaft Bracket Support Bracket；坐在底座右臂；側形由 Fig. 8，X 向位置 C 級
 FR_ElevBracketSupport,升降軸托架承座,,1,約 10×7×13.7 吋,FR_ElevSupport,固定,鑄鐵,EP31 Fig. 8 的 18 號,B,,Magazine Elevating Shaft Bracket Support；側形由 Fig. 8，X 向位置 C 級
 FR_DistSupport,分類器托架支座,,1,約 8.7×15.5×22.6 吋,FR_Base,固定,鑄鐵,EP31 Figs. 6、11 的 12 號；CM-B 照片,B,,Distributor Bracket Support；前接面板架、上接拱架，並承住中間軸右端與組字器短軸；裙板內側形狀 C 級
-FR_FacePlate,面板架,,1,約 38.6×21.9 吋,FR_Column,固定,鑄鐵,C51-1 p.220–221；EP31 Figs. 3、6、8；LINE49,B,,外形由 C51-1 p.220 正面照校正讀得；鎖立柱兩支、鎖分類器托架支座一支（同頁零件表）
+FR_FacePlate,面板架,D-3205,1,約 38.6×21.9 吋,FR_Column,固定,鑄鐵,C51-1 p.220–221；EP31 Figs. 3、6、8；LINE49,B,,30 em 用（序號 57100 起改 D-6432）；外形由 C51-1 p.220 正面照校正讀得；鎖立柱兩支 D-361、D-362，鎖分類器托架支座一支 A-5（同頁零件表）
 FR_MoldDiskShield,模盤護罩,D-1721,1,約 11.3×5.6 吋,FR_FacePlate,固定（可拆）,鋼,C51-1 p.220–221；CM-B 照片,B,,30 em 用；下緣弧與模盤同心，刻鑄模位置 1–4；固定方式 C 級
 FR_Arch,拱架,,1,腳距約 29 吋,FR_Column,固定,鑄鐵,EP31 Figs. 1、6、8、11 的 25 號；LINE49、CM-B 照片,B,,Distributor Bracket；左腳鎖立柱、右腳鎖分類器托架支座，跨過字模庫並支撐分類器梁
 FR_CamBracketL,主凸輪軸左支架,,1,約 3.3×20×14 吋,FR_Base,固定,鑄鐵,EP31 Fig. 1、#8–9；C52 p.136；INT Fig. 172,B,,含下後與上後軸承
 FR_CamBracketR,主凸輪軸右支架,,1,約 3.2×20×14 吋,FR_Base,固定,鑄鐵,EP31 Fig. 1、#8–9、#22–23；C52 p.142,B,,含上蓋與拉桿；含下後與上後軸承
-FR_CamBracketCap,右支架主軸承上蓋,,1,弧形蓋，後方有拉桿耳,FR_CamBracketR,固定（可拆）,鑄鐵,C52 p.142 圖；EP31 #22,B,,
-FR_CapTieRod,上蓋拉桿,,1,直徑約 3/4 吋；由上蓋往前旋入立柱,FR_Column,固定,鋼,C52 p.142 圖；EP31 #23,B,,
+FR_CamBracketCap,右支架主軸承上蓋,A-180,1,弧形蓋，頂面有直立的拉桿耳,FR_CamBracketR,固定（可拆）,鑄鐵,C52 p.142–143；EP31 #22,B,,蓋螺絲 A-464（3/4-10×3 1/4）、定位銷 A-118（1/4×7/8 錐銷）
+FR_CapTieRod,上蓋拉桿,A-14,1,直徑約 1/2 吋；由上蓋往前旋入立柱,FR_Column,固定,鋼,C52 p.142–143；EP31 #23,B,,後端有頭；止付螺絲 A-130（14-24×1/2）
 FR_ShaftBearing,機架桿軸軸承套,,12,內徑 3/4–1 1/4 吋,FR_Column,固定,黃銅,LMP ch.10–17,C,S039,
 FR_ViseShaftBearing,夾口架軸承座,,2,約 3 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、6,B,,
 FR_Nameplate,銘牌（LINOTYPE）,,1,約 11.9×1.85 吋,FR_Arch,固定,黃銅,LINE49、CM-B 照片,B,,兩端半圓；字樣依照片；兩側小字看不清，未製作
 FR_CoverUpperLeft,銘板與鑄模名牌,A-826,1,約 9.2×3.95 吋,FR_FacePlate,固定（可拆）,鋼,C51-1 p.220–221；CM-B 照片,B,,左半廠名與型號、右半 MOLD 1–4；字樣依照片
-FR_CoverSlide,第一升降行止動移轉桿護罩,,1,約 8.7×2.5 吋,FR_FacePlate,固定（可拆）,鋼,EP31 Fig. 5 的 30 號；LINE49、CM-B 照片,B,,First Elevator Jaw Line Stop Transfer Rod Cover
+FR_CoverSlide,第一升降行止動移轉桿護罩,E-4453,1,約 8.7×2.5 吋,FR_FacePlate,固定（可拆）,鋼,C51-2 p.265；EP31 Fig. 5 的 30 號；LINE49、CM-B 照片,B,,First Elevator Jaw Line Stop Transfer Rod Cover（30 em）；鉸銷 E-4455、螺絲 I-2338
 FR_SortsTray,字模雜件盤,,1,約 13×9 吋,FR_SortsArm,固定,鋼,LINE49 照片,B,,右側托臂上
 FR_SortsArm,雜件盤托臂,,1,長約 12 吋,FR_FacePlate,固定,鑄鐵,LINE49 照片,B,,
 FR_PiTube,雜字疊字器管,,1,長約 18 吋,FR_Arch,固定,黃銅,LINE49 照片；C51-2 p.334 圖,B,,分類軌右端掉落的 pi 字模

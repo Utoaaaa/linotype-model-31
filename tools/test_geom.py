@@ -4,6 +4,8 @@ import os
 import sys
 import time
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from linotype import geom as g  # noqa: E402
 
@@ -46,5 +48,14 @@ chk("bool union", g.union(g.box(0, 1, 0, 1, 0, 1), g.box(.5, 1.5, .5, 1.5, .5, 1
 chk("bevel convex", g.bevel_convex(b, .04))
 chk("text", g.text_mesh("LINOTYPE", 1.0, .1))
 chk("letter A", g.text_mesh("A", 1.0, .1))
+# 鑄件減面：體積、封閉性、外形偏差（95 % ≤ .008 吋＝.2 mm，最大 ≤ .04 吋＝1 mm）、點數
+parts = [g.box(0, 9, 0, 7, 0, .8), g.box(0, .8, 0, 7, 0, 8), g.cyl((4, 3, 0), (4, 3, 5), 1.4)]
+full = g.weld(g._eval_modifiers(g.union(*parts), [("NODES", dict(node_group=g._sdf_group(.045, .35, .10, .03)))]), 1e-6)
+c = g.casting(*parts)
+chk("casting", c, abs(g.signed_volume(full)), .002)
+dv = g.deviation(full, c)
+ok = np.quantile(dv, .95) <= .008 and dv.max() <= .040 and len(c.v) < .25 * len(full.v)
+bad += not ok
+print(f"{'OK ' if ok else 'BAD'} casting {len(full.v)} → {len(c.v)} 點；偏差 95% {np.quantile(dv, .95) * 25.4:.3f} mm、最大 {dv.max() * 25.4:.3f} mm")
 print("time %.2f s, bad=%d" % (time.time() - t0, bad))
 sys.exit(1 if bad else 0)

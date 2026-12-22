@@ -142,11 +142,15 @@ def check_r06(ctx):
 
 
 def check_r07(ctx):
-    """欄位齊全；cam_deg 變數的區段必須首尾相接鋪滿 0–360，且數值連續。"""
+    """欄位齊全；cam_deg 變數的區段必須首尾相接鋪滿 0–360，且數值連續。
+
+    一圈的終值要等於起值；凸輪軸停在 0 度時由別的主控改變狀態的變數（離合器），備註寫明「由 X 接回」，
+    此時改查 X 的起值＝終值、X 的終值＝起值，整個循環一樣要閉合。
+    """
     fields, rows = table(ctx, "timing.csv")
     if fields != TIMING_HEAD:
         return res(None, f"欄位名稱不符：{fields}")
-    bad, tracks = [], {}
+    bad, tracks, other, back = [], {}, {}, {}
     for n, r in enumerate(rows, 2):
         why = [k for k in TIMING_REQUIRED if not (r[k] or "").strip()]
         if r["可信度"] not in ("A", "B", "C"):
@@ -166,6 +170,11 @@ def check_r07(ctx):
             if not re.fullmatch(r"10|[1-9]", r["凸輪"] or ""):
                 why.append("凸輪編號")
             tracks.setdefault(r["變數"], []).append((a, b, va, vb, r["單位"], n))
+            m = re.search(r"由 (\w+) 接回", r["備註"] or "")
+            if m:
+                back[r["變數"]] = m.group(1)
+        else:
+            other.setdefault(r["變數"], []).append((a, b, va, vb))
         if why:
             bad.append(f"{n}（{'、'.join(why)}）")
     for name, seg in tracks.items():
@@ -178,7 +187,11 @@ def check_r07(ctx):
             if p[3] != q[2]:
                 bad.append(f"{name} 在 {q[0]} 度數值跳動 {p[3]}→{q[2]}")
         turn = 360 if seg[0][4] == "deg" else 0
-        if abs(seg[-1][3] - seg[0][2]) not in (0, turn):
+        if name in back:
+            q = sorted(other.get(back[name], []))
+            if not q or (q[0][2], q[-1][3]) != (seg[-1][3], seg[0][2]):
+                bad.append(f"{name} 沒有由 {back[name]} 接回起值")
+        elif abs(seg[-1][3] - seg[0][2]) not in (0, turn):
             bad.append(f"{name} 循環首尾不相接")
     return res(len(bad), head(bad) or f"{len(rows)} 列、{len(tracks)} 個凸輪變數")
 

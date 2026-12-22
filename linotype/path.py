@@ -549,7 +549,11 @@ DROP_AT = 189.0             # 鑄模退開後，長楔在這個凸輪角自由�
 CAM_DEG_S = 360.0 / 9.47
 I_SB = P.DEMO_CHANNELS.index(None)
 END_X = P.X_DEL_FINGER - P.DELIVERY_TRAVEL      # 送到定位後整行右端 −2.206
-TRANSFER_AT = 249.0         # 移轉滑座開始動作
+PUSH_1, _, PUSH_2, PULL = K.TR.STEP     # 移轉滑座的第一行程、部分退回、第二行程、拉回間隔楔的凸輪角起訖
+TRANSFER_AT = PUSH_1[0]                 # 移轉滑座開始動作
+SE_UP = K.moves("second_elevator")[-1][0]       # 第二升降臂帶著字模開始上升
+# 齒條、連桿與字模要用同一組取樣角：取樣之間是線性內插，間隔不同就會相對滑動
+SE_KNOTS = np.concatenate([np.arange(m[0], m[1] + 0.01, 0.25) for m in K.moves("second_elevator")])
 
 
 @lru_cache(None)
@@ -619,9 +623,7 @@ def _line_x(c):
     for i in range(len(P.DEMO_CHANNELS)):
         x.append(rest_x(i) + (right if i >= I_SB else right - grow) * u)
     if c > TRANSFER_AT:
-        best = max(c0 for c0 in (min(c, 271.0),))
-        f = P.X_TRF_FINGER + K.TR.s(best)       # 手指右面
-        left = f
+        left = P.X_TRF_FINGER + K.TR.s(min(c, PUSH_1[1]))       # 手指右面
         for i in range(len(x)):
             r = max(x[i], left + width(i))
             x[i] = r
@@ -634,10 +636,11 @@ def cam_pose(i, c):
     x = _line_x(c)[i]
     y, z = P.Y_L, P.Z_DEL + (K.FE.s(c) if c < TRANSFER_AT else P.Z_TRF - P.Z_DEL)
     if i == I_SB:
-        if c > 300.0:
-            q = K.TR.pawl_x(c) + P.BAND_EAR_T if c > 321.0 else -1e9
-            x = max(x, q)
-            t0 = P.TIMING["transfer"][-2][1]            # pawl 回到正常位置的角度
+        if c > PUSH_2[0]:                               # 字模已被提走：手指把間隔楔往右推，直到兩桿靠攏
+            x = max(x, P.X_TRF_FINGER + K.TR.s(min(c, PULL[0])) + width(i))
+        if c > PULL[0]:                                 # pawl 的推面在耳的左側，退回時把間隔楔拉回盒內
+            x = max(x, K.TR.pawl_x(c) + P.BAND_EAR_T)
+            t0 = PULL[1]                                # pawl 回到正常位置的角度
             if c > t0:                                  # 沿斜軌滑到盒內隊伍的末端，靠上前一支而跟著傾斜
                 d = (c - t0) / CAM_DEG_S
                 a = G * (math.sin(SB_SLOPE * D) - MU * math.cos(SB_SLOPE * D))
@@ -646,7 +649,7 @@ def cam_pose(i, c):
                 k = min(1.0, a * d * d / 2 / L)
                 return _sb_pose(SB_X1 + (xe - SB_X1) * k, P.Z_TRF + (ze - P.Z_TRF) * k, SB_TILT * k)
         return (x, y, z, 0.0, 0.0, 0.0)
-    if c > 284.0:
+    if c > SE_UP:
         dy, dz = K.SE.bar(c)
         y, z = P.Y_DIST + dy, P.Z_BOX + dz
         if c > K.SH.PUSH:
@@ -786,8 +789,8 @@ def kbd_knots(i, dt=1 / 240):
 
 def cam_knots(i):
     v = ["first_elevator", "transfer", "second_elevator", "shifter", "justification", "vise_closing"]
-    xs = list(K.knots(*v, step=1.0)) + list(np.arange(DROP_AT, DROP_AT + 3, 0.1)) + list(np.arange(249, 272, 0.25))
-    xs += list(np.arange(320, 356, 0.25))
+    xs = list(K.knots(*v, step=1.0)) + list(np.arange(DROP_AT, DROP_AT + 3, 0.1)) + list(SE_KNOTS)
+    xs += list(np.arange(PUSH_1[0], PUSH_1[1] + 1, 0.25)) + list(np.arange(PUSH_2[0], 360.1, 0.25))
     return np.unique(np.round([x for x in xs if 0 <= x <= 360], 9))
 
 

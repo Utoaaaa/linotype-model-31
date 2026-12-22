@@ -348,17 +348,6 @@ class Asm:
         self.dirty = True
         return it
 
-    def proxy(self, name, mesh, group, mat="Proxy"):
-        """灰模代塊：不在 parts.csv、part 屬性為空，所有驗收都忽略它。"""
-        c = (mesh.v.min(0) + mesh.v.max(0)) / 2
-        it = Item("PX_" + name, "", g.Mesh(mesh.v - c, mesh.f, mesh.m), np.eye(3), c, None, [mat],
-                  GROUPS[group - 1], 0.03)
-        it.empty = False
-        it.props["proxy"] = 1
-        self.items[it.name] = it
-        self.dirty = True
-        return it
-
     def __getitem__(self, k):
         return self.items[k]
 
@@ -686,7 +675,7 @@ class Asm:
             loc, fus, mns = ([g.Mesh((c.v - it.t) @ it.R, c.f, [0] * len(c.f)) for c in q]
                              for q in (it.cuts, it.fuses, it.minus))
             tag = repr((len(loc), len(fus), len(mns), it.bevel, bool(it.keys),
-                        sorted(it.cast.items()) if it.cast else None, "v5"))
+                        sorted(it.cast.items()) if it.cast else None, "v7"))
             src = [it.mesh, *fus, *mns, *loc]
             k = hashlib.sha256((tag + "".join(g.mesh_hash(x) for x in src)).encode()).hexdigest()
 

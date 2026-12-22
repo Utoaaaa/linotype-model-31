@@ -271,13 +271,13 @@
 05-037,安全停機 pawl,JU_VAPawl,E-59,5 夾口與齊行,1,間隙約 .010 吋,JU_VAStopRod,隨桿,鋼,C52 p.22–23；LMP p.113,B,,
 05-038,安全停機桿彈簧,JU_VASpring,E-62,5 夾口與齊行,1,尺寸推定,JU_VAStopRod,伸縮,鋼,C52 p.22–23,C,S034,
 05-039,模盤安全 dog,JU_VADog,E-350,5 夾口與齊行,1,約 2.5 吋,JU_ViseFrame,被模盤推前,鋼,C52 p.22–23；LMP p.113,B,,LMP p.113：裝在夾口架內、由模盤推前
-05-040,安全停機搖桿,JU_VALever,E-201,5 夾口與齊行,1,約 4 吋,JU_ViseFrame,擺動,鋼,C52 p.22–23,B,,
-05-041,安全停機連接桿,JU_VABar,E-406,5 夾口與齊行,1,長約 10 吋,JU_VALever,平移,鋼,C52 p.22–23、127,B,,
-05-042,安全停機調整螺絲,JU_VAScrew,E-204,5 夾口與齊行,1,3/8-16×1 7/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5、23,A,,
+05-040,安全停機搖桿,JU_VALever,E-201,5 夾口與齊行,1,約 4 吋；兩臂比 60：98,JU_ViseFrame,擺動,鋼,C52 p.22–23,B,S043,30 em 用；臂比由 C52 p.22 照片的孔位量得；樞軸銷 B-222（1/4×1 3/16）
+05-041,安全停機連接桿,JU_VABar,E-406,5 夾口與齊行,1,長約 22 吋,FR_Column,平移,鋼,C52 p.22–23、126–127；LMP Fig. 7-21 編號 44；EP31 Fig. 2 編號 33,B,S043,前端只被搖桿頂到（夾口架要能翻下）、後叉套在端柱 45；走立柱左外側、疊在啟動連接桿上面
+05-042,安全停機調整螺絲,JU_VAScrew,E-204,5 夾口與齊行,1,3/8-16×1 7/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5、23、127,A,,同一料號在 C52 p.23 印成 7/16、p.127 印成 1 7/16；取後者
 05-043,安全停機壓桿鐘形臂支架,JU_VABracket,E-2091,5 夾口與齊行,1,約 1.5 吋,JU_ViseFrame,固定,鑄鐵,C52 p.22–23；LMP p.115 Fig. 4-10,B,,型錄名為 stop rod lever bracket：支撐鐘形臂；JU_VALever 的樞軸銷（B-222）座在夾口架上
 05-044,安全停機壓桿鐘形臂,JU_VARodLever,E-2090,5 夾口與齊行,1,臂長約 .6 與 .9 吋,JU_VABracket,擺動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 62,B,,推出時壓低停機桿；料號 A、尺寸依圖比例
 05-045,安全停機鐘形臂滾子,JU_VARodRoll,D-5738,5 夾口與齊行,1,外徑約 1/2 吋,JU_VARodLever,滾動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 63,B,,滾在第一升降滑座背面；料號 A（D-5738 為滾珠軸承式，另有實心 D-6397）、尺寸依圖比例
-05-046,模盤安全 dog 彈簧,JU_VADogSpring,E-64,5 夾口與齊行,1,外徑約 .21 吋；長約 1.3 吋,JU_VADog,伸縮,鋼,C52 p.22–23,B,,料號 A；尺寸依照片比例
+05-046,模盤安全 dog 彈簧,JU_VADogSpring,E-64,5 夾口與齊行,1,外徑 11/32 吋；長 1 15/16；線徑 .048；15 圈,JU_VADog,壓縮,鋼,C52 p.23、162 Table 24,A,,
 05-047,泵安全停止長桿,JU_PumpStopLong,BB-561,5 夾口與齊行,1,間隙 1/32 吋,JU_ViseFrame,擺動,鋼,C52 p.107；LMP p.156–158,B,,
 05-048,泵安全停止短桿,JU_PumpStopShort,BB-564,5 夾口與齊行,1,約 5 吋,JU_PumpStopLong,擺動,鋼,C52 p.107,B,,
 05-049,泵安全停止桿,JU_PumpStopRod,BB-567,5 夾口與齊行,1,長約 14 吋,JU_PumpStopShort,平移,鋼,C52 p.107,B,,
@@ -536,59 +536,82 @@
 10-022,離合器彈簧,DR_ClutchSpring,C-4,10 動力與控制,1,張力 16 磅；尺寸推定,DR_ClutchRod,壓縮,鋼,C52 p.128–129；LMP ch.21,C,S037,
 10-023,離合器桿擋圈,DR_ClutchRodCollar,C-117,10 動力與控制,1,約 1.2 吋,DR_ClutchRod,軸向平移,鋼,C52 p.128–129,B,,
 10-024,離合器凸緣,DR_ClutchFlange,C-8,10 動力與控制,1,間隙 15/32 與 1/32 吋,DR_ClutchRod,軸向平移,鋼,C52 p.129；LMP p.277,B,,
-10-025,停機叉桿,DR_ForkedLever,BB-13,10 動力與控制,1,約 6 吋,DR_ForkedPin,擺動,鑄鐵,C52 p.127；LMP ch.21,B,,
-10-026,停機叉桿銷,DR_ForkedPin,B-289,10 動力與控制,1,約 3/8 吋,FR_Base,固定,鋼,C52 p.127,B,,
-10-027,自動停機桿（上）,DR_StopLeverUpper,BB-197,10 動力與控制,1,約 7 吋,DR_StopLeverShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
-10-028,自動停機桿（下）,DR_StopLeverLower,BB-198,10 動力與控制,1,約 7 吋,DR_StopLeverShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
-10-029,停機桿支軸,DR_StopLeverShaft,,10 動力與控制,1,約 4 吋,FR_Column,固定,鋼,C52 p.127 圖,B,,料號查不到
-10-030,下停機桿銷,DR_StopLeverPin,BB-404,10 動力與控制,1,1/4×11/16 吋,DR_StopLeverLower,隨桿,鋼,C52 p.127,A,,
-10-031,上停機桿調整螺絲,DR_StopLeverScrew,E-204,10 動力與控制,1,3/8-16×1 7/16 吋,DR_StopLeverUpper,隨桿,鋼,C52 p.127,A,,
-10-032,直立啟動桿,DR_VerticalLever,BB-392,10 動力與控制,1,約 14 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP ch.21,B,,
-10-033,直立啟動桿軸,DR_VerticalShaft,BB-199,10 動力與控制,1,約 5 吋,FR_Column,固定,鋼,C52 p.127,B,,
-10-034,啟動與停止手柄,DR_StartLever,E-147,10 動力與控制,1,約 6 吋,FR_Column,擺動,鋼,C52 p.127；LINE49 照片；EP31 #13–14,B,,座在立柱前面
-10-035,啟動手柄連桿,DR_StartLink,E-149,10 動力與控制,1,約 3 吋,DR_StartLever,平面運動,鋼,C52 p.127,B,,
-10-036,啟動連接桿,DR_StartRod,E-152,10 動力與控制,1,約 16 吋,FR_Column,平移,鋼,C52 p.127,B,,
-10-037,主凸輪軸,DR_CamShaft,C-26,10 動力與控制,1,直徑約 3 1/4 吋；長約 29 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP Fig. 1-13,B,,直徑以大齒輪外徑校正圖面比例量得
-10-038,主凸輪軸擋圈,DR_CamCollar,C-91,10 動力與控制,2,長 1.995–2.020 吋（選配）,DR_CamShaft,隨凸輪軸,鋼,C52 p.142–143,A,,長度用來調軸向間隙
-10-039,主凸輪軸承,DR_CamBearing,,10 動力與控制,2,內徑約 3 1/4 吋,FR_CamBracketL,固定,黃銅,LMP ch.22；EP31 Fig. 7,C,S039,
-10-040,凸輪 1 第一升降臂,DR_Cam01FirstElevator,C-1586,10 動力與控制,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
-10-041,凸輪 2 分類推桿,DR_Cam02Shifter,C-132,10 動力與控制,1,外徑推定,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.136–137；LMP p.286,C,S023,
-10-042,凸輪 3 模盤轉動,DR_Cam03MoldTurning,C-1550,10 動力與控制,1,齒段節圓直徑約 16.8 吋,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 4 同一鑄件
-10-043,凸輪 4 夾口閉合,DR_Cam04ViseClosing,,10 動力與控制,1,外徑推定,DR_Cam03MoldTurning,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
-10-044,凸輪 5 齊行,DR_Cam05Justification,C-1886,10 動力與控制,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 6 同一鑄件
-10-045,凸輪 6 第二升降臂,DR_Cam06SecondElevator,,10 動力與控制,1,外徑推定,DR_Cam05Justification,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
-10-046,凸輪 7 泵,DR_Cam07Pump,C-1553,10 動力與控制,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 8 同一鑄件
-10-047,凸輪 8 鍋,DR_Cam08Pot,,10 動力與控制,1,外徑推定,DR_Cam07Pump,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
-10-048,凸輪 9 鑄模凸輪與大齒輪,DR_Cam09MoldGear,C-1563,10 動力與控制,1,132 齒,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.287,B,,側面溝槽推動模滑座
-10-049,凸輪 10 傳送與移轉,DR_Cam10Delivery,C-1565,10 動力與控制,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
-10-050,模盤轉動短齒段,DR_SegmentShort,C-218,10 動力與控制,1,7 齒,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.142–143；LMP p.134,B,,齒數由圖版數得
-10-051,模盤轉動長齒段,DR_SegmentLong,C-219,10 動力與控制,1,21 齒,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.142–143；LMP p.134,B,,齒數由圖版數得
-10-052,方塊鎖定 shoe,DR_SquareShoe,,10 動力與控制,2,弧長補足齒段之間,DR_Cam03MoldTurning,隨凸輪軸,鋼,LMP p.135–137,B,,料號查不到
-10-053,鑄模凸輪片（大）,DR_MoldShoeLarge,C-1560,10 動力與控制,1,厚約 .395 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.142–143；GM3 p.17,B,,
-10-054,鑄模凸輪片（小）,DR_MoldShoeSmall,C-1651,10 動力與控制,1,約 3 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.142–143,B,,
-10-055,推出凸輪,DR_EjectorCam,C-183,10 動力與控制,1,裝在大齒輪緣,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.137；LMP p.214,B,,
-10-056,鍋回位凸輪,DR_PotReturnCam,C-1562,10 動力與控制,1,約 3 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.99、143；LMP p.155,B,,
-10-057,泵凸輪片,DR_PumpCamShoe,C-1138,10 動力與控制,1,陡降段,DR_Cam07Pump,隨凸輪軸,鋼,C52 p.143；LMP p.155,B,,
-10-058,推出桿回位凸耳,DR_EjectorLug,,10 動力與控制,1,裝在凸輪 10,DR_Cam10Delivery,隨凸輪軸,鋼,LMP p.214,B,,料號查不到
-10-059,第二升降臂安全 pawl 凸輪片,DR_SafetyPawlCam,,10 動力與控制,1,裝在凸輪 10,DR_Cam10Delivery,隨凸輪軸,鋼,LMP p.244,B,,料號查不到
-10-060,停機 pawl,DR_StopPawl,C-188,10 動力與控制,1,離凸輪面 15/16 吋,DR_Cam10Delivery,隨凸輪軸並擺動,鋼,C52 p.142–143；LMP p.279,B,,
-10-061,安全 pawl,DR_SafetyPawl,C-1268,10 動力與控制,1,約 3 吋,DR_Cam10Delivery,隨凸輪軸並擺動,鋼,C52 p.142–143；LMP p.279,B,,
-10-062,pawl 彈簧,DR_PawlSpring,C-52,10 動力與控制,2,外徑 19/32 吋；長 1 1/2；線徑 .045；10 圈,DR_Cam10Delivery,壓縮,鋼,C52 p.162,A,,
-10-063,pawl 鉸銷,DR_PawlPin,C-122,10 動力與控制,2,約 3/8 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.142–143,B,,
-10-064,凸輪固定螺栓,DR_CamBolt,C-1567,10 動力與控制,3,長 7 15/16 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.137,A,,
-10-065,中間軸,DR_InterShaft,C-1400,10 動力與控制,1,長 22 3/8 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133,A,,
-10-066,中間軸左軸承托架,DR_InterBracket,,10 動力與控制,1,約 6 1/2×3 1/4 吋,FR_Column,固定,鑄鐵,EP31 Fig. 13 #6；C52 p.132–133 圖,B,,料號查不到；鎖在立柱右壁
-10-067,中間軸與組字器短軸襯套,DR_InterBushing,,10 動力與控制,3,內徑 1 與 3/4 吋,DR_InterBracket,固定,黃銅,EP31 Fig. 13 #6 名稱 Bushing Bracket,C,,尺寸推定；右側兩件裝在 FR_DistSupport
-10-068,中間軸驅動輪,DR_InterPulley,C-584,10 動力與控制,1,直徑約 4 1/16 吋（由中間軸 240 rpm 推得）,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；EP31 Fig. 11,C,S027,
-10-069,分類器驅動輪,DR_DistPulley,C-1402,10 動力與控制,1,外徑 4 1/2 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
-10-070,組字器驅動輪,DR_AssemblerPulley,D-2627,10 動力與控制,1,外徑 4 1/16 吋,DR_AssemblerShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
-10-071,組字器皮帶輪軸,DR_AssemblerShaft,,10 動力與控制,1,約 5 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到
-10-072,組字器螺旋傘齒輪（主動）,DR_BevelDriver,D-2628,10 動力與控制,1,齒數推定,DR_InterShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
-10-073,組字器螺旋傘齒輪（從動）,DR_BevelDriven,D-2629,10 動力與控制,1,齒數推定,DR_AssemblerShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
-10-074,鍵盤驅動輪,DR_KeyboardPulley,H-2075,10 動力與控制,1,直徑由 280 rpm 推算,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；HL p.17,C,S027,
-10-075,中間軸平皮帶,DR_InterBelt,C-1661,10 動力與控制,1,寬約 1.2 吋,,循環,皮革,C52 p.132–133,B,,長度依軸位
-10-076,皮帶惰輪,DR_Idler,C-1623,10 動力與控制,1,直徑約 3 吋,FR_Column,連續旋轉,鑄鐵,C52 p.134–135,B,,
-10-077,傳動機構螺絲,DR_Screw,,10 動力與控制,40,1/4-20 至 1/2-12,FR_Column,固定,鋼,C52 p.126–153 圖,C,S039,
+10-025,停機叉桿,DR_ForkedLever,BB-13,10 動力與控制,1,前臂約 4.9 吋；叉臂約 8.7 吋,DR_ForkedPin,擺動,鑄鐵,C52 p.126–127；LMP p.280 Fig. 7-21,B,S043,兩臂夾角約 84° 由照片量得；臂長由兩端軸位算出（C 級）
+10-026,停機叉桿銷,DR_ForkedPin,B-289,10 動力與控制,1,直徑約 3/4 吋,FR_CamBracketR,固定,鋼,C52 p.127；EP31 安裝步驟 11,B,S043,直徑由照片比例
+10-027,連接桿端柱,DR_ForkedStud,BB-240,10 動力與控制,1,大頭帶槽；螺紋 3/8-16,DR_ForkedLever,隨叉桿,鋼,C52 p.127；LMP p.280 Fig. 7-21 編號 45,B,S043,同時套著兩支連接桿的後叉；鎖緊螺帽 I-186
+10-028,自動停機桿（上）,DR_StopLeverUpper,BB-197,10 動力與控制,1,約 7 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
+10-029,自動停機桿（下）,DR_StopLeverLower,BB-198,10 動力與控制,1,約 7 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
+10-030,停機桿樞銷,DR_StopLeverPin,BB-404,10 動力與控制,2,1/4×11/16 吋,DR_VerticalShaft,固定,鋼,C52 p.127,A,,目錄只列下桿的樞銷；上桿用同規格（C 級）
+10-031,上停機桿調整螺絲,DR_StopLeverScrew,E-204,10 動力與控制,1,3/8-16×1 7/16 吋,DR_StopLeverUpper,隨桿,鋼,C52 p.127,A,,螺帽 E-165
+10-032,停機桿彈簧,DR_StopLeverSpring,E-2331,10 動力與控制,1,尺寸推定,DR_StopLeverUpper,伸縮,鋼,C52 p.127,C,S043,規格表（C52 p.162–163）沒有列這一支
+10-033,停機桿彈簧眼螺絲,DR_StopLeverSpringEye,G-2790,10 動力與控制,1,尺寸推定,DR_VerticalLever,固定,鋼,C52 p.127,C,S043,另一端用螺絲 G-119
+10-034,直立啟動桿,DR_VerticalLever,BB-392,10 動力與控制,1,約 7 吋；三支臂,DR_VerticalShaft,繞直立軸擺動,鑄鐵,C52 p.126–127；LMP p.279 Fig. 6-21,B,,套在直立軸外面；LMP 編號 28 與臂 53、54、55
+10-035,直立啟動桿軸（開槽裝停機桿）,DR_VerticalShaft,BB-199,10 動力與控制,1,約 10 吋,FR_Base,固定,鋼,C52 p.126–127；LMP p.279 Fig. 6-21,B,S043,下端插在底座、上端由托架 BB-389 夾住；上、下停機桿裝在軸的槽裡
+10-036,直立啟動桿托架,DR_VerticalBracket,BB-389,10 動力與控制,1,約 4 吋,FR_Column,固定,鑄鐵,C52 p.126–127；LMP Fig. 6-21 編號 31；EP31 Fig. 1,B,S043,鎖在立柱背面
+10-037,直立啟動桿托架螺絲,DR_VerticalBracketScrew,BB-54,10 動力與控制,1,1/2-12×2 1/4 吋,DR_VerticalBracket,固定,鋼,C52 p.127,A,,鎖緊墊圈 BB-674
+10-038,直立軸止付螺絲,DR_VerticalSetScrew,BB-244,10 動力與控制,1,5/16-18×3/4 吋,DR_VerticalBracket,固定,鋼,C52 p.127,A,,
+10-039,直立啟動桿彈簧,DR_VerticalSpring,BB-52,10 動力與控制,1,尺寸推定,DR_VerticalLever,伸縮,鋼,C52 p.127,C,S043,規格表（C52 p.162–163）沒有列這一支
+10-040,直立啟動桿彈簧調整螺絲,DR_VerticalSpringScrew,BB-116,10 動力與控制,1,5/8-11,DR_VerticalBracket,固定,鋼,C52 p.127,B,,螺紋依螺帽 BB-247（5/8-11×1 1/16）
+10-041,直立啟動桿止擋螺絲,DR_VerticalStopScrew,BB-175,10 動力與控制,1,3/8-16×1 1/2 吋,DR_VerticalLever,隨桿,鋼,C52 p.127,A,,螺帽 E-165
+10-042,啟動手柄托架,DR_StartBracket,E-1112,10 動力與控制,1,約 5 吋；兩支臂,FR_Column,固定,鑄鐵,C52 p.126–127；LMP Fig. 7-21 編號 50；EP31 Fig. 2 編號 30,B,S043,30 em 用；鎖在立柱前面偏左
+10-043,啟動手柄托架螺絲,DR_StartBracketScrew,G-152,10 動力與控制,2,3/8-16×1 吋,DR_StartBracket,固定,鋼,C52 p.127,A,,鎖緊墊圈 G-3999；數量由圖推得
+10-044,啟動手柄托架定位銷,DR_StartBracketDowel,I-667,10 動力與控制,2,3/16×7/8 吋,DR_StartBracket,固定,鋼,C52 p.127,A,,數量由圖推得
+10-045,啟動手柄支銷,DR_StartPin,E-150,10 動力與控制,1,約 4 吋,DR_StartBracket,固定,鋼,C52 p.126–127,B,S043,固定螺絲 BB-148（8-32×5/16）
+10-046,啟動與停止手柄,DR_StartLever,E-147,10 動力與控制,1,約 6 吋,DR_StartPin,擺動,鋼,C52 p.126–127；LMP Fig. 7-21 編號 46；LINE49 照片；EP31 #13–14,B,S043,示範流程中停在中間位置
+10-047,啟動手柄連桿,DR_StartLink,E-149,10 動力與控制,1,約 2 吋,DR_StartLever,平面運動,鋼,C52 p.126–127；LMP Fig. 7-21 編號 48,B,,銷接螺絲 E-151、肩螺絲 E-154；與手柄組成過死點的肘節
+10-048,啟動連接桿,DR_StartRod,E-152,10 動力與控制,1,約 17 吋；扁桿,DR_StartLink,平移,鋼,C52 p.126–127；LMP Fig. 7-21 編號 66；EP31 Fig. 2 編號 32,B,S043,走立柱左外側；後叉套在端柱上
+10-049,連接桿偏心柱,DR_StartEccentric,E-250,10 動力與控制,1,約 3/8-16,DR_StartRod,隨連接桿,鋼,C52 p.127；LMP Fig. 6-21 編號 52,B,S043,螺帽 E-165；往前拉手柄時推直立啟動桿的下臂
+10-050,主凸輪軸,DR_CamShaft,C-26,10 動力與控制,1,直徑約 3 1/4 吋；長約 29 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP Fig. 1-13,B,,直徑以大齒輪外徑校正圖面比例量得
+10-051,主凸輪軸擋圈,DR_CamCollar,C-91,10 動力與控制,2,長 1.995–2.020 吋（選配）,DR_CamShaft,隨凸輪軸,鋼,C52 p.142–143,A,,長度用來調軸向間隙
+10-052,主凸輪軸承,DR_CamBearing,,10 動力與控制,2,內徑約 3 1/4 吋,FR_CamBracketL,固定,黃銅,LMP ch.22；EP31 Fig. 7,C,S039,
+10-053,凸輪 1 第一升降臂,DR_Cam01FirstElevator,C-1586,10 動力與控制,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+10-054,凸輪 2 分類推桿,DR_Cam02Shifter,C-132,10 動力與控制,1,外徑推定,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.136–137；LMP p.286,C,S023,
+10-055,凸輪 3 模盤轉動,DR_Cam03MoldTurning,C-1550,10 動力與控制,1,齒段節圓直徑約 16.8 吋,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 4 同一鑄件
+10-056,凸輪 4 夾口閉合,DR_Cam04ViseClosing,,10 動力與控制,1,外徑推定,DR_Cam03MoldTurning,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+10-057,凸輪 5 齊行,DR_Cam05Justification,C-1886,10 動力與控制,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 6 同一鑄件
+10-058,凸輪 6 第二升降臂,DR_Cam06SecondElevator,,10 動力與控制,1,外徑推定,DR_Cam05Justification,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+10-059,凸輪 7 泵,DR_Cam07Pump,C-1553,10 動力與控制,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 8 同一鑄件
+10-060,凸輪 8 鍋,DR_Cam08Pot,,10 動力與控制,1,外徑推定,DR_Cam07Pump,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+10-061,凸輪 9 鑄模凸輪與大齒輪,DR_Cam09MoldGear,C-1563,10 動力與控制,1,132 齒,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.287,B,,側面溝槽推動模滑座
+10-062,凸輪 10 傳送與移轉,DR_Cam10Delivery,C-1565,10 動力與控制,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+10-063,模盤轉動短齒段,DR_SegmentShort,C-218,10 動力與控制,1,7 齒,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.142–143；LMP p.134,B,,齒數由圖版數得
+10-064,模盤轉動長齒段,DR_SegmentLong,C-219,10 動力與控制,1,21 齒,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.142–143；LMP p.134,B,,齒數由圖版數得
+10-065,方塊鎖定 shoe,DR_SquareShoe,,10 動力與控制,2,弧長補足齒段之間,DR_Cam03MoldTurning,隨凸輪軸,鋼,LMP p.135–137,B,,料號查不到
+10-066,鑄模凸輪片（大）,DR_MoldShoeLarge,C-1560,10 動力與控制,1,厚約 .395 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.142–143；GM3 p.17,B,,
+10-067,鑄模凸輪片（小）,DR_MoldShoeSmall,C-1651,10 動力與控制,1,約 3 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.142–143,B,,
+10-068,推出凸輪,DR_EjectorCam,C-183,10 動力與控制,1,裝在大齒輪緣,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.137；LMP p.214,B,,
+10-069,鍋回位凸輪,DR_PotReturnCam,C-1562,10 動力與控制,1,約 3 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.99、143；LMP p.155,B,,
+10-070,泵凸輪片,DR_PumpCamShoe,C-1138,10 動力與控制,1,陡降段,DR_Cam07Pump,隨凸輪軸,鋼,C52 p.143；LMP p.155,B,,
+10-071,推出桿回位凸耳,DR_EjectorLug,,10 動力與控制,1,裝在凸輪 10,DR_Cam10Delivery,隨凸輪軸,鋼,LMP p.214,B,,料號查不到
+10-072,第二升降臂安全 pawl 凸輪片,DR_SafetyPawlCam,,10 動力與控制,1,裝在凸輪 10,DR_Cam10Delivery,隨凸輪軸,鋼,LMP p.244,B,,料號查不到
+10-073,停機掣子,DR_StopPawl,C-188,10 動力與控制,1,約 4.25×1.55×.5 吋；外側面離凸輪完成面 15/16 吋,DR_Cam10Delivery,隨凸輪軸並往 −X 擺動,鋼,C52 p.142–143；LMP p.102–104、279,B,S043,由傳送滾子推離停機桿（自動起動）；外形由彈簧 C-52 的印刷尺寸換算
+10-074,停機掣子調整夾板,DR_PawlPlate,C-51,10 動力與控制,1,厚約 .3 吋,DR_StopPawl,隨掣子,鋼,C52 p.142–143,B,S043,
+10-075,停機掣子夾板螺絲,DR_PawlPlateScrew,D-31,10 動力與控制,2,3/8-16×3/4 吋,DR_StopPawl,隨掣子,鋼,C52 p.143,A,,數量由圖推得
+10-076,停機掣子夾板調整螺絲,DR_PawlPlateAdjustScrew,C-72,10 動力與控制,1,3/8-16×1/2 吋,DR_StopPawl,隨掣子,鋼,C52 p.143,A,,
+10-077,安全掣子,DR_SafetyPawl,C-1268,10 動力與控制,1,約 4.25×1.55×.5 吋,DR_Cam10Delivery,隨凸輪軸並往 −X 擺動,鋼,C52 p.136、142–143；LMP p.241、279,B,S043,30 em 用；與停機掣子相差 90°（C52 p.136 圖）
+10-078,安全掣子緩衝柱塞,DR_SafetyBuffer,C-1270,10 動力與控制,1,約 1.5 吋,DR_Cam10Delivery,隨凸輪軸並軸向平移,鋼,C52 p.142–143；LMP p.241 編號 48,B,S043,30 em 用；裝在凸輪內帶凹面的孔裡，移轉滾子第一行程到底時壓下
+10-079,緩衝柱塞開口銷,DR_SafetyBufferCotter,C-123,10 動力與控制,1,直徑約 1/8 吋,DR_SafetyBuffer,隨柱塞,鋼,C52 p.143,B,,
+10-080,安全掣子緩衝調整螺絲,DR_SafetyBufferScrew,E-194,10 動力與控制,1,3/8-16×1 3/16 吋,DR_SafetyPawl,隨掣子,鋼,C52 p.143；LMP p.241 編號 49,A,,螺帽 C-93、鎖緊墊圈 G-3999
+10-081,安全掣子止擋螺絲,DR_PawlStopScrew,G-113,10 動力與控制,1,3/8-16×1 3/16 吋,DR_SafetyPawl,隨掣子,鋼,C52 p.143,A,,螺帽 C-93、鎖緊墊圈 G-3999
+10-082,掣子調整螺絲,DR_PawlAdjustScrew,C-47,10 動力與控制,2,3/8-16×1 1/2 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.143；LMP Figs. 2-21、3-21 編號 67、70,A,,各一支；螺帽 C-93
+10-083,掣子螺絲螺帽,DR_PawlNut,C-93,10 動力與控制,4,3/8-16；對邊 1/2 吋；厚 1/8,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.143、163 Table 27,A,,
+10-084,掣子彈簧,DR_PawlSpring,C-52,10 動力與控制,2,外徑 19/32 吋；長 1 1/2；線徑 .045；10 圈,DR_Cam10Delivery,壓縮,鋼,C52 p.162,A,,
+10-085,掣子鉸銷,DR_PawlPin,C-122,10 動力與控制,2,約 3/8 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.142–143,B,,在凸輪轂端、沿切線方向
+10-086,掣子鉸銷開口銷,DR_PawlCotter,E-42,10 動力與控制,2,直徑約 1/8 吋,DR_PawlPin,隨凸輪軸,鋼,C52 p.143,B,,
+10-087,凸輪固定螺栓,DR_CamBolt,C-1567,10 動力與控制,3,長 7 15/16 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.137,A,,
+10-088,中間軸,DR_InterShaft,C-1400,10 動力與控制,1,長 22 3/8 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133,A,,
+10-089,中間軸左軸承托架,DR_InterBracket,,10 動力與控制,1,約 6 1/2×3 1/4 吋,FR_Column,固定,鑄鐵,EP31 Fig. 13 #6；C52 p.132–133 圖,B,,料號查不到；鎖在立柱右壁
+10-090,中間軸與組字器短軸襯套,DR_InterBushing,,10 動力與控制,3,內徑 1 與 3/4 吋,DR_InterBracket,固定,黃銅,EP31 Fig. 13 #6 名稱 Bushing Bracket,C,S039,尺寸推定；右側兩件裝在 FR_DistSupport
+10-091,中間軸驅動輪,DR_InterPulley,C-584,10 動力與控制,1,直徑約 4 1/16 吋（由中間軸 240 rpm 推得）,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；EP31 Fig. 11,C,S027,
+10-092,分類器驅動輪,DR_DistPulley,C-1402,10 動力與控制,1,外徑 4 1/2 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
+10-093,組字器驅動輪,DR_AssemblerPulley,D-2627,10 動力與控制,1,外徑 4 1/16 吋,DR_AssemblerShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
+10-094,組字器皮帶輪軸,DR_AssemblerShaft,,10 動力與控制,1,約 5 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到
+10-095,組字器螺旋傘齒輪（主動）,DR_BevelDriver,D-2628,10 動力與控制,1,齒數推定,DR_InterShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
+10-096,組字器螺旋傘齒輪（從動）,DR_BevelDriven,D-2629,10 動力與控制,1,齒數推定,DR_AssemblerShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
+10-097,鍵盤驅動輪,DR_KeyboardPulley,H-2075,10 動力與控制,1,直徑由 280 rpm 推算,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；HL p.17,C,S027,
+10-098,中間軸平皮帶,DR_InterBelt,C-1661,10 動力與控制,1,寬約 1.2 吋,,循環,皮革,C52 p.132–133,B,,長度依軸位
+10-099,皮帶惰輪,DR_Idler,C-1623,10 動力與控制,1,直徑約 3 吋,FR_Column,連續旋轉,鑄鐵,C52 p.134–135,B,,
+10-100,傳動機構螺絲,DR_Screw,,10 動力與控制,40,1/4-20 至 1/2-12,FR_Column,固定,鋼,C52 p.126–153 圖,C,S039,
 11-001,底座,FR_Base,,11 機架與外殼,1,四腳；腳距見 EP31 p.3 平面圖,,固定,鑄鐵,EP31 p.3、Fig. 1；LINE49 照片,B,,腳座位置為 A 級；其餘形狀由照片
 11-002,調平腳螺絲,FR_FootScrew,,11 機架與外殼,4,約 3/4 吋,FR_Base,固定,鋼,EP31 p.3、Fig. 1,B,,
 11-003,腳墊,FR_FootPad,,11 機架與外殼,4,直徑約 2 1/4 吋,FR_FootScrew,固定,鑄鐵,EP31 p.3 平面圖,B,,
@@ -596,18 +619,18 @@
 11-005,升降軸托架支座,FR_ElevSupport,,11 機架與外殼,1,約 15×8.4×15 吋,FR_Base,固定,鑄鐵,EP31 Figs. 6、8 的 15 號,B,,Magazine Elevating Shaft Bracket Support Bracket；坐在底座右臂；側形由 Fig. 8，X 向位置 C 級
 11-006,升降軸托架承座,FR_ElevBracketSupport,,11 機架與外殼,1,約 10×7×13.7 吋,FR_ElevSupport,固定,鑄鐵,EP31 Fig. 8 的 18 號,B,,Magazine Elevating Shaft Bracket Support；側形由 Fig. 8，X 向位置 C 級
 11-007,分類器托架支座,FR_DistSupport,,11 機架與外殼,1,約 8.7×15.5×22.6 吋,FR_Base,固定,鑄鐵,EP31 Figs. 6、11 的 12 號；CM-B 照片,B,,Distributor Bracket Support；前接面板架、上接拱架，並承住中間軸右端與組字器短軸；裙板內側形狀 C 級
-11-008,面板架,FR_FacePlate,,11 機架與外殼,1,約 38.6×21.9 吋,FR_Column,固定,鑄鐵,C51-1 p.220–221；EP31 Figs. 3、6、8；LINE49,B,,外形由 C51-1 p.220 正面照校正讀得；鎖立柱兩支、鎖分類器托架支座一支（同頁零件表）
+11-008,面板架,FR_FacePlate,D-3205,11 機架與外殼,1,約 38.6×21.9 吋,FR_Column,固定,鑄鐵,C51-1 p.220–221；EP31 Figs. 3、6、8；LINE49,B,,30 em 用（序號 57100 起改 D-6432）；外形由 C51-1 p.220 正面照校正讀得；鎖立柱兩支 D-361、D-362，鎖分類器托架支座一支 A-5（同頁零件表）
 11-009,模盤護罩,FR_MoldDiskShield,D-1721,11 機架與外殼,1,約 11.3×5.6 吋,FR_FacePlate,固定（可拆）,鋼,C51-1 p.220–221；CM-B 照片,B,,30 em 用；下緣弧與模盤同心，刻鑄模位置 1–4；固定方式 C 級
 11-010,拱架,FR_Arch,,11 機架與外殼,1,腳距約 29 吋,FR_Column,固定,鑄鐵,EP31 Figs. 1、6、8、11 的 25 號；LINE49、CM-B 照片,B,,Distributor Bracket；左腳鎖立柱、右腳鎖分類器托架支座，跨過字模庫並支撐分類器梁
 11-011,主凸輪軸左支架,FR_CamBracketL,,11 機架與外殼,1,約 3.3×20×14 吋,FR_Base,固定,鑄鐵,EP31 Fig. 1、#8–9；C52 p.136；INT Fig. 172,B,,含下後與上後軸承
 11-012,主凸輪軸右支架,FR_CamBracketR,,11 機架與外殼,1,約 3.2×20×14 吋,FR_Base,固定,鑄鐵,EP31 Fig. 1、#8–9、#22–23；C52 p.142,B,,含上蓋與拉桿；含下後與上後軸承
-11-013,右支架主軸承上蓋,FR_CamBracketCap,,11 機架與外殼,1,弧形蓋，後方有拉桿耳,FR_CamBracketR,固定（可拆）,鑄鐵,C52 p.142 圖；EP31 #22,B,,
-11-014,上蓋拉桿,FR_CapTieRod,,11 機架與外殼,1,直徑約 3/4 吋；由上蓋往前旋入立柱,FR_Column,固定,鋼,C52 p.142 圖；EP31 #23,B,,
+11-013,右支架主軸承上蓋,FR_CamBracketCap,A-180,11 機架與外殼,1,弧形蓋，頂面有直立的拉桿耳,FR_CamBracketR,固定（可拆）,鑄鐵,C52 p.142–143；EP31 #22,B,,蓋螺絲 A-464（3/4-10×3 1/4）、定位銷 A-118（1/4×7/8 錐銷）
+11-014,上蓋拉桿,FR_CapTieRod,A-14,11 機架與外殼,1,直徑約 1/2 吋；由上蓋往前旋入立柱,FR_Column,固定,鋼,C52 p.142–143；EP31 #23,B,,後端有頭；止付螺絲 A-130（14-24×1/2）
 11-015,機架桿軸軸承套,FR_ShaftBearing,,11 機架與外殼,12,內徑 3/4–1 1/4 吋,FR_Column,固定,黃銅,LMP ch.10–17,C,S039,
 11-016,夾口架軸承座,FR_ViseShaftBearing,,11 機架與外殼,2,約 3 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、6,B,,
 11-017,銘牌（LINOTYPE）,FR_Nameplate,,11 機架與外殼,1,約 11.9×1.85 吋,FR_Arch,固定,黃銅,LINE49、CM-B 照片,B,,兩端半圓；字樣依照片；兩側小字看不清，未製作
 11-018,銘板與鑄模名牌,FR_CoverUpperLeft,A-826,11 機架與外殼,1,約 9.2×3.95 吋,FR_FacePlate,固定（可拆）,鋼,C51-1 p.220–221；CM-B 照片,B,,左半廠名與型號、右半 MOLD 1–4；字樣依照片
-11-019,第一升降行止動移轉桿護罩,FR_CoverSlide,,11 機架與外殼,1,約 8.7×2.5 吋,FR_FacePlate,固定（可拆）,鋼,EP31 Fig. 5 的 30 號；LINE49、CM-B 照片,B,,First Elevator Jaw Line Stop Transfer Rod Cover
+11-019,第一升降行止動移轉桿護罩,FR_CoverSlide,E-4453,11 機架與外殼,1,約 8.7×2.5 吋,FR_FacePlate,固定（可拆）,鋼,C51-2 p.265；EP31 Fig. 5 的 30 號；LINE49、CM-B 照片,B,,First Elevator Jaw Line Stop Transfer Rod Cover（30 em）；鉸銷 E-4455、螺絲 I-2338
 11-020,字模雜件盤,FR_SortsTray,,11 機架與外殼,1,約 13×9 吋,FR_SortsArm,固定,鋼,LINE49 照片,B,,右側托臂上
 11-021,雜件盤托臂,FR_SortsArm,,11 機架與外殼,1,長約 12 吋,FR_FacePlate,固定,鑄鐵,LINE49 照片,B,,
 11-022,雜字疊字器管,FR_PiTube,,11 機架與外殼,1,長約 18 吋,FR_Arch,固定,黃銅,LINE49 照片；C51-2 p.334 圖,B,,分類軌右端掉落的 pi 字模

@@ -32,6 +32,7 @@ CYCLE_S = 9.47                              # 主凸輪一圈秒數：6.33 rpm�
 T_KBD0 = 0.50                               # 組字開始的影片時間
 ELEV_DT = P.TIMING["assembling_elevator"][0][1]
 DELIV_DT = P.TIMING["delivery"][0][1]
+DELIV_LEN = P.TIMING["delivery"][0][3]
 
 
 def star(kbd):
@@ -49,10 +50,13 @@ _T = {}
 
 
 def schedule():
-    """{keys, rel, arrive, up0, up1, del0, del1, kbd_end, cam0, dist0, dist_end, end}，單位秒。"""
+    """{keys, arrive, up0, up1, del0, del1, st0, st1, kbd_end, cam0, dist0, dist_end, end}，單位秒。
+
+    st0–st1：停機掣子離開上停止桿 → 離合器咬合（kbd）。cam0、dist0、end 是影片時間，其餘是 kbd 時間。
+    """
     if _T:
         return _T
-    from . import path
+    from . import kin, path
     keys, arr = [], []
     for i, ch in enumerate(P.DEMO_CHANNELS):
         k = KEY0 + KEY_DT * i
@@ -75,7 +79,25 @@ def schedule():
     dend = math.ceil(path.dist_end() * 2 + 0.5) / 2
     _T.update(keys=keys, arrive=arr, up0=up0, up1=up1, del0=del0, del1=del1, kbd_end=kend, cam0=cam0,
               dist0=dist0, dist_end=dend, end=max(dist0 + dend, cam0 + CYCLE_S) + 0.5)
+    # 滑座到底前一刻，傳送滾輪把停機掣子推離上停止桿，離合器接合；凸輪軸在滑座停穩後起轉
+    q, a, b = kin.ST.clear_left(), del0, del1
+    for _ in range(60):
+        m = (a + b) / 2
+        if DELIV_LEN * kin.cyc((m - del0) / DELIV_DT) < q:
+            a = m
+        else:
+            b = m
+    _T.update(st0=b, st1=b + kin.ST.ENGAGE)
+    if _T["st1"] >= kend:
+        raise ValueError("離合器要在凸輪軸起轉前接合")
     return _T
+
+
+def clutch(kbd):
+    """kbd 時刻離合器的脫開量（1＝脫開、0＝咬合）；主凸輪轉動中的部分見 timing.csv 的 clutch_release。"""
+    from . import kin
+    s = schedule()
+    return 1.0 - kin.cyc(min(1.0, max(0.0, (kbd - s["st0"]) / (s["st1"] - s["st0"]))))
 
 
 def masters(t):

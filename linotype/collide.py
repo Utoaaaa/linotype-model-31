@@ -82,10 +82,10 @@ def _inside(tree, p):
 
 
 class World:
-    def __init__(self, A, names=None, proxies=True):
+    def __init__(self, A, names=None):
         self.A = A
         self.names = [n for n, it in A.items.items() if not it.empty and it.final is not None
-                      and (proxies or it.part) and (names is None or n in names)]
+                      and (names is None or n in names)]
         self.body = A.bodies()
         self._solid, self._small = {}, {}
         self.decl = {}

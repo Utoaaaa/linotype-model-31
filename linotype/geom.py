@@ -911,16 +911,40 @@ def cached(tag, meshes, fn):
     return m
 
 
+def _centers(m, k=12000):
+    f = m.f[::max(1, len(m.f) // k)]
+    return np.array([m.v[list(q)].mean(0) for q in f])
+
+
+def deviation(a, b):
+    """兩個網格的外形偏差：雙向取面心到對方表面的距離（合併成一個陣列）。"""
+    from mathutils.bvhtree import BVHTree
+    ta, tb = (BVHTree.FromPolygons(q.v.tolist(), q.f) for q in (a, b))
+    return np.array([tb.find_nearest(p)[3] for p in _centers(a).tolist()] + [ta.find_nearest(p)[3] for p in _centers(b).tolist()])
+
+
+def reduce(m, tol=0.008, most=16000):
+    """二次誤差收縮減面：取 95 % 的偏差不超過 tol 的最少點數，最多 most 點。平面幾乎不留點，圓角才留。"""
+    for n in (1500, 3000, 6000, 10000, most):
+        if n >= len(m.v):
+            return m
+        d = weld(_eval_modifiers(m, [("DECIMATE", dict(decimate_type="COLLAPSE", ratio=n / len(m.v), use_collapse_triangulate=True))]), 1e-6)
+        if n == most or not edge_defects(d) and np.quantile(deviation(m, d), .95) <= tol:
+            return d
+
+
 def casting(*ms, fillet=0.35, round_=0.10, voxel=0.10, adaptivity=0.03):
     """鑄件外形：先聯集，再用有號距離場長出鑄造圓角。
 
-    凹角圓角半徑 fillet、凸角 round_；尺寸誤差約 voxel/5。需要準確的加工面（軸孔、座面）一律在這之後用 cut() 切。
+    凹角圓角半徑 fillet、凸角 round_；需要準確的加工面（軸孔、座面）一律在這之後用 cut() 切。
+    距離場的實際體素是 voxel 的 .45 倍（圓角才不會起伏），再用 reduce() 減面，95 % 的偏差 ≤ .2 mm。
     """
     def run():
         m = union(*ms)
-        out = weld(_eval_modifiers(m, [("NODES", dict(node_group=_sdf_group(voxel, fillet, round_, adaptivity)))]), 1e-6)
+        out = weld(_eval_modifiers(m, [("NODES", dict(node_group=_sdf_group(max(.03, voxel * .45), fillet, round_, adaptivity)))]), 1e-6)
+        out = reduce(out.flip() if signed_volume(out) < 0 else out)
         return out.flip() if signed_volume(out) < 0 else out
-    return cached(f"cast1 {voxel} {fillet} {round_} {adaptivity}", ms, run)
+    return cached(f"cast3 {voxel} {fillet} {round_} {adaptivity}", ms, run)
 
 
 _FONT_CACHE = {}

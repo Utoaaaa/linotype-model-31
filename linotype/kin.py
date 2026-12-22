@@ -196,20 +196,52 @@ class JU:
 
 # ── 6 第二升降臂 ─────────────────────────────────────────────────
 class SE:
+    """長桿 → 連桿 26 → 齒條（LMP p.242–244、Fig. 11-17；C51-2 p.274）。
+
+    齒條吊在連桿下端的鉸銷 111 上，靠自重保持直立；連桿上段以另一支銷接在長桿端。
+    移轉通道的兩側板夾住齒條，所以出通道前只能垂直上下；離開後彈簧 27 把連桿拉到止動銷 B-13，
+    連桿與長桿固定成一體；到頂前上導板的斜面推連桿後段 71，把齒條扶正入座。
+    """
     PIVOT = P.SE_PIVOT
-    # 齒條鉸鏈在字模底上方的高度：上位（分類箱）與下位（移轉通道）到支點等距，解得 2.15
-    HINGE_H = (((P.Y_L - PIVOT[0]) ** 2 + (P.Z_TRF - PIVOT[1]) ** 2 - (P.Y_DIST - PIVOT[0]) ** 2
-                - (P.Z_BOX - PIVOT[1]) ** 2) / (2 * (P.Z_BOX - P.Z_TRF)))
-    TOP = (P.Y_DIST, P.Z_BOX + HINGE_H)
-    LOW = (P.Y_L, P.Z_TRF + HINGE_H)
+    PIN_Z = 1.60                        # 鉸銷 111 在字模底上方的高度 C：上板 28 坐在通道頂（1.47）之上
+    LINK = (1.09, 2.07)                 # 上位時由鉸銷 111 到長桿端銷的向量（後、上） C：Fig. 11-17 與 C51-2 p.274 的比例
+    PIN = (P.Y_DIST, P.Z_BOX + PIN_Z)   # 鉸銷 111（上位）
+    TOP = (PIN[0] + LINK[0], PIN[1] + LINK[1])      # 長桿端銷（上位）
+    L = math.hypot(*LINK)               # 連桿兩銷孔距
     R = dist(TOP, PIVOT)
+    H1, H2 = 1.55, 3.00                 # 齒條垂直上升到通道口的高度；連桿碰到止動銷時的高度 C
+    SEAT = 6.0                          # 離上位這麼多度以內，上導板把連桿推回入座角 C
     ARM = 4.30                          # 凸輪臂長 C：凸輪最大半徑 10.06，不碰本軸（軸距凸輪軸 11.04）；INT Fig. 170 為 9.77
     ARM_UP = 54.0                       # 上位時凸輪臂仰角（由正面水平算起） C：與「支點→凸輪軸」連線的夾角維持 INT Fig. 170 的 79–82°
     ROLL_R = 1.0
     GAP = 0.05                          # 坐在移轉通道上時滾子離開凸輪（LMP p.242）
     FREE = holds("second_elevator", 1.0)
-    SWING = wrap(ang(LOW, PIVOT) - ang(TOP, PIVOT))   # 上→下的總轉角（正）
     f = staticmethod(T("second_elevator"))
+
+    @classmethod
+    def _end(cls, e):
+        """齒條在通道內垂直升高 e 時，長桿端銷的位置（兩圓交點的上方解）。"""
+        b = (P.Y_L, P.Z_TRF + cls.PIN_Z + e)
+        a = ang(b, cls.PIVOT) - tri(cls.R, dist(b, cls.PIVOT), cls.L)
+        return cls.PIVOT[0] + cls.R * math.cos(a * D), cls.PIVOT[1] + cls.R * math.sin(a * D)
+
+    @classmethod
+    def _rel(cls, b, q):
+        """連桿相對長桿的轉角（上位＝0）：b 為鉸銷 111、q 為長桿端銷。"""
+        return wrap(ang(b, q) - ang(cls.PIN, cls.TOP) - ang(q, cls.PIVOT) + ang(cls.TOP, cls.PIVOT))
+
+    @classmethod
+    @lru_cache(None)
+    def _k(cls):
+        """(總擺角, 到通道口時的長桿角, 碰到止動銷時的長桿角, 在通道口的相對角, 該處斜率, 止動時的相對角)。"""
+        def low(e):
+            return wrap(ang(cls._end(e), cls.PIVOT) - ang(cls.TOP, cls.PIVOT))
+
+        def rel(e):
+            return cls._rel((P.Y_L, P.Z_TRF + cls.PIN_Z + e), cls._end(e))
+        a1, a2, r, h = low(cls.H1), low(cls.H2), rel(cls.H1), 1e-3
+        s = (rel(cls.H1 - h) - r) / (low(cls.H1 - h) - a1)
+        return low(0.0), a1, a2, r, s, r - s * (a1 - a2) / 2
 
     @classmethod
     def lever(cls, t):
@@ -218,13 +250,35 @@ class SE:
 
     @classmethod
     def hinge(cls, t):
+        """長桿端銷（連桿的上軸）。"""
         return rot(cls.TOP, cls.lever(t), cls.PIVOT)
+
+    @classmethod
+    @lru_cache(8192)
+    def at(cls, a):
+        """長臂角 a → (鉸銷 111 的位置, 連桿相對長桿的轉角)。"""
+        _, a1, a2, r1, s, rf = cls._k()
+        q = rot(cls.TOP, a, cls.PIVOT)
+        if a >= a1:                                     # 通道內：齒條只能上下
+            b = (P.Y_L, q[1] - math.sqrt(cls.L ** 2 - (q[0] - P.Y_L) ** 2))
+            return b, cls._rel(b, q)
+        if a >= a2:                                     # 彈簧把連桿拉向止動銷，角速度線性降到 0
+            r = r1 - s * ((a1 - a) - (a1 - a) ** 2 / (a1 - a2) / 2)
+        else:                                           # 靠在止動銷上；最後 SEAT 度由上導板推回
+            r = rf * (1 - cyc(max(0.0, 1 - a / cls.SEAT)))
+        v = rot((cls.PIN[0] - cls.TOP[0], cls.PIN[1] - cls.TOP[1]), a + r)
+        return (q[0] + v[0], q[1] + v[1]), r
+
+    @classmethod
+    def link(cls, t):
+        """連桿相對長桿的轉角（以長桿端銷為軸、繞 +X；上位＝0）。"""
+        return cls.at(cls.lever(t))[1]
 
     @classmethod
     def bar(cls, t):
         """齒條相對上位的位移 (dy, dz)；全程保持直立。"""
-        h = cls.hinge(t)
-        return h[0] - cls.TOP[0], h[1] - cls.TOP[1]
+        b = cls.at(cls.lever(t))[0]
+        return b[0] - cls.PIN[0], b[1] - cls.PIN[1]
 
     @classmethod
     def free(cls, t):
@@ -235,6 +289,9 @@ class SE:
         p0 = rot((cls.PIVOT[0] - cls.ARM, cls.PIVOT[1]), -cls.ARM_UP, cls.PIVOT)
         extra = cls.GAP / cls.ARM / D * cls.free(t) if cam else 0.0
         return rot(p0, cls.lever(t) + extra, cls.PIVOT)
+
+
+SE.SWING = SE._k()[0]                   # 上→下的總轉角（正）
 
 
 # ── 7、8 鍋與泵 ─────────────────────────────────────────────────
@@ -473,32 +530,34 @@ class EJ:
 
 # ── 10 移轉與間隔楔桿（軸沿 Y；(x, z) 平面） ─────────────────────
 class TR:
-    SHAFT = (4.50, 33.40)               # 移轉軸：立柱上孔 C
-    LEVER = 13.40                       # 移轉長桿 C
-    TOP_X0 = -0.10                      # 桿端銷 X（正常位置）
-    SLIDE_PIN = (-5.60, 46.95)          # 滑座銷（正常位置）
-    TB_OFF = 0.0                        # turnbuckle 接點在間隔楔桿中心線右側的偏移 C
-    SB_SHAFT = (4.00, 21.30)            # 間隔楔桿軸：立柱下孔 C
-    SB_TOP = 26.00                      # 間隔楔桿長（到 pawl 銷）
-    SB_ATT = 6.20                       # turnbuckle 接點到下軸的距離 C：兩桿擺角相近（行程 5.7：10.6 ≈ 桿長 13.4：26）
-    PAWL_HOME = 9.05                    # pawl 鉤端 X（正常位置）
-    NEAR = 1 / 8                        # 最近距離 A
-    CAM_ARM = 2.20                      # 凸輪滾子臂 40 C
-    CAM_ARM_DIR = 30.0                  # 正常位置時滾子臂偏離垂直向下的角度（朝 +X） C
+    """移轉長桿（軸在立柱上孔）推滑座；短臂經螺旋扣同時拉間隔楔桿（軸在下孔），兩桿一起靠攏、一起分開。"""
+    SHAFT = (8.50, 32.40)               # 移轉軸 C（±.5）：博物館 Model 31 照片，長桿 X 5.48@Z39、7.00@36、8.30@33.4
+    TOP0 = (1.60, 46.20)                # 長桿頂銷（正常位置） C：同上
+    LEVER = dist(TOP0, SHAFT)           # 移轉長桿 15.43 B：C51-2 p.264 換算 15.4
+    SLIDE_PIN = (-7.86, 46.80)          # 滑座銷（正常位置），就在手指後方 C：CM-B 銘牌照片
+    SB_SHAFT = (6.10, 19.90)            # 間隔楔桿軸 C：照片中的下軸轂
+    PAWL_PIN = (10.52, 47.76)           # pawl 53 的樞軸（正常位置） C：照片
+    PAWL_HOME = 9.05                    # pawl 推面 X（正常位置，pawl 放平）
+    PAWL_L = PAWL_PIN[0] - PAWL_HOME    # 樞軸到推面
+    SB_R = dist(PAWL_PIN, SB_SHAFT)     # 間隔楔桿 28.2 B：C51-2 p.266 換算 27.9
+    SB_ATT, TB_OFF = 7.40, -1.60        # 螺旋扣接點：離下軸的距離 B（C51-2 p.266 的螺柱）、在桿中心線左側的偏移 C
+    HOOK_PAST = 0.06                    # 兩桿最近時，pawl 推面在手指推面左方多少 B：LMP Fig. 7-17（圖上 1/8 吋標註為比例尺）
+    CAM_ARM = 3.20                      # 凸輪滾子臂 40 C：C51-2 p.264 約 3.0–4.2；取短臂，退回段的壓力角才 ≤ 45°
+    CAM_ARM_DIR = -28.0                 # 正常位置時滾子臂偏離垂直向下的角度（負＝朝 −X） C
     ROLL_R = 0.625                      # C
     ROLL_Y = 4.50                       # 滾子中心 Y（凸輪 10 內帶，前側）
     s = staticmethod(T("transfer"))
+    STEP = [m[:2] for m in moves("transfer")]       # 四段動作的凸輪角：第一行程、部分退回、第二行程、拉回間隔楔
 
     @classmethod
     @lru_cache(None)
     def _a0(cls):
-        return math.degrees(math.asin((cls.TOP_X0 - cls.SHAFT[0]) / cls.LEVER))
+        return math.degrees(math.asin((cls.TOP0[0] - cls.SHAFT[0]) / cls.LEVER))
 
     @classmethod
     @lru_cache(None)
     def LINK(cls):
-        z = cls.SHAFT[1] + cls.LEVER * math.cos(cls._a0() * D)
-        return dist((cls.TOP_X0, z), cls.SLIDE_PIN)
+        return dist(cls.TOP0, cls.SLIDE_PIN)
 
     @classmethod
     def angle_of(cls, s):
@@ -527,45 +586,50 @@ class TR:
         p = (cls.SLIDE_PIN[0] + cls.s(t), cls.SLIDE_PIN[1])
         return a(cls.top(t), p) - a(cls.top(0), cls.SLIDE_PIN)
 
-    # 短臂 44 與 turnbuckle 43
-    SHORT_DIR = 45.0                    # 正常位置短臂偏離垂直向下（朝 +X） C：彎臂，讓 turnbuckle 從傳送桿軸上方通過
+    # 短臂 44 與螺旋扣（turnbuckle）43
+    SHORT_DIR = 0.0                     # 正常位置短臂偏離垂直向下的角度（正＝朝 +X） C：螺旋扣留在立柱寬度內
 
     @classmethod
-    def _armp(cls, t, n):
+    def _arma(cls, a, n):
         p = (cls.SHAFT[0] + n * math.sin(cls.SHORT_DIR * D), cls.SHAFT[1] - n * math.cos(cls.SHORT_DIR * D))
-        return roty(p, cls.lever(t), cls.SHAFT)
+        return roty(p, a, cls.SHAFT)
 
     @classmethod
     def arm(cls, t):
         """短臂端銷的位置。"""
-        return cls._armp(t, cls._tb()[3])
+        return cls._arma(cls.lever(t), cls._tb()[3])
 
     @classmethod
     @lru_cache(None)
     def _b0(cls):
-        """間隔楔桿正常位置的傾角（上端偏 +X）。"""
-        return math.degrees(math.asin((cls.PAWL_HOME - cls.SB_SHAFT[0]) / cls.SB_TOP))
+        """間隔楔桿正常位置的傾角（下軸到 pawl 樞軸；上端偏 +X）。"""
+        return math.degrees(math.asin((cls.PAWL_PIN[0] - cls.SB_SHAFT[0]) / cls.SB_R))
 
     @classmethod
-    def _att(cls, b):
-        p = (cls.SB_SHAFT[0], cls.SB_SHAFT[1] + cls.SB_ATT)
-        return roty(p, cls._b0() + b, cls.SB_SHAFT)
+    def pawl_at(cls, b):
+        """間隔楔桿轉 b 度時，pawl 樞軸的位置（隨桿的弧線升降，中途最高約高 .35）。"""
+        return roty(cls.PAWL_PIN, b, cls.SB_SHAFT)
+
+    @classmethod
+    def _hook(cls, b):
+        """pawl 放下時推面的 X：下緣沿通道滑動、高度不變，所以樞軸升降時推面會略微移動。"""
+        x, z = cls.pawl_at(b)
+        return x - math.sqrt(cls.PAWL_L ** 2 - (z - cls.PAWL_PIN[1]) ** 2)
 
     @classmethod
     @lru_cache(None)
     def _tb(cls):
-        """解出短臂長，使最近距離＝1/8 吋。回傳 (turnbuckle 長, 接點偏移, 間隔楔桿最大轉角, 短臂長)。"""
-        far = cls.SLIDE_PIN[0] + max(r[3] for r in P.TIMING["transfer"])
-        finger = P.X_TRF_FINGER + far - cls.SLIDE_PIN[0]
-        want = math.degrees(math.asin((finger + cls.NEAR - cls.SB_SHAFT[0]) / cls.SB_TOP)) - cls._b0()
-        tmax = max(range(0, 361), key=lambda t: cls.s(t))
-        p0, p1 = cls._attp(0.0, cls.TB_OFF), cls._attp(want, cls.TB_OFF)
-        n = solve(lambda n: dist(cls._armp(0, n), p0) - dist(cls._armp(tmax, n), p1), 3.0, 12.0)
-        return dist(cls._armp(0, n), p0), cls.TB_OFF, want, n
+        """解出短臂長，使兩桿最近時推面剛好越過手指推面 HOOK_PAST。回傳 (螺旋扣長, 接點偏移, 間隔楔桿最大轉角, 短臂長)。"""
+        far = max(r[3] for r in P.TIMING["transfer"])
+        want = solve(lambda b: cls._hook(b) - (P.X_TRF_FINGER + far - cls.HOOK_PAST), -22.0, 0.0)
+        a, p0, p1 = cls.angle_of(far), cls._attp(0.0), cls._attp(want)
+        n = solve(lambda n: dist(cls._arma(0.0, n), p0) - dist(cls._arma(a, n), p1), 3.0, 8.0)
+        return dist(cls._arma(0.0, n), p0), cls.TB_OFF, want, n
 
     @classmethod
-    def _attp(cls, b, off):
-        p = (cls.SB_SHAFT[0] + off, cls.SB_SHAFT[1] + cls.SB_ATT)
+    def _attp(cls, b, off=None):
+        """螺旋扣在間隔楔桿上的接點。"""
+        p = (cls.SB_SHAFT[0] + (cls.TB_OFF if off is None else off), cls.SB_SHAFT[1] + cls.SB_ATT)
         return roty(p, cls._b0() + b, cls.SB_SHAFT)
 
     @classmethod
@@ -580,8 +644,8 @@ class TR:
 
     @classmethod
     def pawl_x(cls, t):
-        """間隔楔 pawl 鉤端 X。"""
-        return cls.SB_SHAFT[0] + cls.SB_TOP * math.sin((cls._b0() + cls.sb(t)) * D)
+        """pawl 放下時推面的 X（往左走、被導軌 76 抬起時，實際推面依抬起角略往右）。"""
+        return cls._hook(cls.sb(t))
 
     @classmethod
     def roll(cls, t, cam=False):
@@ -654,6 +718,59 @@ class DL:
         x, z = cls.roll_at(a)
         g = 0.0 if 30 <= t <= 96 else cls.GAP * cyc(min(1.0, min(abs(t - 30), abs(t - 96)) / 6.0))
         return x - g, z
+
+
+# ── 起停：凸輪 10 上的兩個掣子與上停止桿 ─────────────────────────
+class ST:
+    """掣子前端壓在上停止桿 26 的尾端（重疊 1/4 吋）時離合器脫開；掣子往 −X 橫向擺開、離開停止桿後離合器接合。
+
+    停機掣子由傳送桿滾輪推開（LMP p.102–104 Fig. 6-9…8-9）：滑座走到最左端前一刻，機器自動起動。
+    安全掣子由凸輪凹面裡的緩衝柱塞推開（LMP p.241 編號 47–49）：移轉第一行程沒有走到底，機器就停。
+    """
+    LEVER_X = (3.6725, 4.0475)          # 上停止桿的厚度範圍 C：左面比滾輪到底時的左緣多 1/64（LMP p.104）
+    FREE_X = 4.08                       # 掣子外側面平時的 X C
+    HIT = 358.4                         # 停機掣子碰到停止桿的凸輪角；到 360° 壓下 1/4 吋 C
+    SAFE_AT = 270.0                     # 安全掣子到停止桿的凸輪角：第一行程到底 C
+    ENGAGE = P.TIMING["clutch_engage"][0][1]    # 停止桿放開到離合器咬合的秒數
+    # 叉桿 BB-13（LMP Fig. 7-21 編號 35）：直立銷座在右凸輪軸支架前腳上（EP31 步驟 11）。前臂橫著往左，端柱 45 同時套著
+    # 起動連接桿 E-152 與安全停機連接桿 E-406 的後叉：任何一支往後推，叉尾就把離合器凸緣往 +X 推開
+    FORK_PIN = (6.90, 3.27)             # 直立銷 36（X, Y） C：兩臂約成直角、前臂平行 X 軸（C52 p.126 照片、Fig. 7-21）
+    STUD = (2.04, 3.39)                 # 端柱 45 在離合器脫開時的中心（X, Y） C：立柱左外側（EP31 Fig. 2 編號 10、32、33）
+    NOSE_X = 7.621                      # 叉尾圓弧中心在離合器脫開時的 X C
+    THROW = 0.40                        # 離合器凸緣的行程 C：軸承端的淨空 15/32 之內（LMP p.278）
+    FORK_GAP = 1 / 32                   # 接合時叉尾與凸緣的間隙 B：LMP p.278
+    ROD_X = (1.83, 2.25)                # 兩支連接桿的寬度範圍 C：立柱左壁 2.30 與鍋腳 1.78 之間
+    ROD_Z = (22.41, 22.66)              # E-152 的厚度範圍；底面躺在叉桿前臂頂面 C
+    VABAR_Z = (22.67, 22.92)            # E-406 疊在 E-152 上面（Fig. 7-21） C
+    VA_RATIO = 98 / 60                  # 安全停機搖桿 E-201 的右臂／左臂 B：C52 p.22 照片的孔位
+
+    @classmethod
+    def fork(cls, r):
+        """離合器脫開量 r（1＝脫開）時叉桿的轉角（度，rz）：叉尾的 X 等於凸緣端面減去間隙。"""
+        u, v = cls.NOSE_X - cls.FORK_PIN[0], P.DRIVE_AXIS[0] - cls.FORK_PIN[1]
+        n = math.hypot(u, v)
+        return math.degrees(math.acos((u - (cls.THROW + cls.FORK_GAP) * (1 - r)) / n) - math.acos(u / n))
+
+    @classmethod
+    def stud(cls, r):
+        """端柱 45 的中心（X, Y）；接合（r＝0）時在前、脫開（r＝1）時在後。"""
+        return rot(cls.STUD, cls.fork(r), cls.FORK_PIN)
+
+    @staticmethod
+    def push_x(left):
+        """滑座離右端 left 時，傳送滾輪左緣的 X。"""
+        return DL.roll_at(DL.angle_of(left))[0] - DL.ROLL_R
+
+    @classmethod
+    def face(cls, left):
+        """停機掣子外側面（滾輪高度處）的 X。"""
+        return min(cls.FREE_X, cls.push_x(left))
+
+    @classmethod
+    @lru_cache(None)
+    def clear_left(cls):
+        """滾輪剛把掣子推離停止桿時，滑座離右端的距離。"""
+        return solve(lambda q: cls.push_x(q) - cls.LEVER_X[0], DL.TRAVEL - 1.0, DL.TRAVEL)
 
 
 # ── 2 分類推桿（軸沿 Y） ─────────────────────────────────────────
@@ -888,7 +1005,9 @@ def report():
     say("FE 桿角 下/正常/上", "%.2f %.2f %.2f" % tuple(FE.angle_of(s) for s in (-5.2, 0, 7.8)))
     say("FE pin Z 下/上", "%.2f %.2f" % (FE.pin(40)[1], FE.pin(270)[1]))
     say("JU 桿角 0/1", "%.3f %.3f" % (JU.angle_of(0), JU.angle_of(1)))
-    say("SE 擺角、臂長", "%.2f %.2f" % (SE.SWING, SE.R))
+    say("SE 擺角、臂長、連桿長", "%.2f %.2f %.3f" % (SE.SWING, SE.R, SE.L))
+    say("SE 連桿相對角 下/通道口/止動", "%.2f %.2f %.2f" % (SE.at(SE.SWING)[1], SE._k()[3], SE._k()[5]))
+    say("SE 連桿長誤差", "%.1e" % max(abs(dist(SE.at(a)[0], rot(SE.TOP, a, SE.PIVOT)) - SE.L) for a in np.arange(0, SE.SWING, .1)))
     say("POT 擺角", "%.3f；鍋桿 %.3f" % (POT.BACK, POT.LEV_FREE))
     say("PUMP 桿角 1", "%.3f" % PUMP.angle_of(1))
     say("柱塞下降/傾角 @0,140,160", " ".join("%.3f/%.2f" % PUMP.plunger(t) for t in (0, 133, 160)))
@@ -898,10 +1017,13 @@ def report():
     say("EJ 凸塊方位", "%.2f %.2f" % (EJ.lug() % 360, EJ.lug_back() % 360))
     say("EJ nose ρ 起/訖", "%.3f %.3f" % (dist(EJ.NOSE0, AX), dist(rot(EJ.NOSE0, EJ.a_max(), EJ.PIVOT), AX)))
     say("EJ shoe ρ 訖/起", "%.3f %.3f" % (dist(rot(EJ.SHOE0, EJ.a_max(), EJ.PIVOT), AX), dist(EJ.SHOE0, AX)))
-    say("TR 桿角 max、連桿長", "%.2f %.3f" % (TR.lever(324), TR.LINK()))
-    say("TR turnbuckle 長、偏移、sb 角、短臂長", "%.3f %.3f %.3f %.3f" % TR._tb())
-    say("TR 手指/pawl 最近", "%.3f %.3f" % (P.X_TRF_FINGER + TR.s(324), TR.pawl_x(324)))
+    c1, c2 = TR.STEP[0][1], TR.STEP[2][1]               # 第一、第二行程的終點
+    say("TR 桿角 max、連桿長", "%.2f %.3f" % (TR.lever(c2), TR.LINK()))
+    say("TR 螺旋扣長、偏移、sb 角、短臂長", "%.3f %.3f %.3f %.3f" % TR._tb())
+    say("TR 手指/pawl 推面 第一行程、最近", "%.3f/%.3f %.3f/%.3f" % (P.X_TRF_FINGER + TR.s(c1), TR.pawl_x(c1), P.X_TRF_FINGER + TR.s(c2), TR.pawl_x(c2)))
     say("DL 桿角 max、頭 X", "%.2f %.3f" % (DL.angle_of(DL.TRAVEL), DL.head_x()))
+    say("ST 滾輪左緣 右端/左端、放開時", "%.3f/%.4f 離左端 %.3f" % (ST.push_x(0.0), ST.push_x(DL.TRAVEL), DL.TRAVEL - ST.clear_left()))
+    say("ST 叉桿轉角、端柱 接合→脫開", "%.3f 度 (%.4f, %.4f)→(%.4f, %.4f)" % (ST.fork(0.0), *ST.stud(0.0), *ST.stud(1.0)))
     say("SH 桿角、圓頭 Z", "%.2f %.3f→%.3f" % (SH.lever(325), SH.nose(0)[1], SH.nose(325)[1]))
     for k, (f, r, kind) in CAMS.items():
         lo, hi, worst, at, pen = contact_error(k)
