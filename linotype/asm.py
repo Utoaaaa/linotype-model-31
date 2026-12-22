@@ -272,15 +272,25 @@ class Asm:
 
     LISTS = ("contacts", "joints", "turns", "gears", "cams", "springs", "oils", "aims")
 
+    KEEP = ("cuts", "fuses", "minus", "props", "drv", "keys", "pivots", "want")
+
     def snapshot(self):
+        """目前內容的副本，包含既有零件上已套用的加工與驅動（失敗的模組可能已經改過別人的零件）。"""
+        def copy(v):
+            return v.copy() if isinstance(v, (list, dict)) else v
         return (OrderedDict(self.items), dict(self.count), {k: list(v) for k, v in self.by_part.items()},
-                OrderedDict((k, list(v)) for k, v in self.later.items()), {n: len(getattr(self, n)) for n in self.LISTS})
+                OrderedDict((k, list(v)) for k, v in self.later.items()),
+                {n: [dict(q) if isinstance(q, dict) else q for q in getattr(self, n)] for n in self.LISTS},
+                {n: [copy(getattr(i, k)) for k in self.KEEP] for n, i in self.items.items()})
 
     def restore(self, s):
         """退回 snapshot() 時的狀態（某個模組建立失敗時用）。"""
         self.items, self.count, self.by_part, self.later = s[0], s[1], s[2], s[3]
-        for n, k in s[4].items():
-            del getattr(self, n)[k:]
+        for n, v in s[4].items():
+            setattr(self, n, v)
+        for n, vs in s[5].items():
+            for k, v in zip(self.KEEP, vs):
+                setattr(self.items[n], k, v)
         self.dirty = True
 
     def meta(self):
@@ -380,12 +390,13 @@ class Asm:
         """宣告銷接：a、b 兩件上的 p 點（世界座標、正常位置）在任何姿態都必須重合（誤差 ≤ .01 mm）。"""
         self.joints.append(dict(a=self._ref(a), b=self._ref(b), p=np.asarray(p, float), name=name))
 
-    def gear(self, a, b, ta, tb, ra, rb, axis_a, axis_b, sense=-1, master="drive", when=None, carrier=None):
-        """宣告嚙合的齒輪對：齒數、節圓半徑（吋，數齒用）、軸向、轉向關係（外嚙合 −1、內嚙合或經惰輪 +1）。
+    def gear(self, a, b, ta, tb, ra, rb, axis_a, axis_b, sense=-1, master="drive", when=None, carrier=None, na=None, nb=None):
+        """宣告嚙合的齒輪對：整圈齒數、節圓半徑（吋，數齒用；傘齒輪取齒面中段）、軸向、轉向關係（外嚙合 −1、內嚙合或經惰輪 +1）。
 
-        when＝只在這些主控區間嚙合（模盤扇形齒）；carrier＝軸承所在的移動件（省略＝固定機架）。
+        when＝只在這些主控區間嚙合（模盤扇形齒）；carrier＝軸承所在的移動件（省略＝固定機架）；
+        na、nb＝網格上實際有的齒數（扇形齒輪才需要，省略＝整圈）。
         """
-        self.gears.append(dict(a=self._ref(a), b=self._ref(b), ta=ta, tb=tb, ra=ra, rb=rb, sense=sense, master=master,
+        self.gears.append(dict(a=self._ref(a), b=self._ref(b), ta=ta, tb=tb, ra=ra, rb=rb, sense=sense, master=master, na=na, nb=nb,
                                axis_a=np.asarray(axis_a, float), axis_b=np.asarray(axis_b, float), when=when,
                                carrier=carrier and self._ref(carrier)))
 

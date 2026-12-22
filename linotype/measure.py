@@ -131,48 +131,76 @@ def gears(A, at=((0.13, 0.61, 1.37))):
     return out
 
 
-def count_teeth(A, name, axis, r):
-    """由網格數齒：以垂直於軸的平面切開，數節圓 r（吋）上由空到實的次數。"""
+def count_teeth(A, name, p, axis, r, T):
+    """由網格數齒：在通過 p、垂直於 axis 的幾個平面切開，數節圓 r（吋）上由空到實的次數，取最多的一層。
+
+    T（整圈齒數）只用來估齒高，決定要在哪些高度切。傘齒輪的 r 為齒面中段的節圓半徑。
+    """
     it = A.items[name]
     B = it.R.T @ (np.asarray(axis, float) / np.linalg.norm(axis))
-    v, f = it.final.v, it.final.f
+    v, f = it.final.v - it.R.T @ (np.asarray(p, float) - it.t), it.final.f
     z = v @ B
     e1 = np.cross(B, [1, 0, 0] if abs(B[0]) < .8 else [0, 1, 0])
     e1 /= np.linalg.norm(e1)
     e2 = np.cross(B, e1)
     xy = np.stack([v @ e1, v @ e2], 1)
-    rad = np.hypot(*xy.T)
-    ring = np.abs(rad - r) < .35 * r
-    lo, hi = z[ring].min(), z[ring].max()
+    ring = np.abs(np.hypot(*xy.T) - r) < 1.4 * 2 * r / T
+    if not ring.any():
+        return 0
+    zs = np.unique(np.round(z[ring], 4))
+    lo, hi = zs[0], zs[-1]
     best = 0
-    for u in (.35, .5, .65):
-        h = lo + (hi - lo) * u + 1e-5
-        cross = []
-        for p in f:
-            s = [z[i] - h for i in p]
+    idx = [np.asarray(q) for q in f]
+    for u in (.15, .3, .42, .5, .58, .7, .85):
+        h = lo + (hi - lo) * u + 1.3e-5
+        n = 0
+        for q in idx:
+            zq = z[q]
+            if zq.min() > h or zq.max() < h:
+                continue
             pts = []
-            for i in range(len(p)):
-                j = (i + 1) % len(p)
-                if (s[i] > 0) != (s[j] > 0):
-                    w = s[i] / (s[i] - s[j])
-                    pts.append(xy[p[i]] * (1 - w) + xy[p[j]] * w)
+            for i in range(len(q)):
+                j = (i + 1) % len(q)
+                if (zq[i] > h) != (zq[j] > h):
+                    w = (h - zq[i]) / (zq[j] - zq[i])
+                    pts.append(xy[q[i]] * (1 - w) + xy[q[j]] * w)
             for k in range(0, len(pts) - 1, 2):
-                a, b = pts[k], pts[k + 1]
-                d = b - a
-                q = np.roots([d @ d, 2 * a @ d, a @ a - r * r]) if d @ d > 0 else []
-                cross += [1 for t in q if abs(np.imag(t)) < 1e-12 and 0 <= np.real(t) < 1]
-        best = max(best, len(cross) // 2)
+                a, d = pts[k], pts[k + 1] - pts[k]
+                qa, qb, qc = d @ d, 2 * a @ d, a @ a - r * r
+                disc = qb * qb - 4 * qa * qc
+                if qa <= 0 or disc <= 0:
+                    continue
+                sq = math.sqrt(disc)
+                n += sum(0 <= t < 1 for t in ((-qb - sq) / 2 / qa, (-qb + sq) / 2 / qa))
+        best = max(best, n // 2)
     return best
+
+
+def teeth(A):
+    """[(物件, 宣告的齒數, 由網格數到的齒數)]；扇形齒輪以 gear(na=, nb=) 宣告實際有的齒數。"""
+    seen = {}
+    for q in A.gears:
+        for me, other in (("a", "b"), ("b", "a")):
+            n = _named(A, q[me], q[other])
+            if n and n not in seen:
+                T = q["t" + me]
+                p = next((t["p"] for t in A.turns if t["item"] == n), A.items[n].t)
+                seen[n] = (n, q.get("n" + me) or T, count_teeth(A, n, p, q["axis_" + me], q["r" + me], T))
+    return list(seen.values())
 
 
 # ── 轉軸 ─────────────────────────────────────────────────────────
 def turns(A):
-    """有轉動驅動的物件：(名稱, 原點偏離宣告軸線的距離 mm, 驅動方向與宣告方向的夾角)。沒有宣告 turn() 的回傳 None。"""
+    """有轉動驅動的物件：(名稱, 原點偏離宣告軸線的距離 mm, 驅動方向與宣告方向的夾角)。沒有宣告 turn() 的回傳 None。
+
+    用 aim()／spring() 對準的連桿與彈簧不列（原點就是父零件上的銷，由 joints／springs 量兩端）。
+    """
     decl = {t["item"]: t for t in A.turns}
+    aimed = {a["item"] for a in A.aims}
     out = []
     for n, it in A.items.items():
         ch = [c for c in ("rx", "ry", "rz") if c in it.drv]
-        if it.empty or not ch:
+        if it.empty or not ch or n in aimed:
             continue
         t = decl.get(n)
         if t is None:
@@ -197,18 +225,18 @@ def cams(A, step=2.0):
             continue
         ic, ir = A.items[cam], A.items[rol]
         tree = BVHTree.FromPolygons(ic.final.v.tolist(), [tuple(int(i) for i in p) for p in ic.final.f])
-        ax = np.zeros(3)
-        t = next((q for q in A.turns if q["item"] == rol), None)
-        ax = t["axis"] if t else ir.R[:, 2]
-        al = ir.R.T @ ax
+        # 滾子軸：端面凸輪沿 Y，其餘沿 X（正常位置）；滾子零件的原點必須在軸上
+        al = ir.R.T @ np.array((0.0, 1.0, 0.0) if kin.CAMS[c["k"]][2] == "axial" else (1.0, 0.0, 0.0))
         s = ir.final.v @ al
         pts = [al * (s.min() + (s.max() - s.min()) * u) for u in (.3, .5, .7)]
+        # 滾子半徑由網格量（凸輪 2 的從動件是圓頭，不是整圈滾子，用宣告值）
+        r = c["r"] if c["k"] == 2 else float(np.linalg.norm(ir.final.v - np.outer(s, al), axis=1).max())
         gap, ga, pen, pa = 0.0, 0.0, 0.0, 0.0
         for q in np.arange(0, 360, step):
             pose = A.fk({"cam": float(q)}, [cam, rol])
             (Rc, tc), (Rr, tr) = pose[cam], pose[rol]
             d = min(tree.find_nearest(Vector(Rc.T @ (Rr @ p + tr - tc)))[3] for p in pts)
-            g_ = (d - c["r"]) * MM
+            g_ = (d - r) * MM
             if -g_ > pen:
                 pen, pa = -g_, q
             if not kin.free(c["k"], float(q)) and g_ > gap:

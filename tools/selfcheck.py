@@ -5,7 +5,8 @@ blender -b --factory-startup --python-exit-code 1 --python tools/selfcheck.py --
 --own   自己負責的機構編號（逗號分隔）；只看這些機構的物件
 --only  要建立的模組（省略＝全部已存在的模組）
 --fast  略過懸空檢查與凸輪網格量測
-每一行是 PASS／FAIL／WAIT（對方機構還沒做，先不判定）。有 FAIL 時結束碼 3。
+每一行是 PASS／FAIL／WAIT（對方機構還沒做，先不判定）／TODO（清單上還沒建立的零件：如實列出，不計 FAIL，
+但最後驗收一定要補齊）。有 FAIL 時結束碼 3。判定本身由 tools/test_selfcheck.py 用做壞的機構驗證。
 """
 import os
 import sys
@@ -16,85 +17,108 @@ sys.path.insert(0, ROOT)
 
 import numpy as np  # noqa: E402
 
+LIMIT_ONE, LIMIT_MANY = 25000, 300      # 單件頂點上限；≥ 90 件的零件每件上限
 
-def main():
-    import build
-    from linotype import demo, geom as g, measure as M, scene
-    o = build.options(sys.argv)
-    own = build.lists(o, "own")
-    if not own:
-        raise SystemExit("要指定 --own")
-    scene.reset()
-    A = build.assemble(build.lists(o, "only"), own=own)
+
+def report(A, own, fast=False, say=print):
+    """檢查 own 這幾個機構，逐行輸出；回傳 FAIL 的項目名稱。"""
+    from linotype import demo, geom as g, measure as M
     mine = {n for n, i in A.items.items() if i.group[:2] in own and not i.empty and i.part}
     s = demo.schedule()
     fails = []
 
     def line(ok, title, info=""):
-        tag = "WAIT" if ok is None else "PASS" if ok else "FAIL"
         if ok is False:
             fails.append(title)
-        print(f"{tag}  {title}  {info}")
+        say(f"{'WAIT' if ok is None else 'PASS' if ok else 'FAIL'}  {title}  {info}")
 
-    def many(title, bad, show=str, lim=14):
-        line(not bad, title, f"{len(bad)} 項" + ("" if not bad else "：" + "；".join(show(b) for b in bad[:lim])))
+    def many(title, bad, show=str, lim=14, info=""):
+        line(not bad, title, (f"{info}；" if info else "") + f"{len(bad)} 項" +
+             ("" if not bad else "：" + "；".join(show(b) for b in bad[:lim])))
 
-    print(f"\n==== 自我檢查 {','.join(own)}：{len(mine)} 個物件 ====")
-    many("零件與 parts.csv 一致（名稱、清單數量、已建立數量）", M.bom(A, own), lambda b: f"{b[0]} {b[1]}→{b[2]}")
+    say(f"\n==== 自我檢查 {','.join(own)}：{len(mine)} 個物件 ====")
+    rows = M.bom(A, own)
+    many("沒有超出 parts.csv 數量的零件", [b for b in rows if b[2] > b[1]], lambda b: f"{b[0]} {b[1]}→{b[2]}")
+    less = [b for b in rows if b[2] < b[1]]
+    say(f"{'TODO' if less else 'PASS'}  清單上的零件都已建立  還缺 {len(less)} 種" +
+        ("：" + "；".join(f"{b[0]} {b[2]}/{b[1]}" for b in less[:60]) if less else ""))
     many("網格封閉且法向朝外", [n for n in mine if g.edge_defects(A.items[n].final) or g.signed_volume(A.items[n].final) <= 0])
-    many("父零件都存在", [f"{n}→{p}" for n, p in A.orphans if n in mine and A.bom[p.rsplit('_', 1)[0] if p not in A.bom else p]["編號"][:2] in own])
+    many("父零件都存在", [f"{n}→{p}" for n, p in A.orphans
+                          if n in mine and A.bom[p.rsplit('_', 1)[0] if p not in A.bom else p]["編號"][:2] in own])
     wait = sorted({p for n, p in A.orphans if n in mine})
     if wait:
-        print("      （別的機構的父零件還沒建立：" + "、".join(wait[:12]) + "）")
+        say("      （父零件還沒建立：" + "、".join(wait[:12]) + "）")
 
     states = M.states_of(cam=np.arange(0, 360.1, 3), kbd=np.arange(0, s["kbd_end"], .04), dist=np.arange(0, s["dist_end"], .06),
                          drive=np.arange(0, 1, .05))
     rows = [r for r in M.joints(A, states) if r[1] in mine or r[2] in mine]
-    many(f"銷接與連桿長度誤差 ≤ .01 mm（{len(rows)} 處）", [r for r in rows if r[3] is not None and r[3] > .01],
-         lambda r: f"{r[0]}[{r[1]}×{r[2]}] {r[3]:.3f} mm @{r[4]}")
+    many("銷接與連桿長度誤差 ≤ .01 mm", [r for r in rows if r[3] is not None and r[3] > .01],
+         lambda r: f"{r[0]}[{r[1]}×{r[2]}] {r[3]:.3f} mm @{r[4]}", info=f"{len(rows)} 處")
     w = [r[0] for r in rows if r[3] is None]
     if w:
         line(None, "銷接：對方機構還沒做", "、".join(w[:10]))
     sp = [r for r in M.springs(A, states) if r["name"] in mine]
-    many(f"彈簧兩端跟著接點（{len(sp)} 支）", [r for r in sp if r["end"] is not None and r["end"] > .01], lambda r: f"{r['name']} {r['end']:.3f} mm")
+    many("彈簧兩端跟著接點 ≤ .01 mm", [r for r in sp if r["end"] is not None and r["end"] > .01],
+         lambda r: f"{r['name']} {r['end']:.3f} mm", info=f"{len(sp)} 支")
     many("彈簧沒有壓到併圈（最短時圈距 ≥ 線徑）", [r for r in sp if r["pitch"] is not None and r["pitch"] < 1.0],
          lambda r: f"{r['name']} {r['pitch']:.2f}")
-    many("會動的彈簧有伸縮（> .05 mm）", [r for r in sp if r["moving"] and r["end"] is not None and r["hi"] - r["lo"] < .05], lambda r: r["name"])
+    many("會動的彈簧有伸縮（> .05 mm）", [r for r in sp if r["moving"] and r["end"] is not None and r["hi"] - r["lo"] < .05],
+         lambda r: r["name"])
     for r in sp:
         if r["end"] is not None:
-            print(f"      {r['name']} 長 {r['lo']:.1f}–{r['hi']:.1f} mm，最短圈距／線徑 {r['pitch'] or 0:.2f}")
+            say(f"      {r['name']} 長 {r['lo']:.1f}–{r['hi']:.1f} mm，最短圈距／線徑 {r['pitch'] or 0:.2f}")
     gs = [r for r in M.gears(A) if r[0] in mine or r[1] in mine]
-    many(f"齒輪轉速比（{len(gs)} 對，相對誤差 ≤ 1e-6）", [r for r in gs if r[4] is not None and r[4] > 1e-6],
-         lambda r: f"{r[0]}×{r[1]} 要 {r[2]:.6f} 實測 {r[3]}")
+    many("齒輪轉速比（相對誤差 ≤ 1e-6）", [r for r in gs if r[2] is not None and (r[4] is None or r[4] > 1e-6)],
+         lambda r: f"{r[0]}×{r[1]} 要 {r[2]:.6f} 實測 {r[3] if r[3] is not None else '不會轉'}", info=f"{len(gs)} 對")
     for r in gs:
-        print(f"      {r[0]}×{r[1]}", "對方還沒做" if r[2] is None else f"比 {r[2]:+.5f} 實測 {r[3]}")
+        say(f"      {r[0]}×{r[1]} " + ("對方還沒做" if r[2] is None else f"比 {r[2]:+.5f} 實測 {r[3]}"))
+    many("由網格數到的齒數＝宣告齒數", [t for t in M.teeth(A) if t[0] in mine and t[1] != t[2]], lambda t: f"{t[0]} 宣告 {t[1]} 數到 {t[2]}")
     tn = [r for r in M.turns(A) if r[0] in mine]
-    many(f"轉動件都宣告了軸線 turn()（{len(tn)} 件）", [r for r in tn if r[1] is None], lambda r: r[0])
+    many("轉動件都宣告了軸線 turn()", [r for r in tn if r[1] is None], lambda r: r[0], info=f"{len(tn)} 件")
     many("轉動件原點在真實軸線上 ≤ .01 mm、轉向軸平行", [r for r in tn if r[1] is not None and (r[1] > .01 or r[2] > .01)],
          lambda r: f"{r[0]} 偏 {r[1]:.3f} mm、夾角 {r[2]:.2f}°")
-    if not o.get("fast"):
-        cs = [c for c in A.cams if (A.find(c["cam"]) and A.find(c["cam"]).name in mine) or (A.find(c["roller"]) and A.find(c["roller"]).name in mine)]
-        ks = {c["k"] for c in cs}
-        for k, gap, ga, pen, pa in M.cams(A):
-            if k in ks:
+    if not fast:
+        def own_cam(c):
+            return any(q is not None and q.name in mine for q in (A.find(c["cam"]), A.find(c["roller"])))
+        for c, (k, gap, ga, pen, pa) in zip(list(A.cams), M.cams(A)):
+            if own_cam(c):
                 if gap is None:
-                    line(None, f"凸輪 {k}", "對方還沒做")
+                    line(None, f"凸輪 {k} 網格與滾子", "對方還沒做")
                 else:
-                    line(gap <= .05 and pen <= .05, f"凸輪 {k} 網格與滾子", f"接觸區間間隙 {gap:.3f} mm @{ga:g}°；最深穿入 {pen:.3f} mm @{pa:g}°")
+                    line(gap <= .05 and pen <= .05, f"凸輪 {k} 網格與滾子",
+                         f"接觸區間間隙 {gap:.3f} mm @{ga:g}°；最深穿入 {pen:.3f} mm @{pa:g}°")
         fl = M.connected(A, names=mine)
-        if A.failed or wait:
-            line(None if fl else True, "與底座有接觸路徑（間隙 ≤ .3 mm）", f"{len(fl)} 件沒接上（部分機構還沒做，僅供參考）：" + "；".join(fl[:30]))
+        if getattr(A, "failed", None) or wait:
+            line(None if fl else True, "與底座有接觸路徑（間隙 ≤ .3 mm）",
+                 f"{len(fl)} 件沒接上（部分機構還沒做，僅供參考）：" + "；".join(fl[:30]) if fl else "0 項")
         else:
             many("與底座有接觸路徑（間隙 ≤ .3 mm）", fl, lim=40)
-    print("      小零件統計", M.tally(A, own))
-    if A.failed:
-        print("      沒有納入（建立失敗）：", *A.failed)
-    print(f"==== {'全部通過' if not fails else f'{len(fails)} 項 FAIL'} ====")
+    many("頂點數在上限內", [(n, len(A.items[n].final.v)) for n in mine
+                       if len(A.items[n].final.v) > (LIMIT_MANY if A.count[A.items[n].part] >= 90 else LIMIT_ONE)],
+         lambda b: f"{b[0]} {b[1]}", lim=8)
+    say(f"      小零件統計 {M.tally(A, own)}；沒有拆出方向 A.out 的 {sum('out' not in A.items[n].props for n in mine)} 件")
+    if getattr(A, "failed", None):
+        say("      沒有納入（建立失敗）：" + "、".join(A.failed))
+    say(f"==== {'沒有 FAIL' if not fails else f'{len(fails)} 項 FAIL'}{f'，還缺 {len(less)} 種零件' if less else ''} ====")
+    return fails
+
+
+def main():
+    import build
+    from linotype import scene
+    o = build.options(sys.argv)
+    own = build.lists(o, "own")
+    if not own:
+        raise SystemExit("要指定 --own")
+    t0 = time.time()
+    scene.reset()
+    A = build.assemble(build.lists(o, "only"), own=own)
+    fails = report(A, own, fast=bool(o.get("fast")))
+    print(f"[selfcheck] {time.time() - t0:.1f} s")
     sys.stdout.flush()
     if fails:
         os._exit(3)
 
 
-t0 = time.time()
-main()
-print(f"[selfcheck] {time.time() - t0:.1f} s")
+if __name__ == "__main__":
+    main()
