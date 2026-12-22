@@ -197,8 +197,10 @@ class JU:
 # ── 6 第二升降臂 ─────────────────────────────────────────────────
 class SE:
     PIVOT = P.SE_PIVOT
-    HINGE_H = 1.50                      # 齒條鉸鏈在字模底上方的高度（兩端等距解）
-    TOP = (P.Y_DIST, P.Z_DIST + HINGE_H)
+    # 齒條鉸鏈在字模底上方的高度：上位（分類箱）與下位（移轉通道）到支點等距，解得 2.15
+    HINGE_H = (((P.Y_L - PIVOT[0]) ** 2 + (P.Z_TRF - PIVOT[1]) ** 2 - (P.Y_DIST - PIVOT[0]) ** 2
+                - (P.Z_BOX - PIVOT[1]) ** 2) / (2 * (P.Z_BOX - P.Z_TRF)))
+    TOP = (P.Y_DIST, P.Z_BOX + HINGE_H)
     LOW = (P.Y_L, P.Z_TRF + HINGE_H)
     R = dist(TOP, PIVOT)
     ARM = 4.30                          # 凸輪臂長 C：凸輪最大半徑 10.0，不碰本軸（軸距凸輪軸 10.88）；INT Fig. 170 為 9.77
@@ -460,10 +462,10 @@ class TR:
     LEVER = 13.40                       # 移轉長桿 C
     TOP_X0 = -0.10                      # 桿端銷 X（正常位置）
     SLIDE_PIN = (-5.60, 46.95)          # 滑座銷（正常位置）
-    TB_OFF = 2.90                       # turnbuckle 接點在間隔楔桿中心線右側的偏移（桿身向右彎；LMP Fig. 9-17） C
+    TB_OFF = 0.0                        # turnbuckle 接點在間隔楔桿中心線右側的偏移 C
     SB_SHAFT = (4.00, 21.30)            # 間隔楔桿軸：立柱下孔 C
     SB_TOP = 26.00                      # 間隔楔桿長（到 pawl 銷）
-    SB_ATT = 8.65                       # turnbuckle 接點到下軸的距離
+    SB_ATT = 6.20                       # turnbuckle 接點到下軸的距離 C：兩桿擺角相近（行程 5.7：10.6 ≈ 桿長 13.4：26）
     PAWL_HOME = 9.05                    # pawl 鉤端 X（正常位置）
     NEAR = 1 / 8                        # 最近距離 A
     CAM_ARM = 2.20                      # 凸輪滾子臂 40 C
@@ -511,7 +513,7 @@ class TR:
         return a(cls.top(t), p) - a(cls.top(0), cls.SLIDE_PIN)
 
     # 短臂 44 與 turnbuckle 43
-    SHORT_DIR = 14.0                    # 正常位置短臂偏離垂直向下（朝 +X）
+    SHORT_DIR = 45.0                    # 正常位置短臂偏離垂直向下（朝 +X） C：彎臂，讓 turnbuckle 從傳送桿軸上方通過
 
     @classmethod
     def _armp(cls, t, n):
@@ -543,7 +545,7 @@ class TR:
         want = math.degrees(math.asin((finger + cls.NEAR - cls.SB_SHAFT[0]) / cls.SB_TOP)) - cls._b0()
         tmax = max(range(0, 361), key=lambda t: cls.s(t))
         p0, p1 = cls._attp(0.0, cls.TB_OFF), cls._attp(want, cls.TB_OFF)
-        n = solve(lambda n: dist(cls._armp(0, n), p0) - dist(cls._armp(tmax, n), p1), 2.0, 6.0)
+        n = solve(lambda n: dist(cls._armp(0, n), p0) - dist(cls._armp(tmax, n), p1), 3.0, 12.0)
         return dist(cls._armp(0, n), p0), cls.TB_OFF, want, n
 
     @classmethod
@@ -656,12 +658,34 @@ class SH:
         h = math.degrees(math.asin(cls.STROKE / 2 / cls.LEVER))
         return h, -h
 
+    THIN = 1 / 32                       # 推片右止點離軌肩的距離：剛好推到最薄的字模 A（LMP p.255）
+    PUSH = moves("shifter")[1][0]       # 彈簧開始把整行推進分類箱的凸輪角
+    X_HOME = P.X_SHOULDER - THIN        # 推片右端面的 X（正常位置）
+
     @classmethod
-    def lever(cls, t):
-        """相對『推桿在右側』的轉角（負＝上端往左）。"""
+    def x(cls, t, cam=False):
+        """推片相對正常位置的位移（0＝最右，負＝往左）。
+
+        彈簧推入時，示範行的第一個字模頂到軌肩就停，rider 離開凸輪；其餘行程由分類流程（dist）逐一補上。
+        """
+        s = cls.STROKE * cls.f(t)
+        if t > cls.PUSH and not cam:
+            s = max(s, P.LINE_W - cls.THIN)
+        return -s
+
+    @classmethod
+    def angle_x(cls, x):
+        """推片位移 x → 桿轉角（相對正常位置，負＝上端往左）。"""
         r, _ = cls._a()
-        x = cls.STROKE / 2 - cls.STROKE * cls.f(t)
-        return math.degrees(math.asin(x / cls.LEVER)) - r
+        return math.degrees(math.asin((cls.STROKE / 2 + x) / cls.LEVER)) - r
+
+    @classmethod
+    def lever(cls, t, cam=False):
+        return cls.angle_x(cls.x(t, cam))
+
+    @classmethod
+    def free(cls, t):
+        return float(cls.x(t) < cls.x(t, True) - 1e-9)
 
     @classmethod
     def top(cls, t):
@@ -669,14 +693,14 @@ class SH:
         return roty((cls.HUB[0], cls.HUB[1] + cls.LEVER), r + cls.lever(t), cls.HUB)
 
     @classmethod
-    def nose(cls, t):
+    def nose(cls, t, cam=False):
         """圓頭中心 (x, z)。"""
-        return roty(cls.NOSE, cls.lever(t), cls.HUB)
+        return roty(cls.NOSE, cls.lever(t, cam), cls.HUB)
 
     @classmethod
     def roll(cls, t, cam=False):
         """在凸輪平面上的 (y, z)。"""
-        return cls.NOSE_Y, cls.nose(t)[1]
+        return cls.NOSE_Y, cls.nose(t, cam)[1]
 
 
 # ── 模盤 ─────────────────────────────────────────────────────────
@@ -742,7 +766,7 @@ def free(k, t):
     if k == 10:
         a, b = moves("delivery_return")[0][0], moves("delivery_return")[1][0]
         return not a <= t <= b
-    return {1: FE.free, 6: SE.free, 7: PUMP.free}.get(k, lambda _t: 0.0)(t) > 0
+    return {1: FE.free, 2: SH.free, 6: SE.free, 7: PUMP.free}.get(k, lambda _t: 0.0)(t) > 0
 
 
 def _poly_dist(px, py, c):

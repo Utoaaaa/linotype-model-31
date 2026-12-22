@@ -58,6 +58,10 @@ Z_CAST = Z_DEL + sorted({r[2] for r in TIMING["first_elevator"]})[1]  # 對齊�
 Z_TRF = Z_DEL + stroke("first_elevator")[1]     # 移轉高度 46.47
 Z_ASM = Z_DEL - stroke("assembling_elevator")[1]    # 組字低位 34.40
 Z_DIST = 71.70                                  # 分類器梁上字模底 B（手輪軸 72.43）
+BOX_SHOULDER = 0.22                             # 分類箱上軌肩高（字模耳要抬過的高度） B：LMP Fig. 4-18 比例
+BOX_LIFT = BOX_SHOULDER + 1 / 32                # 抬升行程：耳底高過軌肩 1/32 A（LMP p.255）
+BOX_DROP = 0.40                                 # 分類箱內字模低於分類器梁的高度（肩高＋上軌斜面） B：LMP Fig. 4-18、6-18 比例
+Z_BOX = Z_DIST - BOX_DROP                       # 第二升降臂上位與分類箱內的字模底 71.30
 
 # ── 字模平面（Y） ────────────────────────────────────────────────
 Y_L = -17.0                                     # 組字、傳送、鑄造、移轉共用的字模中心面 B
@@ -158,7 +162,8 @@ DIST_KNOB = (40.73, 10.90, 72.43)               # 手輪中心 B
 SCREW_LEAD = 0.5                # 導程 A
 SCREW_OD = 1.0
 SCREW_CORE = 0.78
-SCREW_DY = 0.767                # 上、後螺桿到梁中心 B
+SCREW_DY = 0.79                 # 上、後螺桿到梁中心 B：LMP Fig. 6-18 剖面量得 .77；取 .79 讓牙頂只咬字模耳、不碰字模身
+SCREW_LAND = 0.18               # 牙頂寬；牙槽寬＝導程 − 牙頂寬＝.32 C：LMP Fig. 6-18 比例
 SCREW_UP_Z = Z_DIST + 1.29      # 上螺桿、後螺桿高 72.99
 SCREW_LO_Z = Z_DIST + 0.17      # 下螺桿高 71.87
 
@@ -167,9 +172,10 @@ CH_N = 91                       # 槽道 0–90 A
 CH_X0 = 9.25                    # 0 號槽中心 X（上緣） B
 CH_PITCH_UP = 0.25              # 上緣槽距 A
 MAG_SLOPE = 37.0                # 傾角 B
-MAG_UP = (8.5, 68.0)            # 操作中字模庫上端（Y, Z） B
-MAG_LO = (-11.3, 53.1)          # 下端
-MAG_L = 24.75                   # 長 A
+MAG_LO = (-11.3, 53.1)          # 操作中字模庫（最上層）下端的上表面（Y, Z） B
+MAG_L = 25.30                   # 長 B：20 個字模 × 1.25 ＝ 25.0，加兩端餘量（資料只說略大於 24.5）
+MAG_UP = (MAG_LO[0] + MAG_L * math.cos(math.radians(MAG_SLOPE)),
+          MAG_LO[1] + MAG_L * math.sin(math.radians(MAG_SLOPE)))    # 上端的上表面 (8.91, 68.33)
 MAG_GAP = 2.5                   # 庫距 A
 MAG_LO_RATIO = 0.68             # 下緣與上緣寬度比 B
 MAG_T = 1.0
@@ -200,6 +206,56 @@ DEMO_TEXT = "ETAOIN SHRDLU"
 _CAP = {c: i for i, (c, _) in enumerate(CHANNELS) if i >= 61}
 DEMO_CHANNELS = [None if c == " " else _CAP[c] for c in DEMO_TEXT]
 
+# 字寬（10 點字體，單位：點）C：Linotype 各字體的字寬表不同，這裡取常見 10 點內文字體的比例；字模體厚＝字寬與耳厚取大者
+_SET = dict(zip("e t a o i n s h r d l u c m f w y p v b g k q j x z".split(),
+                (4.4, 3.2, 4.6, 5.0, 2.8, 5.4, 4.0, 5.4, 3.9, 5.3, 2.8, 5.5, 4.4, 8.2, 3.1, 7.4, 5.0, 5.3, 5.0, 5.2, 4.9,
+                 5.5, 5.2, 2.8, 5.1, 4.4)))
+_SET.update(zip("E T A O I N S H R D L U C M F W Y P V B G K Q J X Z".split(),
+                (5.9, 6.0, 6.8, 6.8, 3.7, 6.9, 5.3, 7.0, 6.4, 6.6, 5.7, 6.4, 6.7, 8.9, 5.5, 10.0, 6.5, 5.9, 6.6, 6.3, 7.0,
+                 6.7, 6.8, 4.2, 6.6, 6.0)))
+_SET.update({c: 5.0 for c in "0123456789$*"})
+_SET.update({"fi": 5.5, "fl": 5.5, "ff": 6.0, "ffi": 8.3, "ffl": 8.3, "emsp": 10.0, ",": 2.77, ".": 2.77, ":": 3.0,
+             ";": 3.0, "?": 4.5, "figsp": 5.0, "(": 3.3, "rule": 3.3, "lq": 2.77, "!": 3.3, "-": 3.3, "thin": 2.5,
+             ")": 3.3, "enldr": 5.0, "rq": 2.77, "emldr": 10.0, "oe": 8.5, "ae": 8.5, "&": 7.4, "emdash": 10.0})
+
+
+def ear_t(ch):
+    """字模耳厚（槽道寬減 .010 的滑動間隙）。A"""
+    return CHANNELS[ch][1] - 0.010
+
+
+def mat_w(ch):
+    """字模體厚（沿行方向）。"""
+    return max(_SET[CHANNELS[ch][0]] * POINT, ear_t(ch))
+
+
+def ch_x_up(ch):
+    """槽道中心在字模庫上端的 X。"""
+    return CH_X0 + CH_PITCH_UP * ch
+
+
+def ch_x_lo(ch):
+    """槽道中心在字模庫下端的 X（以 45 號槽為中心收窄）。"""
+    m = ch_x_up((CH_N - 1) / 2)
+    return m + (ch_x_up(ch) - m) * MAG_LO_RATIO
+
+
+# 間隔楔（LMP Fig. 7-1、p.85）：以兩耳寬 .90 校正照片比例
+BAND_T = (0.0375, 0.1035)       # 最薄、最厚 A
+BAND_RISE = 1.80                # 由最薄到最厚的長楔滑動量 C（S020）
+BAND_EARS = 0.90                # 兩耳外緣寬 B
+BAND_EAR_H = 0.091              # 耳高 A
+BAND_W = 0.575                  # 長楔寬 B
+BAND_SLEEVE = 1.243             # 套片高（底到耳頂） B
+BAND_DOWN = 1.90                # 正常時長楔底端低於套片底端的距離 B
+BAND_L = 3.52                   # 長楔全長 B
+BAND_N = 12                     # 盒內支數（含示範行用掉的一支）
+
+LINE_W = sum(mat_w(c) for c in DEMO_CHANNELS if c is not None)      # 示範行字模總寬 1.017
+BAND_JUST = MEASURE - LINE_W    # 齊行後間隔楔厚度 .0623
+BAND_H = BAND_RISE * (BAND_JUST - BAND_T[0]) / (BAND_T[1] - BAND_T[0])     # 齊行時長楔上升量 .676
+Z_JBAR = Z_CAST - BAND_DOWN + BAND_H    # 齊行桿頂面升到頂（撐緊示範行）的高度 32.26
+
 
 def teeth_of(channel):
     """槽道 n 的字模保留的齒（n+2 的二進位；第 1 齒在最上緣）。A（LMP p.271）"""
@@ -213,14 +269,31 @@ def teeth_of(channel):
 
 
 # ── 組字 ─────────────────────────────────────────────────────────
-BELT_LO = (14.30, 35.70, 1.60)  # 主動輪 X, Z, 半徑 B
-BELT_ANGLE = 41.3               # 上帶傾角 B
+BELT_LO = (14.10, 35.72, 1.60)  # 主動輪 X, Z, 半徑 B：C51 p.230 兩軸孔距比例、LINE49 蓋板斜邊
+BELT_ANGLE = 39.8               # 上帶傾角 B：LINE49 蓋板斜邊 (15.10,38.02)→(22.83,44.46)
 BELT_LEN = 43.75                # A
-STAR = (11.35, 34.60, 0.50)     # 星輪 X, Z, 半徑 B
-ELEV_X = (5.5, 10.9)            # 組字升降架左右端 B
+BELT_T = 0.10                   # 皮帶厚 C
+BELT_W = 0.50                   # 皮帶寬 C（S018）
+BELT_R2 = 1.60                  # 惰輪半徑 B：C51 p.204 與主動輪同款三輻；以 3/8-16 軸柱校正
+BELT_C = (BELT_LEN - 2 * math.pi * (BELT_LO[2] + BELT_T / 2)) / 2      # 兩輪中心距（等徑） 16.70
+IDLER = (BELT_LO[0] + BELT_C * math.cos(math.radians(BELT_ANGLE)),
+         BELT_LO[1] + BELT_C * math.sin(math.radians(BELT_ANGLE)))     # 惰輪中心 (26.9, 46.4)；C51 p.202 長槽換算 (27.0, 47.8)
+BELT_RPM = 560.0                # 主動輪轉速 B：HL p.83 建議低於 600
+AS_GEARS = (24, 28, 28)         # 皮帶輪齒輪、中間齒輪、星輪小齒輪的齒數 C（目錄只有料號，沒有齒數）
+AS_GEAR_DP = 16                 # C
+STAR_RPM = BELT_RPM * AS_GEARS[0] / AS_GEARS[2]     # 星輪轉速 480
+STAR = (11.02, 34.60, 0.50)     # 星輪 X, Z, 半徑（外徑 1 吋 A） B
+STAR_ARMS = 4                   # A
+X_LINE_ASM = STAR[0] - STAR[2]  # 組字中行右端面的 X（星輪推到底的位置）10.52
+ELEV_X = (5.20, 10.65)          # 組字升降架左右端 B
+ENT_BEND_Z = 48.87              # 入口板轉彎處（字模中心面）的高度 B：LINE49 蓋板鉸鏈 Z 49.06
+X_JAW = (-7.40, -1.80)          # 第一升降夾板左右端 B
 X_TRF_FINGER = -7.375           # 移轉滑座手指右面（正常位置，距通道左端 5⅝ 吋） A
-X_CHANNEL = -1.75               # 中間通道左端 B
+X_CHANNEL = -1.75               # 中間通道（前板 31）左端 B
+X_SE_BAR = (-1.74, 3.90)        # 第二升降齒條左右端 B：左端緊接中間桿 pawl；長度容得下 30 em
 DELIVERY_TRAVEL = stroke("delivery")[1]
+X_DEL_FINGER = X_JAW[1] - 13 / 32 + DELIVERY_TRAVEL     # 傳送短指左面（右端等待位置）10.594；左端時在夾板右端內側 13/32 A
+X_SHOULDER = 8.10               # 分類箱軌肩（抬升位置，字模右面貼住） B
 
 
 def rad(d):

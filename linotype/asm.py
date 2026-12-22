@@ -23,12 +23,17 @@ GROUPS = ["01_Keyboard", "02_Magazine", "03_Assembling", "04_Delivery", "05_Just
           "11_FrameCovers"]
 MAT = {"鋼": "Steel", "鑄鐵": "CastIronPaint", "黃銅": "Brass", "皮革": "Leather", "鉛合金": "TypeMetal",
        "橡膠": "Rubber", "纖維": "Fibre", "塑料": "Plastic", "毛氈": "Felt"}
-MASTERS = ("cam", "kbd", "dist", "drive", "spin")
+MASTERS = ("cam", "kbd", "dist", "drive")
+MOVE = ("x", "y", "z", "rx", "ry", "rz")
 
 
 def read_bom():
-    with open(os.path.join(P.ROOT, "parts.csv"), encoding="utf-8") as f:
-        return OrderedDict((r["物件名稱"], r) for r in csv.DictReader(f))
+    """零件清單直接由 bom/*.csv 合併（和 parts.csv 相同內容），某一列寫壞時只略過那一列。"""
+    from tools import bom
+    rows, errors = bom.load()
+    for e in errors:
+        print("[bom]", e)
+    return OrderedDict((r["物件名稱"], r) for r in rows)
 
 
 class Curve:
@@ -92,16 +97,16 @@ class Curve:
 
 
 class Item:
-    __slots__ = ("name", "part", "mesh", "R", "t", "parent", "mats", "group", "cuts", "bevel",
-                 "props", "drv", "keys", "final", "empty", "smooth", "cast", "fuses", "minus")
+    __slots__ = ("name", "part", "mesh", "R", "t", "want", "parent", "mats", "group", "cuts", "bevel",
+                 "props", "drv", "keys", "final", "empty", "smooth", "cast", "fuses", "minus", "pivots")
 
-    def __init__(self, name, part, mesh, R, t, parent, mats, group, bevel):
-        self.name, self.part, self.mesh, self.parent = name, part, mesh, parent
+    def __init__(self, name, part, mesh, R, t, want, mats, group, bevel):
+        self.name, self.part, self.mesh, self.want, self.parent = name, part, mesh, want, None
         self.R, self.t = np.asarray(R, float), np.asarray(t, float)
         self.mats, self.group, self.bevel = mats, group, bevel
         self.cuts, self.props, self.drv, self.keys = [], {}, {}, {}
         self.final, self.empty, self.smooth = None, mesh is None, 35.0
-        self.cast, self.fuses, self.minus = None, [], []
+        self.cast, self.fuses, self.minus, self.pivots = None, [], [], {}
 
 
 class Asm:
@@ -109,9 +114,18 @@ class Asm:
         self.bom = read_bom()
         self.items = OrderedDict()
         self.count = {}
+        self.by_part = {}       # 零件名稱 → 物件名稱清單
         self.contacts = []      # (part_a, part_b, reason, depth_mm)
-        self.notes = []
-        self.cur_parent = None
+        self.joints = []        # 銷接點：兩件在任何姿態都要重合
+        self.turns = []         # 轉動件的真實軸線
+        self.gears = []         # 嚙合的齒輪對
+        self.cams = []          # 主凸輪與滾子
+        self.springs = []       # 彈簧兩端的接點
+        self.oils = []          # 油孔
+        self.aims = []          # 對準另一個零件上的點的連桿與彈簧
+        self.later = OrderedDict()      # 目標還沒建立的加工（模組順序無關）
+        self.orphans = []       # 找不到父零件的物件（該模組還沒做）
+        self.dirty = True
 
     # ── 建立物件 ──────────────────────────────────────────
     def add(self, part, mesh, at=(0, 0, 0), R=None, parent="", mat=None, bevel=None, local=False,
@@ -136,10 +150,11 @@ class Asm:
             raise KeyError("重複物件 " + name)
         if parent == "":
             parent = row["父零件"] or None
-            if parent and parent not in self.items:
-                parent = self._resolve(parent, name)
-        if parent is not None and parent not in self.items:
-            raise KeyError(f"{name} 的父零件 {parent} 尚未建立")
+        elif isinstance(parent, Item):
+            parent = parent.name
+        if parent is not None:
+            self._known(parent)
+        self.dirty = True
         R = np.eye(3) if R is None else np.asarray(R, float)
         at = np.asarray(at, float)
         if not local:
@@ -157,12 +172,134 @@ class Asm:
             raise ValueError(f"{name}: local=True 時不能同時給多個實體或 minus")
         it.fuses, it.minus = more, list(minus)
         self.items[name] = it
+        self.by_part.setdefault(part, []).append(name)
         return it
 
+    def _known(self, name):
+        """名稱必須是已建立的物件，或 parts.csv 內的零件（含 _001 編號）。打錯字會在這裡報錯。"""
+        if name in self.items or name in self.bom or name.rsplit("_", 1)[0] in self.bom:
+            return
+        raise KeyError(f"parts.csv 與已建立的物件中都沒有 {name}")
+
+    def find(self, ref, child=""):
+        """物件名稱、零件名稱或 Item → Item；還沒建立時回傳 None。
+
+        同名零件有多件時，若 child 帶有編號 _NNN，取相同編號的那一件（鍵 1 配鍵桿 1）。
+        """
+        if isinstance(ref, Item):
+            return ref
+        if ref in self.items:
+            return self.items[ref]
+        self._known(ref)
+        cand = self.by_part.get(ref)
+        if not cand:
+            return None
+        if len(cand) == 1:
+            return self.items[cand[0]]
+        tail = child.rsplit("_", 1)[-1]
+        if tail.isdigit() and f"{ref}_{tail}" in self.items:
+            return self.items[f"{ref}_{tail}"]
+        raise KeyError(f"{child or '?'} 指定的 {ref} 有 {len(cand)} 件，請寫明編號")
+
+    def link(self):
+        """解析父子關係、補做延後的加工、依父先子後重排，並算出對準型連桿與彈簧的曲線。
+
+        找不到的父零件（該模組還沒做）視為固定在世界座標，記在 self.orphans。可重複呼叫。
+        """
+        while self.dirty:
+            self._resolve()
+            for ref in list(self.later):
+                it = self.items.get(ref) or (self.find(ref) if ref in self.by_part else None)
+                if it is not None:
+                    for kind, solids in self.later.pop(ref):
+                        (it.cuts if kind == "cut" else it.fuses).extend(solids)
+            pend = {a["item"]: a for a in self.aims if not a.get("done") and self.find(a["b"], a["item"]) is not None}
+            for n, a in pend.items():
+                chain = self._up(n)[1:] + self._up(self.find(a["b"], n).name)
+                if not any(q in pend and q != n for q in chain):
+                    self._solve_aim(a)
+                    self.dirty = True
+                    break
+            else:
+                if pend:
+                    raise ValueError("對準關係互相依賴：" + "、".join(pend))
+
+    def _up(self, name):
+        out = []
+        while name:
+            out.append(name)
+            name = self.items[name].parent
+        return out
+
+    def _resolve(self):
+        self.dirty = False
+        parts = self.by_part
+        self.orphans = []
+        for it in self.items.values():
+            if it.want is None:
+                it.parent = None
+                continue
+            if it.want in self.items:
+                it.parent = it.want
+            elif it.want in parts:
+                it.parent = self.find(it.want, it.name).name
+            else:
+                it.parent = None
+                self.orphans.append((it.name, it.want))
+        order, mark = [], {}
+
+        def visit(n):
+            if mark.get(n) == 2:
+                return
+            if mark.get(n) == 1:
+                raise ValueError("父子關係成環：" + n)
+            mark[n] = 1
+            p = self.items[n].parent
+            if p:
+                visit(p)
+            mark[n] = 2
+            order.append(n)
+        for n in list(self.items):
+            visit(n)
+        self.items = OrderedDict((n, self.items[n]) for n in order)
+
+    def _work(self, item, kind, solids):
+        """加工先登記，link() 時才套用：目標是否已建立都可以，模組失敗時也能整批退回。"""
+        name = item.name if isinstance(item, Item) else item
+        self._known(name)
+        self.later.setdefault(name, []).append((kind, list(solids)))
+        self.dirty = True
+
+    LISTS = ("contacts", "joints", "turns", "gears", "cams", "springs", "oils", "aims")
+
+    def snapshot(self):
+        return (OrderedDict(self.items), dict(self.count), {k: list(v) for k, v in self.by_part.items()},
+                OrderedDict((k, list(v)) for k, v in self.later.items()), {n: len(getattr(self, n)) for n in self.LISTS})
+
+    def restore(self, s):
+        """退回 snapshot() 時的狀態（某個模組建立失敗時用）。"""
+        self.items, self.count, self.by_part, self.later = s[0], s[1], s[2], s[3]
+        for n, k in s[4].items():
+            del getattr(self, n)[k:]
+        self.dirty = True
+
+    def meta(self):
+        """驗收程式要用的機構宣告（寫進 .blend 的文字區塊 asm_meta.json）。"""
+        def plain(v):
+            if isinstance(v, np.ndarray):
+                return v.tolist()
+            if isinstance(v, dict):
+                return {k: plain(x) for k, x in v.items() if k != "done"}
+            if isinstance(v, (list, tuple)):
+                return [plain(x) for x in v]
+            return v.item() if isinstance(v, np.generic) else v
+        out = {n: plain(getattr(self, n)) for n in self.LISTS if n != "aims"}
+        out["parents"] = {n: it.parent for n, it in self.items.items()}
+        return out
+
     def fuse(self, item, *solids):
-        """在鑄件上加長凸台、肋或耳座（世界座標、正常位置）；與本體一起長出鑄造圓角。"""
-        it = self.items[item] if isinstance(item, str) else item
-        it.fuses += list(solids)
+        """在鑄件上加長凸台、肋或耳座（世界座標、正常位置）；與本體一起長出鑄造圓角。目標可以是別的模組的零件。"""
+        self._work(item, "fuse", solids)
 
     def pad(self, item, p, n, r, depth, over=0.06, clear=0.0, sides=None):
         """在鑄件上做一個加工過的平座：p 為完成面中心、n 為朝外法向。
@@ -186,16 +323,18 @@ class Asm:
         self.fuse(item, g.extrude(o, -depth, over).xf(B, p))
         self.cut(item, g.extrude(c, 0, over + .12 + clear).xf(B, p))
 
-    def _resolve(self, parent, name):
-        cand = [k for k in self.items if self.items[k].part == parent]
-        if len(cand) == 1:
-            return cand[0]
-        raise KeyError(f"{name} 的父零件 {parent} 有 {len(cand)} 個，請指定")
-
     def empty(self, name, at=(0, 0, 0), R=None, parent=None, group=None):
+        """不可見的座標架（軌跡、複合運動的中間層）。名稱自訂，不列入 parts.csv。"""
+        if name in self.items:
+            raise KeyError("重複物件 " + name)
+        parent = parent.name if isinstance(parent, Item) else parent
+        if parent is not None:
+            self._known(parent)
+        up = self.items.get(parent)
         it = Item(name, "", None, np.eye(3) if R is None else R, at, parent, [],
-                  group or (self.items[parent].group if parent else GROUPS[-1]), 0)
+                  group or (up.group if up else GROUPS[-1]), 0)
         self.items[name] = it
+        self.dirty = True
         return it
 
     def proxy(self, name, mesh, group, mat="Proxy"):
@@ -206,22 +345,65 @@ class Asm:
         it.empty = False
         it.props["proxy"] = 1
         self.items[it.name] = it
+        self.dirty = True
         return it
 
     def __getitem__(self, k):
         return self.items[k]
 
     def cut(self, item, *tools):
-        """在零件上加工（刀具為世界座標、正常位置）。"""
-        it = self.items[item] if isinstance(item, str) else item
-        it.cuts += [t for t in tools]
+        """在零件上加工（刀具為世界座標、正常位置）。目標可以是別的模組的零件，不論它是否已經建立。"""
+        self._work(item, "cut", tools)
 
     def touch(self, a, b, reason, depth=0.02):
         """宣告正常接觸或嚙合（零件名稱，不含編號）。depth 為允許的重疊深度（mm），上限見 checks/registry.py TOL。
 
         只給真的會接觸的零件對：凸輪與滾子、齒面、座面、彈性件。單純貼合（重疊 ≤ .02 mm）不必宣告。
         """
+        for q in (a, b):
+            if q not in self.bom:
+                raise KeyError(f"touch：parts.csv 沒有 {q}")
+        if not reason or depth > 0.60:
+            raise ValueError(f"touch({a}, {b})：要有理由，深度不得超過 .60 mm")
         self.contacts.append((a, b, reason, depth))
+
+    # ── 機構宣告：驗收程式依這些資料量測（K05–K09、G02、M17） ──────
+    def turn(self, item, axis, p=None):
+        """宣告轉動件的真實軸線：通過 p（預設為物件原點）、方向 axis（世界座標、正常位置）。"""
+        it = self.find(item)
+        q = it.t if p is None else np.asarray(p, float)
+        self.turns.append(dict(item=it.name, p=q, axis=np.asarray(axis, float) / np.linalg.norm(axis)))
+
+    def joint(self, a, b, p, name=""):
+        """宣告銷接：a、b 兩件上的 p 點（世界座標、正常位置）在任何姿態都必須重合（誤差 ≤ .01 mm）。"""
+        self.joints.append(dict(a=self._ref(a), b=self._ref(b), p=np.asarray(p, float), name=name))
+
+    def gear(self, a, b, ta, tb, ra, rb, axis_a, axis_b, sense=-1, master="drive", when=None, carrier=None):
+        """宣告嚙合的齒輪對：齒數、節圓半徑（吋，數齒用）、軸向、轉向關係（外嚙合 −1、內嚙合或經惰輪 +1）。
+
+        when＝只在這些主控區間嚙合（模盤扇形齒）；carrier＝軸承所在的移動件（省略＝固定機架）。
+        """
+        self.gears.append(dict(a=self._ref(a), b=self._ref(b), ta=ta, tb=tb, ra=ra, rb=rb, sense=sense, master=master,
+                               axis_a=np.asarray(axis_a, float), axis_b=np.asarray(axis_b, float), when=when,
+                               carrier=carrier and self._ref(carrier)))
+
+    def cam(self, k, cam, roller, r):
+        """宣告主凸輪 k（kin.CAMS 的編號）與從動滾子（半徑 r 吋）。"""
+        self.cams.append(dict(k=k, cam=self._ref(cam), roller=self._ref(roller), r=r))
+
+    def oil(self, item, p, n, d=0.125, depth=0.55):
+        """鑽油孔（含錐口）：p 在表面、n 朝外。計入油孔數。"""
+        n = np.asarray(n, float) / np.linalg.norm(n)
+        p = np.asarray(p, float)
+        self.cut(item, g.turned(p + n * .06, -n, [(0, d * .95 + .06), (.06 + d * .45, d / 2), (.06 + depth, d / 2)], 16))
+        self.oils.append(dict(item=self._ref(item), p=p, n=n, d=d))
+
+    def _ref(self, q):
+        """記錄用的名稱：Item → 物件名稱；字串先檢查拼字，之後才解析。"""
+        if isinstance(q, Item):
+            return q.name
+        self._known(q)
+        return q
 
     def out(self, items, d, step=0):
         """拆解方向：items（零件或物件名稱，可為清單）往世界方向 d 抽出；step 小的先拆（同一機構內）。"""
@@ -261,16 +443,126 @@ class Asm:
             self.cut(into, g.hole(p - n * .02, p + n * (L + 0.06), r + 0.002, 20))
         return it
 
+    def pin(self, part, d, p0, p1, through=(), parent="", fit=0.002, ch=0.02, bore=0.0, **kw):
+        """圓銷、短軸：由 p0 到 p1、直徑 d；through 的零件鑽出直徑 d+2·fit 的孔。原點在 p0、軸向為局部 Z。"""
+        p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+        L = float(np.linalg.norm(p1 - p0))
+        m = g.cyl((0, 0, 0), (0, 0, L), d / 2, ch=min(ch, .2 * d), bore=bore)
+        it = self.add(part, m, p0, g.basis(p1 - p0), parent, local=True, bevel=0, **kw)
+        it.props["axis"] = tuple((p1 - p0) / L)
+        it.props["kind"] = "pin"
+        u = (p1 - p0) / L
+        for q in through:
+            self.cut(q, g.hole(p0 - u * .05, p1 + u * .05, d / 2 + fit))
+        return it
+
     # ── 驅動 ─────────────────────────────────────────────
     def drive(self, item, ch, master, fn, xs=None, extend=False):
-        """ch：x y z（父座標位移，吋）、rx ry rz（繞自身軸，度）、key:名稱（形狀鍵）、hide（>0.5 隱藏）。"""
-        it = self.items[item] if isinstance(item, str) else item
+        """ch：x y z（父座標位移，吋）、rx ry rz（繞自身軸，度）、key:名稱（形狀鍵）、hide（>0.5 隱藏）。
+
+        fn：主控值 → 位移或轉角（或現成的 Curve）；xs：取樣點，區間端點、轉折點一定要在內。
+        同一個通道可以再掛第二個主控（例如傳送桿：kbd 送出、cam 送回），位移或轉角相加；
+        程式會自動在上層加一個同軸的座標架 TRK_<物件>_<主控>。只適用純轉動或純平移的零件。
+        """
+        it = self.find(item)
+        if master not in MASTERS:
+            raise KeyError(f"沒有主控 {master}")
         c = fn if isinstance(fn, Curve) else Curve.sample(fn, xs, extend=extend)
-        if (ch, ) in it.drv or ch in it.drv:
-            raise KeyError(f"{it.name}.{ch} 已有驅動")
-        if not c.const or abs(c.y[0]) > 1e-12:
-            it.drv[ch] = (master, c)
+        if c.const and abs(c.y[0]) <= 1e-12:
+            return c
+        if ch in it.drv and it.drv[ch][0] != master and ch in MOVE:
+            it = self._pivot(it, master)
+        if ch in it.drv:
+            raise KeyError(f"{it.name}.{ch} 已有 {it.drv[ch][0]} 驅動")
+        it.drv[ch] = (master, c)
+        self.dirty = True
         return c
+
+    def _pivot(self, it, master):
+        """在 it（含既有座標架）與父零件之間插入同位置、同方向的座標架，承接第二個主控。"""
+        e = it.pivots.get(master)
+        if e is None:
+            top = list(it.pivots.values())[-1] if it.pivots else it
+            e = self.empty(f"TRK_{it.name}_{master}", it.t, it.R, None, it.group)
+            e.want, top.want = top.want, e.name
+            it.pivots[master] = e
+        return e
+
+    # ── 對準另一個零件的連桿、會伸縮的彈簧 ───────────────
+    def aim(self, item, b, pb, xs):
+        """連桿：原點銷在父零件上，另一端 pb（世界座標、正常位置）銷在 b 上。轉角由兩端位置算出，不必自己推公式。
+
+        xs：{主控: 取樣點陣列}。item 的原點必須是父零件上的銷中心。
+        """
+        it = self.find(item)
+        self.aims.append(dict(item=it.name, b=self._ref(b), pb=np.asarray(pb, float), xs=dict(xs), spring=None))
+        self.joint(it, b, pb)
+        self.dirty = True
+
+    def spring(self, part, a, pa, b, pb, D, d, n, xs, ends="hook", master_len=None, **kw):
+        """線圈彈簧：一端 pa 固定在 a、另一端 pb 固定在 b（世界座標、正常位置），長度與方向隨兩端位置變化。
+
+        D 為平均直徑、d 線徑、n 有效圈數；ends 為 hook（拉伸，pa／pb 是鉤內側中心）或 closed（壓縮）。
+        xs：{主控: 取樣點陣列}；兩端都不動的彈簧給 {}。
+        """
+        pa, pb = np.asarray(pa, float), np.asarray(pb, float)
+        L = float(np.linalg.norm(pb - pa))
+        it = self.add(part, g.helix_spring(L, D, d, n, ends), pa, g.basis(pb - pa), a, local=True, bevel=0, **kw)
+        it.props["kind"] = "spring"
+        it.smooth = 80.0
+        self.shape(it, "len", g.helix_spring(L + 1.0, D, d, n, ends))
+        self.springs.append(dict(item=it.name, a=self._ref(a), pa=pa, b=self._ref(b), pb=pb, L=L, ends=ends, moving=bool(xs)))
+        if xs:
+            self.aims.append(dict(item=it.name, b=self._ref(b), pb=pb, xs=dict(xs), spring=(D, d, n, ends, L)))
+        self.dirty = True
+        return it
+
+    def _solve_aim(self, a):
+        """由 fk 取樣兩端位置，求出對準角（與彈簧長度）的曲線。"""
+        from . import demo
+        it, b = self.items[a["item"]], self.find(a["b"], a["item"])
+        a["done"] = True
+        pl = b.R.T @ (a["pb"] - b.t)            # 接點在 b 的局部座標
+        d0 = it.R.T @ (a["pb"] - it.t)          # 正常位置時接點在本件局部座標的方向
+        names = [it.name, b.name]
+
+        def total(st):
+            """只算兩端的位置（本件自己的轉動先歸零）→ (需要的轉動, 兩端距離)。"""
+            keep = [(q, q.drv) for q in (it, *it.pivots.values())]
+            for q, _ in keep:
+                q.drv = {}
+            try:
+                pose = self.fk(st, names)
+            finally:
+                for q, dv in keep:
+                    q.drv = dv
+            (Ra, ta), (Rb, tb) = pose[it.name], pose[b.name]
+            v = Ra.T @ (Rb @ pl + tb - ta)
+            return g.arc_between(d0, v), float(np.linalg.norm(v))
+        ref, L0 = np.eye(3), float(np.linalg.norm(d0))
+        got = []
+        for ms in ("kbd", "cam", "dist", "drive"):
+            if ms not in a["xs"]:
+                continue
+            base, memo = demo.hold(ms), {}
+            if got:                             # 後面的主控從前一段的終點接著算
+                ref, L0 = total({**base, ms: 0.0})
+
+            def f(x, k, ms=ms, base=base, memo=memo, ref=ref, L0=L0):
+                q = round(float(x), 9)
+                if q not in memo:
+                    R, L = total({**base, ms: float(x)})
+                    memo[q] = (*g.euler(R @ ref.T), L - L0)
+                return memo[q][k]
+            got.append((ms, [Curve.sample(lambda x, k=k: f(x, k), a["xs"][ms]) for k in range(4)]))
+        for j, (ms, cs) in enumerate(got):
+            for ch, c in zip(("rx", "ry", "rz"), cs):
+                self.drive(it, ch, ms, c)
+            if a["spring"]:
+                key = "len" if not j else f"len_{ms}"
+                if j:
+                    it.keys[key] = it.keys["len"].copy()
+                self.drive(it, "key:" + key, ms, cs[3])
 
     def shape(self, item, key, mesh):
         """加入形狀鍵（局部座標、與基本網格同頂點數）。"""
@@ -288,6 +580,7 @@ class Asm:
 
     def fk(self, state, names=None, over=None):
         """state：{master: 值}。回傳 {name: (R, t)} 世界姿態（吋）。"""
+        self.link() if self.dirty else None
         out = {}
         over = over or {}
 
@@ -318,6 +611,7 @@ class Asm:
 
     def moving(self):
         """受任何驅動影響的物件集合。"""
+        self.link()
         mv = set()
         for n, it in self.items.items():
             if any(c in it.drv for c in ("x", "y", "z", "rx", "ry", "rz")) or it.keys or it.parent in mv:
@@ -326,6 +620,7 @@ class Asm:
 
     def bodies(self):
         """{物件: 剛體代表}：彼此沒有相對運動的物件屬於同一剛體。"""
+        self.link()
         out = {}
         for n, it in self.items.items():
             own = any(c in it.drv for c in ("x", "y", "z", "rx", "ry", "rz")) or it.keys
@@ -351,6 +646,12 @@ class Asm:
 
     # ── 完成幾何 ─────────────────────────────────────────
     def finalize(self, verbose=True):
+        self.link()
+        if verbose and self.orphans:
+            print(f"[asm] 父零件還沒建立（暫時固定在世界座標）{len(self.orphans)} 件：",
+                  sorted({p for _, p in self.orphans})[:12])
+        if verbose and self.later:
+            print("[asm] 還沒建立的加工目標：", sorted(self.later)[:12])
         memo = {}
         bad = []
         for it in self.items.values():

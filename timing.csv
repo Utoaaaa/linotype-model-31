@@ -71,13 +71,13 @@ second_elevator,坐在移轉通道上,6,cam_deg,241,284,1,1,frac,停留,hold,INT
 second_elevator,帶字模上升到分類箱,6,cam_deg,284,328,1,0,frac,動作,cyc,INT Fig. 170,B,,圖面輪廓角 302–328；滾子半徑 1 吋且隨臂往凸輪轉向移動，低位時約提早 18 度碰到上升面
 second_elevator,停在分類箱旁,6,cam_deg,328,360,0,0,frac,停留,hold,INT Fig. 170,B,,
 transfer,移轉滑座在正常位置,10,cam_deg,0,249,0,0,in,停留,hold,LMP Fig. 4-17（5 5/8 吋）,B,,向右為正
-transfer,第一行程：整行推上第二升降臂,10,cam_deg,249,270,0,5.575,in,動作,cyc,LMP pp.238–239；INT Fig. 174,C,S025;T17,兩個升降臂都到位後才可動
-transfer,到底停留,10,cam_deg,270,272,5.575,5.575,in,停留,hold,LMP p.239,C,S025;T17,
-transfer,部分退回讓字模提起,10,cam_deg,272,285,5.575,3.2,in,動作,cyc,LMP p.239,C,S025;T17,
+transfer,第一行程：整行推上第二升降臂,10,cam_deg,249,270,0,5.66,in,動作,cyc,LMP pp.238–239；INT Fig. 174,C,S025;T17,兩個升降臂都到位後才可動；行程＝手指右面推過移轉通道左端（5 5/8 吋）
+transfer,到底停留,10,cam_deg,270,272,5.66,5.66,in,停留,hold,LMP p.239,C,S025;T17,
+transfer,部分退回讓字模提起,10,cam_deg,272,285,5.66,3.2,in,動作,cyc,LMP p.239,C,S025;T17,
 transfer,等字模被提走,10,cam_deg,285,298,3.2,3.2,in,停留,hold,LMP p.239,C,S025;T17,
-transfer,第二行程：把間隔楔推向 pawl,10,cam_deg,298,319,3.2,9.2,in,動作,cyc,LMP p.241,C,S025;T17,字模已被提高到手指上方
-transfer,pawl 勾住間隔楔,10,cam_deg,319,323,9.2,9.2,in,停留,hold,LMP p.241；Fig. 7-17（1/8 吋）,C,S025;T17,
-transfer,退回並把間隔楔拉回盒內,10,cam_deg,323,350,9.2,0,in,動作,cyc,LMP p.241,C,S025;T17,
+transfer,第二行程：兩桿靠到最近,10,cam_deg,298,319,3.2,5.7,in,動作,cyc,LMP p.239（最右端＝手指切口與第一升降後夾板右端齊平）,C,S025;T17,字模已被提高到手指上方；間隔楔 pawl 越過間隔楔到左側
+transfer,pawl 勾住間隔楔,10,cam_deg,319,323,5.7,5.7,in,停留,hold,LMP p.241；Fig. 7-17（1/8 吋）,C,S025;T17,
+transfer,退回並把間隔楔拉回盒內,10,cam_deg,323,350,5.7,0,in,動作,cyc,LMP p.241,C,S025;T17,
 transfer,移轉滑座在正常位置,10,cam_deg,350,360,0,0,in,停留,hold,LMP Fig. 4-17,B,,
 delivery_return,凸輪低段：滑座可停在左端,10,cam_deg,0,30,0,0,frac,停留,hold,LMP p.103,C,S022,凸輪推桿位移；0＝左端；1＝右端
 delivery_return,凸輪把傳送滑座送回右端,10,cam_deg,30,78,0,1,frac,動作,cyc,LMP p.103；LG p.428（齊行期間退回）,C,S022,
@@ -106,5 +106,5 @@ key_press,按下一個鍵到下一個鍵,,kbd_s,0,0.42,0,1,s,動作,linear,LMP p
 keyboard_cam,鍵盤凸輪轉一圈,,kbd_s,0,0.24,0,360,deg,動作,linear,滾筒 280 rpm、直徑 1 吋（HL p.17）；凸輪直徑推定,C,S014,由滾筒線速與凸輪周長決定
 assembling_elevator,抬升整行到傳送高度,,kbd_s,0,0.7,0,4.27,in,動作,cyc,行程由 LINE49 與 EP31 Fig. 5 照片（LMP p.93 寫約 5 吋）；時間無資料,C,S022,人工操作手柄；見 sources.md 矛盾 19
 delivery,彈簧把整行送到第一升降夾口,,kbd_s,0,1.1,0,12.8,in,動作,cyc,距離由 LINE49 照片；時間無資料,C,S022,氣缸緩衝
-distributor_screw,分類螺桿連續旋轉,,dist_s,0,1,0,300,rpm,動作,linear,轉速無資料；導程 1/2 吋 LMP p.292,C,S027,每分鐘 300 轉約等於每秒送 2.5 吋
-matrix_lift,每轉一圈抬起一個字模,,dist_s,0,0.2,0,1,rev,動作,cyc,LMP pp.250–255,B,,與後螺桿同軸
+distributor_screw,分類螺桿連續旋轉,,dist_s,0,1,0,240,rpm,動作,linear,轉速無資料；導程 1/2 吋 LMP p.292,C,S027,每分鐘 240 轉＝每秒送 2.0 吋；再快則最寬的字模落下時會撞到下一片隔板
+matrix_lift,每轉一圈抬起一個字模,,dist_s,0,0.25,0,1,rev,動作,cyc,LMP pp.250–255,B,,與後螺桿同軸；週期＝螺桿一圈

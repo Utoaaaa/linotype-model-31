@@ -1,14 +1,18 @@
 """從頭建立 linotype.blend。
 
 用法：blender -b --factory-startup --python-exit-code 1 --python build.py -- [選項]
-  --only 11,06      只建立指定機構（開發用）
-  --out 檔案        輸出 .blend（預設 build/work.blend；正式輸出用 --out linotype.blend）
-  --shots a,b       建完後直接算快速灰模圖到 build/shots/
+  --only 11,06      只建立指定機構（開發用）；LN＝字模與間隔楔，PX＝還沒做的機構的代塊
+  --own 06          自己負責的機構：其他機構建立失敗時只印出錯誤並退回，不中斷（多人同時修改時用）
+  --tag 名稱        輸出到 build/<名稱>/work.blend 與 build/<名稱>/shots/，避免互相覆寫
+  --out 檔案        輸出 .blend（正式輸出用 --out linotype.blend）
+  --shots a,b       建完後直接算快速灰模圖（名稱見 tools/shots.py）
+  --state cam=125   算圖前的主控狀態：kbd=秒、cam=度、dist=秒（其餘主控自動對上相位）
 """
 import importlib
 import os
 import sys
 import time
+import traceback
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -34,16 +38,27 @@ def options(argv):
     return o
 
 
-def assemble(only=None, finalize=True):
+def assemble(only=None, finalize=True, own=None):
+    """建立所有（或指定）機構。own：自己負責的機構編號；其他機構出錯時退回並繼續。"""
     from linotype.asm import Asm
     A = Asm()
+    A.failed = []
     for key, name in ORDER:
         if only and key not in only:
             continue
         if not os.path.exists(os.path.join(ROOT, "linotype", name + ".py")):
             continue
         t = time.time()
-        importlib.import_module("linotype." + name).build(A)
+        snap = A.snapshot()
+        try:
+            importlib.import_module("linotype." + name).build(A)
+        except Exception:
+            if own is None or key in own:
+                raise
+            A.restore(snap)
+            A.failed.append(name)
+            print(f"[build] {name} 建立失敗（別人的模組，略過）：{traceback.format_exc(limit=-1).strip().splitlines()[-1]}")
+            continue
         print(f"[build] {name:16s} {len(A.items):5d} items  {time.time() - t:6.2f} s", flush=True)
     if finalize:
         t = time.time()
@@ -52,21 +67,41 @@ def assemble(only=None, finalize=True):
     return A
 
 
+def lists(o, k):
+    return o[k].split(",") if isinstance(o.get(k), str) else None
+
+
+def state_of(o):
+    """--state 選項 → 完整主控狀態。"""
+    from linotype import demo
+    if not o.get("state"):
+        return {}
+    k, v = o["state"].split("=")
+    return demo.state(k, float(v))
+
+
 def main():
     import bpy
     from linotype import materials, scene
     o = options(sys.argv)
     t0 = time.time()
     scene.reset()
-    A = assemble(o["only"].split(",") if o.get("only") else None)
+    A = assemble(lists(o, "only"), own=lists(o, "own"))
     scene.export(A, materials.get)
     miss = A.report()
     print(f"[build] 與 parts.csv 不符 {len(miss)} 項", miss[:12] if len(miss) < 80 else "")
-    out = os.path.join(ROOT, o.get("out", "build/work.blend"))
+    base = os.path.join("build", o["tag"]) if o.get("tag") else "build"
+    out = os.path.join(ROOT, o.get("out", os.path.join(base, "work.blend")))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     if o.get("shots"):
         from tools import shots
-        shots.run(o["shots"].split(","), A)
+        st = state_of(o)
+        if st:
+            scene.set_state(**st)
+        shots.run(o["shots"].split(";") if ";" in o["shots"] else o["shots"].split(",") if "v:" not in o["shots"] else [o["shots"]],
+                  A, out=os.path.join(base, "shots"))
+        if st:
+            scene.set_state(kbd=0, cam=0, dist=0, drive=0)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     print(f"[build] total {time.time() - t0:.1f} s, objects {len(bpy.data.objects)}, meshes {len(bpy.data.meshes)}")
 

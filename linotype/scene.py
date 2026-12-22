@@ -1,4 +1,5 @@
 """把 Asm 寫成 Blender 場景：共用網格、父子關係、主控變數與查表驅動。"""
+import json
 import math
 
 import bpy
@@ -111,8 +112,11 @@ def weighted_normals(me):
 
 def export(A, materials):
     """建立全部物件。materials(name) 回傳 bpy 材質。"""
+    A.link()
     s = bpy.context.scene
     master()
+    tx = bpy.data.texts.new("asm_meta.json")
+    tx.write(json.dumps(A.meta(), ensure_ascii=False))
     cols = {}
     for n in GROUPS:
         c = bpy.data.collections.new(n)

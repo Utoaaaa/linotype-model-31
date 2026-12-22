@@ -65,10 +65,12 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    with open(OUT, "w", encoding="utf-8", newline="") as f:
+    tmp = f"{OUT}.{os.getpid()}.tmp"            # 先寫暫存檔再換名：多個行程同時執行也不會讀到半個檔案
+    with open(tmp, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, HEAD_OUT, lineterminator="\n")
         w.writeheader()
         w.writerows({k: r[k] for k in HEAD_OUT} for r in rows)
+    os.replace(tmp, OUT)
     grades = {g: sum(r["可信度"] == g for r in rows) for g in "ABC"}
     print(len(rows), "列；", grades, "；總件數", sum(int(r["數量"]) for r in rows))
     return 0

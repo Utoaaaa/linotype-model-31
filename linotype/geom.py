@@ -74,6 +74,23 @@ def rotm(axis, deg):
                      [z * x * C - y * s, z * y * C + x * s, c + z * z * C]])
 
 
+def euler(R):
+    """旋轉矩陣 → Blender XYZ 歐拉角（度）；R = Rz·Ry·Rx。"""
+    y = math.asin(max(-1.0, min(1.0, -R[2, 0])))
+    return math.degrees(math.atan2(R[2, 1], R[2, 2])), math.degrees(y), math.degrees(math.atan2(R[1, 0], R[0, 0]))
+
+
+def arc_between(a, b):
+    """把方向 a 轉到方向 b 的最短旋轉（矩陣）。"""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    a, b = a / np.linalg.norm(a), b / np.linalg.norm(b)
+    c, s = np.cross(a, b), float(a @ b)
+    if s < -1 + 1e-12:
+        return rotm(basis(a)[:, 0], 180.0)
+    K = np.array([[0, -c[2], c[1]], [c[2], 0, -c[0]], [-c[1], c[0], 0]])
+    return np.eye(3) + K + K @ K / (1 + s)
+
+
 def basis(d, ref=None):
     """以 d 為 Z 軸的右手座標（欄向量）。"""
     z = np.asarray(d, float) / np.linalg.norm(d)

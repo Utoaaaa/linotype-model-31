@@ -1,0 +1,791 @@
+"""一個字模從按鍵到歸位的完整路徑（純 numpy；吋、度、秒）。
+
+參考點與座標見 matrix.py：字模底面、+X 面、前後中央。pose ＝ (x, y, z, rx, ry, rz)，旋轉為 Blender XYZ 歐拉角（度）。
+
+三段主控各有一個函數，段與段的端點姿態相同：
+    kbd_pose(i, t)    按鍵 → 字模庫滑出 → 入口轉彎 → 皮帶 → 滑槽 → 星輪 → 組字升降架 → 傳送到第一升降夾口
+    cam_pose(i, θ)    鑄造高度 → 齊行 → 移轉高度 → 移轉滑座 → 第二升降齒條 → 分類箱
+    dist_pose(i, t)   抬升 → 螺桿輸送 → 齒失去支撐 → 落入槽道入口 → 滑回字模庫頂端
+i 為示範行 "ETAOIN SHRDLU" 的序號（0–12，6 是間隔楔）。
+
+落下段只有重力、摩擦與導槽：沿導槽中心線的加速度 a = g·sin(坡角) − μ·g·cos(坡角)，分段常數、直接積分，
+每次結果相同。被機件推動的段（皮帶、星輪、滑座、螺桿）另外標示，見 phases()。
+"""
+import math
+from functools import lru_cache
+
+import numpy as np
+
+from . import geom as g
+from . import kin as K
+from . import params as P
+
+G = 386.0886                # 重力加速度 in/s²
+MU = 0.20                   # 黃銅對黃銅／鋼 C
+D = math.pi / 180
+HALF = 0.50                 # 兩個導引點離字模中心的距離（上下耳附近）
+GAP_STACK = 0.0005          # 字模庫內相鄰字模端面的間隙
+TIP_S = 0.016               # 落到皮帶上後倒平所需時間 C：底端被皮帶帶走 35 吋／秒，半高 .625 吋
+
+
+# ── 導槽中心線：折線加圓角 ───────────────────────────────────────
+class Lane:
+    """平面導槽。s 為弧長；兩端沿切線延伸。"""
+
+    def __init__(self, pts, radii):
+        p = [np.array(q, float) for q in pts]
+        self.seg = []
+        cur = p[0]
+        for i in range(1, len(p)):
+            d = p[i] - p[i - 1]
+            u = d / np.linalg.norm(d)
+            r = radii[i] if i < len(p) - 1 else 0
+            if r:
+                w = p[i + 1] - p[i]
+                w = w / np.linalg.norm(w)
+                tot = math.acos(float(np.clip(u @ w, -1, 1)))
+                cut = r * math.tan(tot / 2)
+                a = p[i] - u * cut
+                self._line(cur, a)
+                turn = math.copysign(1, u[0] * w[1] - u[1] * w[0])
+                n = np.array([-u[1], u[0]]) * turn
+                self.seg.append(("arc", a, u, n, r, tot, r * tot))
+                cur = p[i] + w * cut
+            else:
+                self._line(cur, p[i])
+                cur = p[i]
+        self.s = np.concatenate([[0], np.cumsum([q[-1] for q in self.seg])])
+
+    def _line(self, a, b):
+        L = float(np.linalg.norm(b - a))
+        if L > 1e-12:
+            self.seg.append(("line", a, (b - a) / L, None, 0, 0, L))
+
+    def at(self, s):
+        """(位置, 單位切線)。"""
+        k = int(np.clip(np.searchsorted(self.s, s, "right") - 1, 0, len(self.seg) - 1))
+        kind, a, u, n, r, tot, L = self.seg[k]
+        d = s - self.s[k]
+        if kind == "line":
+            return a + u * d, u
+        q = min(d, L) / r
+        t = u * math.cos(q) + n * math.sin(q)
+        return a + u * (r * math.sin(q)) + n * (r * (1 - math.cos(q))) + t * max(0.0, d - L), t     # 最後一段是弧時沿切線延伸
+
+    def breaks(self, s0, s1, step=0.12):
+        """[s0, s1] 內加速度視為常數的分段點：直線一段，圓弧每 step 一段。"""
+        out = [s0]
+        for k, q in enumerate(self.seg):
+            a, b = self.s[k], self.s[k] + q[-1]
+            if q[0] == "arc":
+                m = max(2, int(math.ceil(q[-1] / step)))
+                out += [a + (b - a) * j / m for j in range(m + 1)]
+            else:
+                out += [a, b]
+        out = sorted({round(x, 12) for x in out if s0 < x < s1} | {s0, s1})
+        return out
+
+
+class Motion:
+    """分段等加速度運動 s(t)：節點 (t, s, v, a)。"""
+
+    def __init__(self, t0, s0, v0):
+        self.k = []
+        self.t, self.x, self.v = t0, s0, v0
+
+    def run(self, s1, a, vmax=None):
+        """以加速度 a 走到 s1；到達 vmax 後改為等速。"""
+        while self.x < s1 - 1e-12:
+            t, x, v = self.t, self.x, self.v
+            aa = 0.0 if vmax is not None and v >= vmax - 1e-9 else a
+            v2 = v * v + 2 * aa * (s1 - x)
+            if v2 <= 0:
+                raise ValueError("字模在導槽中停住：坡度不足")
+            ve, xe = math.sqrt(v2), s1
+            if aa and vmax is not None and ve > vmax:
+                ve = vmax
+                xe = x + (ve * ve - v * v) / (2 * aa)
+            dt = (ve - v) / aa if abs(aa) > 1e-12 else (xe - x) / v
+            self.k.append((t, x, v, aa))
+            self.t, self.x, self.v = t + dt, xe, ve
+        return self
+
+    def fall(self, lane, s1, mu=MU):
+        """沿導槽自由滑落到 s1。"""
+        br = lane.breaks(self.x, s1)
+        for a, b in zip(br[:-1], br[1:]):
+            _, u = lane.at((a + b) / 2)
+            self.run(b, G * -u[1] - mu * G * abs(u[0]))
+        return self
+
+    def __call__(self, t):
+        ks = self.k
+        if not ks or t <= ks[0][0]:
+            return ks[0][1] if ks else self.x
+        if t >= self.t:
+            return self.x
+        lo, hi = 0, len(ks) - 1
+        while lo < hi:
+            m = (lo + hi + 1) // 2
+            if ks[m][0] <= t:
+                lo = m
+            else:
+                hi = m - 1
+        t0, x, v, a = ks[lo]
+        d = t - t0
+        return x + v * d + a * d * d / 2
+
+
+def frame(B, T, off):
+    """由上下兩個導引點定出姿態；off 為字模中心在局部座標的 (x, z)。回傳 (參考點, R)。"""
+    u = (T - B) / np.linalg.norm(T - B)
+    tau, phi = math.asin(u[0]) / D, math.atan2(-u[1], u[2]) / D
+    R = g.rotm("x", phi) @ g.rotm("y", tau)
+    return (T + B) / 2 - R @ np.array([off[0], 0, off[1]]), R
+
+
+def pose_of(p, R):
+    return (*map(float, p), *g.euler(R))
+
+
+# ── 字模庫 ───────────────────────────────────────────────────────
+ES = np.array([math.cos(P.MAG_SLOPE * D), math.sin(P.MAG_SLOPE * D)])       # 沿坡向上（Y, Z）
+EN = np.array([-ES[1], ES[0]])                                              # 字模庫上表面的法向
+MID = 0.50                                                                  # 字模中心面在上表面下方的深度
+C0 = np.array(P.MAG_LO) - MID * EN                                          # 下端的字模中心點
+FIRST = 0.20                                                                # 最下面那個字模的底端離字模庫下緣
+
+
+@lru_cache(None)
+def tilt(ch):
+    """槽道相對最陡坡線的偏角（度，正＝上端偏右）。"""
+    return math.atan2(P.ch_x_up(ch) - P.ch_x_lo(ch), P.MAG_L) / D
+
+
+def ch_x(ch, d):
+    """離下緣 d（沿坡）處的槽道中心 X；字模庫外保持端點值。"""
+    u = min(max(d / P.MAG_L, 0.0), 1.0)
+    return P.ch_x_lo(ch) + (P.ch_x_up(ch) - P.ch_x_lo(ch)) * u
+
+
+def slot_d(ch, k):
+    """第 k 個字模（0＝最下面）中心離下緣的沿坡距離。"""
+    c = math.cos(tilt(ch) * D)
+    return FIRST + (P.MAT_H / 2 + k * (P.MAT_H + GAP_STACK)) * c
+
+
+def mag_pose(ch, k):
+    """字模庫中第 k 個字模的 (參考點, R)。"""
+    d = slot_d(ch, k)
+    e = P.ear_t(ch)
+    R = g.rotm("x", P.MAG_SLOPE - 90) @ g.rotm("y", tilt(ch))
+    q = C0 + ES * d
+    c = np.array([ch_x(ch, d), q[0], q[1]])
+    return c - R @ np.array([-e / 2, 0, P.MAT_H / 2]), R
+
+
+def mag_step(ch):
+    """整疊下滑一格的位移向量。"""
+    return mag_pose(ch, 0)[0] - mag_pose(ch, 1)[0]
+
+
+# ── 組字入口：字模庫 → 斜板 → 轉彎 → 垂直落下（Y–Z 平面） ────────
+BEND_R = 1.60               # 導槽中心線的轉彎半徑 C
+ENT = Lane([C0 + ES * 2.0, C0, (P.Y_L, P.ENT_BEND_Z), (P.Y_L, 30.0)], [0, 5.0, BEND_R, 0])
+ENT_S0 = 2.0                # 字模庫下緣在 ENT 上的弧長（近似；C0 的小圓角使弧長略短）
+BELT_DIR = np.array([-math.cos(P.BELT_ANGLE * D), -math.sin(P.BELT_ANGLE * D)])     # 上帶行進方向（X, Z）
+BELT_N = np.array([-math.sin(P.BELT_ANGLE * D), math.cos(P.BELT_ANGLE * D)])        # 帶面法向
+_R1 = P.BELT_LO[2] + P.BELT_T
+BELT_TAN = np.array(P.BELT_LO[:2]) + BELT_N * _R1       # 上帶外表面離開主動輪的切點 (13.01, 37.03)
+BELT_V = 2 * math.pi * (P.BELT_LO[2] + P.BELT_T / 2) * P.BELT_RPM / 60      # 皮帶速度
+BELT_END = np.array(P.IDLER) + BELT_N * _R1             # 上帶在惰輪側的切點
+
+
+def belt_z(x):
+    """上帶外表面（延長線）在 x 處的高度。"""
+    return float(BELT_TAN[1] + (x - BELT_TAN[0]) * math.tan(P.BELT_ANGLE * D))
+
+
+def _ent_pose(ch, s, dx=0.0):
+    """字模中心在 ENT 弧長 s 時的 (參考點, R)。"""
+    e = P.ear_t(ch)
+
+    def pt(q):
+        p, _ = ENT.at(q)
+        d = float((p - C0) @ ES) if q < ENT_S0 + 0.1 else 0.0
+        return np.array([ch_x(ch, max(d, 0.0)), p[0], p[1]])
+    return frame(pt(s + HALF), pt(s - HALF), (-e / 2, P.MAT_H / 2))
+
+
+@lru_cache(None)
+def _fall(ch):
+    """釋放 → 碰到皮帶。回傳 (Motion, 落點姿態, 落點速度)。"""
+    s0 = ENT_S0 - slot_d(ch, 0)
+
+    def h(s):
+        p, _ = _ent_pose(ch, s)
+        return p[2] - belt_z(min(p[0], BELT_END[0]))
+    a, b = s0, ENT.s[-1]
+    for _ in range(80):
+        m = (a + b) / 2
+        a, b = (m, b) if h(m) > 0 else (a, m)
+    mo = Motion(0.0, s0, 0.0).fall(ENT, b)
+    return mo, _ent_pose(ch, b), mo.v
+
+
+# ── 皮帶 → 滑槽 → 星輪（X–Z 平面，參考點＝右下稜） ───────────────
+STAND_X = 10.68             # 字模立到升降架下軌時右面的 X（星輪臂在 117° 之前碰不到）
+_t = P.BELT_ANGLE * D
+_dx, _dz = BELT_TAN[0] - STAND_X, BELT_TAN[1] - P.Z_ASM
+CHUTE_R = (_dz - _dx * math.tan(_t)) / (math.sin(math.pi / 2 - _t) - (1 - math.sin(_t)) * math.tan(_t))     # 滑槽末段圓弧半徑
+CHUTE_L = (_dx - CHUTE_R * (1 - math.sin(_t))) / math.cos(_t)                                               # 直段長
+
+
+@lru_cache(None)
+def _ride(ch):
+    """皮帶與滑槽段。回傳 (Lane, Motion, 倒平角函數, 站定時刻)。t 由釋放起算。"""
+    mo, (p, R), v = _fall(ch)
+    a = np.array([p[0], p[2]])
+    q = BELT_TAN + BELT_DIR * CHUTE_L
+    end = np.array([STAND_X, P.Z_ASM])
+    n = np.array([BELT_DIR[1] * -1, BELT_DIR[0]])       # 行進方向的左側
+    lane = Lane([a, q], [0, 0])
+    lane.seg.append(("arc", q, BELT_DIR, n, CHUTE_R, math.pi / 2 - _t, CHUTE_R * (math.pi / 2 - _t)))
+    lane.s = np.concatenate([[0], np.cumsum([k[-1] for k in lane.seg])])
+    assert np.linalg.norm(lane.at(lane.s[-1])[0] - end) < 1e-9
+    sb = max(0.0, float((BELT_TAN - a) @ BELT_DIR))     # 離開皮帶處
+    m = Motion(mo.t, 0.0, v * math.sin(_t))
+    if sb > 0:
+        m.run(sb, G * math.sin(_t) + MU * G * math.cos(_t), vmax=BELT_V)
+    s1 = lane.s[-2]
+    if s1 > m.x:
+        m.run(s1, G * (math.sin(_t) - MU * math.cos(_t)))
+    m.fall(lane, lane.s[-1], 0.0)
+    return lane, m, float(mo.t), float(m.t)
+
+
+def transit(ch):
+    """釋放（按鍵 + KEY_REL）→ 站在升降架下軌上的秒數。
+
+    間隔楔（None）：SB_FREE 是「按鍵 → 放開」，換成以 KEY_REL 為起點，再加上自由落下到星輪高度的時間。
+    """
+    if ch is None:
+        from . import demo
+        drop = SB_Z0 + SB_LIFT - (P.Z_ASM + P.BAND_DOWN + 0.45)
+        return SB_FREE - demo.KEY_REL + math.sqrt(2 * drop / G)
+    return _ride(ch)[3]
+
+
+def drop_pose(ch, t):
+    """釋放後 t 秒的姿態（t ≤ transit）。"""
+    mo, (p1, R1), _ = _fall(ch)
+    if t <= mo.t:
+        p, R = _ent_pose(ch, mo(max(t, 0.0)))
+        return pose_of(p, R)
+    lane, m, t0, t1 = _ride(ch)
+    q, u = lane.at(m(min(t, t1)))
+    full = 90 - math.degrees(math.atan2(-u[1], -u[0]))
+    k = min(1.0, (t - t0) / TIP_S)
+    rx0 = math.atan2(R1[2, 1], R1[2, 2]) / D
+    return (float(q[0]), float(p1[1] + (P.Y_L - p1[1]) * k), float(q[1]), rx0 * (1 - k), full * k, 0.0)
+
+
+# ── 間隔楔盒 ─────────────────────────────────────────────────────
+SB_SLOPE = 33.0             # 導軌傾角 B：LMP Fig. 1-6
+SB_X0 = 10.54               # 排在最前面那支的右面（導軌右端的擋肩） C
+SB_PITCH = 0.095            # 盒內相鄰間隔楔的 X 距離（下端較厚，互相靠住）
+SB_LANE = 10.66             # 放開後垂直落下時的右面 X
+SB_LIFT = 0.12              # pawl 抬過擋肩的高度 C
+SB_T0, SB_FREE = 0.030, 0.090       # 按鍵 → 開始抬、按鍵 → 放開（SB_FREE 之後自由落下；以 KEY_REL 為起點時要扣掉）
+SB_BACK = 0.150             # 按鍵 → pawl 回位，後面的往前遞補
+SB_X1 = K.TR.PAWL_HOME + 0.0145     # 被 pawl 拉回時的右面：由此進入斜軌
+SB_Z0 = P.Z_TRF - (SB_X0 - SB_X1) * math.tan(SB_SLOPE * D)      # 第一支的參考高度
+
+
+def sb_slot(k):
+    """盒內第 k 支（0＝最前面）的 (x, z)。"""
+    x = SB_X0 - k * SB_PITCH
+    return x, SB_Z0 + k * SB_PITCH * math.tan(SB_SLOPE * D)
+
+
+def _sb_adv(t):
+    """遞補一格的進度 0–1（t 由 pawl 回位起算）；沿斜軌重力滑動。"""
+    a = G * (math.sin(SB_SLOPE * D) - MU * math.cos(SB_SLOPE * D))
+    L = SB_PITCH / math.cos(SB_SLOPE * D)
+    return min(1.0, max(0.0, a * max(t, 0.0) ** 2 / 2 / L))
+
+
+def sb_queue_pose(k, t):
+    """盒內第 k 支（k ≥ 1）在 kbd 時刻 t 的姿態。"""
+    from . import demo
+    key = demo.schedule()["keys"][P.DEMO_CHANNELS.index(None)]
+    u = _sb_adv(t - key - SB_BACK)
+    (x0, z0), (x1, z1) = sb_slot(k), sb_slot(k - 1)
+    return (x0 + (x1 - x0) * u, P.Y_L, z0 + (z1 - z0) * u, 0.0, 0.0, 0.0)
+
+
+# ── kbd：整段姿態 ────────────────────────────────────────────────
+def width(i):
+    ch = P.DEMO_CHANNELS[i]
+    return P.BAND_T[0] if ch is None else P.mat_w(ch)
+
+
+def _star_x(i, t):
+    """星輪把第 i 件推到定位的右面 X；站定前為站定位置。"""
+    from . import demo
+    s = demo.schedule()
+    x0 = SB_LANE if P.DEMO_CHANNELS[i] is None else STAND_X
+    a = 90.0 + demo.STAR_ARRIVE + demo.STAR_DEG_S * (t - s["arrive"][i])
+    if a >= 180.0:
+        return P.X_LINE_ASM
+    return min(x0, P.STAR[0] + P.STAR[2] * math.cos(a * D)) if a > 90 else x0
+
+
+def line_push(i, t):
+    """第 i 件擠進行尾時，把前面各件往左推的距離。"""
+    from . import demo
+    if t < demo.schedule()["arrive"][i]:
+        return 0.0
+    return max(0.0, width(i) - (_star_x(i, t) - P.X_LINE_ASM))
+
+
+def elev_z(t):
+    """組字升降架的高度。"""
+    from . import demo
+    s = demo.schedule()
+    u = min(max((t - s["up0"]) / demo.ELEV_DT, 0.0), 1.0)
+    return (P.Z_DEL - P.Z_ASM) * K.cyc(u)
+
+
+def del_x(t):
+    """傳送短指左面的 X。"""
+    from . import demo
+    s = demo.schedule()
+    u = min(max((t - s["del0"]) / demo.DELIV_DT, 0.0), 1.0)
+    return P.X_DEL_FINGER - P.DELIVERY_TRAVEL * K.cyc(u)
+
+
+def line_shift(t):
+    """傳送滑座推動整行的位移（負＝往左）。"""
+    return min(0.0, del_x(t) - P.X_LINE_ASM)
+
+
+def kbd_pose(i, t):
+    """第 i 件在 kbd 時刻 t 的姿態。"""
+    from . import demo
+    s = demo.schedule()
+    ch, key = P.DEMO_CHANNELS[i], s["keys"][i]
+    if ch is not None:
+        r = t - key - demo.KEY_REL
+        if r <= 0:
+            return pose_of(*mag_pose(ch, 0))
+        if r < transit(ch):
+            return drop_pose(ch, r)
+        z = P.Z_ASM
+    else:
+        x, z = sb_slot(0)
+        r = t - key - SB_FREE
+        if r <= 0:
+            u = K.cyc(min(max((t - key - SB_T0) / (SB_FREE - SB_T0), 0.0), 1.0))
+            return (x + (SB_LANE - x) * u, P.Y_L, z + SB_LIFT * u, 0.0, 0.0, 0.0)
+        z = max(P.Z_ASM, z + SB_LIFT - G * r * r / 2)
+        if t < s["arrive"][i]:
+            return (SB_LANE, P.Y_L, z, 0.0, 0.0, 0.0)
+    x = _star_x(i, t) - sum(line_push(j, t) for j in range(i + 1, demo.N_KEYS))
+    return (x + line_shift(t), P.Y_L, z + elev_z(t), 0.0, 0.0, 0.0)
+
+
+def line_left(t):
+    """組字中整行左端的 X（組字滑座手指的位置）；沒有字模時為星輪推定位置。"""
+    from . import demo
+    s = demo.schedule()
+    return P.X_LINE_ASM - sum(line_push(j, t) for j in range(demo.N_KEYS) if t >= s["arrive"][j])
+
+
+# ── cam：鑄造循環 ────────────────────────────────────────────────
+DROP_AT = 189.0             # 鑄模退開後，長楔在這個凸輪角自由落回（LMP p.131：行鬆開後間隔楔落下）
+CAM_DEG_S = 360.0 / 9.47
+I_SB = P.DEMO_CHANNELS.index(None)
+END_X = P.X_DEL_FINGER - P.DELIVERY_TRAVEL      # 送到定位後整行右端 −2.206
+TRANSFER_AT = 249.0         # 移轉滑座開始動作
+
+
+@lru_cache(None)
+def rest_x(i):
+    """送到第一升降夾口後第 i 件右面的 X。"""
+    return END_X - sum(width(j) for j in range(i + 1, len(P.DEMO_CHANNELS)))
+
+
+def jbar_z(c, x=None):
+    """齊行桿頂面在 x 處的高度：左右推桿不同步時桿會傾斜。"""
+    x = (P.X_RJAW - P.MEASURE / 2) if x is None else x
+    xl, xr = K.JU.X_ROD
+    u = (x - xl) / (xr - xl)
+    return P.Z_JBAR + (1 - u) * K.JU.rod("vc", c) + u * K.JU.rod("ju", c)
+
+
+@lru_cache(None)
+def _sb_x():
+    return rest_x(I_SB)
+
+
+@lru_cache(65536)
+def rise(c):
+    """長楔相對套片的上升量：被齊行桿頂起後靠摩擦停住，鑄造後自由落回。"""
+    if c >= DROP_AT:
+        d = (c - DROP_AT) / CAM_DEG_S
+        return max(0.0, P.BAND_H - G * d * d / 2)
+    base = P.Z_CAST - P.BAND_DOWN
+
+    def h(q):
+        return max(0.0, jbar_z(q, _sb_x()) - base)
+    if c <= 35.0:
+        return 0.0
+    top = K.moves("justification")[0][1]
+    return min(h(min(c, top)), P.BAND_H) if c < top else P.BAND_H
+
+
+def _swell(c):
+    """行內膨脹的進度 0–1（間隔楔由最薄到撐緊）；落楔後行保持原位，直到移轉滑座推它。"""
+    return rise(c) / P.BAND_H if c < DROP_AT else 1.0
+
+
+def jaw_open(c):
+    """右夾口離開固定邊的距離（夾口閉合桿帶動楔塊前為 .012 吋）。"""
+    return 0.012 * (1 - K.JU.vc(c)) if c < K.moves("vise_closing")[-1][1] else 0.012
+
+
+@lru_cache(65536)
+def _line_x(c):
+    """各件右面 X（尚未計入分類推桿）。"""
+    u = _swell(c)
+    grow = P.BAND_JUST - P.BAND_T[0]
+    right = P.X_RJAW - END_X
+    x = []
+    for i in range(len(P.DEMO_CHANNELS)):
+        x.append(rest_x(i) + (right if i >= I_SB else right - grow) * u)
+    if c > TRANSFER_AT:
+        best = max(c0 for c0 in (min(c, 271.0),))
+        f = P.X_TRF_FINGER + K.TR.s(best)       # 手指右面
+        left = f
+        for i in range(len(x)):
+            r = max(x[i], left + width(i))
+            x[i] = r
+            left = r
+    return tuple(x)
+
+
+def cam_pose(i, c):
+    """主凸輪角 c 時第 i 件的姿態（間隔楔為套片）。"""
+    x = _line_x(c)[i]
+    y, z = P.Y_L, P.Z_DEL + (K.FE.s(c) if c < TRANSFER_AT else P.Z_TRF - P.Z_DEL)
+    if i == I_SB:
+        if c > 300.0:
+            q = K.TR.pawl_x(c) + 0.0145 if c > 321.0 else -1e9
+            x = max(x, q)
+            t0 = P.TIMING["transfer"][-2][1]            # pawl 回到正常位置的角度
+            if c > t0:                                  # 沿斜軌滑到盒內隊伍的末端
+                d = (c - t0) / CAM_DEG_S
+                a = G * (math.sin(SB_SLOPE * D) - MU * math.cos(SB_SLOPE * D))
+                xe, ze = sb_slot(P.BAND_N - 1)
+                L = (xe - SB_X1) / math.cos(SB_SLOPE * D)
+                k = min(1.0, a * d * d / 2 / L)
+                x, z = SB_X1 + (xe - SB_X1) * k, P.Z_TRF + (ze - P.Z_TRF) * k
+        return (x, y, z, 0.0, 0.0, 0.0)
+    if c > 284.0:
+        dy, dz = K.SE.bar(c)
+        y, z = P.Y_DIST + dy, P.Z_BOX + dz
+        if c > K.SH.PUSH:
+            push = K.SH.X_HOME + K.SH.x(c)              # 推片右面
+            xl = _line_x(c)
+            left, out = push, None
+            for j in range(len(xl)):
+                if j == I_SB:
+                    continue
+                r = max(xl[j], left + width(j))
+                left = r
+                if j == i:
+                    out = r
+            x = out
+    return (x, y, z, 0.0, 0.0, 0.0)
+
+
+# ── dist：分類 ───────────────────────────────────────────────────
+FLANK0 = P.X_SHOULDER - 0.33        # dist＝0 時，螺牙推面（牙槽的左壁）在字模耳側的 X（以導程為週期）
+SCREW_V = P.SCREW_LEAD * P.TIMING["distributor_screw"][0][3] / 60.0     # 推進速度 2.0 吋／秒
+LIFT_T = (0.005, 0.110)             # 每個週期中抬升的起訖（秒）；此時牙槽正對軌肩
+RAMP = (8.25, 8.70)                 # 分類箱上軌斜面的起訖 X（字模右面）
+BAR_X0 = 8.74                       # 分類器梁（齒軌）的左端
+GUARD_DY = 0.09                     # 落下時被護板 48 往後撥開的距離，讓上耳避開下螺桿 C
+GUARD_F = (0.12, 0.50)              # 撥開動作所在的落下距離
+IN_R = 2.00                         # 槽道入口導槽中心線的轉彎半徑 C
+ORDER = [i for i in range(len(P.DEMO_CHANNELS) - 1, -1, -1) if i != I_SB]       # 抬升順序：右端先走
+
+
+def box_rail(x):
+    """分類箱軌面相對 Z_BOX 的高度（字模右面在 x）：軌肩後為 .22，經斜面升到分類器梁的高度。"""
+    if x <= P.X_SHOULDER:
+        return 0.0
+    u = min(max((x - RAMP[0]) / (RAMP[1] - RAMP[0]), 0.0), 1.0)
+    return P.BOX_SHOULDER + (P.BOX_DROP - P.BOX_SHOULDER) * u
+
+
+_yc = P.Y_DIST + GUARD_DY
+_top = C0 + ES * P.MAG_L
+IN = Lane([(_yc, P.Z_DIST + P.MAT_H / 2), (_yc, float(_top[1] + (_yc - _top[0]) * ES[1] / ES[0])), tuple(C0 + ES * 12.0)],
+          [0, IN_R, 0])
+
+
+def _in_x(ch, d, xr):
+    """槽道入口內字模中心的 X：xr 為仍在移動中的值，進入字模庫後照槽道走。"""
+    return ch_x(ch, d) if d < P.MAG_L else xr
+
+
+@lru_cache(None)
+def _dist(i):
+    """第 i 件的分類事件：抬升、上螺桿、失去支撐、入庫。"""
+    ch = P.DEMO_CHANNELS[i]
+    j = ORDER.index(i)
+    from . import demo, matrix
+    t0 = j * demo.LIFT_DT
+    e = P.ear_t(ch)
+    pick = t0 + (P.X_SHOULDER - e - FLANK0) / SCREW_V           # 牙面碰到耳的左面
+    xd = matrix.drop_x(ch) + P.mat_w(ch)                        # 左面剛過槽道起點 → 齒全部失去支撐
+    td = pick + (xd - P.X_SHOULDER) / SCREW_V
+    d1 = slot_d(ch, P.MAG_PER_CH - 1)
+    s1 = float((IN.s[-1]) - (d1 - 12.0))
+    mo = Motion(td, 0.0, 0.0).fall(IN, s1)
+    return dict(ch=ch, t0=t0, pick=pick, drop=td, xd=xd, land=mo.t, mo=mo, s1=s1)
+
+
+def dist_end():
+    return max(_dist(i)["land"] for i in ORDER)
+
+
+def queue_x(i, t):
+    """在分類箱內等候時的右面 X：前面的離開後由推桿往右補。"""
+    j = ORDER.index(i)
+    lim = P.X_SHOULDER
+    for q in ORDER[:j]:
+        e = _dist(q)
+        lim = min(lim, P.X_SHOULDER + max(0.0, t - e["pick"]) * SCREW_V) - P.mat_w(e["ch"])
+    return lim
+
+
+def pusher(t):
+    """分類推片右面的 X：跟著隊伍左端，最後停在離軌肩 1/32 吋。"""
+    i = ORDER[-1]
+    e = _dist(i)
+    x = queue_x(i, t) if t < e["pick"] else P.X_SHOULDER + (t - e["pick"]) * SCREW_V
+    return min(x - P.mat_w(e["ch"]), K.SH.X_HOME)
+
+
+def dist_pose(i, t):
+    """第 i 件（字模）在 dist 時刻 t 的姿態。"""
+    e = _dist(i)
+    ch = e["ch"]
+    if t < e["pick"]:
+        u = min(max((t - e["t0"] - LIFT_T[0]) / (LIFT_T[1] - LIFT_T[0]), 0.0), 1.0)
+        return (queue_x(i, t), P.Y_DIST, P.Z_BOX + P.BOX_LIFT * K.cyc(u), 0.0, 0.0, 0.0)
+    x = P.X_SHOULDER + SCREW_V * (t - e["pick"])
+    if t < e["drop"]:
+        z = box_rail(x)
+        off = P.BOX_LIFT - P.BOX_SHOULDER               # 離開抬升片時落到軌面上
+        z = max(z, P.BOX_LIFT - off * min(1.0, (x - P.X_SHOULDER) / 0.06))
+        return (x, P.Y_DIST, P.Z_BOX + z, 0.0, 0.0, 0.0)
+    er = P.ear_t(ch)
+    s = e["mo"](min(t, e["land"]))
+    aim = P.ch_x_up(ch) + er / 2                        # 導片把字模導到槽道中心
+    xr = min(x, aim) - er / 2
+
+    def pt(q):
+        p, _ = IN.at(q)
+        d = float((p - C0) @ ES)
+        on = q > IN.s[-1] - (P.MAG_L - 12.0)            # 已進入字模庫
+        return np.array([ch_x(ch, d) if on else xr, p[0], p[1]])
+    p, R = frame(pt(s + HALF), pt(s - HALF), (-er / 2, P.MAT_H / 2))
+    f = s
+    k = K.cyc(min(max((f - GUARD_F[0]) / (GUARD_F[1] - GUARD_F[0]), 0.0), 1.0))
+    p = p + np.array([0, -GUARD_DY * (1 - k), 0])
+    return pose_of(p, R)
+
+
+# ── 取樣節點與動作段 ─────────────────────────────────────────────
+def kbd_knots(i, dt=1 / 240):
+    from . import demo
+    s = demo.schedule()
+    ch, key, arr = P.DEMO_CHANNELS[i], s["keys"][i], s["arrive"][i]
+    rel = key + (demo.KEY_REL if ch is not None else SB_T0)
+    xs = [0.0, rel, s["up0"], s["up1"], s["del0"], s["del1"], s["kbd_end"]]
+    if ch is not None:
+        mo, _, _ = _fall(ch)
+        _, m, t0, t1 = _ride(ch)
+        base = key + demo.KEY_REL
+        xs += [base + k[0] for k in mo.k] + [base + k[0] for k in m.k] + [base + t0 + TIP_S, base + t1]
+        end = base + t1
+    else:
+        end = key + SB_FREE + math.sqrt(2 * (SB_Z0 + SB_LIFT - P.Z_ASM) / G)
+        xs += [key + SB_FREE, end]
+    xs += list(np.arange(rel, end, dt))
+    w = 63.0 / demo.STAR_DEG_S
+    for j in range(i, demo.N_KEYS):
+        a = s["arrive"][j]
+        xs += [a + w * k / 24 for k in range(25)]
+    xs += list(np.linspace(s["up0"], s["up1"], 33)) + list(np.linspace(s["del0"], s["del1"], 45))
+    return np.unique(np.round([x for x in xs if 0 <= x <= s["kbd_end"]], 9))
+
+
+def cam_knots(i):
+    v = ["first_elevator", "transfer", "second_elevator", "shifter", "justification", "vise_closing"]
+    xs = list(K.knots(*v, step=1.0)) + list(np.arange(DROP_AT, DROP_AT + 3, 0.1)) + list(np.arange(249, 272, 0.25))
+    xs += list(np.arange(320, 356, 0.25))
+    return np.unique(np.round([x for x in xs if 0 <= x <= 360], 9))
+
+
+def dist_knots(i, dt=1 / 240):
+    from . import demo
+    e = _dist(i)
+    j = ORDER.index(i)
+    xs = [0.0, e["pick"], e["drop"], e["land"], demo.schedule()["dist_end"]]
+    for q in ORDER[:j + 1]:
+        p = _dist(q)
+        w = P.mat_w(p["ch"]) / SCREW_V
+        xs += [p["pick"], p["pick"] + w]
+    a, b = e["t0"] + LIFT_T[0], e["t0"] + LIFT_T[1]
+    xs += list(np.linspace(a, b, 25))
+    for x in (0.03, 0.06, *(q - P.X_SHOULDER for q in RAMP)):
+        xs.append(e["pick"] + x / SCREW_V)
+    xs += [k[0] for k in e["mo"].k] + list(np.arange(e["drop"], e["land"], dt))
+    aim = P.ch_x_up(e["ch"]) + P.ear_t(e["ch"]) / 2
+    xs.append(e["pick"] + (aim - P.X_SHOULDER) / SCREW_V)
+    return np.unique(np.round([x for x in xs if 0 <= x], 9))
+
+
+def phases():
+    """每個自由件的動作段：[(件名序號, 主控, 起, 訖, 種類, 說明)]；種類 gravity 只受重力與導槽。"""
+    from . import demo
+    s = demo.schedule()
+    out = []
+    for i, ch in enumerate(P.DEMO_CHANNELS):
+        k = s["keys"][i]
+        if ch is None:
+            r = k + SB_FREE
+            out += [(i, "kbd", k + SB_T0, r, "driven", "pawl 抬過擋肩"),
+                    (i, "kbd", r, r + math.sqrt(2 * (SB_Z0 + SB_LIFT - P.Z_ASM) / G), "gravity", "間隔楔自由落下")]
+            continue
+        r = k + demo.KEY_REL
+        mo = _fall(ch)[0]
+        out += [(i, "kbd", r, r + mo.t, "gravity", "滑出字模庫、經入口落到皮帶"),
+                (i, "kbd", r + mo.t, s["arrive"][i], "driven", "皮帶與滑槽"),
+                (i, "kbd", s["arrive"][i], s["arrive"][i] + 63 / demo.STAR_DEG_S, "driven", "星輪推入行尾")]
+        e = _dist(i)
+        out += [(i, "dist", e["t0"], e["pick"], "driven", "抬升"),
+                (i, "dist", e["pick"], e["drop"], "driven", "螺桿輸送"),
+                (i, "dist", e["drop"], e["land"], "gravity", "失去齒的支撐，落入槽道")]
+    return out
+
+
+# ── 導槽外形（給機構模組做導板用） ───────────────────────────────
+def _ears(t=0.0):
+    """字模側面外形的取樣點（局部 y, z）。"""
+    E, B, H = P.MAT_EARS / 2 + t, P.MAT_BODY / 2 + t, P.MAT_H
+    r = [(E, 0), (E, .06), (E, P.MAT_LEAR), (B, P.MAT_LEAR + .001)] + [(B, z) for z in np.linspace(.2, .98, 9)] + \
+        [(E, H - P.MAT_UEAR), (E, H - .13), (E, H)]
+    return np.array(r + [(-y, z) for y, z in r[::-1]])
+
+
+def lane_walls(lane, poses, s0, s1, n=60):
+    """沿導槽中心線量字模掃過的範圍。回傳 (左側點列, 右側點列)（行進方向的左、右），未加間隙。
+
+    poses 為 (參考點, R) 清單；平面為 (Y, Z)。
+    """
+    pts = []
+    loc = _ears()
+    for p, R in poses:
+        w = np.array([[0, y, z] for y, z in loc]) @ R.T + p
+        w = w[:, 1:]
+        q = np.vstack([w + (np.roll(w, -1, 0) - w) * k / 6 for k in range(6)])
+        pts.append(q)
+    pts = np.vstack(pts)
+    L, Rr = [], []
+    for s in np.linspace(s0, s1, n):
+        c, u = lane.at(s)
+        nrm = np.array([-u[1], u[0]])
+        d = pts - c
+        ok = np.abs(d @ u) < (s1 - s0) / n
+        if not ok.any():
+            continue
+        h = d[ok] @ nrm
+        h = h[np.abs(h) < 1.2]
+        if len(h):
+            L.append(c + nrm * h.max())
+            Rr.append(c + nrm * h.min())
+    return np.array(L), np.array(Rr)
+
+
+def entrance_walls(ch=None, clear=0.012):
+    """組字入口的導板內面（Y, Z）：(前方蓋板側, 後方底板側)，已含間隙。"""
+    ch = P.DEMO_CHANNELS[0] if ch is None else ch
+    mo = _fall(ch)[0]
+    ps = [_ent_pose(ch, s) for s in np.linspace(mo.k[0][1] + 0.3, mo.x, 160)]
+    a, b = ENT_S0 + 0.25, mo.x + 0.4
+    left, right = lane_walls(ENT, ps, a, b)
+    return _outset(left, right, clear)
+
+
+def channel_walls(ch=None, clear=0.012):
+    """槽道入口的導板內面（Y, Z）：(前側, 後側)，由失去支撐到字模庫上端。"""
+    i = ORDER[0] if ch is None else P.DEMO_CHANNELS.index(ch)
+    e = _dist(i)
+    ps = []
+    for t in np.linspace(e["drop"], e["land"], 200):
+        q = dist_pose(i, t)
+        R = g.rotm("z", q[5]) @ g.rotm("y", q[4]) @ g.rotm("x", q[3])
+        ps.append((np.array(q[:3]), R))
+    s1 = IN.s[-1] - (P.MAG_L - 12.0)
+    left, right = lane_walls(IN, ps, 0.6, s1 - 0.05)
+    return _outset(left, right, clear)
+
+
+def _outset(left, right, clear):
+    m = min(len(left), len(right))
+    left, right = left[:m], right[:m]
+    d = left - right
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    return left + d * clear, right - d * clear
+
+
+# ── 自我檢查 ─────────────────────────────────────────────────────
+def report():
+    from . import demo
+    s = demo.schedule()
+    out = [demo.report()]
+    out.append("皮帶速度 %.1f 吋／秒；切點 (%.3f, %.3f)；滑槽直段 %.3f、弧半徑 %.3f" % (BELT_V, *BELT_TAN, CHUTE_L, CHUTE_R))
+    for i, ch in enumerate(P.DEMO_CHANNELS):
+        if ch is None:
+            continue
+        mo, (p, R), v = _fall(ch)
+        _, m, t0, t1 = _ride(ch)
+        e = _dist(i)
+        out.append("%s ch%d 落 %.3fs v=%.0f 傾 %.2f° 落點 (%.2f, %.2f, %.2f)；到站 %.3fs v=%.0f；分類 抬 %.2f 走 %.3f 落 %.3f 到 %.3f" % (
+            P.DEMO_TEXT[i], ch, mo.t, v, math.atan2(R[2, 1], R[2, 2]) / D, *p, t1, m.v, e["t0"], e["pick"], e["drop"], e["land"]))
+    # 段與段的端點
+    worst = 0.0
+    for i, ch in enumerate(P.DEMO_CHANNELS):
+        a = np.array(kbd_pose(i, s["kbd_end"])) - np.array(cam_pose(i, 0.0))
+        worst = max(worst, np.abs(a).max())
+        if ch is not None:
+            b = np.array(cam_pose(i, 360.0)) - np.array(dist_pose(i, 0.0))
+            p, R = mag_pose(ch, P.MAG_PER_CH - 1)
+            q = np.array(dist_pose(i, 1e3)) - np.array(pose_of(p, R))
+            worst = max(worst, np.abs(b).max(), np.abs(q).max())
+        else:
+            x, z = sb_slot(P.BAND_N - 1)
+            q = np.array(cam_pose(i, 360.0))[:3] - np.array([x, P.Y_L, z])
+            worst = max(worst, np.abs(q).max())
+    out.append("段落端點最大差 %.2e" % worst)
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    print(report())
