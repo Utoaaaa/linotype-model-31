@@ -1,11 +1,14 @@
 """照片比對：依紀錄檔算出同視角的模型圖，並和參考照片並排。
 
 用法：python3 tools/compare.py verification/compare/s3_r1_09.json --blend build/e/work.blend [--style clay|material]
+      python3 tools/compare.py verification/compare/s3_r3_09.json --viewed E      看過最新的並排圖之後簽名（最後一輪才需要）
 
 做的事：
-1. 對每一組 pairs 算一張圖，存成 verification/compare/img/<紀錄名>_<序號>.jpg（只有模型；不提交，可由紀錄檔重產）。
+1. 對每一組 pairs 算一張圖，存成 verification/compare/img/<紀錄名>_<序號>.jpg（只有模型，提交進版本庫，留下每一輪當時的樣子）。
 2. 產生並排圖 build/compare/<紀錄名>_<序號>.jpg（不提交，因為含掃描照片）：左＝照片、右＝模型；視角是 photo_* 時再加一欄疊合（照片灰階＋模型邊線紅色）。
-3. 把模型圖的檔名與該機構的幾何指紋寫回紀錄檔，驗收用它判斷圖有沒有過期。
+3. 把模型圖的檔名與該機構的幾何指紋寫回紀錄檔，驗收（V10）用它判斷圖有沒有過期。只重算其中幾張（--only）時不更新指紋。
+
+最後定稿時，主控會用成品檔把每個機構最後一輪的圖重算一次、看過、簽名；前面幾輪的圖不重算。
 
 紀錄檔格式（一輪一檔，檔名 s<階段>_r<輪>_<機構兩碼>.json；整機寫 00）：
 {"stage": 3, "round": 1, "mechanism": "09", "date": "2026-12-23", "by": "E",
@@ -15,6 +18,7 @@
 view 是 photo_* 時，crop 是照片的像素範圍，模型圖取同一個範圍。自訂視角時，模型圖的長寬比跟著 crop。state 可寫 "cam=148"、"kbd=3.2"、"dist=5"。
 自訂視角怎麼找：先用 --only 序號 反覆改 view 再算那一組，對準照片的消失點與主要輪廓；座標單位是吋。
 """
+import datetime
 import json
 import os
 import subprocess
@@ -28,7 +32,7 @@ IMG = os.path.join("verification", "compare", "img")
 
 
 def _args(argv):
-    opt = {"--blend": "build/all/work.blend", "--style": "clay", "--only": ""}
+    opt = {"--blend": "build/all/work.blend", "--style": "clay", "--only": "", "--viewed": ""}
     rec = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or not argv[i - 1].startswith("--"))]
     for k in opt:
         if k in argv:
@@ -81,11 +85,31 @@ def side(photo, crop, shot, out, h=1000):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", photo, "-i", shot, "-filter_complex", fc, "-map", "[z]", "-q:v", "3", "-frames:v", "1", out], check=True)
 
 
+def save(rec, d):
+    with open(rec, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def viewed(recs, who):
+    """看過最新的並排圖之後簽名：記下當時的幾何指紋。之後幾何再改，簽名就失效。"""
+    for rec in recs:
+        with open(rec, encoding="utf-8") as f:
+            d = json.load(f)
+        if not d.get("digest"):
+            raise SystemExit(f"{rec}：還沒算過圖")
+        d["viewed"] = {"digest": d["digest"], "by": who, "date": datetime.date.today().isoformat()}
+        save(rec, d)
+        print("已簽", rec)
+
+
 def main(argv):
     import overlay
     recs, opt = _args(argv)
     if not recs:
         raise SystemExit(__doc__)
+    if opt["--viewed"]:
+        return viewed(recs, opt["--viewed"])
     os.makedirs(os.path.join(ROOT, "build", "compare"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, IMG), exist_ok=True)
     jobs, meta = [], []
@@ -124,11 +148,10 @@ def main(argv):
         for i, p in enumerate(d["pairs"]):
             if os.path.exists(os.path.join(ROOT, IMG, _name(rec, i))):
                 p["render"] = os.path.join(IMG, _name(rec, i))
-        d["digest"] = dig if d["mechanism"] == "00" else {d["mechanism"]: dig.get(d["mechanism"], "")}
-        d["style"] = opt["--style"]
-        with open(rec, "w", encoding="utf-8") as f:
-            json.dump(d, f, ensure_ascii=False, indent=1)
-            f.write("\n")
+        if not opt["--only"]:
+            d["digest"] = dig if d["mechanism"] == "00" else {d["mechanism"]: dig.get(d["mechanism"], "")}
+            d["style"] = opt["--style"]
+        save(rec, d)
 
 
 if __name__ == "__main__":

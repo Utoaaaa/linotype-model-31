@@ -14,8 +14,7 @@ __pycache__/
 verification/logs/
 verification/results_partial.json
 verification/tmp/
-# 並排比對圖含掃描照片的裁切，由 tools/compare.py 依紀錄檔重產
-verification/compare/img/
+# 照片比對：verification/compare/img/ 只有模型圖，提交；含掃描照片的並排圖在 build/compare/，不提交
 
 # 影片影格暫存
 renders/_frames/
