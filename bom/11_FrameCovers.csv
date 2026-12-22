@@ -7,6 +7,8 @@ FR_FacePlate,面板架,,1,約 38×29 吋,FR_Column,固定,鑄鐵,EP31 Figs. 3、
 FR_Arch,拱架,,1,腳距約 29 吋,FR_FacePlate,固定,鑄鐵,EP31 Figs. 6、8；LINE49 照片,B,,跨過字模庫並支撐分類器梁
 FR_CamBracketL,主凸輪軸左支架,,1,約 3.3×20×14 吋,FR_Base,固定,鑄鐵,EP31 Fig. 1、#8–9；C52 p.136；INT Fig. 172,B,,含下後與上後軸承
 FR_CamBracketR,主凸輪軸右支架,,1,約 3.2×20×14 吋,FR_Base,固定,鑄鐵,EP31 Fig. 1、#8–9、#22–23；C52 p.142,B,,含上蓋與拉桿；含下後與上後軸承
+FR_CamBracketCap,右支架主軸承上蓋,,1,弧形蓋，後方有拉桿耳,FR_CamBracketR,固定（可拆）,鑄鐵,C52 p.142 圖；EP31 #22,B,,
+FR_CapTieRod,上蓋拉桿,,1,直徑約 3/4 吋；由上蓋往前旋入立柱,FR_Column,固定,鋼,C52 p.142 圖；EP31 #23,B,,
 FR_ShaftBearing,機架桿軸軸承套,,12,內徑 3/4–1 1/4 吋,FR_Column,固定,黃銅,LMP ch.10–17,C,S039,
 FR_ViseShaftBearing,夾口架軸承座,,2,約 3 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、6,B,,
 FR_Nameplate,銘牌（LINOTYPE）,,1,寬約 13 吋,FR_Arch,固定,黃銅,LINE49 照片,B,,弧形；字樣依照片

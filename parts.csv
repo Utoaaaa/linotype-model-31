@@ -570,21 +570,23 @@
 11-006,拱架,FR_Arch,,11 機架與外殼,1,腳距約 29 吋,FR_FacePlate,固定,鑄鐵,EP31 Figs. 6、8；LINE49 照片,B,,跨過字模庫並支撐分類器梁
 11-007,主凸輪軸左支架,FR_CamBracketL,,11 機架與外殼,1,約 3.3×20×14 吋,FR_Base,固定,鑄鐵,EP31 Fig. 1、#8–9；C52 p.136；INT Fig. 172,B,,含下後與上後軸承
 11-008,主凸輪軸右支架,FR_CamBracketR,,11 機架與外殼,1,約 3.2×20×14 吋,FR_Base,固定,鑄鐵,EP31 Fig. 1、#8–9、#22–23；C52 p.142,B,,含上蓋與拉桿；含下後與上後軸承
-11-009,機架桿軸軸承套,FR_ShaftBearing,,11 機架與外殼,12,內徑 3/4–1 1/4 吋,FR_Column,固定,黃銅,LMP ch.10–17,C,S039,
-11-010,夾口架軸承座,FR_ViseShaftBearing,,11 機架與外殼,2,約 3 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、6,B,,
-11-011,銘牌（LINOTYPE）,FR_Nameplate,,11 機架與外殼,1,寬約 13 吋,FR_Arch,固定,黃銅,LINE49 照片,B,,弧形；字樣依照片
-11-012,左上護蓋,FR_CoverUpperLeft,,11 機架與外殼,1,約 9.4×4.2 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片,B,,
-11-013,移轉滑座錐形蓋,FR_CoverSlide,,11 機架與外殼,1,約 8×2.6 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片,B,,
-11-014,右側傳動護蓋,FR_CoverRight,,11 機架與外殼,1,約 9×13 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片；CM-A,B,,
-11-015,凸輪側護蓋,FR_CoverCam,,11 機架與外殼,1,約 14×16 吋,FR_Column,固定（可拆）,鋼,EP31 Fig. 6；CM-A,B,,
-11-016,字模雜件盤,FR_SortsTray,,11 機架與外殼,1,約 13×9 吋,FR_SortsArm,固定,鋼,LINE49 照片,B,,右側托臂上
-11-017,雜件盤托臂,FR_SortsArm,,11 機架與外殼,1,長約 12 吋,FR_FacePlate,固定,鑄鐵,LINE49 照片,B,,
-11-018,雜字疊字器管,FR_PiTube,,11 機架與外殼,1,長約 18 吋,FR_Arch,固定,黃銅,LINE49 照片；C51-2 p.334 圖,B,,分類軌右端掉落的 pi 字模
-11-019,雜字盒,FR_PiBox,,11 機架與外殼,1,約 5×3 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
-11-020,操作踏板,FR_Step,,11 機架與外殼,1,約 44×5 吋,FR_Base,固定,鋼,EP31 p.3 平面圖,B,,
-11-021,工作燈,FR_Lamp,,11 機架與外殼,1,約 6 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
-11-022,模盤冷卻水管,FR_AirPipe,,11 機架與外殼,2,直徑約 1/2 吋,FR_Column,固定,黃銅,LMP p.134；C52 p.27,B,,進出水各一
-11-023,機架螺栓,FR_BoltLarge,,11 機架與外殼,36,1/2-12 至 3/4-10,FR_Column,固定,鋼,EP31 #1–160,C,S039,
-11-024,機架定位銷,FR_Dowel,,11 機架與外殼,24,直徑 1/4–3/8 吋,FR_Column,固定,鋼,EP31 #1–160；LMP p.111,C,S039,
-11-025,油杯,FR_OilCup,,11 機架與外殼,14,直徑約 3/8 吋,FR_Column,固定,黃銅,LUB；LMP Fig. 1-21,B,,位置依潤滑手冊類別配置
-11-026,護蓋與面板螺絲,FR_Screw,,11 機架與外殼,40,8-32 至 3/8-16,FR_FacePlate,固定,鋼,LINE49 照片,C,S039,
+11-009,右支架主軸承上蓋,FR_CamBracketCap,,11 機架與外殼,1,弧形蓋，後方有拉桿耳,FR_CamBracketR,固定（可拆）,鑄鐵,C52 p.142 圖；EP31 #22,B,,
+11-010,上蓋拉桿,FR_CapTieRod,,11 機架與外殼,1,直徑約 3/4 吋；由上蓋往前旋入立柱,FR_Column,固定,鋼,C52 p.142 圖；EP31 #23,B,,
+11-011,機架桿軸軸承套,FR_ShaftBearing,,11 機架與外殼,12,內徑 3/4–1 1/4 吋,FR_Column,固定,黃銅,LMP ch.10–17,C,S039,
+11-012,夾口架軸承座,FR_ViseShaftBearing,,11 機架與外殼,2,約 3 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、6,B,,
+11-013,銘牌（LINOTYPE）,FR_Nameplate,,11 機架與外殼,1,寬約 13 吋,FR_Arch,固定,黃銅,LINE49 照片,B,,弧形；字樣依照片
+11-014,左上護蓋,FR_CoverUpperLeft,,11 機架與外殼,1,約 9.4×4.2 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片,B,,
+11-015,移轉滑座錐形蓋,FR_CoverSlide,,11 機架與外殼,1,約 8×2.6 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片,B,,
+11-016,右側傳動護蓋,FR_CoverRight,,11 機架與外殼,1,約 9×13 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片；CM-A,B,,
+11-017,凸輪側護蓋,FR_CoverCam,,11 機架與外殼,1,約 14×16 吋,FR_Column,固定（可拆）,鋼,EP31 Fig. 6；CM-A,B,,
+11-018,字模雜件盤,FR_SortsTray,,11 機架與外殼,1,約 13×9 吋,FR_SortsArm,固定,鋼,LINE49 照片,B,,右側托臂上
+11-019,雜件盤托臂,FR_SortsArm,,11 機架與外殼,1,長約 12 吋,FR_FacePlate,固定,鑄鐵,LINE49 照片,B,,
+11-020,雜字疊字器管,FR_PiTube,,11 機架與外殼,1,長約 18 吋,FR_Arch,固定,黃銅,LINE49 照片；C51-2 p.334 圖,B,,分類軌右端掉落的 pi 字模
+11-021,雜字盒,FR_PiBox,,11 機架與外殼,1,約 5×3 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
+11-022,操作踏板,FR_Step,,11 機架與外殼,1,約 44×5 吋,FR_Base,固定,鋼,EP31 p.3 平面圖,B,,
+11-023,工作燈,FR_Lamp,,11 機架與外殼,1,約 6 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
+11-024,模盤冷卻水管,FR_AirPipe,,11 機架與外殼,2,直徑約 1/2 吋,FR_Column,固定,黃銅,LMP p.134；C52 p.27,B,,進出水各一
+11-025,機架螺栓,FR_BoltLarge,,11 機架與外殼,36,1/2-12 至 3/4-10,FR_Column,固定,鋼,EP31 #1–160,C,S039,
+11-026,機架定位銷,FR_Dowel,,11 機架與外殼,24,直徑 1/4–3/8 吋,FR_Column,固定,鋼,EP31 #1–160；LMP p.111,C,S039,
+11-027,油杯,FR_OilCup,,11 機架與外殼,14,直徑約 3/8 吋,FR_Column,固定,黃銅,LUB；LMP Fig. 1-21,B,,位置依潤滑手冊類別配置
+11-028,護蓋與面板螺絲,FR_Screw,,11 機架與外殼,40,8-32 至 3/8-16,FR_FacePlate,固定,鋼,LINE49 照片,C,S039,

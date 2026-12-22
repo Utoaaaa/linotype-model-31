@@ -36,14 +36,38 @@ def build(A):
         px("MoldDisk", g.cut(C((P.DISK_X, y, P.DISK_Z), (P.DISK_X, y + 1.18, P.DISK_Z), P.DISK_OR),
                              *[g.box(P.DISK_X - 3, P.DISK_X + 3, y - 1, y + .6, P.DISK_Z + 5.0, P.DISK_Z + 6.6)
                               .rot("y", 90 * i, (P.DISK_X, 0, P.DISK_Z)) for i in range(4)]), 6, "Steel")
-        px("Pinion", C((P.PINION_X, -16.9, P.PINION_Z), (P.PINION_X, -14.2, P.PINION_Z), 2.06), 6, "Steel")
-        px("PinionHandle", C((P.PINION_X, -20.4, P.PINION_Z), (P.PINION_X, -18.4, P.PINION_Z), 1.4, bore=.35), 6)
+        px("Pinion", C((P.PINION_X, -16.0, P.PINION_Z), (P.PINION_X, -14.9, P.PINION_Z), P.PINION_T / P.DISK_DP / 2 + .11), 6, "Steel")
+        px("PinionShaft", C((P.PINION_X, -20.4, P.PINION_Z), (P.PINION_X, 2.4, P.PINION_Z), .5), 6, "Steel")
+        px("BlockShaft", C((P.MT_SHORT[0], -3.0, P.MT_SHORT[1]), (P.MT_SHORT[0], 4.7, P.MT_SHORT[1]), .5), 6, "Steel")
+        px("MoldGears", C((P.MT_SHORT[0], 1.2, P.MT_SHORT[1]), (P.MT_SHORT[0], 2.0, P.MT_SHORT[1]), 2.3)
+           + C((P.PINION_X, 1.2, P.PINION_Z), (P.PINION_X, 2.0, P.PINION_Z), 1.2), 6, "Steel")
+        px("MoldSlide", g.box(.3, 2.1, -13.4, 3.6, 25.2, 32.6), 6)
+        px("MoldSlideArm", g.box(-6.2, .4, -13.4, -12.2, 26.4, 30.2), 6)
+        px("PinionHandle", C((P.PINION_X, -20.4, P.PINION_Z), (P.PINION_X, -18.4, P.PINION_Z), 1.4), 6)
         px("PotJacket", g.union(g.box(-10.0, .6, -10.48, -.99, 24.47, 34.3), g.ex("x", g.fillet(
             [(-.99, 34.2), (-.99, 35.5), (-7.6, 39.3), (-12.0, 39.0), (-14.6, 36.6), (-13.6, 34.2)], 1), -9.4, 0)), 6)
         px("PotLegs", g.union(*[g.ex("x", g.thick([(-11.0, 25.0), (-13.4, 21.0), (-15.0, 16.5), P.VISE_SHAFT], 2.0, 2),
                                      x - .8, x + .8) for x in (-10.4, 1.0)]), 6)
         px("PumpRod", C((-4.7, P.POT_WELL_Y, 32), (-4.7, P.POT_WELL_Y + .3, 45.4), .32), 6, "Steel")
         px("PumpLever", g.ex("x", g.thick([P.PUMP_PIVOT, (1.5, 38.6), P.PUMP_PIN], [2, 1.6, 1.3], 4), -5.4, -4.2), 6)
+    if want(5):
+        from . import kin as K
+        (jy, jz), (fy, fz) = P.JUST_SHAFT, P.FE_SHAFT
+        px("JustShaft", C((P.JUST_SHAFT_X[0], jy, jz), (P.JUST_SHAFT_X[1], jy, jz), P.SHAFT_D["just"] / 2), 5, "Steel")
+        for i, (xa, xr) in enumerate(zip(K.JU.X_ARM, K.JU.X_ROD)):
+            px(f"JustLever{i}", g.ex("x", g.thick([(jy, jz), (11.0, 20.4), (-6.0, 20.0), (-9.0, 18.4), K.JU.PAD1], [2.0, 1.5, 1.4, 1.1, .8], 3),
+                                     xa - .45, xa + .45), 5)
+            px(f"JustRod{i}", C((xr, -17.0, 11.6), (xr, -17.0, 29.0), .5), 5, "Steel")
+            px(f"JustSpring{i}", C((xa, 11.9, 4.9), (xa, 11.9, 19.6), 1.2), 5, "Steel")
+        px("ViseShaft", C((-13.2, *P.VISE_SHAFT), (3.5, *P.VISE_SHAFT), P.SHAFT_D["vise"] / 2), 5, "Steel")
+    if want(4):
+        from . import kin as K
+        (jy, jz), (fy, fz) = P.JUST_SHAFT, P.FE_SHAFT
+        px("FEShaft", C((P.FE_SHAFT_X[0], fy, fz), (P.FE_SHAFT_X[1], fy, fz), P.SHAFT_D["fe"] / 2), 4, "Steel")
+        px("FELever", g.ex("x", g.thick([(fy, fz), (0, 8.6), (-15.2, 6.6), K.FE.PIN0], [2.2, 1.8, 1.4, 1.0], 3), -5.15, -4.25), 4)
+        px("FEHub", C((-15.3, fy, fz), (-1.6, fy, fz), 1.05), 4)
+        px("FEAux", g.ex("x", g.thick([(fy, fz), (19.4, 18.0), K.FE.ROLL0], [2.2, 1.8, 1.4], 6), -20.3, -19.2), 4)
+        px("FELink", g.ex("x", g.thick([K.FE.PIN0, K.FE.SLIDE_PIN0], 1.0), -5.2, -4.2), 4, "Steel")
     if want(4) or want(8):
         px("FE_SlideCover", g.ex("x", g.fillet([(-21.6, 15.0), (-21.1, 15.0), (-21.1, 40.2), (-18.4, 39.7), (-18.4, 40.3),
                                                 (-21.6, 41.0)], [0, 0, 0, 0, 0, .5]), -6.34, -3.06), 4)
@@ -56,7 +80,7 @@ def build(A):
     if want(8):
         px("SecondElevatorLever", g.ex("x", g.thick([P.SE_PIVOT, (26.0, 41.0), (24.5, 50.0), (17.0, 64.0), (12.6, 73.6)],
                                                     [2.6, 2.2, 2.0, 1.6, 1.2], 6), .2, 1.3), 8)
-        px("SecondElevatorShaft", C((-10.0, *P.SE_PIVOT), (13.1, *P.SE_PIVOT), .62), 8, "Steel")
+        px("SecondElevatorShaft", C((P.SE_SHAFT_X[0], *P.SE_PIVOT), (P.SE_SHAFT_X[1], *P.SE_PIVOT), P.SHAFT_D["se"] / 2), 8, "Steel")
         px("SecondElevatorBar", g.box(-1.6, 4.2, 12.2, 13.0, 72.2, 73.4), 8, "Steel")
     if want(9):
         y, z = P.Y_DIST, P.Z_DIST
@@ -68,7 +92,9 @@ def build(A):
         kx, ky, kz = P.DIST_KNOB
         px("DistKnob", C((36.4, ky, kz), (kx - 1.4, ky, kz), .9) + C((kx - 1.4, ky, kz), (kx + .6, ky, kz), 1.05), 9, "Steel")
         px("ShifterSlide", g.box(-8.0, 3.0, y - .6, y + .6, z + .6, z + 1.7), 9, "Steel")
-        px("ShifterLever", g.ex("x", g.thick([(12.0, 74.8), (13.2, 60.0), (13.4, 48.0)], .7), -11.8, -11.3), 9)
+        from . import kin as K
+        px("ShifterLever", g.ex("y", g.thick([K.SH.HUB, K.SH.top(0)], [1.1, .7]), 12.3, 12.8), 9)
+        px("ShifterRod", C((K.SH.top(0)[0], y, K.SH.top(0)[1]), (-8.0, y, z + 1.1), .22), 9, "Steel")
         px("EntranceFrame", _slab((13.6, 70.6), (8.9, 68.3), .9, 8.8, 33.2), 9)
     if want(2):
         s = math.radians(P.MAG_SLOPE)
@@ -113,11 +139,18 @@ def build(A):
         px("Galley", m.rot("y", -7, (1.0, 0, 0)).move(0, 0, 19.4), 7, "Steel")
         px("KnifeBlock", g.box(-.6, 2.6, -18.6, -16.9, 24.0, 28.6), 7, "Steel")
     if want(10):
+        from . import kin as K
         y, z = P.CAM_AXIS
-        px("CamShaft", C((-16.9, y, z), (8.6, y, z), 1.0), 10, "Steel")
-        for i, (x0, x1, r) in enumerate(((-14.2, -13.4, 7.8), (-11.8, -10.4, 7.6), (-9.8, -9.0, 7.2), (-8.2, -7.4, 7.2),
-                                         (-7.0, -6.2, 7.0), (-5.6, -4.8, 6.6), (-4.4, -3.6, 7.1), (-1.5, .5, 8.37), (3.5, 5.5, 8.0))):
-            px(f"Cam{i}", C((x0, y, z), (x1, y, z), r), 10)
+        px("CamShaft", C((P.CAM_SHAFT_X[0], y, z), (P.CAM_SHAFT_X[1], y, z), P.CAM_SHAFT_D / 2), 10, "Steel")
+        for k, (x0, x1) in P.CAM_X.items():
+            f = K.CAMS.get(k)
+            if f and f[2] == "radial":
+                b, r = K.radial_profile(f[0], f[1], 180)
+                m = g.ex("x", [(y + q * math.cos(math.radians(a)), z + q * math.sin(math.radians(a))) for a, q in zip(b, r)], x0, x1)
+            else:
+                m = C((x0, y, z), (x1, y, z), {3: 8.6, 9: 8.375, 10: 8.3}[k])
+            px(f"Cam{k:02d}", m, 10)
+        px("DriveGuide", g.box(1.9, 6.0, y - 8.0, y + 8.0, z - .4, z + .4), 10)
         y, z = P.DRIVE_AXIS
         px("DriveShaft", C((-1.5, y, z), (16.0, y, z), .62), 10, "Steel")
         px("DrivePulley", g.cut(C((12.6, y, z), (14.6, y, z), 8.06), C((13.4, y, z), (15, y, z), 6.9)), 10, "Steel")

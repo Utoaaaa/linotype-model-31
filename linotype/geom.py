@@ -4,6 +4,7 @@ Mesh：v (N,3) float64、f 每面的頂點索引（逆時針朝外）、m 每面
 """
 import hashlib
 import math
+import os
 
 import numpy as np
 
@@ -387,6 +388,8 @@ def cyl(p0, p1, r, n=None, ch=0.0, bore=0.0, chb=None):
     p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
     L = float(np.linalg.norm(p1 - p0))
     ch = min(ch, 0.45 * r, 0.45 * L)
+    n = n or nseg(r)
+    bore = outer(bore, n) if bore else 0.0
     o = [(r - ch, 0), (r, ch), (r, L - ch), (r - ch, L)] if ch else [(r, 0), (r, L)]
     if bore:
         cb = min(0.02, 0.3 * (r - ch - bore)) if chb is None else chb
@@ -394,6 +397,23 @@ def cyl(p0, p1, r, n=None, ch=0.0, bore=0.0, chb=None):
     else:
         i = [(0, L), (0, 0)]
     return revolve(o + i, n).xf(basis(p1 - p0), p0)
+
+
+def outer(r, n):
+    """n 邊形要完全包住半徑 r 的圓時的頂點半徑。孔用外切、軸用內接，兩者才不會因多邊形化互穿。"""
+    return r / math.cos(math.pi / n)
+
+
+def hcircle(cx, cy, r, n=None):
+    """孔的輪廓（外切多邊形）：ex()／extrude() 的 holes 一律用這個，不要用 circle()。"""
+    n = nseg(r, n)
+    return circle(cx, cy, outer(r, n), n)
+
+
+def hole(p0, p1, r, n=None):
+    """鑽孔刀具：外切於半徑 r 的圓柱。給 cut() 用。"""
+    n = n or nseg(r)
+    return cyl(p0, p1, outer(r, n), n)
 
 
 def turned(p0, d, prof, n=None):
@@ -407,6 +427,13 @@ def turned(p0, d, prof, n=None):
 def ring(prof, p0, d, n=None):
     """封閉截面 (軸向, 半徑) 的環。"""
     return revolve([(r, z) for z, r in prof], n).xf(basis(d), p0)
+
+
+def nut_ring(p, d, r, h, af, n=6):
+    """套在半徑 r 的桿上的六角螺帽實體（實心，供與桿聯集）：底面中心 p、朝 d、高 h、對邊半寬 af。"""
+    hr = af / math.cos(math.pi / n)
+    B = basis(d)
+    return extrude([(hr * math.cos(TAU * i / n), hr * math.sin(TAU * i / n)) for i in range(n)], 0, h, ch=.05 * hr).xf(B, p)
 
 
 def sphere(c, r, n=24):
@@ -842,16 +869,38 @@ def _sdf_group(voxel, fillet, round_, adaptivity):
     return ng
 
 
+CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build", "cache")
+
+
+def cached(tag, meshes, fn):
+    """以輸入網格與 tag 的雜湊為檔名存取結果；寫入為原子操作，可多個行程共用。"""
+    h = hashlib.sha256(tag.encode())
+    for m in meshes:
+        h.update(mesh_hash(m).encode())
+    path = os.path.join(CACHE, h.hexdigest() + ".npz")
+    if os.path.exists(path):
+        z = np.load(path)
+        ct = np.concatenate([[0], np.cumsum(z["n"])]).tolist()
+        idx = z["i"].tolist()                       # 先整批取出；NpzFile 每次索引都會重新解壓
+        return Mesh(z["v"], [tuple(idx[a:b]) for a, b in zip(ct[:-1], ct[1:])], z["m"].tolist())
+    m = fn()
+    os.makedirs(CACHE, exist_ok=True)
+    tmp = f"{path}.{os.getpid()}.npz"
+    np.savez_compressed(tmp, v=m.v, n=[len(p) for p in m.f], i=[i for p in m.f for i in p], m=m.m)
+    os.replace(tmp, path)
+    return m
+
+
 def casting(*ms, fillet=0.35, round_=0.10, voxel=0.10, adaptivity=0.03):
     """鑄件外形：先聯集，再用有號距離場長出鑄造圓角。
 
     凹角圓角半徑 fillet、凸角 round_；尺寸誤差約 voxel/5。需要準確的加工面（軸孔、座面）一律在這之後用 cut() 切。
     """
-    m = union(*ms)
-    out = weld(_eval_modifiers(m, [("NODES", dict(node_group=_sdf_group(voxel, fillet, round_, adaptivity)))]), 1e-6)
-    if signed_volume(out) < 0:
-        out = out.flip()
-    return out
+    def run():
+        m = union(*ms)
+        out = weld(_eval_modifiers(m, [("NODES", dict(node_group=_sdf_group(voxel, fillet, round_, adaptivity)))]), 1e-6)
+        return out.flip() if signed_volume(out) < 0 else out
+    return cached(f"cast1 {voxel} {fillet} {round_} {adaptivity}", ms, run)
 
 
 _FONT_CACHE = {}

@@ -24,7 +24,6 @@ GROUPS = ["01_Keyboard", "02_Magazine", "03_Assembling", "04_Delivery", "05_Just
 MAT = {"鋼": "Steel", "鑄鐵": "CastIronPaint", "黃銅": "Brass", "皮革": "Leather", "鉛合金": "TypeMetal",
        "橡膠": "Rubber", "纖維": "Fibre", "塑料": "Plastic", "毛氈": "Felt"}
 MASTERS = ("cam", "kbd", "dist", "drive", "spin")
-CACHE = os.path.join(P.ROOT, "build", "cache")
 
 
 def read_bom():
@@ -218,13 +217,29 @@ class Asm:
         it.cuts += [t for t in tools]
 
     def touch(self, a, b, reason, depth=0.02):
-        """宣告正常接觸或嚙合（零件名稱，不含編號）。"""
+        """宣告正常接觸或嚙合（零件名稱，不含編號）。depth 為允許的重疊深度（mm），上限見 checks/registry.py TOL。
+
+        只給真的會接觸的零件對：凸輪與滾子、齒面、座面、彈性件。單純貼合（重疊 ≤ .02 mm）不必宣告。
+        """
         self.contacts.append((a, b, reason, depth))
+
+    def out(self, items, d, step=0):
+        """拆解方向：items（零件或物件名稱，可為清單）往世界方向 d 抽出；step 小的先拆（同一機構內）。"""
+        for q in ([items] if isinstance(items, str) else items):
+            hit = [i for i in self.items.values() if i.name == q or i.part == q]
+            if not hit:
+                raise KeyError(q)
+            for i in hit:
+                i.props["out"] = tuple(float(c) for c in d)
+                i.props["step"] = int(step)
 
     # ── 緊固件與小零件 ────────────────────────────────────
     def screw(self, part, d, L, p, n, head="fil", through=(), into=None, parent="", hd=None, hh=None,
-              seat=0.0, nut=None, slot=None, **kw):
-        """螺絲：p 為頭下承面位置、n 為鎖入方向；through 鑽過孔、into 攻牙孔。seat 為沉頭深。"""
+              seat=0.0, spot=0.0, **kw):
+        """螺絲：p 為頭下承面位置、n 為鎖入方向；through 鑽過孔、into 攻牙孔。
+
+        seat＝沉頭深（圓柱沉孔）；spot＝座面上方要清空的高度（魚眼座，鑄件上的螺栓頭用）。
+        """
         n = np.asarray(n, float) / np.linalg.norm(n)
         p = np.asarray(p, float) + n * seat
         r = d / 2
@@ -236,15 +251,14 @@ class Asm:
         it.props["axis"] = tuple(-n)
         it.props["kind"] = "screw"
         for q in through:
-            self.cut(q, g.cyl(p - n * 3 * max(hh, .1), p + n * (L + .5), r + 0.012, 20))
-            if seat or head == "flat":
-                if head == "flat":
-                    self.cut(q, g.turned(p - n * (seat + .5), n, [(0, hr + .012), (seat + .5, hr + .012),
-                                                                  (seat + .5 + hr - r, r + .012)], 24))
-                else:
-                    self.cut(q, g.cyl(p - n * (seat + 1.0), p, hr + 0.02, 24))
+            self.cut(q, g.hole(p - n * 3 * max(hh, .1), p + n * (L + .5), r + 0.012, 20))
+            if head == "flat":
+                self.cut(q, g.turned(p - n * (seat + .5), n, [(0, hr + .012), (seat + .5, hr + .012),
+                                                              (seat + .5 + hr - r, r + .012)], 24))
+            elif seat or spot:
+                self.cut(q, g.hole(p - n * max(seat + 1.0 if seat else 0, spot), p, hr + 0.03, 28))
         if into is not None:
-            self.cut(into, g.cyl(p - n * .02, p + n * (L + 0.06), r + 0.002, 20))
+            self.cut(into, g.hole(p - n * .02, p + n * (L + 0.06), r + 0.002, 20))
         return it
 
     # ── 驅動 ─────────────────────────────────────────────
@@ -265,9 +279,17 @@ class Asm:
         it.keys[key] = mesh.v
 
     # ── 正向運動學（numpy） ───────────────────────────────
-    def fk(self, state, names=None):
+    def value(self, name, ch, state, over=None):
+        """某個驅動通道在 state 下的數值；over 為情境測試用的覆寫 {物件: {通道: 值}}。"""
+        if over and ch in over.get(name, {}):
+            return over[name][ch]
+        d = self.items[name].drv.get(ch)
+        return d[1](state.get(d[0], 0.0)) if d else 0.0
+
+    def fk(self, state, names=None, over=None):
         """state：{master: 值}。回傳 {name: (R, t)} 世界姿態（吋）。"""
         out = {}
+        over = over or {}
 
         def solve(name):
             if name in out:
@@ -278,17 +300,12 @@ class Asm:
                 Rl, tl = p.R.T @ it.R, p.R.T @ (it.t - p.t)
             else:
                 Rl, tl = it.R, it.t
-            if it.drv:
-                off = np.zeros(3)
-                for k, ch in enumerate("xyz"):
-                    if ch in it.drv:
-                        ms, c = it.drv[ch]
-                        off[k] = c(state.get(ms, 0.0))
-                tl = tl + off
+            if it.drv or name in over:
+                tl = tl + np.array([self.value(name, ch, state, over) for ch in "xyz"])
                 for ax in "zyx":            # Blender XYZ 歐拉角：R = Rz·Ry·Rx
-                    if "r" + ax in it.drv:
-                        ms, c = it.drv["r" + ax]
-                        Rl = Rl @ g.rotm(ax, c(state.get(ms, 0.0)))
+                    q = self.value(name, "r" + ax, state, over)
+                    if q:
+                        Rl = Rl @ g.rotm(ax, q)
             if it.parent:
                 Rp, tp = solve(it.parent)
                 out[name] = (Rp @ Rl, Rp @ tl + tp)
@@ -307,9 +324,33 @@ class Asm:
                 mv.add(n)
         return mv
 
+    def bodies(self):
+        """{物件: 剛體代表}：彼此沒有相對運動的物件屬於同一剛體。"""
+        out = {}
+        for n, it in self.items.items():
+            own = any(c in it.drv for c in ("x", "y", "z", "rx", "ry", "rz")) or it.keys
+            out[n] = n if own else (out[it.parent] if it.parent else "GROUND")
+        return out
+
+    def verts(self, name, state):
+        """局部座標頂點（含形狀鍵）。"""
+        it = self.items[name]
+        if not it.keys:
+            return it.final.v
+        v = it.final.v.copy()
+        for k, co in it.keys.items():
+            v += self.value(name, "key:" + k, state) * (co - it.final.v)
+        return v
+
+    def hidden(self, name, state):
+        while name:
+            if self.value(name, "hide", state) > .5:
+                return True
+            name = self.items[name].parent
+        return False
+
     # ── 完成幾何 ─────────────────────────────────────────
     def finalize(self, verbose=True):
-        os.makedirs(CACHE, exist_ok=True)
         memo = {}
         bad = []
         for it in self.items.values():
@@ -317,33 +358,26 @@ class Asm:
                 continue
             loc, fus, mns = ([g.Mesh((c.v - it.t) @ it.R, c.f, [0] * len(c.f)) for c in q]
                              for q in (it.cuts, it.fuses, it.minus))
-            h = hashlib.sha256(g.mesh_hash(it.mesh).encode())
-            for tag, q in (("c", loc), ("f", fus), ("m", mns)):
-                for c in q:
-                    h.update((tag + g.mesh_hash(c)).encode())
-            h.update(repr((it.bevel, sorted(it.cast.items()) if it.cast else None, "v4")).encode())
-            k = h.hexdigest()
+            tag = repr((len(loc), len(fus), len(mns), it.bevel, bool(it.keys),
+                        sorted(it.cast.items()) if it.cast else None, "v5"))
+            src = [it.mesh, *fus, *mns, *loc]
+            k = hashlib.sha256((tag + "".join(g.mesh_hash(x) for x in src)).encode()).hexdigest()
+
+            def make(it=it, loc=loc, fus=fus, mns=mns):
+                m = g.weld(it.mesh, 1e-6)
+                if fus:
+                    m = g.union(m, *fus)
+                if mns:
+                    m = g.cut(m, *mns)
+                if it.cast:
+                    m = g.casting(m, **it.cast)
+                if loc:
+                    m = g.boolean(m, loc)
+                if it.bevel and not it.keys and not it.cast:
+                    m = g.bevel_convex(m, it.bevel)
+                return m
             if k not in memo:
-                fn = os.path.join(CACHE, k + ".npz")
-                if os.path.exists(fn):
-                    z = np.load(fn)
-                    ct = np.concatenate([[0], np.cumsum(z["n"])])
-                    memo[k] = g.Mesh(z["v"], [tuple(z["i"][a:b]) for a, b in zip(ct[:-1], ct[1:])], z["m"].tolist())
-                else:
-                    m = g.weld(it.mesh, 1e-6)
-                    if fus:
-                        m = g.union(m, *fus)
-                    if mns:
-                        m = g.cut(m, *mns)
-                    if it.cast:
-                        m = g.casting(m, **it.cast)
-                    if loc:
-                        m = g.boolean(m, loc)
-                    if it.bevel and not it.keys and not it.cast:
-                        m = g.bevel_convex(m, it.bevel)
-                    memo[k] = m
-                    np.savez_compressed(fn, v=m.v, n=[len(p) for p in m.f],
-                                        i=[i for p in m.f for i in p], m=m.m)
+                memo[k] = g.cached(tag, src, make)
             it.final = memo[k]
         seen = set()
         for it in self.items.values():
