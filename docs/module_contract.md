@@ -167,10 +167,10 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 | 21 | 齊行軸 JU_LeverShaft（`P.JUST_SHAFT`、X `JUST_SHAFT_X`）；第二升降軸 RE_SEShaft（`P.SE_PIVOT`、X `SE_SHAFT_X`） | 機架支架的軸承孔（m11 已開） | C／D |
 | 22 | 間隔楔下端 × 齊行橫桿頂面 `path.jbar_z(c, x)`；夾口開度 `path.jaw_open(c)` | C（JU_Bar、JU_Jaw*） | 字模與間隔楔（lines.py）已定 |
 | 23 | 字模行 × 各滑座、手指 | `path.py`：字模的高度 `elev_z`；升降架本體 `elev_slide`（含落回）；組字滑座手指 `asm_slide`；傳送短指 `del_x`；取樣點 `kbd_marks()`；`cam_pose`、`pusher` | D、E、G：手指、軌面照這些函數放，與字模間隙 .002–.010 |
-| 24 | 傳送通道、組字升降架、移轉通道、第一升降夾板相接的端面 | 分界 X：升降架 5.20｜傳送通道；傳送通道左端與夾板右端 −1.80；移轉通道 −1.75…7.5；間隔楔盒 7.66 起 | 各自留 .03–.06 間隙，端口倒角 |
+| 24 | 傳送通道、組字升降架、移轉通道、第一升降夾板相接的端面 | 分界 X：升降架 5.20｜傳送通道；傳送通道左端與夾板右端 −1.80；移轉通道 −1.75…7.45；間隔楔盒 7.50 起（2026-12-23 依照片左移） | 各自留 .03–.06 間隙，端口倒角 |
 | 25 | 升降架與傳送滑座的連鎖（LMP Fig. 3-9、4-9；C51 p.248、254）：升降架到頂，AS_ReleasePin 頂開 DL_Pawl，滑座放出；同時 AS_ElevLatch 勾住 AS_ElevStopBar；滑座帶著 DL_ReleasingBar 左移，整行離開後才推開鎖扣，升降架落下 | G：AS_ElevBack 背面在 Y −16.25 之前，左端 X 5.2–6.2 背面與右端 X 10.65–11.1（Y −16.54…−16.24、Z 36–41.4）留空給 D 加凸座與零件 | **D 全包五件**（DL_Pawl、DL_ReleasingBar、AS_ReleasePin、AS_ElevLatch、AS_ElevStopBar）；AS_ElevBack 還沒出現時先用 `path.elev_slide` 自己驅動。鎖扣在 `path.elev_free()` 被推開。銷頂開掣子後，滑座左移時不可撞到仍在上面的銷 |
 | 25b | 升降架手柄組（C51 p.250–251）：軸 BB-434 沿鍵盤前緣，軸心 (Y −26.35, Z 24.55)、X 9.3–29.3；套管 BB-713 就是正面照鍵盤前緣的亮圓桿；左端槓桿走 X 9.15–9.65 的窄道往後上方到升降架下方，經連桿推升降架；右端手柄朝前下方，往下壓＝升起；平衡彈簧在鍵盤右側 X 27.2–28.6 | F：KB_Body 前緣左右兩端（X 9.75–10.5、26.1–26.85，Y −25.9，Z 23.9–25.2）留實體；鍵盤零件不可進入 X < 9.7 | G 全包，軸承座用 A.fuse 加在 KB_Body 上 |
-| 26 | 移轉手指 × RE_SpacebandPawl；RE_SpacebandPawl 把間隔楔送到間隔楔盒軌（X ≥ 7.66） | D | G 的 AS_SBRail*，高度照 `path.sb_slot`、`cam_pose` |
+| 26 | 移轉手指 × RE_SpacebandPawl；RE_SpacebandPawl 把間隔楔送到間隔楔盒軌（X ≥ 7.50） | D | G 的 AS_SBRail*，高度照 `path.sb_slot`、`cam_pose` |
 | 27 | 第二升降齒條（RE_SEBar）到達分類箱：RE_SEUpperGuide 裝在 E 的 DI_BracketL | E（在 DI_BracketL 左面 X ≈3.9–4.3 留面） | D 用 A.fuse／A.pad 加 |
 | 28 | 推桿長桿：DI_ShifterShaft 在 `kin.SH.HUB` (X −16.40, Z 34.60)，Y 11–13；支座用 A.fuse 加在 FR_CamBracketL 頂部（EP31 #53 說裝在鑄模齒輪臂上，位置相近，列為偏離） | — | E |
 | 29 | 鍵盤滾筒皮帶輪 KB_RollPulley ↔ DR_KeyboardPulley | A | F（皮帶由 F 做） |
@@ -183,6 +183,9 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 | 36 | 傳送桿、移轉桿、間隔楔桿的軸：DL_LeverShaft (5.60, 25.60) d1.0、RE_TransferShaft (8.50, 32.40) d1.0、RE_SpacebandLeverShaft (6.10, 19.90) d.875，沿 Y（`m11_frame.P_DL`、`P_TR`、`P_SB`）；軸承套 FR_ShaftBearing 已在 m11 | m11 | D |
 | 37 | 驅動軸承座 DR_DriveBearing；中間軸左座 DR_InterBracket（EP31 的 Bushing Bracket，鎖在立柱右壁），右軸承直接在 FR_DistSupport 的凸台（`BRG12`） | A | — |
 | 38 | 第二升降臂末端：長桿 → 連桿 26（銷接、可擺）→ 齒條；`kin.SE.at(a)`、`SE.link(t)`、`SE.bar(t)`，取樣用 `path.SE_KNOTS`。齒條保持直立，由中間通道**直上直下**離開；到頂由上導座推連桿背面坐進分類箱端，停止掣子在齒條坐定時頂起 | D 全包 | E：分類箱端、推桿滑座讓出齒條的路徑（`SE.bar`） |
+| 39 | 導引托架 J-4807（MG_LeverSupport）腳底 ↔ 間隔楔橫桿支架 H-3795（AS_SBKeyBracket）（EP31 p.21：裝在導引托架的**底面**） | 常數 `FR.KEYBRK`。F：鑄件下緣在 X ≤ 19.9 坐在面板腹板頂 `FR.FP_TOP` 43.30；X 19.93–22.18 是一個左上角帶圓角的缺口，缺口頂面 Z 44.00（Fig. 9 放大重讀），法向朝下。鑄件前面 Y −16.0 左右、後面在 Y −15.15 之前（橫桿右臂 Y ≈ −14.9 從後面經過） | G：支架掛在缺口裡，頂面貼 `KEYBRK["z"]`，垂到 Z ≈ 42.6；兩支 A-38（¼-24 × ¾）由下往上，定位銷 F-463（3/16 × 5/8）；鉸銷沿 Y 通過 `W.SB_KEY_HINGE`。孔由 G 用 `into=` 切在 MG_LeverSupport 上 |
+| 40 | 右前導引托架（MG_FrontGuideBracketR）↔ 疊字器托座（主控的 m12，EP31 p.29：Pi Stacker → R.H. bracket） | 常數 `FR.STACK_FIX`。F：耳座朝前平面 Y −14.05，X 27.15–28.10、Z 42.95–45.25，厚 ≥ .45 | 主控：托座 D-3293 背面貼這個面，兩支 ¼-24 圓柱頭螺絲 |
+| 41 | 左、右前導引托架 ↔ 組字入口兩側（EP31 p.27：Entrance、Front Guide Holder、Cover 鎖在 Stationary Front Guide Holder Brackets 與面板） | 常數 `FR.GUIDE_FIX["L"]`、`["R"]`：每側兩個螺孔中心，座面朝前（C 級，照片被遮住；兩路都覺得不合理時在回報裡提，由主控改）。F：左、右托架伸出耳座到這個面，厚 ≥ .4、孔周圍半徑 ≥ .22 | G：入口、固定導引、蓋的耳片與螺絲（A-38、H-2290 ¼-24 × 5/8）照它做 |
 
 - 別人負責的件還沒出現時，照本表的座標先做；出現後再一起檢查。兩個機構互撞時，**表中乙方先讓**；若乙方確實無法讓，寫進回報。
 - 不要替別的模組畫零件（表中指明「全包」者除外）。「全包」的 DR_* 由 B、D 在自己的模組裡建立；`bom/10_Drive.csv` 的那幾列要改時寫在回報裡，由主控統一修改（A 看到這幾件列在 TODO 是正常的）。
