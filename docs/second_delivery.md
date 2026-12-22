@@ -203,7 +203,7 @@ CA_Screw 其餘 26 支、油孔、`A.out`、鍋蓋與保溫殼細節、電熱引
 3. **齊行桿 JU_Bar**：頂面照 `path.jbar_z`，外形照 LMP Figs. 2-11、7-11…10-11：平直的塊，下緣兩個弧形缺口騎在推桿頭上（圓頭比桿粗），斜撐 4。推桿與桿都降低後，長楔底端 Z 30.58 以下要淨空。
 4. 推出與修整的缺件：TR_ControllerLever、TR_SlugCam、TR_SlugLink、TR_SlugSpring、TR_SlugFin；JU_ViseBalanceSpring。
 5. E-64 彈簧改用目錄規格：外徑 11/32 × 1 15/16 × 線徑 .048、15 圈、壓縮（原本的孔是照 .21 開的）；E-61、B-222 分成獨立零件；E-60（停機桿掣子彈簧）、E-348（模盤 dog）等 C52 印刷 p.23 列出的件補進 `bom/05`。
-   E-60、E-348、B-287、B-328 還沒有列入 `pn_verified.csv`，要用就在回報寫頁碼，由主控核對頁面影像後加入。
+   E-60、E-348 已核對（2026-12-23）；B-287 在 C52 查不到，不要用。
 6. 清掉互穿：JU_ViseFrame × JU_Brace。驅動軸前移後，長桿與 FR_Base、DR_ClutchFlange、DR_DrivePinion 的間隙重量。
 7. TR_BladeLink 有兩組形狀相同卻沒共用網格（004＝012、005＝009）。
 8. `m11.SPRING_SEAT` 孔半徑 1.42，你的彈簧座孔是 1.50，核對哪一邊該改。
