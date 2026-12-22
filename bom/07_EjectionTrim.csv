@@ -18,8 +18,8 @@ TR_Blade,推出片（2 em）,F-1460,13,厚 .054 吋；寬 2 em,TR_EjectorSlide,�
 TR_BladeGuide,推出片導座,F-2328,1,約 5.4×2 吋,FR_Column,固定,鋼,C52 p.53,B,,
 TR_BladeLink,推出片連接片,F-1826,14,約 0.8 吋,TR_Blade,隨推出片,鋼,C52 p.53,B,,
 TR_EjectorSlide,推出滑座,F-2606,1,行程推定,FR_Column,前後平移,鋼,C52 p.53；LMP p.214,C,S033,
-TR_EjectorLink,推出連桿,BB-386,1,約 6 吋,TR_EjectorLever,平面運動,鋼,C52 p.51,C,S033,
-TR_EjectorLever,推出桿,BB-420,1,長約 24 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.51；LMP Fig. 2-14；EP31 Fig. 7,B,,長度由軸位算出
+TR_EjectorLink,推出連桿,BB-386,1,孔距 15.1 吋,TR_EjectorLever,平面運動,鋼,C52 p.51；LMP Fig. 2-14,B,,由圖面比例量得；中段隆起跨過主凸輪軸
+TR_EjectorLever,推出桿,BB-420,1,軸到 pawl 圓頭約 29 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.51；LMP Fig. 2-14；EP31 Fig. 7,B,,長度由軸位算出
 TR_EjectorPawl,推出桿可調 pawl,BB-165,1,約 2 吋,TR_EjectorLever,擺動,鋼,C52 p.51；LMP p.214,B,,
 TR_EjectorPawlSpring,推出 pawl 彈簧,BB-133,1,外徑 1/4 吋,TR_EjectorLever,伸縮,鋼,C52 p.163,B,,
 TR_EjectorShoe,推出桿回位片,BB-419,1,約 2 吋,TR_EjectorLever,隨桿,鋼,C52 p.51；LMP p.214,B,,

@@ -1,0 +1,190 @@
+"""把 Asm 寫成 Blender 場景：共用網格、父子關係、主控變數與查表驅動。"""
+import math
+
+import bpy
+import numpy as np
+from mathutils import Matrix
+
+from . import geom as g
+from .asm import GROUPS
+
+MM = 25.4
+MASTER = "MASTER"
+PROP = {"cam": "cam_deg", "kbd": "kbd_s", "dist": "dist_s", "drive": "drive_s", "disasm": "disasm"}
+DESC = {"cam_deg": "主凸輪角（度）：驅動傳送、齊行、鑄造、推出、移轉、回收",
+        "kbd_s": "鍵盤組字流程時間（秒）",
+        "dist_s": "分類歸位流程時間（秒）",
+        "drive_s": "連續運轉時間（秒）：馬達、中間軸、皮帶",
+        "disasm": "拆解進度（0＝組裝完成，1＝全部拆開）"}
+
+
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    s = bpy.context.scene
+    s.name = "Linotype_Model_31"
+    s.unit_settings.system = "METRIC"
+    s.unit_settings.scale_length = 0.001
+    s.unit_settings.length_unit = "MILLIMETERS"
+    s.render.fps = 24
+    return s
+
+
+def master():
+    s = bpy.context.scene
+    ob = bpy.data.objects.get(MASTER)
+    if ob:
+        return ob
+    ob = bpy.data.objects.new(MASTER, None)
+    c = bpy.data.collections.new("00_Master")
+    s.collection.children.link(c)
+    c.objects.link(ob)
+    ob.empty_display_type = "SPHERE"
+    ob.empty_display_size = 60
+    ob.location = (0, 0, 2150)
+    for k, d in DESC.items():
+        ob[k] = 0.0
+        ob.id_properties_ui(k).update(description=d, soft_min=0.0, soft_max=360.0 if k == "cam_deg" else 60.0)
+    return ob
+
+
+def set_fcurve(fc, curve, scale, offset):
+    """把 Curve 寫進 F-curve（自由握把＝精確 Hermite）。"""
+    while fc.modifiers:
+        fc.modifiers.remove(fc.modifiers[0])
+    x = curve.x
+    y = curve.y * scale + offset
+    n = len(x)
+    kp = fc.keyframe_points
+    if len(kp):
+        kp.clear()
+    kp.add(n)
+    co = np.empty(2 * n)
+    co[0::2], co[1::2] = x, y
+    h = np.diff(x)
+    hl = np.concatenate([[h[0] if n > 1 else 1.0], h]) / 3
+    hr = np.concatenate([h, [h[-1] if n > 1 else 1.0]]) / 3
+    L, R = np.empty(2 * n), np.empty(2 * n)
+    L[0::2], L[1::2] = x - hl, y - curve.sl * scale * hl
+    R[0::2], R[1::2] = x + hr, y + curve.sr * scale * hr
+    kp.foreach_set("co", co)
+    free = np.zeros(n, np.int32)
+    for a in ("handle_left_type", "handle_right_type"):
+        kp.foreach_set(a, free)
+    kp.foreach_set("interpolation", np.full(n, 2, np.int32))
+    kp.foreach_set("handle_left", L)
+    kp.foreach_set("handle_right", R)
+    fc.extrapolation = "LINEAR" if curve.extend else "CONSTANT"
+    fc.update()
+    kp.foreach_set("handle_left", L)
+    kp.foreach_set("handle_right", R)
+
+
+def add_driver(idb, path, index, prop, curve, scale=1.0, offset=0.0):
+    fc = idb.driver_add(path, index) if index is not None else idb.driver_add(path)
+    d = fc.driver
+    d.type = "AVERAGE"
+    v = d.variables.new()
+    v.name = "m"
+    v.type = "SINGLE_PROP"
+    v.targets[0].id = bpy.data.objects[MASTER]
+    v.targets[0].data_path = f'["{prop}"]'
+    set_fcurve(fc, curve, scale, offset)
+    return fc
+
+
+def weighted_normals(me):
+    """以面積加權的自訂法向，避免大平面被小倒角帶歪。"""
+    ob = bpy.data.objects.new("tmp", me)
+    bpy.context.scene.collection.objects.link(ob)
+    md = ob.modifiers.new("wn", "WEIGHTED_NORMAL")
+    md.mode = "FACE_AREA"
+    md.weight = 80
+    md.keep_sharp = True
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    name = me.name
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(me)
+    out.name = name
+    return out
+
+
+def export(A, materials):
+    """建立全部物件。materials(name) 回傳 bpy 材質。"""
+    s = bpy.context.scene
+    master()
+    cols = {}
+    for n in GROUPS:
+        c = bpy.data.collections.new(n)
+        s.collection.children.link(c)
+        cols[n] = c
+    hc = bpy.data.collections.new("99_Tracks")
+    s.collection.children.link(hc)
+    cache = {}
+    made = {}
+    for it in A.items.values():
+        if it.empty:
+            ob = bpy.data.objects.new(it.name, None)
+            ob.empty_display_size = 5
+            hc.objects.link(ob)
+        else:
+            key = (g.mesh_hash(it.final), tuple(it.mats), it.smooth, bool(it.keys) and it.name)
+            me = cache.get(key)
+            if me is None:
+                me = g.to_bmesh_data(it.final, it.name, MM)
+                for m in it.mats:
+                    me.materials.append(materials(m))
+                me.shade_smooth()
+                me.set_sharp_from_angle(angle=math.radians(it.smooth))
+                if not it.keys:
+                    me = weighted_normals(me)
+                cache[key] = me
+            ob = bpy.data.objects.new(it.name, me)
+            cols[it.group].objects.link(ob)
+            ob["part"] = it.part
+            row = A.bom.get(it.part)
+            if row:
+                ob["bom_id"] = row["編號"]
+                ob["grade"] = row["可信度"]
+            for k, v in it.props.items():
+                ob[k] = v
+            if it.keys:
+                ob.shape_key_add(name="Basis")
+                for k, co in it.keys.items():
+                    kb = ob.shape_key_add(name=k)
+                    kb.data.foreach_set("co", (co * MM).ravel())
+                    kb.slider_min, kb.slider_max = -10, 10
+        made[it.name] = ob
+        if it.parent:
+            p = A.items[it.parent]
+            ob.parent = made[it.parent]
+            Rl, tl = p.R.T @ it.R, p.R.T @ (it.t - p.t)
+        else:
+            Rl, tl = it.R, it.t
+        loc = tl * MM
+        ob.location = loc
+        ob.rotation_mode = "XYZ"
+        ob.delta_rotation_euler = Matrix(Rl.tolist()).to_euler("XYZ")
+        for ch, (ms, c) in it.drv.items():
+            pr = PROP[ms]
+            if ch in "xyz":
+                k = "xyz".index(ch)
+                add_driver(ob, "location", k, pr, c, MM, loc[k])
+            elif ch in ("rx", "ry", "rz"):
+                add_driver(ob, "rotation_euler", "xyz".index(ch[1]), pr, c, math.pi / 180)
+            elif ch == "hide":
+                add_driver(ob, "hide_render", None, pr, c)
+                add_driver(ob, "hide_viewport", None, pr, c)
+            elif ch.startswith("key:"):
+                kb = ob.data.shape_keys.key_blocks[ch[4:]]
+                add_driver(ob.data.shape_keys, f'key_blocks["{kb.name}"].value', None, pr, c)
+    bpy.context.view_layer.update()
+    return made
+
+
+def set_state(**kw):
+    ob = bpy.data.objects[MASTER]
+    for k, v in kw.items():
+        ob[PROP.get(k, k)] = float(v)
+    ob.update_tag()
+    bpy.context.view_layer.update()

@@ -30,7 +30,7 @@ JU_ViseClosingLever,夾口閉合桿,BB-629,1,約 33 吋,JU_LeverShaft,繞軸擺�
 JU_JustificationLever,齊行桿,BB-619,1,約 33 吋,JU_LeverShaft,繞軸擺動,鑄鐵,C52 p.21；LMP p.127；EP31 Fig. 6,B,,
 JU_ViseClosingRoll,夾口閉合凸輪滾子,B-8,1,直徑推定 2 吋,JU_ViseClosingLever,滾動,鋼,C52 p.5、19,C,S023,
 JU_JustificationRoll,齊行凸輪滾子,B-8,1,直徑推定 2 吋,JU_JustificationLever,滾動,鋼,C52 p.5、21,C,S023,
-JU_LeverShaft,齊行與夾口閉合桿軸,BB-80,1,長約 8 吋,FR_Base,固定,鋼,C52 p.21；EP31 Fig. 6,B,,
+JU_LeverShaft,齊行與夾口閉合桿軸,BB-80,1,長約 26 吋,FR_CamBracketR,固定,鋼,C52 p.21；EP31 Fig. 1、#17,B,,裝在兩支架的下後軸承
 JU_ViseClosingSpring,夾口閉合彈簧,F-32,1,尺寸推定；弱於齊行彈簧,JU_ViseClosingLever,伸縮,鋼,C52 p.19；LMP p.127,C,S036,
 JU_JustificationSpring,齊行彈簧,BB-1,1,外徑 2 7/8 吋；長 14；線徑 11/32；19 圈,JU_JustificationLever,伸縮,鋼,C52 p.162,A,,
 JU_SpringAdjuster,齊行彈簧調整座,F-35,2,7/8-9×1 7/16 吋,FR_Base,固定,鋼,C52 p.21,A,,

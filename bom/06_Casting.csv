@@ -1,5 +1,5 @@
 物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
-CA_MoldDisk,模盤,F-1355,1,四模；124 齒；節圓約 15.5 吋,CA_DiskStud,隨模滑座前後移動並旋轉,鑄鐵,C52 p.26–27；LMP Fig. 1-12；CM-C,B,,直徑與齒數由圖概算
+CA_MoldDisk,模盤,F-1355,1,四模；124 齒；節圓約 13.8 吋、外徑約 14 吋,CA_DiskStud,隨模滑座前後移動並旋轉,鑄鐵,C52 p.26–27；LMP Fig. 1-12；CM-C,B,,直徑與齒數由圖概算
 CA_DiskStud,模盤軸柱,F-2954,1,空心通冷卻水,CA_MoldSlide,隨模滑座,鋼,C52 p.26–27；LMP p.134,B,,
 CA_DiskPlate,模盤前壓板,F-1692,1,直徑約 4 吋,CA_DiskStud,隨模滑座,鋼,C52 p.26–27,B,,螺絲 F-1693 為 3/8-16×2 3/4 吋
 CA_LockStud,模盤定位銷,F-1264,4,.350 吋,CA_MoldDisk,隨模盤,鋼,C52 p.26–27；HL p.136,B,,
@@ -17,9 +17,9 @@ CA_MoldCapScrew,鑄模蓋壓緊螺絲,F-584,12,1/4-24×19/32 吋,CA_MoldDisk,隨
 CA_DiskPinion,模盤小齒輪,F-2251,1,31 齒；直徑為模盤四分之一,CA_PinionShaft,旋轉,鋼,C52 p.24–25；LMP p.135,B,,齒數由模盤齒數推得
 CA_DiskPinionHandle,小齒輪凸緣與手把,F-711,1,直徑約 2.8 吋,CA_PinionShaft,旋轉,鋼,C52 p.24–25；LINE49 照片,B,,
 CA_PinionShaft,模盤傳動長軸,F-644,1,長約 26 吋,FR_Column,旋轉,鋼,C52 p.24–25；LMP Fig. 5-12,B,,
-CA_DrivingPinion,長軸後端小齒輪,F-68,1,20 齒（推定）,CA_PinionShaft,旋轉,鋼,C52 p.24–25；LMP p.134,C,S030,
-CA_DrivingGear,方塊軸大齒輪,F-66,1,40 齒（推定）,CA_BlockShaft,旋轉,鋼,C52 p.24–25；LMP p.134,C,S030,與小齒輪 2：1
-CA_BevelPinion,模盤轉動傘齒輪與方塊,F-721,1,14 齒,CA_BlockShaft,旋轉,鋼,C52 p.24–25；HL p.140,B,,
+CA_DrivingPinion,長軸後端小齒輪,F-68,1,22 齒；10 DP,CA_PinionShaft,旋轉,鋼,C52 p.24–25；LMP Fig. 5-12 數齒,B,,
+CA_DrivingGear,方塊軸大齒輪,F-66,1,44 齒；10 DP,CA_BlockShaft,旋轉,鋼,C52 p.24–25；LMP Fig. 5-12 數齒,B,,與小齒輪 2：1
+CA_BevelPinion,模盤轉動傘齒輪與方塊,F-721,1,14 齒；外徑約 2.55 吋；方塊邊長約 1.53 吋,CA_BlockShaft,旋轉,鋼,EP31 Fig. 1 數齒；C52 p.24–25；LMP Fig. 5-12；HL p.140,A,,
 CA_BevelFacing,方塊耐磨片,F-722,2,約 1.2 吋,CA_BevelPinion,旋轉,鋼,C52 p.24–25；HL p.140,B,,
 CA_BlockShaft,方塊軸,F-8900,1,長約 5 吋,FR_Column,旋轉,鋼,C52 p.24–25,B,,
 CA_PinionBrake,長軸摩擦煞車,F-6837,1,皮革襯,FR_Column,固定,鑄鐵,C52 p.24–25；LMP Fig. 6-12,B,,

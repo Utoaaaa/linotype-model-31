@@ -35,12 +35,12 @@ DR_VerticalShaft,直立啟動桿軸,BB-199,1,約 5 吋,FR_Column,固定,鋼,C52 
 DR_StartLever,啟動與停止手柄,E-147,1,約 6 吋,JU_ViseFrame,擺動,鋼,C52 p.127；LINE49 照片,B,,
 DR_StartLink,啟動手柄連桿,E-149,1,約 3 吋,DR_StartLever,平面運動,鋼,C52 p.127,B,,
 DR_StartRod,啟動連接桿,E-152,1,約 16 吋,DR_StartLink,平移,鋼,C52 p.127,B,,
-DR_CamShaft,主凸輪軸,C-26,1,直徑約 2 吋；長約 24 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP ch.22,B,,直徑依擋圈 1.995–2.020 吋
-DR_CamCollar,主凸輪軸擋圈,C-91,2,內徑 1.995 吋級,DR_CamShaft,隨凸輪軸,鋼,C52 p.142–143,A,,
-DR_CamBearing,主凸輪軸承,,2,內徑約 2 吋,FR_CamBracketL,固定,黃銅,LMP ch.22；EP31 Fig. 7,C,S039,
+DR_CamShaft,主凸輪軸,C-26,1,直徑約 3 1/4 吋；長約 29 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP Fig. 1-13,B,,直徑以大齒輪外徑校正圖面比例量得
+DR_CamCollar,主凸輪軸擋圈,C-91,2,長 1.995–2.020 吋（選配）,DR_CamShaft,隨凸輪軸,鋼,C52 p.142–143,A,,長度用來調軸向間隙
+DR_CamBearing,主凸輪軸承,,2,內徑約 3 1/4 吋,FR_CamBracketL,固定,黃銅,LMP ch.22；EP31 Fig. 7,C,S039,
 DR_Cam01FirstElevator,凸輪 1 第一升降臂,C-1586,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
 DR_Cam02Shifter,凸輪 2 分類推桿,C-132,1,外徑推定,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.136–137；LMP p.286,C,S023,
-DR_Cam03MoldTurning,凸輪 3 模盤轉動,C-1550,1,齒段節圓直徑約 14 吋,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 4 同一鑄件
+DR_Cam03MoldTurning,凸輪 3 模盤轉動,C-1550,1,齒段節圓直徑約 16.8 吋,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 4 同一鑄件
 DR_Cam04ViseClosing,凸輪 4 夾口閉合,,1,外徑推定,DR_Cam03MoldTurning,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
 DR_Cam05Justification,凸輪 5 齊行,C-1886,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 6 同一鑄件
 DR_Cam06SecondElevator,凸輪 6 第二升降臂,,1,外徑推定,DR_Cam05Justification,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
