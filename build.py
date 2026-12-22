@@ -102,6 +102,11 @@ def main():
                   A, out=os.path.join(base, "shots"))
         if st:
             scene.set_state(kbd=0, cam=0, dist=0, drive=0)
+    for f in list(bpy.data.fonts):      # 文字都已轉成網格；留著會讓工程檔依賴系統字型
+        if f.users == 0:
+            bpy.data.fonts.remove(f)
+        elif f.filepath != "<builtin>" and not f.packed_file:
+            f.pack()
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     print(f"[build] total {time.time() - t0:.1f} s, objects {len(bpy.data.objects)}, meshes {len(bpy.data.meshes)}")
 

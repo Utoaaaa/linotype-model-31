@@ -3,9 +3,11 @@ import bpy
 
 BASE = {   # 名稱: (基色, 金屬度, 粗糙度)
     "CastIronPaint": ((0.105, 0.115, 0.125), 0.0, 0.42),
+    "CastIronBare": ((0.40, 0.40, 0.39), 1.0, 0.46),        # 沒有上漆、整面加工過的鑄鐵（模盤、鑄模本體、凸輪面）
     "NamePlate": ((0.36, 0.36, 0.35), 1.0, 0.35),
     "Steel": ((0.56, 0.56, 0.55), 1.0, 0.30),
     "SteelDark": ((0.16, 0.16, 0.17), 1.0, 0.42),
+    "SteelPaint": ((0.115, 0.125, 0.135), 0.0, 0.38),       # 烤漆鋼板（護罩、箱體）
     "Brass": ((0.78, 0.55, 0.22), 1.0, 0.28),
     "MatrixBrass": ((0.72, 0.50, 0.20), 1.0, 0.34),
     "TypeMetal": ((0.62, 0.63, 0.65), 1.0, 0.36),
@@ -25,7 +27,7 @@ BASE = {   # 名稱: (基色, 金屬度, 粗糙度)
     "Proxy": ((0.55, 0.42, 0.40), 0.0, 0.8),
 }
 CLASS = {  # 第四節要求的五大材質
-    "CastIron": ("CastIronPaint",), "Steel": ("Steel", "SteelDark"), "Brass": ("Brass", "MatrixBrass"),
+    "CastIron": ("CastIronPaint", "CastIronBare"), "Steel": ("Steel", "SteelDark", "SteelPaint"), "Brass": ("Brass", "MatrixBrass"),
     "Rubber": ("Rubber",), "LeadAlloy": ("TypeMetal",),
 }
 
@@ -52,7 +54,7 @@ def clay():
         if m.name in BASE:
             c = BASE[m.name][0]
             k = max(c)
-            if m.name == "CastIronPaint":
+            if m.name in ("CastIronPaint", "SteelPaint"):
                 m.diffuse_color = (0.42, 0.45, 0.48, 1)
             elif BASE[m.name][1] > .5:
                 m.diffuse_color = (min(1, c[0] / k * .78), min(1, c[1] / k * .78), min(1, c[2] / k * .78), 1)

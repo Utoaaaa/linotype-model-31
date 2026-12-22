@@ -7,17 +7,17 @@ RE_HingedRail,鉸接導軌,,1,約 2.5 吋,RE_ChannelFront,擺動,鋼,LMP Fig. 7-
 RE_SlideGuide,移轉滑座導軌,,1,長約 14 吋,FR_FacePlate,固定,鋼,LMP Fig. 4-17；LINE49 照片,B,,料號查不到
 RE_TransferSlide,移轉滑座,D-463,1,長約 6 吋,RE_SlideGuide,左右平移,鋼,C51-2 p.264–265；LMP p.236,B,,
 RE_TransferFinger,移轉手指,D-3154,1,定位 5 5/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；LMP Fig. 4-17,B,,由夾板上方開口伸入
-RE_TransferLink,移轉連桿,D-222,1,約 6 吋,RE_TransferSlide,平面運動,鋼,C51-2 p.264–265,C,S025,
-RE_TransferLever,移轉長桿,B-358,1,約 13 吋（推定）,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17,C,S025,
-RE_TransferShaft,移轉軸,B-113,1,長約 26 吋,FR_Column,擺動,鋼,C51-2 p.264–265,B,,前後向
+RE_TransferLink,移轉連桿,D-222,1,孔距約 9.5 吋,RE_TransferSlide,平面運動,鋼,C51-2 p.264–265；CM-B 照片,C,S025,孔距由 kin.TR.LINK
+RE_TransferLever,移轉長桿,B-358,1,軸心到叉頭銷約 15.4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17；CM-B 照片,B,,長度由 p.264 圖版比例，與實機照片反算相符
+RE_TransferShaft,移轉軸,B-113,1,長約 18.2 吋,FR_Column,擺動,鋼,C51-2 p.264–265,B,,前後向；長度由圖版比例
 RE_TransferSpring,移轉彈簧,B-50,1,外徑 1 3/8 吋；長 8.160；線徑 .160,RE_TransferHook,伸縮,鋼,C51-2 p.264、411,A,,
-RE_TransferHook,移轉彈簧臂,,1,約 4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,B,,料號查不到
-RE_TransferCamLever,移轉凸輪滾子桿,B-292,1,臂長推定,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265,C,S025,
+RE_TransferHook,移轉彈簧臂,B-362,1,約 4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17,B,,LMP 編號 38；在立柱內朝左，彈簧往上拉
+RE_TransferCamLever,移轉凸輪滾子桿,B-292,1,臂長約 3.2 吋（推定）,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265,C,S025,
 RE_TransferCamRoll,移轉凸輪滾子,B-61,1,直徑推定 1.25 吋,RE_TransferCamLever,滾動,鋼,C51-2 p.264–265,C,S023,直徑依 kin.TR.ROLL_R
 RE_TransferAdjustScrew,移轉滑座調整螺絲,B-471,1,8-32×7/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265,A,,
-RE_ShortArm,間隔楔桿驅動短臂,,1,臂長 5.05 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,C,S025,由 kin.TR 連桿解算
-RE_Turnbuckle,鬆緊螺旋扣,B-654,1,孔距 3.77 吋,RE_ShortArm,平面運動,鋼,C51-2 p.264–265；LMP p.240,C,S025,由 kin.TR 連桿解算
-RE_SpacebandLever,間隔楔長桿,B-359,1,約 26 吋（推定）,RE_SpacebandLeverShaft,繞軸擺動,鑄鐵,C51-2 p.266–267,C,S025,
+RE_ShortArm,間隔楔桿驅動短臂,,1,臂長約 4.7 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,C,S025,由 kin.TR 連桿解算
+RE_Turnbuckle,鬆緊螺旋扣,B-654,1,孔距約 2.8 吋,RE_ShortArm,平面運動,鋼,C51-2 p.264–265；LMP p.240,C,S025,由 kin.TR 連桿解算；本體 B-826、眼端 B-55／B-56、銷 B-58、螺帽 B-825／C-93
+RE_SpacebandLever,間隔楔長桿,B-359,1,軸心到 pawl 樞軸約 28 吋,RE_SpacebandLeverShaft,繞軸擺動,鑄鐵,C51-2 p.266–267；CM-B 照片,B,,長度由 p.266 圖版比例，與實機照片反算相符
 RE_SpacebandLeverShaft,間隔楔桿軸,B-112,1,長約 14 吋,FR_Column,擺動,鋼,C51-2 p.266–267,B,,
 RE_SpacebandPawl,間隔楔 pawl,B-243,1,最近距離 1/8 吋,RE_SpacebandLever,隨桿並小幅擺動,鋼,C51-2 p.266–267；LMP Fig. 7-17,B,,
 RE_SpacebandPawlSpring,間隔楔 pawl 彈簧,B-104,1,外徑 7/32 吋；長 1 3/16；線徑 .020；13 圈,RE_SpacebandLever,伸縮,鋼,C51-2 p.410,A,,
@@ -37,10 +37,10 @@ RE_SEBolt,第二升降臂緩衝螺栓,B-3,1,1/2-12,RE_SECamLever,隨桿,鋼,C51-
 RE_SECushionSpring,第二升降臂緩衝彈簧,B-4,1,外徑 1 1/16 吋；長 1 5/8；線徑 3/16；5 圈,RE_SEBolt,壓縮,鋼,C51-2 p.410,A,,
 RE_SEStartSpring,第二升降臂起動彈簧,B-238,1,外徑 1 1/32 吋；長 13；線徑 .175；47 圈,RE_SELever,伸縮,鋼,C51-2 p.410,A,,
 RE_SEBarPlate,第二升降臂齒條板,G-136,1,缺口寬約 15/16 吋,RE_SEBarLink,平面運動（保持直立）,鋼,C51-2 p.274–275；LMP p.249,B,,
-RE_SEBar,第二升降臂齒條,G-1821,1,7 層齒；長約 5.8 吋,RE_SEBarPlate,隨齒條板,黃銅,C51-2 p.274–275；LMP p.238,B,,
-RE_SEBarLink,齒條板連桿,G-1269,1,約 3 吋,RE_SELever,平面運動,鋼,C51-2 p.274–275；LMP Fig. 3-17,B,,
+RE_SEBar,第二升降臂齒條,G-1821,1,7 層齒；長約 5.5 吋,RE_SEBarPlate,隨齒條板,黃銅,C51-2 p.274–275；LMP p.238,B,,
+RE_SEBarLink,齒條板連桿,G-1269,1,框寬約 2.2 吋、高約 3.8 吋,RE_SELever,平面運動,鋼,C51-2 p.274–275；LMP Fig. 3-17,B,,
 RE_SELinkSpring,齒條板連桿彈簧,G-183,1,外徑 3/8 吋；長 5；線徑 .045,RE_SELever,伸縮,鋼,C51-2 p.411,A,,
-RE_SEStopPawl,齒條右端止擋 pawl,,1,約 0.5 吋,RE_SEBarPlate,小幅擺動,鋼,LMP p.243,B,,料號查不到
+RE_SEStopPawl,齒條右端止擋 pawl,G-77,1,約 0.5 吋,RE_SEBarPlate,小幅擺動,鋼,C51-2 p.274–275；LMP p.243,B,,LMP 編號 107；樞軸 G-79、回位簧 G-78、頂銷 G-132
 RE_SESafetyPawl,第二升降臂安全 pawl,B-331,1,約 4 吋,FR_Column,擺動,鋼,C51-2 p.276–277；LMP p.244,B,,
 RE_SEUpperGuide,第二升降臂上導件,G-1354,1,約 3 吋,DI_BracketL,固定,鋼,C51-2 p.276–277,B,,
 RE_SELowerGuide,第二升降臂下導件,,1,約 3 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到

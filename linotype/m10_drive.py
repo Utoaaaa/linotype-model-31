@@ -27,8 +27,8 @@ R_HUB = 2.90                        # 凸輪輪轂外半徑 C
 R_DRV = 0.6875                      # 驅動軸半徑（1 3/8 吋） B：C52 p.128 以長度比例
 
 # ── 離合器軸向配置（X；脫開位置） ────────────────────────────────
-BRG_X = (9.12, 10.64)               # DR_DriveBearing（LMP Fig. 1-21 的 19）
-THROW = 0.40                        # 凸緣行程：小於 15/32 的間隙 C
+BRG_X = (K.ST.BRG_END, 10.64)       # DR_DriveBearing（LMP Fig. 1-21 的 19）
+THROW = K.ST.THROW                  # 凸緣行程：小於 15/32 的間隙 C
 FLG_R = BRG_X[0] - (15 / 32 - THROW)    # 凸緣右面（脫開）；接合時離軸承 15/32（A）
 FLG_L = FLG_R - 0.40
 X_COL = 16.75                       # 連桿環銷的 X（脫開）
@@ -879,5 +879,5 @@ def build(A):
     cams(A)
     drive_shaft(A)
     inter(A)
-    stop_gear(A)
+    # stop_gear(A)：舊版的起停與安全停機已作廢（零件表與尺寸都換了），依 research/notes/12 與 kin.ST 重做後再接回
     motor(A)

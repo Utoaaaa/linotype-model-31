@@ -23,12 +23,12 @@ DR_ClutchRod,離合器桿,C-233,1,長約 21 吋,DR_DriveShaft,旋轉且軸向平
 DR_ClutchSpring,離合器彈簧,C-4,1,張力 16 磅；尺寸推定,DR_ClutchRod,壓縮,鋼,C52 p.128–129；LMP ch.21,C,S037,
 DR_ClutchRodCollar,離合器桿擋圈,C-117,1,約 1.2 吋,DR_ClutchRod,軸向平移,鋼,C52 p.128–129,B,,
 DR_ClutchFlange,離合器凸緣,C-8,1,間隙 15/32 與 1/32 吋,DR_ClutchRod,軸向平移,鋼,C52 p.129；LMP p.277,B,,
-DR_ForkedLever,停機叉桿,BB-13,1,前臂約 4.9 吋；叉臂約 8.7 吋,DR_ForkedPin,擺動,鑄鐵,C52 p.126–127；LMP p.280 Fig. 7-21,B,S043,兩臂夾角約 84° 由照片量得；臂長由兩端軸位算出（C 級）
+DR_ForkedLever,停機叉桿,BB-13,1,前臂約 6.0 吋；叉臂約 7.1 吋,DR_ForkedPin,擺動,鑄鐵,C52 p.126–127；LMP p.280 Fig. 7-21,B,S043,臂長比 .85 與夾角 86° 照照片；臂長由兩端軸位算出（C 級）
 DR_ForkedPin,停機叉桿銷,B-289,1,直徑約 3/4 吋,FR_CamBracketR,固定,鋼,C52 p.127；EP31 安裝步驟 11,B,S043,直徑由照片比例
 DR_ForkedStud,連接桿端柱,BB-240,1,大頭帶槽；螺紋 3/8-16,DR_ForkedLever,隨叉桿,鋼,C52 p.127；LMP p.280 Fig. 7-21 編號 45,B,S043,同時套著兩支連接桿的後叉；鎖緊螺帽 I-186
 DR_StopLeverUpper,自動停機桿（上）,BB-197,1,約 7 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
 DR_StopLeverLower,自動停機桿（下）,BB-198,1,約 7 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
-DR_StopLeverPin,停機桿樞銷,BB-404,2,1/4×11/16 吋,DR_VerticalShaft,固定,鋼,C52 p.127,A,,目錄只列下桿的樞銷；上桿用同規格（C 級）
+DR_StopLeverPin,停機桿樞銷,BB-404,2,1/4×11/16 吋,DR_VerticalShaft,固定,鋼,C52 p.127,B,,目錄只列下桿的樞銷（A）；上桿的樞銷沒有列，用同規格推定，整列取較低等級
 DR_StopLeverScrew,上停機桿調整螺絲,E-204,1,3/8-16×1 7/16 吋,DR_StopLeverUpper,隨桿,鋼,C52 p.127,A,,螺帽 E-165
 DR_StopLeverSpring,停機桿彈簧,E-2331,1,尺寸推定,DR_StopLeverUpper,伸縮,鋼,C52 p.127,C,S043,規格表（C52 p.162–163）沒有列這一支
 DR_StopLeverSpringEye,停機桿彈簧眼螺絲,G-2790,1,尺寸推定,DR_VerticalLever,固定,鋼,C52 p.127,C,S043,另一端用螺絲 G-119
@@ -37,9 +37,9 @@ DR_VerticalShaft,直立啟動桿軸（開槽裝停機桿）,BB-199,1,約 10 吋,
 DR_VerticalBracket,直立啟動桿托架,BB-389,1,約 4 吋,FR_Column,固定,鑄鐵,C52 p.126–127；LMP Fig. 6-21 編號 31；EP31 Fig. 1,B,S043,鎖在立柱背面
 DR_VerticalBracketScrew,直立啟動桿托架螺絲,BB-54,1,1/2-12×2 1/4 吋,DR_VerticalBracket,固定,鋼,C52 p.127,A,,鎖緊墊圈 BB-674
 DR_VerticalSetScrew,直立軸止付螺絲,BB-244,1,5/16-18×3/4 吋,DR_VerticalBracket,固定,鋼,C52 p.127,A,,
-DR_VerticalSpring,直立啟動桿彈簧,BB-52,1,尺寸推定,DR_VerticalLever,伸縮,鋼,C52 p.127,C,S043,規格表（C52 p.162–163）沒有列這一支
+DR_VerticalSpring,直立啟動桿彈簧,BB-52,1,尺寸推定,DR_VerticalSpringScrew,壓縮,鋼,C52 p.126–127；LMP p.281 編號 57,C,S043,壓簧，套在調整螺絲 BB-116 的小徑端；規格表（C52 p.162–163）沒有列這一支
 DR_VerticalSpringScrew,直立啟動桿彈簧調整螺絲,BB-116,1,5/8-11,DR_VerticalBracket,固定,鋼,C52 p.127,B,,螺紋依螺帽 BB-247（5/8-11×1 1/16）
-DR_VerticalStopScrew,直立啟動桿止擋螺絲,BB-175,1,3/8-16×1 1/2 吋,DR_VerticalLever,隨桿,鋼,C52 p.127,A,,螺帽 E-165
+DR_VerticalStopScrew,直立啟動桿止擋螺絲,BB-175,1,3/8-16×1 1/2 吋,FR_Column,固定,鋼,C52 p.127；LMP p.282 編號 58,A,,鎖在立柱的腹板上，擋住直立啟動桿的臂 54；螺帽 E-165
 DR_StartBracket,啟動手柄托架,E-1112,1,約 5 吋；兩支臂,FR_Column,固定,鑄鐵,C52 p.126–127；LMP Fig. 7-21 編號 50；EP31 Fig. 2 編號 30,B,S043,30 em 用；鎖在立柱前面偏左
 DR_StartBracketScrew,啟動手柄托架螺絲,G-152,2,3/8-16×1 吋,DR_StartBracket,固定,鋼,C52 p.127,A,,鎖緊墊圈 G-3999；數量由圖推得
 DR_StartBracketDowel,啟動手柄托架定位銷,I-667,2,3/16×7/8 吋,DR_StartBracket,固定,鋼,C52 p.127,A,,數量由圖推得
@@ -92,7 +92,7 @@ DR_InterBushing,中間軸與組字器短軸襯套,,3,內徑 1 與 3/4 吋,DR_Int
 DR_InterPulley,中間軸驅動輪,C-584,1,直徑約 4 1/16 吋（由中間軸 240 rpm 推得）,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；EP31 Fig. 11,C,S027,
 DR_DistPulley,分類器驅動輪,C-1402,1,外徑 4 1/2 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
 DR_AssemblerPulley,組字器驅動輪,D-2627,1,外徑 4 1/16 吋,DR_AssemblerShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
-DR_AssemblerShaft,組字器皮帶輪軸,,1,約 5 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到
+DR_AssemblerShaft,組字器皮帶輪軸,,1,約 5 吋,FR_DistSupport,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到
 DR_BevelDriver,組字器螺旋傘齒輪（主動）,D-2628,1,齒數推定,DR_InterShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
 DR_BevelDriven,組字器螺旋傘齒輪（從動）,D-2629,1,齒數推定,DR_AssemblerShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
 DR_KeyboardPulley,鍵盤驅動輪,H-2075,1,直徑由 280 rpm 推算,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；HL p.17,C,S027,

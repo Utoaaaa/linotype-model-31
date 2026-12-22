@@ -122,7 +122,7 @@ WELL_D = 2.000                  # 井筒內徑 A
 
 # ── 驅動（B，除非另註） ──────────────────────────────────────────
 CAM_AXIS = (11.0, 29.8)         # 主凸輪軸（Y, Z）
-DRIVE_AXIS = (11.95, 20.83)     # 驅動軸（Y, Z）
+DRIVE_AXIS = (10.40, 20.80)     # 驅動軸（Y, Z）：EP31 Fig. 6 以多視角相機求解得 Y 10.0–10.6；與主凸輪軸的中心距 9.02 由齒數定，Z 隨之
 CAM_GEAR_T = 132                # A
 CAM_PINION_T = 12               # 由 11：1
 DRIVE_DP = 8
@@ -138,8 +138,8 @@ JUST_SHAFT = (18.8, 21.0)       # 齊行與夾口閉合桿軸（Y, Z）
 # ── 馬達、中間軸與皮帶（多個機構共用；推導與證據見 docs/module_contract.md 第 6 節） ──
 # 轉向以「繞 +X（或 +Y）為正」表示。馬達裝在右凸輪軸支架與上蓋上（EP31 p.14），與主凸輪軸幾乎同心（EP31 Fig. 6、11）
 MOTOR_C = (MOTOR_T + PULLEY_T) / PULLEY_DP / 2      # 馬達小齒輪與驅動輪的中心距 8.656
-MOTOR_AXIS = (DRIVE_AXIS[0] + MOTOR_C * math.cos(math.radians(93)),
-              DRIVE_AXIS[1] + MOTOR_C * math.sin(math.radians(93)))     # (11.50, 29.47) B
+MOTOR_AXIS = (DRIVE_AXIS[0] + MOTOR_C * math.cos(math.radians(83)),
+              DRIVE_AXIS[1] + MOTOR_C * math.sin(math.radians(83)))     # (11.455, 29.39) B
 MOTOR_OD = 11.0                 # 馬達外徑 B：EP31 Fig. 6、11 照片；C52 p.144 背蓋
 MOTOR_X = (10.15, 12.85)        # 馬達機身的 X 範圍（主凸輪軸右端 9.95 與驅動齒圈之間） C
 PULLEY_GEAR_X = (13.06, 14.00)  # 驅動輪齒圈（面寬 15/16 A）

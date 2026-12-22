@@ -397,17 +397,17 @@
 08-006,移轉滑座導軌,RE_SlideGuide,,8 回收（移轉與第二升降臂）,1,長約 14 吋,FR_FacePlate,固定,鋼,LMP Fig. 4-17；LINE49 照片,B,,料號查不到
 08-007,移轉滑座,RE_TransferSlide,D-463,8 回收（移轉與第二升降臂）,1,長約 6 吋,RE_SlideGuide,左右平移,鋼,C51-2 p.264–265；LMP p.236,B,,
 08-008,移轉手指,RE_TransferFinger,D-3154,8 回收（移轉與第二升降臂）,1,定位 5 5/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；LMP Fig. 4-17,B,,由夾板上方開口伸入
-08-009,移轉連桿,RE_TransferLink,D-222,8 回收（移轉與第二升降臂）,1,約 6 吋,RE_TransferSlide,平面運動,鋼,C51-2 p.264–265,C,S025,
-08-010,移轉長桿,RE_TransferLever,B-358,8 回收（移轉與第二升降臂）,1,約 13 吋（推定）,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17,C,S025,
-08-011,移轉軸,RE_TransferShaft,B-113,8 回收（移轉與第二升降臂）,1,長約 26 吋,FR_Column,擺動,鋼,C51-2 p.264–265,B,,前後向
+08-009,移轉連桿,RE_TransferLink,D-222,8 回收（移轉與第二升降臂）,1,孔距約 9.5 吋,RE_TransferSlide,平面運動,鋼,C51-2 p.264–265；CM-B 照片,C,S025,孔距由 kin.TR.LINK
+08-010,移轉長桿,RE_TransferLever,B-358,8 回收（移轉與第二升降臂）,1,軸心到叉頭銷約 15.4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17；CM-B 照片,B,,長度由 p.264 圖版比例，與實機照片反算相符
+08-011,移轉軸,RE_TransferShaft,B-113,8 回收（移轉與第二升降臂）,1,長約 18.2 吋,FR_Column,擺動,鋼,C51-2 p.264–265,B,,前後向；長度由圖版比例
 08-012,移轉彈簧,RE_TransferSpring,B-50,8 回收（移轉與第二升降臂）,1,外徑 1 3/8 吋；長 8.160；線徑 .160,RE_TransferHook,伸縮,鋼,C51-2 p.264、411,A,,
-08-013,移轉彈簧臂,RE_TransferHook,,8 回收（移轉與第二升降臂）,1,約 4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,B,,料號查不到
-08-014,移轉凸輪滾子桿,RE_TransferCamLever,B-292,8 回收（移轉與第二升降臂）,1,臂長推定,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265,C,S025,
+08-013,移轉彈簧臂,RE_TransferHook,B-362,8 回收（移轉與第二升降臂）,1,約 4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17,B,,LMP 編號 38；在立柱內朝左，彈簧往上拉
+08-014,移轉凸輪滾子桿,RE_TransferCamLever,B-292,8 回收（移轉與第二升降臂）,1,臂長約 3.2 吋（推定）,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265,C,S025,
 08-015,移轉凸輪滾子,RE_TransferCamRoll,B-61,8 回收（移轉與第二升降臂）,1,直徑推定 1.25 吋,RE_TransferCamLever,滾動,鋼,C51-2 p.264–265,C,S023,直徑依 kin.TR.ROLL_R
 08-016,移轉滑座調整螺絲,RE_TransferAdjustScrew,B-471,8 回收（移轉與第二升降臂）,1,8-32×7/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265,A,,
-08-017,間隔楔桿驅動短臂,RE_ShortArm,,8 回收（移轉與第二升降臂）,1,臂長 5.05 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,C,S025,由 kin.TR 連桿解算
-08-018,鬆緊螺旋扣,RE_Turnbuckle,B-654,8 回收（移轉與第二升降臂）,1,孔距 3.77 吋,RE_ShortArm,平面運動,鋼,C51-2 p.264–265；LMP p.240,C,S025,由 kin.TR 連桿解算
-08-019,間隔楔長桿,RE_SpacebandLever,B-359,8 回收（移轉與第二升降臂）,1,約 26 吋（推定）,RE_SpacebandLeverShaft,繞軸擺動,鑄鐵,C51-2 p.266–267,C,S025,
+08-017,間隔楔桿驅動短臂,RE_ShortArm,,8 回收（移轉與第二升降臂）,1,臂長約 4.7 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,C,S025,由 kin.TR 連桿解算
+08-018,鬆緊螺旋扣,RE_Turnbuckle,B-654,8 回收（移轉與第二升降臂）,1,孔距約 2.8 吋,RE_ShortArm,平面運動,鋼,C51-2 p.264–265；LMP p.240,C,S025,由 kin.TR 連桿解算；本體 B-826、眼端 B-55／B-56、銷 B-58、螺帽 B-825／C-93
+08-019,間隔楔長桿,RE_SpacebandLever,B-359,8 回收（移轉與第二升降臂）,1,軸心到 pawl 樞軸約 28 吋,RE_SpacebandLeverShaft,繞軸擺動,鑄鐵,C51-2 p.266–267；CM-B 照片,B,,長度由 p.266 圖版比例，與實機照片反算相符
 08-020,間隔楔桿軸,RE_SpacebandLeverShaft,B-112,8 回收（移轉與第二升降臂）,1,長約 14 吋,FR_Column,擺動,鋼,C51-2 p.266–267,B,,
 08-021,間隔楔 pawl,RE_SpacebandPawl,B-243,8 回收（移轉與第二升降臂）,1,最近距離 1/8 吋,RE_SpacebandLever,隨桿並小幅擺動,鋼,C51-2 p.266–267；LMP Fig. 7-17,B,,
 08-022,間隔楔 pawl 彈簧,RE_SpacebandPawlSpring,B-104,8 回收（移轉與第二升降臂）,1,外徑 7/32 吋；長 1 3/16；線徑 .020；13 圈,RE_SpacebandLever,伸縮,鋼,C51-2 p.410,A,,
@@ -427,10 +427,10 @@
 08-036,第二升降臂緩衝彈簧,RE_SECushionSpring,B-4,8 回收（移轉與第二升降臂）,1,外徑 1 1/16 吋；長 1 5/8；線徑 3/16；5 圈,RE_SEBolt,壓縮,鋼,C51-2 p.410,A,,
 08-037,第二升降臂起動彈簧,RE_SEStartSpring,B-238,8 回收（移轉與第二升降臂）,1,外徑 1 1/32 吋；長 13；線徑 .175；47 圈,RE_SELever,伸縮,鋼,C51-2 p.410,A,,
 08-038,第二升降臂齒條板,RE_SEBarPlate,G-136,8 回收（移轉與第二升降臂）,1,缺口寬約 15/16 吋,RE_SEBarLink,平面運動（保持直立）,鋼,C51-2 p.274–275；LMP p.249,B,,
-08-039,第二升降臂齒條,RE_SEBar,G-1821,8 回收（移轉與第二升降臂）,1,7 層齒；長約 5.8 吋,RE_SEBarPlate,隨齒條板,黃銅,C51-2 p.274–275；LMP p.238,B,,
-08-040,齒條板連桿,RE_SEBarLink,G-1269,8 回收（移轉與第二升降臂）,1,約 3 吋,RE_SELever,平面運動,鋼,C51-2 p.274–275；LMP Fig. 3-17,B,,
+08-039,第二升降臂齒條,RE_SEBar,G-1821,8 回收（移轉與第二升降臂）,1,7 層齒；長約 5.5 吋,RE_SEBarPlate,隨齒條板,黃銅,C51-2 p.274–275；LMP p.238,B,,
+08-040,齒條板連桿,RE_SEBarLink,G-1269,8 回收（移轉與第二升降臂）,1,框寬約 2.2 吋、高約 3.8 吋,RE_SELever,平面運動,鋼,C51-2 p.274–275；LMP Fig. 3-17,B,,
 08-041,齒條板連桿彈簧,RE_SELinkSpring,G-183,8 回收（移轉與第二升降臂）,1,外徑 3/8 吋；長 5；線徑 .045,RE_SELever,伸縮,鋼,C51-2 p.411,A,,
-08-042,齒條右端止擋 pawl,RE_SEStopPawl,,8 回收（移轉與第二升降臂）,1,約 0.5 吋,RE_SEBarPlate,小幅擺動,鋼,LMP p.243,B,,料號查不到
+08-042,齒條右端止擋 pawl,RE_SEStopPawl,G-77,8 回收（移轉與第二升降臂）,1,約 0.5 吋,RE_SEBarPlate,小幅擺動,鋼,C51-2 p.274–275；LMP p.243,B,,LMP 編號 107；樞軸 G-79、回位簧 G-78、頂銷 G-132
 08-043,第二升降臂安全 pawl,RE_SESafetyPawl,B-331,8 回收（移轉與第二升降臂）,1,約 4 吋,FR_Column,擺動,鋼,C51-2 p.276–277；LMP p.244,B,,
 08-044,第二升降臂上導件,RE_SEUpperGuide,G-1354,8 回收（移轉與第二升降臂）,1,約 3 吋,DI_BracketL,固定,鋼,C51-2 p.276–277,B,,
 08-045,第二升降臂下導件,RE_SELowerGuide,,8 回收（移轉與第二升降臂）,1,約 3 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
@@ -536,12 +536,12 @@
 10-022,離合器彈簧,DR_ClutchSpring,C-4,10 動力與控制,1,張力 16 磅；尺寸推定,DR_ClutchRod,壓縮,鋼,C52 p.128–129；LMP ch.21,C,S037,
 10-023,離合器桿擋圈,DR_ClutchRodCollar,C-117,10 動力與控制,1,約 1.2 吋,DR_ClutchRod,軸向平移,鋼,C52 p.128–129,B,,
 10-024,離合器凸緣,DR_ClutchFlange,C-8,10 動力與控制,1,間隙 15/32 與 1/32 吋,DR_ClutchRod,軸向平移,鋼,C52 p.129；LMP p.277,B,,
-10-025,停機叉桿,DR_ForkedLever,BB-13,10 動力與控制,1,前臂約 4.9 吋；叉臂約 8.7 吋,DR_ForkedPin,擺動,鑄鐵,C52 p.126–127；LMP p.280 Fig. 7-21,B,S043,兩臂夾角約 84° 由照片量得；臂長由兩端軸位算出（C 級）
+10-025,停機叉桿,DR_ForkedLever,BB-13,10 動力與控制,1,前臂約 6.0 吋；叉臂約 7.1 吋,DR_ForkedPin,擺動,鑄鐵,C52 p.126–127；LMP p.280 Fig. 7-21,B,S043,臂長比 .85 與夾角 86° 照照片；臂長由兩端軸位算出（C 級）
 10-026,停機叉桿銷,DR_ForkedPin,B-289,10 動力與控制,1,直徑約 3/4 吋,FR_CamBracketR,固定,鋼,C52 p.127；EP31 安裝步驟 11,B,S043,直徑由照片比例
 10-027,連接桿端柱,DR_ForkedStud,BB-240,10 動力與控制,1,大頭帶槽；螺紋 3/8-16,DR_ForkedLever,隨叉桿,鋼,C52 p.127；LMP p.280 Fig. 7-21 編號 45,B,S043,同時套著兩支連接桿的後叉；鎖緊螺帽 I-186
 10-028,自動停機桿（上）,DR_StopLeverUpper,BB-197,10 動力與控制,1,約 7 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
 10-029,自動停機桿（下）,DR_StopLeverLower,BB-198,10 動力與控制,1,約 7 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
-10-030,停機桿樞銷,DR_StopLeverPin,BB-404,10 動力與控制,2,1/4×11/16 吋,DR_VerticalShaft,固定,鋼,C52 p.127,A,,目錄只列下桿的樞銷；上桿用同規格（C 級）
+10-030,停機桿樞銷,DR_StopLeverPin,BB-404,10 動力與控制,2,1/4×11/16 吋,DR_VerticalShaft,固定,鋼,C52 p.127,B,,目錄只列下桿的樞銷（A）；上桿的樞銷沒有列，用同規格推定，整列取較低等級
 10-031,上停機桿調整螺絲,DR_StopLeverScrew,E-204,10 動力與控制,1,3/8-16×1 7/16 吋,DR_StopLeverUpper,隨桿,鋼,C52 p.127,A,,螺帽 E-165
 10-032,停機桿彈簧,DR_StopLeverSpring,E-2331,10 動力與控制,1,尺寸推定,DR_StopLeverUpper,伸縮,鋼,C52 p.127,C,S043,規格表（C52 p.162–163）沒有列這一支
 10-033,停機桿彈簧眼螺絲,DR_StopLeverSpringEye,G-2790,10 動力與控制,1,尺寸推定,DR_VerticalLever,固定,鋼,C52 p.127,C,S043,另一端用螺絲 G-119
@@ -550,9 +550,9 @@
 10-036,直立啟動桿托架,DR_VerticalBracket,BB-389,10 動力與控制,1,約 4 吋,FR_Column,固定,鑄鐵,C52 p.126–127；LMP Fig. 6-21 編號 31；EP31 Fig. 1,B,S043,鎖在立柱背面
 10-037,直立啟動桿托架螺絲,DR_VerticalBracketScrew,BB-54,10 動力與控制,1,1/2-12×2 1/4 吋,DR_VerticalBracket,固定,鋼,C52 p.127,A,,鎖緊墊圈 BB-674
 10-038,直立軸止付螺絲,DR_VerticalSetScrew,BB-244,10 動力與控制,1,5/16-18×3/4 吋,DR_VerticalBracket,固定,鋼,C52 p.127,A,,
-10-039,直立啟動桿彈簧,DR_VerticalSpring,BB-52,10 動力與控制,1,尺寸推定,DR_VerticalLever,伸縮,鋼,C52 p.127,C,S043,規格表（C52 p.162–163）沒有列這一支
+10-039,直立啟動桿彈簧,DR_VerticalSpring,BB-52,10 動力與控制,1,尺寸推定,DR_VerticalSpringScrew,壓縮,鋼,C52 p.126–127；LMP p.281 編號 57,C,S043,壓簧，套在調整螺絲 BB-116 的小徑端；規格表（C52 p.162–163）沒有列這一支
 10-040,直立啟動桿彈簧調整螺絲,DR_VerticalSpringScrew,BB-116,10 動力與控制,1,5/8-11,DR_VerticalBracket,固定,鋼,C52 p.127,B,,螺紋依螺帽 BB-247（5/8-11×1 1/16）
-10-041,直立啟動桿止擋螺絲,DR_VerticalStopScrew,BB-175,10 動力與控制,1,3/8-16×1 1/2 吋,DR_VerticalLever,隨桿,鋼,C52 p.127,A,,螺帽 E-165
+10-041,直立啟動桿止擋螺絲,DR_VerticalStopScrew,BB-175,10 動力與控制,1,3/8-16×1 1/2 吋,FR_Column,固定,鋼,C52 p.127；LMP p.282 編號 58,A,,鎖在立柱的腹板上，擋住直立啟動桿的臂 54；螺帽 E-165
 10-042,啟動手柄托架,DR_StartBracket,E-1112,10 動力與控制,1,約 5 吋；兩支臂,FR_Column,固定,鑄鐵,C52 p.126–127；LMP Fig. 7-21 編號 50；EP31 Fig. 2 編號 30,B,S043,30 em 用；鎖在立柱前面偏左
 10-043,啟動手柄托架螺絲,DR_StartBracketScrew,G-152,10 動力與控制,2,3/8-16×1 吋,DR_StartBracket,固定,鋼,C52 p.127,A,,鎖緊墊圈 G-3999；數量由圖推得
 10-044,啟動手柄托架定位銷,DR_StartBracketDowel,I-667,10 動力與控制,2,3/16×7/8 吋,DR_StartBracket,固定,鋼,C52 p.127,A,,數量由圖推得
@@ -605,7 +605,7 @@
 10-091,中間軸驅動輪,DR_InterPulley,C-584,10 動力與控制,1,直徑約 4 1/16 吋（由中間軸 240 rpm 推得）,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；EP31 Fig. 11,C,S027,
 10-092,分類器驅動輪,DR_DistPulley,C-1402,10 動力與控制,1,外徑 4 1/2 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
 10-093,組字器驅動輪,DR_AssemblerPulley,D-2627,10 動力與控制,1,外徑 4 1/16 吋,DR_AssemblerShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
-10-094,組字器皮帶輪軸,DR_AssemblerShaft,,10 動力與控制,1,約 5 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到
+10-094,組字器皮帶輪軸,DR_AssemblerShaft,,10 動力與控制,1,約 5 吋,FR_DistSupport,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到
 10-095,組字器螺旋傘齒輪（主動）,DR_BevelDriver,D-2628,10 動力與控制,1,齒數推定,DR_InterShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
 10-096,組字器螺旋傘齒輪（從動）,DR_BevelDriven,D-2629,10 動力與控制,1,齒數推定,DR_AssemblerShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
 10-097,鍵盤驅動輪,DR_KeyboardPulley,H-2075,10 動力與控制,1,直徑由 280 rpm 推算,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；HL p.17,C,S027,
