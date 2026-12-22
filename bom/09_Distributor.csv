@@ -1,5 +1,5 @@
 物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
-DI_Beam,分類器梁,,1,長約 34.5 吋（含分類箱與離合器兩端）,FR_Arch,固定,鑄鐵,EP31 Figs. 6、7；C51-2 p.304,B,,料號查不到
+DI_Beam,分類器梁,,1,長約 34.5 吋（含分類箱與離合器兩端）,FR_Arch,固定,鑄鐵,EP31 Figs. 6、7、11；C51-2 p.304；DSC05521、DSC05524、DSC05526,B,,四個長圓孔由三張照片交會；料號查不到
 DI_BracketL,分類螺桿左軸承座,,1,約 4×4 吋,DI_Beam,固定,鑄鐵,C51-2 p.308–311 圖,B,,料號查不到
 DI_BracketR,分類螺桿右軸承座,,1,約 4×4 吋,DI_Beam,固定,鑄鐵,C51-2 p.308–311 圖,B,,料號查不到
 DI_Bar,分類軌（七層齒，分段）,G-204,3,7 層齒；層距 .050 吋；總長約 23 吋,DI_Beam,固定,黃銅,C51-2 p.304–309；LMP p.294、Fig. 6-18,B,,分段數推定為 3
@@ -49,14 +49,14 @@ DI_LiftHinge,抬升桿與凸輪桿鉸銷,,1,直徑 1/4 吋（推定）,DI_BoxBac
 DI_LiftPivot,抬升片支軸,,1,直徑 .14 吋（推定）,DI_LiftLever,隨抬升桿,鋼,LMP p.250–255,C,S028,料號查不到
 DI_LiftReturnSpring,抬升凸輪桿回位彈簧,,1,尺寸推定,DI_LiftCamLever,伸縮,鋼,LMP p.250–255；C51-2 p.282–287,C,S028,候選料號 G-243，尚未列入核對清單
 DI_ShifterGuide,分類推桿導軌,G-241,1,長約 14 吋,DI_Beam,固定,鋼,C51-2 p.280–281；LINE49 照片,B,,
-DI_ShifterSlide,分類推桿滑座,G-1590,1,約 4 吋,DI_ShifterGuide,左右平移,鋼,C51-2 p.278–279；LMP p.245,B,,
-DI_ShifterLink,分類推桿連桿,,1,約 4 吋,DI_ShifterSlide,平面運動,鋼,LMP p.245,C,S025,
-DI_ShifterRod,分類推桿連桿的滑桿,,1,直徑 3/8 吋；長約 14 吋（推定）,DI_ShifterLever,平面運動,鋼,C51-2 p.278–279；LMP p.245,C,S025,候選料號 B-634，尚未列入核對清單
+DI_ShifterSlide,分類推桿滑座,G-1590,1,長約 10.7 吋,DI_ShifterGuide,左右平移,鋼,C51-2 p.278–279；LMP p.245；DSC05524,B,,左端吊耳接連桿：照片中連桿只在導軌左端
+DI_ShifterLink,分類推桿連桿,,1,約 7 吋,DI_ShifterSlide,平面運動,鋼,LMP p.245,C,S025,
+DI_ShifterRod,分類推桿連桿的滑桿,,1,直徑 3/8 吋；長約 6.5 吋（推定）,DI_ShifterLever,平面運動,鋼,C51-2 p.278–279；LMP p.245,C,S025,候選料號 B-634，尚未列入核對清單
 DI_ShifterPin,推桿連桿銷與錐銷,,4,直徑 3/16、1/4 吋（推定）,DI_ShifterLever,隨兩端,鋼,C51-2 p.278–279,C,S025,連桿兩端各一、軸上兩支；料號查不到
 DI_ShifterArm,分類推桿臂（從動件側）,,1,約 3.5 吋,DI_ShifterShaft,繞軸擺動,鋼,C51-2 p.278–279；LMP p.245（編號 84）,C,S025,料號查不到
-DI_MatrixTray,字模托盤,,1,約 24 吋,DI_EntranceFrame,固定,鋼,EP31 p.31 步驟、Fig. 11（編號 3）,B,,第二次交件製作；料號查不到
-DI_MatrixTrayBracket,字模托盤托架,,2,約 4 吋,DI_EntranceFrame,固定,鑄鐵,EP31 p.31 步驟、Fig. 11（編號 2、4）,B,,左右各一；第二次交件製作；料號查不到
-DI_ShifterLinkSpring,分類推桿連桿彈簧,G-1408,1,外徑 15/32 吋；長 4 3/4；線徑 .044；46 圈,DI_ShifterLever,伸縮,鋼,C51-2 p.410,A,,
+DI_MatrixTray,字模托盤,,1,寬 22.9 吋；斜長約 7.8 吋,DI_MatrixTrayBracket,固定,鋼,EP31 p.31 步驟、Fig. 11（編號 3）,B,,位置由 Fig. 11 的相機反算；料號查不到
+DI_MatrixTrayBracket,字模托盤托架,,2,約 8.5 吋,DI_EntranceBracket,固定,鑄鐵,EP31 p.31 步驟、Fig. 11（編號 2、4）；EP5 步驟 45,B,,左右各一；外形推定；料號查不到
+DI_ShifterLinkSpring,分類推桿連桿彈簧,G-1408,1,外徑 15/32 吋；長 4 3/4；線徑 .044；46 圈,DI_ShifterLever,伸縮,鋼,C51-2 p.410,A,,正常循環中長度不變；過載時才伸縮
 DI_ShifterLever,分類推桿長桿,B-313,1,長約 38 吋,DI_ShifterShaft,繞軸擺動,鋼,C51-2 p.278–279；LMP p.245,C,S025,
 DI_ShifterShaft,分類推桿軸,,1,直徑 3/4 吋；長約 7.5 吋（推定）,FR_CamBracketL,繞軸擺動,鋼,LMP p.245,C,S025,
 DI_ShifterRider,分類推桿凸輪從動件,B-76,1,約 3 吋,DI_ShifterArm,擺動,鋼,C51-2 p.278–279,B,,
@@ -74,4 +74,4 @@ DI_PartitionBar,隔片鎖條,I-680,1,約 23 吋,DI_EntranceFrame,固定,鋼,C51-
 DI_PartitionScrew,隔片鎖緊螺絲,I-3270,5,8-32 級,DI_PartitionBar,固定,鋼,C51-2 p.334–335,B,,數量推定
 DI_EntranceSpring,槽道入口彈簧,I-1173,2,外徑 7/16 吋；長 3 1/2；線徑 .063,DI_EntranceFrame,伸縮,鋼,C51-2 p.411,A,,
 DI_EntranceLatch,槽道入口鎖扣,I-1013,2,約 1.5 吋,DI_EntranceFrame,固定,鋼,C51-2 p.338–339,B,,
-DI_Screw,分類機構螺絲,,49,8-32 至 3/8-16,DI_Beam,固定,鋼,C51-2 p.282–339 圖,C,S039,
+DI_Screw,分類機構螺絲,,57,8-32 至 5/8 吋,DI_Beam,固定,鋼,C51-2 p.282–339 圖,C,S039,

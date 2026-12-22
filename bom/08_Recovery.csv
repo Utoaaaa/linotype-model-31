@@ -3,7 +3,7 @@ RE_ChannelFront,移轉通道前板,D-6688,1,約 9.2×6.2 吋,FR_FacePlate,固定
 RE_ChannelBack,移轉通道後板,D-6690,1,約 9.2×3 吋,FR_FacePlate,固定,鋼,C51-2 p.269,B,,上緣較低讓第二升降臂齒條後退
 RE_SpacebandRail,間隔楔耳承軌,,2,承托楔耳,RE_ChannelFront,固定,鋼,LMP Fig. 6-17,B,,料號查不到；字模被提起後間隔楔留在此軌
 RE_WedgeRail,楔下端導軌,,1,約 9 吋,RE_ChannelBack,固定,鋼,LMP Fig. 6-17,B,,料號查不到
-RE_HingedRail,鉸接導軌,,1,約 2.5 吋,RE_ChannelFront,擺動,鋼,LMP Fig. 7-17,B,,料號查不到；讓間隔楔 pawl 通過
+RE_HingedRail,鉸接導軌,,1,約 7.8 吋,RE_ChannelBack,擺動,鋼,LMP Fig. 7-17,B,,料號查不到；讓間隔楔 pawl 通過
 RE_SlideGuide,移轉滑座導軌,,1,長約 14 吋,FR_FacePlate,固定,鋼,LMP Fig. 4-17；LINE49 照片,B,,料號查不到
 RE_TransferSlide,移轉滑座,D-463,1,長約 6 吋,RE_SlideGuide,左右平移,鋼,C51-2 p.264–265；LMP p.236,B,,
 RE_TransferFinger,移轉手指,D-3154,1,定位 5 5/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；LMP Fig. 4-17,B,,由夾板上方開口伸入
@@ -24,7 +24,7 @@ RE_SpacebandPawlSpring,間隔楔 pawl 彈簧,B-104,1,外徑 7/32 吋；長 1 3/1
 RE_ReleasingLever,移轉滑座釋放桿,D-148,1,升起間隙 1/32 吋,RE_SlideGuide,擺動,鋼,C51-2 p.265；LMP p.236,B,,
 RE_ReleasingSpring,釋放桿彈簧,D-154,1,外徑 7/16 吋；長 2 1/4；線徑 .028；12 圈,RE_ReleasingLever,伸縮,鋼,C51-2 p.410,A,,
 RE_StopPawl,移轉停止 pawl,,1,約 2 吋,RE_SlideGuide,擺動,鋼,LMP Fig. 3-17,B,,料號查不到
-RE_Buffer,移轉滑座緩衝塊,,1,約 0.8 吋,RE_SlideGuide,固定,皮革,LMP Fig. 3-17,B,,料號查不到
+RE_Buffer,間隔楔桿緩衝塊,B-235,1,約 0.7 吋,RE_SpacebandLever,隨桿,鋼,C51-2 p.267；LMP Fig. 7-17（編號 55）,B,,第二行程終點由移轉滑座的螺絲 54 頂住；墊圈組 B-234
 RE_FEGuide,第一升降滑座上導件,,1,約 2 吋,RE_ChannelFront,固定,鋼,LMP Fig. 4-17,B,,料號查不到
 RE_IntermediateBar,移轉通道中間齒條,,1,長約 5.5 吋,RE_FEGuide,固定,黃銅,LMP Fig. 4-17、p.237,B,,料號查不到；與夾板同長，夾板由下升進，所以沒有軌肋
 RE_IntermediatePawl,中間齒條 pawl,,1,約 0.7 吋,RE_IntermediateBar,小幅擺動,鋼,LMP p.237,B,,料號查不到
@@ -45,4 +45,14 @@ RE_SESafetyPawl,第二升降臂安全 pawl,B-331,1,約 4 吋,FR_Column,擺動,�
 RE_SEUpperGuide,第二升降臂上導件,G-1354,1,約 3 吋,DI_BracketL,固定,鋼,C51-2 p.276–277,B,,
 RE_SELowerGuide,第二升降臂下導件,,1,約 3 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
 RE_SEAdjustPlate,下導件調整板,,1,約 2 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
-RE_Screw,移轉機構螺絲,,39,8-32 至 3/8-16,RE_ChannelFront,固定,鋼,C51-2 p.262–277 圖,C,S039,含桿端銷、滾子軸與彈簧銷；數量依模組實際固定點計
+RE_SELinkPin,連桿與長桿鉸銷,G-2053,1,1/4 吋（推定）,RE_SELever,隨桿,鋼,C51-2 p.275；LMP Fig. 11-17,B,,直徑由圖版比例
+RE_SEHingePin,連桿與齒條板鉸銷,G-70,1,1/8×2 13/32 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275；LMP Fig. 11-17（編號 111）,A,,
+RE_SELinkStopPin,連桿止動銷,B-13,1,1/4×2 3/8 吋,RE_SEBarLink,隨連桿,鋼,C51-2 p.275,A,,
+RE_SEBarScrew,齒條固定螺絲,BB-138,2,8-32×1/2 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275,A,,
+RE_SEPawlSpring,止擋掣子回復彈簧,G-78,1,外徑約 .10 吋（圖版比例）,RE_SEPawlStud,伸縮,鋼,C51-2 p.275；LMP p.249（編號 112）,B,,
+RE_SEPawlSpringPin,止擋掣子彈簧銷,G-190,1,直徑約 .05 吋（圖版比例）,RE_SEStopPawl,隨掣子,鋼,C51-2 p.275,B,,
+RE_PawlLatch,間隔楔 pawl 鎖片,,1,約 1.7 吋,RE_ChannelFront,擺動（重鑄時才用）,鋼,LMP Fig. 7-17（編號 58）,B,,料號查不到；平時放下
+RE_SEPawlStud,止擋掣子柱,G-79,1,約 0.7 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275；LMP p.249（編號 108）,B,,
+RE_SEPawlPin,止擋掣子柱銷,E-175,1,1/16×7/16 吋,RE_SEPawlStud,隨齒條板,鋼,C51-2 p.275；LMP p.249（編號 109）,A,,
+RE_SEPawlPlunger,止擋掣子柱塞,G-132,1,直徑約 0.1 吋；長約 0.65 吋,RE_SEBarPlate,前後平移,鋼,C51-2 p.275；LMP p.242（編號 113）,B,,齒條坐進分類箱時由上導座頂進
+RE_Screw,移轉機構螺絲,,42,8-32 至 3/8-16,RE_ChannelFront,固定,鋼,C51-2 p.262–277 圖,C,S039,含桿端銷、滾子軸與彈簧銷；數量依模組實際固定點計

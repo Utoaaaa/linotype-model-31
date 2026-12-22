@@ -157,7 +157,7 @@ def base():
     m.append(g.ex("y", g.fillet([(-8.2, 1.2), (3.9, 1.2), (4.7, 8.0), (4.7, 13.4), (-9.0, 13.4), (-9.0, 8.0)],
                                 [1.8, 1.8, 3, 1.8, 1.8, 3]), 3.0, 9.0))
     for x, y in SPRING_AT:
-        m.append(g.cyl((x, y, SPRING_SEAT), (x, y, 9.0), 1.42, 48))
+        m.append(g.cyl((x, y, SPRING_SEAT), (x, y, 9.0), 1.50, 48))
     return s, m
 
 
@@ -272,7 +272,7 @@ def elev_support():
     s += [g.box(16.2, 24.9, -4.75, -4.15, 32.2, 34.8),              # 兩座之間的橫板
           g.box(x0, x1, y0 - .06, y0 + .60, ARM - .06, zt), g.box(x0, x1, y0, y1, zt - .6, zt), g.box(15.9, x1, y0, y1, ARM - .06, ARM + .65),
           g.box(x0, x0 + .6, y0, y1, ARM, zt), g.box(x1 - .6, x1, y0, y1, ARM, zt),
-          g.box(23.2, 26.2, -9.6, y0 + .2, ARM - .06, ARM + .75), g.box(15.9, 18.2, -9.6, y0 + .2, ARM - .06, ARM + .75)]
+          g.box(22.75, 26.2, -9.6, y0 + .2, ARM - .06, ARM + .75), g.box(15.9, 18.45, -9.6, y0 + .2, ARM - .06, ARM + .75)]
     m = [g.ex("x", g.fillet([(-5.6, 24.6), (-2.6, 28.8), (-2.6, 30.4), (-5.6, 30.4)], .6), 15.0, 25.6)]
     return s, m
 
@@ -295,7 +295,7 @@ def _elev_support(A):
     A.cut(b, g.box(15, 28, PAD15_Y - .4, PAD15_Y, 30, 39), g.box(20.0, 21.0, -1.8, 4.5, 32.0, 46.0))
     for x, z in ((25.3, 36.7), (25.3, 33.3), (16.9, 34.6), (16.9, 32.3)):
         A.screw("FR_BoltLarge", .5, 1.75, (x, fy1, z), (0, -1, 0), "hex", through=[b.name], into=it.name, hh=.33, spot=1.5)
-    for x, y in ((24.0, -8.6), (24.0, -4.6), (17.3, -8.6), (17.3, -4.6)):
+    for x, y in ((23.40, -8.6), (23.40, -4.6), (17.75, -8.6), (17.75, -4.6)):      # 在前翼板旁邊：螺栓要能直直往上退出
         A.screw("FR_BoltLarge", .5, 1.5, (x, y, ARM + .75), (0, 0, -1), "hex", through=[it.name], into="FR_Base", hh=.33, spot=1.2)
     for x, y in ((25.7, -7.2), (16.9, -6.6)):
         _dowel(A, .3125, 1.375, (x, y, ARM + .72), (0, 0, -1), it.name, "FR_Base")
@@ -514,16 +514,21 @@ def bracket(xw, x_main, x_just, x_se, cap):
          g.ex("x", [(4.4, 19.2), (18.4, 19.2), (se[0] - .4, se[1]), (y + .6, z + 1.7), (y - 1.6, z - .6)], w0, w1),
          g.ex("x", g.thick([(y + 1.2, z + 1.2), (16.8, 32.0), (se[0] - .8, se[1] + .1)], [1.1, .9, 1.2], 4), a, b),
          _hub((y, z), 2.35, *x_main), _hub(ju, 1.16, *x_just), _hub(se, 1.16, *x_se)]
-    for q in (4.6, 15.3):                                       # 前、後底腳
+    for q in (4.6, 15.3):                                       # 前、後底腳；外側伸出一塊給螺栓，螺栓頭上方沒有腹板才退得出來
         s.append(g.box(min(a, x_main[0]) + .05, max(b, x_main[1]) - .05, q - 1.45, q + 1.45, TOP - .04, 19.75))
+    e = -1 if a < 0 else 1
+    for yy, _ in (BRK_FIX_L if a < 0 else BRK_FIX_R)["bolt"]:
+        xx = (a if e < 0 else b) + e * BRK_BOLT
+        s.append(g.box(*sorted((xx + e * .72, xx - e * .9)), yy - .85, yy + .85, TOP - .04, 19.75))
     m = [g.ex("x", g.fillet([(7.4, 20.6), (14.0, 20.6), (12.6, 26.2), (10.2, 26.2)], [.8, .8, 1, 1]), a - 1, b + 1),
          g.ex("x", g.fillet([(15.6, 24.4), (17.5, 24.4), (18.5, 30.0), (14.4, 29.6)], .8), a - 1, b + 1)]
     return s, m
 
 
-# 各支架底腳的螺栓與定位銷（在主軸承哪一側、Y、長）：EP5 步驟 3
-BRK_FIX_L = dict(bolt=[(-1, 3.95, 2.75), (-1, 16.0, 2.75)], pin=[(1, 5.3, .875), (1, 14.7, .875)])
-BRK_FIX_R = dict(bolt=[(1, 3.95, 2.25), (1, 16.0, 2.75)], pin=[(-1, 4.6, .875), (-1, 15.3, 1.25)])
+# 各支架底腳的螺栓（Y、長；X 在腹板外緣再往外 BRK_BOLT）與定位銷（在主軸承哪一側、Y、長）：EP5 步驟 3
+BRK_BOLT = .70
+BRK_FIX_L = dict(bolt=[(3.95, 2.75), (15.5, 2.75)], pin=[(1, 5.3, .875), (1, 14.7, .875)])
+BRK_FIX_R = dict(bolt=[(3.95, 2.25), (15.5, 2.75)], pin=[(-1, 4.6, .875), (-1, 15.3, 1.25)])
 
 
 def _brackets(A):
@@ -535,7 +540,7 @@ def _brackets(A):
                                      ("FR_CamBracketR", (7.40, 9.05), P.BRK_R, (6.60, 9.85), (6.70, 9.45), BRK_FIX_R)):
         s, m = bracket(xw, xm, xj, xs, name.endswith("R"))
         it = out[name] = A.add(name, s, minus=m, cast=dict(fillet=.32, round_=.10, voxel=.10), parent="FR_Base")
-        A.cut(it, g.box(xm[0] - 1, xm[1] + 1, 1, 20, TOP - .5, TOP),
+        A.cut(it, g.box(xm[0] - 1, xm[1] + 1, 1, 20, TOP - 4, TOP),              # 斜腿伸到台面以下的部分全部切掉
               g.cyl((xm[0] - 1, y, z), (xm[1] + 1, y, z), rb, 64),
               g.cyl((xm[0] - 1, y, z), (xm[0], y, z), 2.9), g.cyl((xm[1], y, z), (xm[1] + 1, y, z), 2.9))
         for p, d, xr in ((ju, P.SHAFT_D["just"], xj), (se, P.SHAFT_D["se"], xs)):
@@ -543,11 +548,14 @@ def _brackets(A):
                   g.cyl((xr[0] - .5, *p), (xr[0], *p), 1.6), g.cyl((xr[1], *p), (xr[1] + .5, *p), 1.6))
             A.add("FR_ShaftBearing", g.cyl((xr[0], *p), (xr[1], *p), d / 2 + .124, 40, ch=.02, bore=d / 2 + .002),
                   ((xr[0] + xr[1]) / 2, *p), parent=name)
-        px = {-1: xm[0] + .62, 1: xm[1] - .62}
-        for q, yy, L in ft["bolt"]:
-            A.screw("FR_BoltLarge", .75, L, (px[q], yy, 19.75), (0, 0, -1), "hex", through=[name], into="FR_Base", hh=.48, spot=1.0)
+        px = {-1: xm[0] + .36, 1: xm[1] - .38}                    # 離開腹板根部的圓角，上方才拔得出來
+        for yy, L in ft["bolt"]:
+            A.screw("FR_BoltLarge", .75, L, (xw[0] - BRK_BOLT if xw[0] < 0 else xw[1] + BRK_BOLT, yy, 19.75), (0, 0, -1), "hex", through=[name],
+                    into="FR_Base", hh=.48, spot=1.0)
         for q, yy, L in ft["pin"]:
-            _dowel(A, .3125, L, (px[q], yy, 19.73), (0, 0, -1), name, "FR_Base")
+            zt = min(TOP + L / 2, 19.73)                          # 一半在底腳、一半在底座；底腳在銷的位置銑低
+            _dowel(A, .3125, L, (px[q], yy, zt), (0, 0, -1), name, "FR_Base")
+            A.cut(it, g.cyl((px[q], yy, zt), (px[q], yy, 20.6), .30, 28))
     # 右支架上蓋 A-180（C52 p.142）：主軸承由中心水平面分開；拱頂往上收成一支直立的耳，拉桿由耳上的孔穿過
     r = out["FR_CamBracketR"]
     x0, x1 = P.BRK_R
@@ -605,10 +613,17 @@ def _bolts(A):
     A.cut("FR_Column", g.box(9.75, 12, -14, 3, zc, zc + .6))
     for x, y, L in COL_BOLT:
         t = .10 if L > 2.5 else 0                       # 左前角墊圈
-        A.screw("FR_BoltLarge", .75, L, (x, y, zc + t), (0, 0, -1), "hex", through=["FR_Column"], into="FR_Base", hh=.48, spot=.9)
+        b = A.screw("FR_BoltLarge", .75, L, (x, y, zc + t), (0, 0, -1), "hex", through=["FR_Column"], into="FR_Base", hh=.48, spot=.9)
+        # 螺栓頭上方要有退出的空間：外側兩支讓開後壁上的座墊；內側兩支穿過橫隔角上的缺口，升到右壁大窗的高度再拿出來
+        inner = x < C["x1"]
+        A.cut("FR_Column", g.cyl((x, y, zc), (x, y, 23.75 if inner else zc + L + .75), .72, 36))
+        if inner:
+            legs = [(0, 0, 25.0 - (zc + t - L)), (0, 1.5 if y < -6 else -1.6, 0), (1, 0, 0)]
+            A.route(b, legs)
         if t:
-            A.add("FR_BoltWasher", g.cyl((x, y, zc), (x, y, zc + t), .74, 36, ch=.015, bore=.39), (x, y, zc), parent="FR_Column", bevel=0)
-            A.cut("FR_Column", g.cyl((x, y, zc), (x, y, zc + 1.0), .78, 36))
+            w = A.add("FR_BoltWasher", g.cyl((x, y, zc), (x, y, zc + t), .74, 36, ch=.015, bore=.39), (x, y, zc), parent="FR_Column", bevel=0)
+            A.cut("FR_Column", g.cyl((x, y, zc), (x, y, 23.75), .78, 36))
+            A.route(w, [(0, 0, 26.5 - zc), *legs[1:]])
     for x, y in COL_PIN:
         _dowel(A, .375, 1.125, (x, y, zc - .02), (0, 0, -1), "FR_Column", "FR_Base")
 

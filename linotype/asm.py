@@ -432,6 +432,11 @@ class Asm:
                 i.props["out"] = tuple(float(c) for c in d)
                 i.props["step"] = int(step)
 
+    def route(self, item, legs):
+        """拆解路徑：要轉彎才拿得出來的零件（例如箱形鑄件裡的螺栓）。legs＝[(dx, dy, dz)…]，世界座標、吋；
+        最後一段只看方向，距離由規劃器決定。每一段會不會被擋仍由 explode.py 檢查。"""
+        self.find(item).props["route"] = [float(c) for q in legs for c in q]
+
     # ── 緊固件與小零件 ────────────────────────────────────
     def screw(self, part, d, L, p, n, head="fil", through=(), into=None, parent="", hd=None, hh=None,
               seat=0.0, spot=0.0, **kw):

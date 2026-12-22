@@ -720,11 +720,14 @@ IN_MOUTH = IN.s[-1] - (P.MAG_L - 12.0)      # 字模庫上緣在 IN 上的弧長
 
 @lru_cache(None)
 def _dist(i):
-    """第 i 件的分類事件：抬升、上螺桿、失去支撐、入庫。"""
+    """第 i 件的分類事件：抬升、上螺桿、失去支撐、入庫。
+
+    分類開始後的第一圈沒有抬字模：抬升片原本勾在最高點，這一圈才下降到第一個字模底下（LMP p.251）。
+    """
     ch = P.DEMO_CHANNELS[i]
     j = ORDER.index(i)
     from . import demo, matrix
-    t0 = j * demo.LIFT_DT
+    t0 = (j + 1) * demo.LIFT_DT
     e = P.ear_t(ch)
     pick = t0 + (P.X_SHOULDER - e - FLANK0) / SCREW_V           # 牙面碰到耳的左面
     xd = matrix.drop_x(ch) + P.mat_w(ch)                        # 左面剛過槽道起點 → 齒全部失去支撐
@@ -808,13 +811,42 @@ def kbd_knots(i, dt=1 / 240):
         a = s["arrive"][j]
         xs += [a + w * k / 24 for k in range(25)]
     xs += list(np.linspace(s["up0"], s["up1"], 33)) + list(np.linspace(s["del0"], s["del1"], 45))
+    a, b = s["del0"], s["del1"]                         # 傳送短指碰到整行右端的時刻：前後各留一個節點
+    for _ in range(50):
+        m = (a + b) / 2
+        a, b = (a, m) if line_shift(m) < -1e-9 else (m, b)
+    xs += [b - .001, b, b + .001]
     return np.unique(np.round([x for x in xs if 0 <= x <= s["kbd_end"]], 9))
+
+
+@lru_cache(None)
+def push_kinks(i):
+    """第 i 件在主凸輪段被推動時速度突變的凸輪角：移轉手指推到它、（間隔楔）手指與 pawl 再碰到它、
+    分類推桿推到它、第一個字模頂到軌肩而全行停住。"""
+    def first(a, b, ok):
+        if not ok(cam_pose(i, b)[0]):
+            return []
+        for _ in range(50):
+            m = (a + b) / 2
+            a, b = (a, m) if ok(cam_pose(i, m)[0]) else (m, b)
+        return [b]
+    a, b = PUSH_1
+    x0 = cam_pose(i, a)[0]
+    out = first(a, b, lambda x: x > x0 + 1e-9)
+    if i == I_SB:
+        x1, x2, x3 = (cam_pose(i, c)[0] for c in (PUSH_2[0], PULL[0], 360.0))
+        return tuple(out + first(PUSH_2[0], PULL[0], lambda x: x > x1 + 1e-9) + first(PULL[0], PULL[1], lambda x: abs(x - x2) > 1e-9)
+                     + first(PULL[1], 360.0, lambda x: abs(x - x3) < 1e-9))        # 最後一個：滑到盒內隊伍末端
+    x1, x2 = cam_pose(i, K.SH.PUSH)[0], cam_pose(i, 360.0)[0]
+    return tuple(out + first(K.SH.PUSH, 360.0, lambda x: x > x1 + 1e-9) + first(K.SH.PUSH, 360.0, lambda x: x > x2 - 1e-9))
 
 
 def cam_knots(i):
     v = ["first_elevator", "transfer", "second_elevator", "shifter", "justification", "vise_closing"]
     xs = list(K.knots(*v, step=1.0)) + list(np.arange(DROP_AT, DROP_AT + 3, 0.1)) + list(SE_KNOTS)
     xs += list(np.arange(PUSH_1[0], PUSH_1[1] + 1, 0.25)) + list(np.arange(PUSH_2[0], 360.1, 0.25))
+    for c in push_kinks(i):                             # 轉折點前後各留一個節點，內插才不會把停止點抹圓
+        xs += [c - .02, c, c + .02]
     return np.unique(np.round([x for x in xs if 0 <= x <= 360], 9))
 
 

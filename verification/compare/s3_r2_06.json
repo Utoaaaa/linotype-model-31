@@ -1,0 +1,173 @@
+{
+ "stage": 3,
+ "round": 2,
+ "mechanism": "06",
+ "date": "2026-12-23",
+ "by": "B",
+ "pairs": [
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p046.jpg",
+   "source": "C52 p.34（F-6388 模盤小齒輪與手把）",
+   "crop": [
+    555,
+    75,
+    745,
+    195
+   ],
+   "view": "v:-31,-27,34:-13.3,-17.3,27.7:85:06",
+   "state": "cam=0",
+   "hide": [
+    "CA_MoldDisk",
+    "CA_MoldBody",
+    "CA_MoldCap",
+    "CA_MoldGearArm",
+    "CA_MouthThermostat",
+    "CA_ThermostatConduit",
+    "CA_MoldGearArmSupport",
+    "CA_PotLeg",
+    "CA_MoldSlide"
+   ],
+   "render": "verification/compare/img/s3_r2_06_01.jpg"
+  },
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p046.jpg",
+   "source": "C52 p.34（F-6837 長軸煞車）",
+   "crop": [
+    545,
+    215,
+    740,
+    340
+   ],
+   "view": "v:-27,-17,33:-13.3,-10.6,27.7:110:06",
+   "state": "cam=0",
+   "hide": [
+    "CA_MoldGearArm",
+    "CA_ThermostatConduit",
+    "CA_PotLeg",
+    "CA_PotJacket",
+    "CA_MoldGearArmSupport",
+    "CA_PotThermostat",
+    "CA_PotThermostatCover"
+   ],
+   "render": "verification/compare/img/s3_r2_06_02.jpg"
+  },
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p098.jpg",
+   "source": "C52 p.80",
+   "crop": [
+    90,
+    195,
+    550,
+    790
+   ],
+   "view": "v:-52,-30,50:-5,-6,26:62:06",
+   "state": "cam=0",
+   "hide": [
+    "CA_MoldGearArm",
+    "CA_MoldGearArmSupport",
+    "CA_MoldDisk",
+    "CA_MoldSlide",
+    "CA_DiskGuideUpper",
+    "CA_DiskGuideLower",
+    "CA_PumpBracket",
+    "CA_DiskPinionHandle",
+    "CA_PinionShaft",
+    "CA_PinionBrake",
+    "CA_DiskPinion",
+    "CA_MoldBody",
+    "CA_MoldCap",
+    "CA_MoldCamLever",
+    "CA_PumpBracketSupport",
+    "CA_ControlBox",
+    "CA_ControlBoxDoor"
+   ],
+   "render": "verification/compare/img/s3_r2_06_03.jpg"
+  },
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p120.jpg",
+   "source": "C52 p.102（A-735 泵托架）",
+   "crop": [
+    740,
+    365,
+    940,
+    590
+   ],
+   "view": "v:-22,34,50:-1.5,3,39.5:85:06",
+   "state": "cam=0",
+   "hide": [
+    "CA_PumpLever",
+    "CA_PumpSpringLever",
+    "CA_MoldCamLever",
+    "CA_MoldCamLeverHandle",
+    "CA_PumpLeverShaft",
+    "CA_MoldCamLeverShaft",
+    "CA_PotCover",
+    "CA_PotJacket",
+    "CA_Crucible"
+   ],
+   "render": "verification/compare/img/s3_r2_06_04.jpg"
+  },
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p120.jpg",
+   "source": "C52 p.102（A-970 支撐托架）",
+   "crop": [
+    960,
+    380,
+    1120,
+    590
+   ],
+   "view": "v:-14,22,46:5.4,4.0,41:110:06",
+   "state": "cam=0",
+   "hide": [
+    "CA_PumpBracket",
+    "CA_PumpLever",
+    "CA_PumpSpringLever",
+    "CA_MoldCamLever",
+    "CA_MoldCamLeverHandle",
+    "CA_PumpLeverShaft",
+    "CA_MoldCamLeverShaft"
+   ],
+   "render": "verification/compare/img/s3_r2_06_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31/fig_p010.jpg",
+   "source": "EP31 Fig. 2",
+   "crop": [
+    380,
+    740,
+    960,
+    1240
+   ],
+   "view": "v:-52,-30,46:-9,-6,26:60:06.11",
+   "state": "cam=0",
+   "hide": [
+    "CA_PotLeg",
+    "CA_PotJacket",
+    "CA_PotCover",
+    "CA_Crucible",
+    "CA_MoldDisk",
+    "CA_ControlBox",
+    "CA_ControlBoxDoor",
+    "CA_ThermostatConduit"
+   ],
+   "render": "verification/compare/img/s3_r2_06_06.jpg"
+  }
+ ],
+ "diffs": [
+  {"id": "s3r2-06-01", "severity": "minor", "text": "手把圓盤前面是凸的，目錄上往內凹、中央有孔", "status": "fixed", "resolution": "前面改凹盤，中央開孔"},
+  {"id": "s3r2-06-02", "severity": "minor", "text": "手把靠齒輪一端太細，應是喇叭形漸寬到接近齒根", "status": "fixed", "resolution": "改曲線輪廓，根部半徑 1.27"},
+  {"id": "s3r2-06-03", "severity": "minor", "text": "模盤小齒輪齒面中間少一道環溝", "status": "fixed", "resolution": "車出寬 .06 的環溝"},
+  {"id": "s3r2-06-04", "severity": "minor", "text": "長軸煞車沒有兩支夾緊螺絲", "status": "fixed", "resolution": "加兩支 1/4 吋螺絲，穿過夾塊開縫"},
+  {"id": "s3r2-06-05", "severity": "minor", "text": "長軸煞車稜角太利，實物是鑄件圓角", "status": "fixed", "resolution": "倒角加大到 .05"},
+  {"id": "s3r2-06-06", "severity": "major", "text": "泵托架仍像骨架：A-735 是整片腹板，只有上緣一個長窗", "status": "fixed", "resolution": "下方腹板全部補滿，只留上緣長窗"},
+  {"id": "s3r2-06-07", "severity": "minor", "text": "泵托架中間臂有大圓窗，實物沒有", "status": "fixed", "resolution": "圓窗取消"},
+  {"id": "s3r2-06-08", "severity": "minor", "text": "支撐托架 A-970 是方板、螺栓 2×2 排列；模型是帶狀、一列四支", "status": "open", "resolution": "拱架左腳這一段深度不到 1 吋，放不下兩列；要先改拱架接合面"},
+  {"id": "s3r2-06-09", "severity": "minor", "text": "支撐托架下方軸轂比實物短", "status": "open", "resolution": "左側緊鄰泵彈簧桿的軸轂，沒有空間加長"},
+  {"id": "s3r2-06-10", "severity": "minor", "text": "煞車在實物上分前、後兩半夾合，模型是一件開縫", "status": "open", "resolution": "拆成兩件要改清單，列入尚未確定"},
+  {"id": "s3r2-06-11", "severity": "minor", "text": "鍋腳上端與鍋套的交接沒有寬大的鑄造過渡", "status": "open", "resolution": "鍋腳以螺栓鎖在鍋套上，外形推定"}
+ ],
+ "digest": {
+  "06": "e6e25f465b7baf43c0d9"
+ },
+ "style": "clay"
+}

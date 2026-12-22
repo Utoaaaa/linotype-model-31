@@ -13,6 +13,7 @@ DL_LongFingerLower,長手指（下）,D-3260,1,約 1.5 吋,DL_LongFingerUpper,�
 DL_LongFingerPin,長手指鉸銷,D-3264,1,1/8×7/16 吋,DL_LongFingerBlock,隨滑座,鋼,C51-2 p.255,A,,
 DL_SlideHead,滑座頭,D-3624,1,寬 13/16 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255,A,,
 DL_SlideRod,滑座導桿,D-1638,1,直徑約 .16 吋；長約 5.9 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP p.100,B,,長指座在上面調整位置，所以隨滑座移動
+DL_SlideClamp,滑座行寬夾扣,D-1436,1,約 .35 吋寬（圖版比例）,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255；EP31 Fig. 5,B,,擋住長指座左邊；扳機 D-1657 合為一件
 DL_ReleasingBar,升降架鎖扣釋放條（trail）,D-1886,1,長約 8 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP Fig. 3-9,B,,滑座左移時推開升降架鎖扣並擋住它再扣上
 DL_Pawl,傳送 pawl,D-214,1,約 1.4 吋,DL_ChannelFront,擺動,鋼,C51-2 p.255；LMP p.102,B,,在右端扣住滑座
 DL_PawlSpring,傳送 pawl 彈簧,D-216,1,尺寸推定,DL_ChannelFront,伸縮,鋼,C51-2 p.255,C,S022,
@@ -35,7 +36,7 @@ DL_AirPacking,活塞皮墊圈,D-692,1,配合缸徑,DL_AirPiston,隨活塞,皮革
 DL_AirLink,活塞連桿,D-4572,1,孔距推定 2.9 吋,DL_CamRollArm,平面運動,鋼,C51-2 p.261,C,S022,
 DL_AirVent,氣缸通氣調整件,D-3325,1,約 0.5 吋,DL_AirCylinder,固定,黃銅,C51-2 p.261,B,,
 DL_FESlide,第一升降臂滑座,E-4249,1,30 em；下行約 5、上行約 13 吋,DL_FEGibUpperR,垂直平移,鑄鐵,C52 p.5；LMP p.108、111；LINE49,B,,寬約 5.2 吋由照片量
-DL_FEJawFront,第一升降臂前夾板,E-1657,1,厚 11/16 吋；長約 5.6 吋,DL_FESlide,隨滑座,鋼,C52 p.3；HL p.124,B,,模型目前厚 .495 吋，第二次交件處理
+DL_FEJawFront,第一升降臂前夾板,E-1657,1,厚 11/16 吋；長約 5.6 吋,DL_FESlide,隨滑座,鋼,C52 p.3；HL p.124；LMP Fig. 1-10,B,,下段前面退進 .05 吋，讓開夾口蓋後緣
 DL_FEJawBack,第一升降臂後夾板,E-1552,1,唇 .053 吋,DL_FESlide,隨滑座,鋼,C52 p.3,B,,
 DL_FESeparatingBlock,夾板隔塊,E-2754,1,字模體寬 .562 吋,DL_FESlide,隨滑座,鋼,C52 p.3；LMP p.108,B,,
 DL_FEDuplexRail,第一升降臂 duplex rail,E-1219,1,30 em,DL_FEJawFront,前後平移,鋼,C52 p.3；LMP p.108,B,,移轉高度時退開
@@ -58,4 +59,4 @@ DL_FEAuxLever,第一升降臂輔助桿,BB-117,1,約 20 吋,DL_FELeverShaft,繞�
 DL_FECamRoll,第一升降臂凸輪滾子,B-8,1,直徑推定 1.88 吋,DL_FECamRollStud,滾動,鋼,C52 p.5,C,S023,
 DL_FECamRollStud,凸輪滾子軸柱,BB-118,1,直徑約 5/8 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5,B,,
 DL_FELeverShaft,第一升降臂與推出桿共用軸,BB-150,1,長約 32 吋,FR_Base,擺動,鋼,C52 p.51；EP31 Figs. 1、6,B,,左端伸出左支架外
-DL_Screw,傳送與第一升降臂螺絲,,30,10-24 至 3/8-16,FR_FacePlate,固定,鋼,C51-2 p.253–261；C52 p.2–7 圖,C,S039,
+DL_Screw,傳送與第一升降臂螺絲,,25,10-24 至 3/8-16,FR_FacePlate,固定,鋼,C51-2 p.253–261；C52 p.2–7 圖,C,S039,

@@ -131,20 +131,24 @@ def k03():
         for n, q in M.fk(st("cam", x), list(pose)).items():
             pose[n].append(q)
 
-    def moves(n):
+    def moves(n, p, tol=2e-4):
         """每個取樣間隔內是否移動。"""
-        p = pose[n]
         r = np.linalg.norm(M.items[n].final.v, axis=1).max() if M.items[n].final else 1.0
-        return np.array([np.linalg.norm(a[1] - b[1]) + r * np.abs(a[0] - b[0]).max() > 2e-4 for a, b in zip(p, p[1:])])
-    run_, bad = {n: moves(n) for n in pose}, []
+        return np.array([np.linalg.norm(a[1] - b[1]) + r * np.abs(a[0] - b[0]).max() > tol for a, b in zip(p, p[1:])])
+
+    def pushed_by(n, k):
+        """第 k 個間隔再分成 16 份：n 有在動的每一小份，末端都要有正在移動的工件頂著（開始接觸的瞬間落在半度中間時才不會誤判）。"""
+        xs = np.linspace(X[k], X[k + 1], 17)
+        mov = [q for q in line if run_[q][k]]
+        p = [M.fk(st("cam", float(x)), [n, *mov]) for x in xs]
+        go = moves(n, [q[n] for q in p], 2e-4 / 16)
+        return bool(mov) and go.any() and all(_touching(W, n, mov, st("cam", float(xs[i + 1]))) for i in np.nonzero(go)[0])
+    run_, bad = {n: moves(n, pose[n]) for n in pose}, []
     hold = {}
     for n in cand:
         ks = np.nonzero(run_[n])[0]
-        miss = None
         for k in ks:
-            mov = [q for q in line if run_[q][k]]
-            s = st("cam", (X[k] + X[k + 1]) / 2)
-            hold[n, k] = bool(M.items[n].final and _touching(W, n, mov, s))
+            hold[n, k] = bool(M.items[n].final) and pushed_by(n, k)
         lone = [k for k in ks if not (hold[n, k] or any(hold.get((m, k)) for m in g[n]))]
         miss = f"{n}：主凸輪 {X[lone[0]]:g}–{X[lone[-1] + 1]:g}° 在動，但沒有東西頂著它" if len(lone) else None
         (bad.append(miss) if miss else pushed.append(n))

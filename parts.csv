@@ -33,17 +33,17 @@
 01-032,間隔楔直立連桿,KB_SpacebandRod,H-2502,1 鍵盤,1,長約 13 吋,,上下平移,鋼,C51-1 p.52–53；LMP p.86,B,,由間隔楔凸輪架頂起、只做平移，故不設父零件
 01-033,短鍵桿,KB_ShortKeyrod,H-2483,1 鍵盤,90,鉤段 .250 吋,KB_KeyrodGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
 01-034,長鍵桿,KB_LongKeyrod,H-4475,1 鍵盤,90,長約 17 吋,KB_KeyrodGuideUpper,上下平移,鋼,C51-1 p.50–53,C,S014,各桿料號不同；長度依空間配置
-01-035,鍵桿框架,KB_KeyrodFrame,H-2521,1 鍵盤,1,寬約 17.5 吋,FR_FacePlate,固定,鋼,C51-1 p.50–51,B,,
+01-035,鍵桿框架,KB_KeyrodFrame,H-2521,1 鍵盤,1,寬約 17.5 吋,FR_DistSupport,固定,鋼,C51-1 p.50–51；EP31 Fig. 9,B,,鎖點：右下腳板兩支螺絲鎖 FR_DistSupport 前臂左側面、左臂兩支螺絲鎖中間軸左軸承座 DR_InterBracket；鎖點位置 C 級
 01-036,鍵桿上導板,KB_KeyrodGuideUpper,H-4450,1 鍵盤,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
 01-037,鍵桿下導板,KB_KeyrodGuideLower,H-2518,1 鍵盤,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
 01-038,稿架托盤,KB_CopyTray,,1 鍵盤,1,約 9.2×4.5 吋,KB_CopyTrayArm,固定,鋼,LINE49 照片,B,,料號查不到；X 形壓筋
 01-039,稿架支臂,KB_CopyTrayArm,,1 鍵盤,2,直徑約 0.4 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
 01-040,稿架固定旋鈕,KB_CopyTrayKnob,,1 鍵盤,1,直徑約 1.1 吋,KB_CopyTray,固定,鋼,LINE49 照片,B,,
 01-041,鍵盤傳動皮帶,KB_DriveBelt,,1 鍵盤,1,寬約 3/8 吋,,隨輪速循環,皮革,C51-1 p.3 後視圖,C,S014,中間軸到滾筒軸
-01-042,鍵盤固定螺絲,KB_Screw,,1 鍵盤,34,8-32 至 1/4-20,KB_Body,固定,鋼,C51-1 p.2–19 圖,C,S039,各螺絲的父零件為所鎖的件（側板、導板、鎖板、凸輪架框）
+01-042,鍵盤固定螺絲,KB_Screw,,1 鍵盤,38,8-32 至 1/4-20,KB_Body,固定,鋼,C51-1 p.2–19 圖,C,S039,各螺絲的父零件為所鎖的件（側板、導板、鎖板、凸輪架框）；其中 4 支鎖鍵桿框架
 02-001,字模庫上板,MG_PlateUpper,I-3882,2 字模庫與擒縱,4,91 槽；上緣槽距 1/4 吋；槽深 1/16 吋,MG_Frame,固定（可整庫抽出）,黃銅,C51-1 p.81；LMP p.57–58,B,,料號為整庫總成；長寬由 EP31 Fig. 8 量
 02-002,字模庫下板,MG_PlateLower,,2 字模庫與擒縱,4,91 槽；上緣槽距 1/4 吋；槽深 1/16 吋,MG_Frame,固定（可整庫抽出）,黃銅,LMP p.57–58,B,,
-02-003,字模庫側條,MG_SideRail,I-399,2 字模庫與擒縱,8,長約 24.75 吋,MG_PlateLower,固定,鋼,C51-1 p.82–83,B,,
+02-003,字模庫側條,MG_SideRail,I-399,2 字模庫與擒縱,8,長 25.30 吋（與上下板同長）,MG_PlateLower,固定,鋼,C51-1 p.82–83,B,,
 02-004,字模庫橫條,MG_CrossBar,I-401,2 字模庫與擒縱,16,每庫四條,MG_PlateLower,固定,鋼,C51-1 p.82–83；EP31 Fig. 8,B,,端條料號 I-402
 02-005,字模庫夾合螺絲,MG_BindingScrew,I-242,2 字模庫與擒縱,64,長 1 3/16 吋,MG_PlateUpper,固定,鋼,C51-1 p.82–83,C,S039,每庫 16 顆為推定
 02-006,字模鎖條,MG_LockingBar,I-2293,2 字模庫與擒縱,4,長約 17 吋,MG_PlateUpper,左右滑動,鋼,C51-1 p.84–85；LMP p.75–76,B,,工作中在開放位置
@@ -65,15 +65,15 @@
 02-022,擒縱桿支架,MG_LeverSupport,J-4807,2 字模庫與擒縱,2,約 6×4 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.72–73,B,,
 02-023,擒縱桿梳板,MG_LeverComb,J-4806,2 字模庫與擒縱,2,每桿一槽,MG_LeverSupport,固定,鋼,C51-1 p.72–73,B,,短桿導板料號 J-4814
 02-024,字模庫框,MG_Frame,,2 字模庫與擒縱,4,框距 2.5 吋,MG_ElevatingShaft,隨升降滑柱沿庫面垂直方向移動,鑄鐵,EP31 p.20、Fig. 8；LMP p.344–346,B,,本體料號查不到（S038）
-02-025,字模庫框導軌,MG_FrameGuide,I-5892,2 字模庫與擒縱,2,左右各一,FR_Arch,固定,鑄鐵,C51-1 p.96–97；EP31 Fig. 8,B,,左件料號 I-5893
-02-026,字模庫升降滑柱,MG_ElevatingShaft,I-5890,2 字模庫與擒縱,1,帶齒條；約 3 吋方,FR_ElevSupport,沿庫面垂直方向升降,鑄鐵,C51-1 p.119；EP31 Fig. 8；LMP p.344–346,B,,
-02-027,升降滑柱座,MG_ElevatingBracket,,2 字模庫與擒縱,1,約 6×6 吋,FR_ElevSupport,固定,鑄鐵,EP31 Fig. 8,B,,料號查不到（S038）
+02-025,字模庫框導軌,MG_FrameGuide,I-5892,2 字模庫與擒縱,2,左右各一；三個開口槽,MG_Frame,隨最下層庫框升降,鋼,C51-1 p.96–97；EP31 Fig. 8、步驟 103,B,,左件料號 I-5893；鎖在最下層庫框，三個槽卡住上面三框的調整銷
+02-026,字模庫升降滑柱,MG_ElevatingShaft,I-5890,2 字模庫與擒縱,1,帶齒條；約 3 吋方,FR_ElevBracketSupport,沿庫面垂直方向升降,鑄鐵,C51-1 p.119；EP31 Fig. 8；LMP p.344–346,B,,
+02-027,升降滑柱座,MG_ElevatingBracket,,2 字模庫與擒縱,1,約 6×6 吋,FR_ElevBracketSupport,固定,鑄鐵,EP31 Fig. 8,B,,料號查不到（S038）；舌片夾在 18 號承座兩頰之間，一螺栓一定位銷
 02-028,升降齒輪,MG_Sector,I-5867,2 字模庫與擒縱,1,與齒條嚙合,MG_DrumShaft,旋轉,鋼,C51-1 p.119、133；LMP p.344,C,S016,齒數推定：15 齒、周節 .5；一圈＝三個庫距
 02-029,彈簧鼓軸,MG_DrumShaft,I-4935,2 字模庫與擒縱,1,長約 14 吋,MG_ElevatingBracket,旋轉,鋼,C51-1 p.133,B,,
 02-030,平衡彈簧鼓,MG_SpringDrum,I-5635,2 字模庫與擒縱,2,每鼓兩條發條,MG_DrumShaft,旋轉,鑄鐵,C51-1 p.119、133,B,,左件料號 I-5636
 02-031,升降蝸輪,MG_WormGear,I-4973,2 字模庫與擒縱,1,曲柄一圈轉約 1/3 圈,MG_DrumShaft,旋轉,黃銅,C51-1 p.133；LMP p.344,C,S016,齒數推定：蝸輪 18、蝸桿 6 頭
 02-032,升降蝸桿,MG_Worm,I-4962,2 字模庫與擒縱,1,與蝸輪嚙合,MG_CrankShaftLower,旋轉,鋼,C51-1 p.133,B,,
-02-033,曲柄下接軸,MG_CrankShaftLower,I-5847,2 字模庫與擒縱,1,長約 20 吋,FR_ElevSupport,旋轉,鋼,C51-1 p.125,B,,
+02-033,曲柄下接軸,MG_CrankShaftLower,I-5847,2 字模庫與擒縱,1,長約 16 吋,FR_ElevBracketSupport,旋轉,鋼,C51-1 p.125,B,,
 02-034,萬向接頭,MG_UniversalJoint,,2 字模庫與擒縱,2,直徑約 1.1 吋,MG_CrankShaftLower,旋轉,鋼,LMP p.344–346,C,S016,
 02-035,曲柄軸,MG_CrankShaft,I-4913,2 字模庫與擒縱,1,長約 10.7 吋,MG_CrankBracket,旋轉,鋼,C51-1 p.118–121,C,S016,長度依空間推定：由組字器皮帶輪與中間軸下方穿過
 02-036,換庫曲柄,MG_Crank,I-5150,2 字模庫與擒縱,1,臂長約 5.5 吋,MG_CrankShaft,旋轉,鋼,C51-1 p.118–121；LINE49 照片,B,,
@@ -87,6 +87,9 @@
 02-044,框架分離手柄,MG_ElevatingHandle,I-5825,2 字模庫與擒縱,1,長約 7 吋,MG_FrameGuide,擺動,鋼,C51-1 p.102–103；EP31 Fig. 10,B,,
 02-045,取庫承接臂,MG_SupportArm,I-5903,2 字模庫與擒縱,2,長約 12 吋,FR_Arch,擺動,鋼,C51-1 p.102–103,B,,左件料號 I-5904
 02-046,字模庫與框架螺絲,MG_Screw,,2 字模庫與擒縱,40,1/4-20 至 3/8-16,MG_Frame,固定,鋼,C51-1 p.92–103 圖,C,S039,
+02-047,前導片座托架（右）,MG_FrontGuideBracketR,,2 字模庫與擒縱,1,約 13×14 吋；厚推定,FR_Arch,固定,鑄鐵,EP31 Fig. 6 的 24 號、步驟 74,B,,Front Guide Holder Bracket（R.H.）；兩支六角螺栓鎖拱架右腿、兩支圓柱頭螺絲與兩支定位銷鎖 FR_DistSupport；側形由 Fig. 6 校正相機量得；X 位置與厚度 C 級；料號查不到
+02-048,托架、曲柄座與導板螺絲,MG_BracketScrew,,2 字模庫與擒縱,10,1/2-13、3/8-16、5/16-18,FR_DistSupport,固定,鋼,EP31 步驟 74、98；EP31 Fig. 8,C,S039,升降托架 1（鎖 FR_ElevBracketSupport）、曲柄座 1、前導托架六角 2（鎖 FR_Arch）與圓柱頭 2、庫框導板左右各 2（鎖最下層 MG_Frame）
+02-049,托架、曲柄座與導板定位銷,MG_BracketPin,,2 字模庫與擒縱,9,直徑 1/4 與 3/8 吋,FR_DistSupport,固定,鋼,EP31 步驟 74；EP31 Fig. 8；C51-1 p.96–97（A-118）,C,S039,升降托架 1、曲柄座 2、前導托架 2、庫框導板左右各 2
 03-001,組字入口上板（傾斜段）,AS_EntrancePlateUpper,D-2987,3 組字,1,寬約 17.5 吋；斜面約 32.5 度（由字模庫下端與導片位置推得）,FR_FacePlate,固定,鑄鐵,C51-1 p.203；LMP p.79,B,,料號為整塊總成
 03-002,組字入口下板（垂直段）,AS_EntrancePlateLower,,3 組字,1,下緣沿輸送帶傾斜,FR_FacePlate,固定,鑄鐵,LMP p.79；C51-1 p.202 圖,B,,
 03-003,組字導片,AS_Guide,J-2508,3 組字,28,28 片；相鄰間距小於 3/4 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.207；LMP p.79,B,,料號為第一片；其餘 J-5513 至 J-2533
@@ -95,15 +98,15 @@
 03-006,組字入口蓋,AS_EntranceCover,D-5024,3 組字,1,約 16.9×17 吋,AS_CoverHinge,固定（可掀開）,鋼,C51-1 p.209；LINE49 照片,B,,
 03-007,入口蓋鉸鏈條,AS_CoverHinge,D-5023,3 組字,1,長約 16 吋,FR_FacePlate,固定,鋼,C51-1 p.209,B,,
 03-008,入口蓋彈性緩衝片,AS_CoverBuffer,D-4488,3 組字,2,約 14×1 吋,AS_EntranceCover,固定,橡膠,C51-1 p.209,B,,
-03-009,入口蓋鎖扣,AS_CoverLatch,D-1483,3 組字,1,約 1.5 吋,AS_EntranceCover,固定,鋼,C51-1 p.205,B,,
+03-009,入口蓋鎖扣,AS_CoverLatch,D-1483,3 組字,1,約 0.6 吋（照片換算）,AS_EntrancePlateLower,固定,鋼,C51-1 p.204–205；LINE49 照片,B,,在蓋的斜邊中段；托架 D-4403 併入下板
 03-010,字模輸送帶,AS_Belt,D-4059,3 組字,1,長 43 3/4 吋；寬推定 0.5 吋,AS_BeltPlate,隨輪循環,皮革,C51-1 p.231–233,C,S018,長度為 A 級；寬度查不到；父零件改為固定件，否則整條會跟著輪轉
 03-011,輸送帶支撐板,AS_BeltPlate,D-829,3 組字,1,長 14 15/64 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205,B,,
 03-012,輸送帶驅動輪,AS_BeltPulley,D-3245,3 組字,1,三輻；直徑推定 3.2 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.230–231；LMP Fig. 1-5,C,S018,
 03-013,輸送帶惰輪,AS_IdlerPulley,D-5410,3 組字,1,直徑推定 3.2 吋（與驅動輪相同，皮帶長 43 3/4 吋才吻合）,AS_IdlerStud,連續旋轉,黃銅,C51-1 p.205；LMP Fig. 3-5,C,S018,
 03-014,惰輪軸柱,AS_IdlerStud,D-5411,3 組字,1,3/8-16,AS_BeltPlate,固定（可調張力）,鋼,C51-1 p.205,B,,
-03-015,輸送帶張力輪,AS_TensionPulley,,3 組字,1,直徑 1.72 吋（照片換算）,AS_TensionStud,連續旋轉,鋼,EP31 Fig. 12 #2、步驟 152,B,,壓在下行帶外側，調整皮帶張力
-03-016,張力輪軸,AS_TensionStud,,3 組字,1,直徑約 3/8 吋,AS_TensionBracket,固定,鋼,EP31 Fig. 12 #2、步驟 152,B,,直徑比照惰輪軸柱
-03-017,張力輪托座,AS_TensionBracket,,3 組字,1,約 1.6×1.8 吋,FR_FacePlate,固定（可調張力）,鑄鐵,EP31 Fig. 12 #2、步驟 152,B,,外形為推定
+03-015,輸送帶張力輪,AS_TensionPulley,D-5452,3 組字,1,直徑 1.72 吋（照片換算）,AS_TensionStud,連續旋轉,鋼,C51-1 p.204–205；EP31 Fig. 12 #2、步驟 152,B,,壓在下行帶外側，調整皮帶張力
+03-016,張力輪軸,AS_TensionStud,D-5456,3 組字,1,直徑約 3/8 吋,AS_TensionBracket,固定,鋼,C51-1 p.204–205；EP31 Fig. 12 #2、步驟 152,B,,直徑比照惰輪軸柱
+03-017,張力輪托座,AS_TensionBracket,D-5454,3 組字,1,約 1.6×1.8 吋,FR_FacePlate,固定（可調張力）,鑄鐵,C51-1 p.204–205；EP31 Fig. 12 #2、步驟 152,B,,原件是擺臂 D-5453 加扭簧 D-5455；這裡把擺臂併入托座，外形為推定
 03-018,組字座,AS_Block,D-6435,3 組字,1,約 6×5 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.231；LMP Fig. 1-5,B,,
 03-019,組字驅動軸,AS_PulleyShaft,D-6650,3 組字,1,直徑約 1/2 吋,AS_Block,連續旋轉,鋼,C51-1 p.231,B,,
 03-020,固定驅動輪,AS_TightPulley,D-1896,3 組字,1,直徑約 3 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,
@@ -122,56 +125,59 @@
 03-033,滑槽軌彈簧片,AS_ChuteRailSpring,D-3497,3 組字,2,厚約 0.02 吋,AS_ChuteRailFront,固定,鋼,C51-1 p.231–233；LMP p.83,B,,後軌件料號 D-559
 03-034,滑槽彈片,AS_ChuteFinger,D-3318,3 組字,1,距滑槽軌約 3/32 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205；FP -22-,A,,
 03-035,字模擋止彈片,AS_CatchSpring,D-18,3 組字,1,凸出 1/32 吋,AS_Block,彈性,鋼,C51-1 p.233；FP -21-,A,,
-03-036,組字器蓋板,AS_AssemblerCover,D-5963,3 組字,1,約 11×9 吋三角形,AS_Block,固定,鋼,C51-1 p.231；LINE49 照片,B,,
-03-037,組字滑座,AS_Slide,D-5678,3 組字,1,30 em；C 形斷面；全行程約 5 吋,AS_SlideBracket,左右平移,鋼,C51-2 p.234–235；LMP p.90–92,B,,
-03-038,組字滑座手指,AS_SlideFinger,D-3856,3 組字,1,距星輪約 .015 吋,AS_Slide,隨滑座,鋼,C51-2 p.235；FP -16-,B,,
-03-039,滑座刻度齒條,AS_SlideScale,D-882,3 組字,1,每格 6 點,AS_Slide,隨滑座,鋼,C51-2 p.235；LMP p.91,A,,
-03-040,行寬夾塊,AS_SlideClamp,D-1656,3 組字,1,約 1.2 吋,AS_Slide,隨滑座,鋼,C51-2 p.235,B,,
-03-041,滑座托架,AS_SlideBracket,D-3072,3 組字,1,長約 11 吋,FR_FacePlate,固定,鑄鐵,C51-2 p.235；LINE49 照片,B,,
-03-042,滑座滾輪,AS_SlideRoll,D-2954,3 組字,2,直徑約 0.5 吋,AS_SlideBracket,旋轉,鋼,C51-2 p.237,B,,
-03-043,滑座煞車,AS_Brake,D-4390,3 組字,1,約 1.5 吋,AS_SlideBracket,小幅擺動,鋼,C51-2 p.237；LMP p.90–92,B,,
-03-044,煞車塊,AS_BrakeBlock,D-5422,3 組字,2,纖維,AS_Brake,夾住滑座,纖維,C51-2 p.237；LMP p.92,B,,
-03-045,煞車操作長桿,AS_BrakeLever,D-5727,3 組字,1,長約 6 吋,AS_SlideBracket,擺動,鋼,C51-2 p.235；LMP p.91,B,,
-03-046,滑座回位發條鼓,AS_ReturnDrum,D-4430,3 組字,1,直徑約 2 吋,AS_SlideBracket,旋轉,鋼,C51-2 p.237；LMP p.91,B,,
-03-047,組字升降架前板,AS_ElevFront,D-5139,3 組字,1,30 em；前後板間距 .569 吋,AS_ElevBack,升降約 5 吋,鋼,C51-2 p.243；FP -25-；LINE49,B,,寬高由照片量
-03-048,組字升降架後板,AS_ElevBack,D-6051,3 組字,1,30 em,AS_GibL,升降約 5 吋,鋼,C51-2 p.243；LMP Fig. 1-8,B,,寬高由照片量
-03-049,升降架閘門,AS_ElevGate,D-5147,3 組字,1,字模耳到閘門 .002–.015 吋,AS_ElevFront,繞下緣鉸桿擺動,鋼,C51-2 p.245；FP -24-,B,,
-03-050,閘門鉸桿,AS_ElevGateRod,,3 組字,1,直徑約 3/16 吋,AS_ElevFront,固定,鋼,LMP Fig. 1-8,C,S021,
-03-051,閘門彈簧,AS_ElevGateSpring,D-5132,3 組字,1,張力 8–12 盎司,AS_ElevFront,扭轉,鋼,C51-2 p.245；FP -24-,B,,
-03-052,長 duplex rail,AS_RailLong,D-2314,3 組字,1,30 em,AS_ElevFront,隨升降架,鋼,C51-2 p.249,B,,
-03-053,短 duplex rail,AS_RailShort,D-3047,3 組字,1,長約 0.8 吋,AS_ElevFront,隨升降架,鋼,C51-2 p.249,B,,
-03-054,duplex rail 操作桿,AS_RailLever,D-3142,3 組字,2,長約 2 吋,AS_ElevFront,隨升降架,鋼,C51-2 p.249,B,,短軌桿料號 D-571
-03-055,升降架後軌,AS_RailBack,D-5144,3 組字,1,30 em,AS_ElevBack,隨升降架,鋼,C51-2 p.247,B,,
-03-056,升降架右端擋 pawl,AS_ElevPawl,D-5142,3 組字,1,約 0.5 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.247,B,,
-03-057,擋 pawl 樞銷,AS_ElevPawlPin,,3 組字,1,直徑約 .045 吋,AS_RailBack,隨升降架,鋼,C51-2 p.247,C,S021,pawl 必須有樞軸；尺寸為推定
-03-058,升降架鎖扣,AS_ElevLatch,D-72,3 組字,1,間隙不超過 .010 吋,AS_ElevBack,擺動,鋼,C51-2 p.247；FP -25-,B,,
-03-059,升降架停止條,AS_ElevStopBar,D-4207,3 組字,1,約 2 吋,FR_FacePlate,固定,鋼,C51-2 p.249,B,,
-03-060,升降架左導條,AS_GibL,D-93,3 組字,1,30 em,FR_FacePlate,固定,鋼,C51-2 p.249,B,,
-03-061,升降架右導條,AS_GibR,D-5964,3 組字,1,長 5 3/4 吋,FR_FacePlate,固定,鋼,C51-2 p.248–249,A,,
-03-062,字模緩衝塊（前）,AS_BufferFront,D-646,3 組字,1,約 0.9×0.1 吋,AS_ElevFront,隨升降架,纖維,C51-2 p.249；LMP p.95,B,,尺寸依通道
-03-063,字模緩衝塊（後）,AS_BufferBack,D-3345,3 組字,1,約 0.9×0.1 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249；LMP p.95,B,,尺寸依通道
-03-064,傳送滑座觸發銷,AS_ReleasePin,D-87,3 組字,1,直徑約 1/8 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249,B,,
-03-065,升降架槓桿,AS_ElevLever,BB-478,3 組字,1,臂長約 9.6 吋（由軸位、升降行程與連桿孔距 6 吋推得）,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251,C,S021,在軸左端；由鍵盤左側往後上方伸到升降架下方
-03-066,升降架槓桿軸,AS_ElevLeverShaft,BB-434,3 組字,1,長約 20 吋,KB_Body,擺動,鋼,C51-2 p.250–251；LINE49,B,,沿鍵盤前緣
-03-067,升降架槓桿軸套管,AS_ElevShaftSleeve,BB-713,3 組字,1,直徑約 0.6 吋；長約 15 吋,AS_ElevLeverShaft,套在軸上,鋼,C51-2 p.250–251；LINE49,B,,正面照中鍵盤前緣的亮圓桿
-03-068,升降架手柄,AS_ElevHandle,BB-423,3 組字,1,長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251；LINE49,B,,在鍵盤右側；往下壓使升降架上升
-03-069,升降架連桿,AS_ElevLink,D-5392,3 組字,1,孔距約 6 吋,AS_ElevLever,平面運動,鋼,C51-2 p.251,C,S021,
-03-070,升降架平衡彈簧,AS_ElevSpring,H-3959,3 組字,1,外徑 1/2 吋；長 4 3/4；線徑 .074,AS_ElevLeverShaft,伸縮,鋼,C51-2 p.251、411,A,,
-03-071,間隔楔盒前板,AS_SBBoxFront,D-782,3 組字,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6；LINE49,B,,
-03-072,間隔楔盒後板,AS_SBBoxBack,D-783,3 組字,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-073,盒上軌（前）,AS_SBRailFront,D-431,3 組字,1,傾斜向右下,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-074,盒上軌（後）,AS_SBRailBack,D-167,3 組字,1,傾斜向右下,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-075,間隔楔盒 pawl,AS_SBPawl,D-186,3 組字,2,尖端薄,AS_SBBoxFront,上下平移,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-076,盒 pawl 彈簧,AS_SBPawlSpring,D-182,3 組字,2,片簧,AS_SBPawl,隨 pawl,鋼,C51-1 p.225,B,,後件料號 D-183
-03-077,盒 pawl 桿,AS_SBPawlLever,D-462,3 組字,1,長約 3.3 吋,AS_SBBoxFront,擺動,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-078,盒中央板,AS_SBCenterBar,D-487,3 組字,1,只容一支間隔楔,AS_SBBoxBack,固定,鋼,C51-1 p.225,B,,
-03-079,間隔楔滑槽（前）,AS_SBChuteFront,D-2414,3 組字,1,長約 6 吋,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-080,間隔楔滑槽（後）,AS_SBChuteBack,D-2415,3 組字,1,長約 6 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-081,間隔楔橫桿,AS_SBKeyLever,H-874,3 組字,1,模型長 4.2 吋（目錄圖換算約 9 吋）,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86,B,,左側是移轉通道，放不下 9 吋；長度與支點為偏離，待查
-03-082,橫桿支架,AS_SBKeyBracket,H-3795,3 組字,1,約 1.5 吋,FR_FacePlate,固定,鋼,C51-1 p.227,B,,
-03-083,間隔楔長楔,AS_SBWedge,J-3556,3 組字,12,長 3.775 吋、寬 .560 吋；連套片厚 .0375–.1035 吋,,自由件；長楔相對套片滑動,鋼,LMP p.85；C56 p.23–24；INT p.3、41；CM-C,B,,料號為整支；盒內 12 支；斜度 1:41 為推得（S020）
-03-084,間隔楔短套片,AS_SBSleeve,J-3554,3 組字,12,高 1.351 吋（底到耳頂）；耳高 .091 吋；耳寬約 .90 吋,,自由件,鋼,C56 p.24；HL p.91；LMP p.238、Figs. 1-10、6-17；CM-C,B,,停止銷 J-180 做在套片上
-03-085,組字機構螺絲,AS_Screw,,3 組字,46,6-32 至 1/4-32,AS_Block,固定,鋼,C51-1 p.202–233 圖,C,S039,
+03-036,組字器護板,AS_AssemblerCover,D-5963,3 組字,1,約 5×4 吋；右上角大圓角,AS_Block,固定,鋼,C51-1 p.230–231；LINE49 照片,B,,遮住輸送帶驅動輪；右段大護板另列 AS_FacePlateCover
+03-037,面板右段護板,AS_FacePlateCover,D-4425,3 組字,1,約 11.5×11.6 吋；左上沿輸送帶斜切,FR_FacePlate,固定,鋼,C51-2 p.238–239；C51-1 p.220；LINE49 照片,B,,30 em 用；料號為連同回位發條鼓的總成；L 形凸肋依 p.220 與 LINE49
+03-038,組字滑座,AS_Slide,D-5678,3 組字,1,30 em；C 形斷面；全行程約 5 吋,AS_SlideBracket,左右平移,鋼,C51-2 p.234–235；LMP p.90–92,B,,
+03-039,組字滑座手指,AS_SlideFinger,D-3856,3 組字,1,距星輪約 .015 吋,AS_Slide,隨滑座,鋼,C51-2 p.235；FP -16-,B,,
+03-040,滑座刻度齒條,AS_SlideScale,D-882,3 組字,1,每格 6 點,AS_Slide,隨滑座,鋼,C51-2 p.235；LMP p.91,A,,
+03-041,行寬夾塊,AS_SlideClamp,D-1656,3 組字,1,約 1.2 吋,AS_Slide,隨滑座,鋼,C51-2 p.235,B,,
+03-042,滑座托架,AS_SlideBracket,D-3072,3 組字,1,長約 11 吋,FR_FacePlate,固定,鑄鐵,C51-2 p.235；LINE49 照片,B,,
+03-043,滑座滾輪,AS_SlideRoll,D-2954,3 組字,2,直徑約 0.5 吋,AS_SlideBracket,旋轉,鋼,C51-2 p.237,B,,
+03-044,滑座煞車,AS_Brake,D-4390,3 組字,1,約 1.5 吋,AS_SlideBracket,小幅擺動,鋼,C51-2 p.237；LMP p.90–92,B,,
+03-045,煞車塊,AS_BrakeBlock,D-5422,3 組字,2,纖維,AS_Brake,夾住滑座,纖維,C51-2 p.237；LMP p.92,B,,
+03-046,煞車操作長桿,AS_BrakeLever,D-5727,3 組字,1,長約 6 吋,AS_SlideBracket,擺動,鋼,C51-2 p.235；LMP p.91,B,,
+03-047,滑座回位發條鼓,AS_ReturnDrum,D-4430,3 組字,1,直徑約 2 吋,AS_FacePlateCover,旋轉,鋼,C51-2 p.237–239；LMP p.91；LINE49,B,,裝在右段護板的短柱上（C51-2 p.238 D-4426）
+03-048,組字升降架前板,AS_ElevFront,D-5139,3 組字,1,30 em；前後板間距 .569 吋,AS_ElevBack,升降約 5 吋,鋼,C51-2 p.243；FP -25-；LINE49,B,,寬高由照片量
+03-049,組字升降架後板,AS_ElevBack,D-6051,3 組字,1,30 em,AS_GibL,升降約 5 吋,鋼,C51-2 p.243；LMP Fig. 1-8,B,,寬高由照片量
+03-050,升降架閘門,AS_ElevGate,D-5147,3 組字,1,字模耳到閘門 .002–.015 吋,AS_ElevFront,繞下緣鉸桿擺動,鋼,C51-2 p.245；FP -24-,B,,
+03-051,閘門鉸桿,AS_ElevGateRod,,3 組字,1,直徑約 3/16 吋,AS_ElevFront,固定,鋼,LMP Fig. 1-8,C,S021,
+03-052,閘門彈簧,AS_ElevGateSpring,D-5132,3 組字,1,張力 8–12 盎司,AS_ElevFront,扭轉,鋼,C51-2 p.245；FP -24-,B,,
+03-053,長 duplex rail,AS_RailLong,D-2314,3 組字,1,30 em,AS_ElevFront,隨升降架,鋼,C51-2 p.249,B,,
+03-054,短 duplex rail,AS_RailShort,D-3047,3 組字,1,長約 0.8 吋,AS_ElevFront,隨升降架,鋼,C51-2 p.249,B,,
+03-055,duplex rail 操作桿,AS_RailLever,D-3142,3 組字,2,長約 2 吋,AS_ElevFront,隨升降架,鋼,C51-2 p.249,B,,短軌桿料號 D-571
+03-056,升降架後軌,AS_RailBack,D-5144,3 組字,1,30 em,AS_ElevBack,隨升降架,鋼,C51-2 p.247,B,,
+03-057,升降架右端擋 pawl,AS_ElevPawl,D-5142,3 組字,1,約 0.5 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.247,B,,
+03-058,擋 pawl 樞銷,AS_ElevPawlPin,,3 組字,1,直徑約 .045 吋,AS_RailBack,隨升降架,鋼,C51-2 p.247,C,S021,pawl 必須有樞軸；尺寸為推定
+03-059,升降架鎖扣,AS_ElevLatch,D-72,3 組字,1,間隙不超過 .010 吋,AS_ElevBack,擺動,鋼,C51-2 p.247；FP -25-,B,,
+03-060,升降架停止條,AS_ElevStopBar,D-4207,3 組字,1,約 2 吋,FR_FacePlate,固定,鋼,C51-2 p.249,B,,
+03-061,升降架左導條,AS_GibL,D-93,3 組字,1,30 em,FR_FacePlate,固定,鋼,C51-2 p.249,B,,
+03-062,升降架右導條,AS_GibR,D-5964,3 組字,1,長 5 3/4 吋,FR_FacePlate,固定,鋼,C51-2 p.248–249,A,,
+03-063,字模緩衝塊（前）,AS_BufferFront,D-646,3 組字,1,約 0.9×0.1 吋,AS_ElevFront,隨升降架,纖維,C51-2 p.249；LMP p.95,B,,尺寸依通道
+03-064,字模緩衝塊（後）,AS_BufferBack,D-3345,3 組字,1,約 0.9×0.1 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249；LMP p.95,B,,尺寸依通道
+03-065,傳送滑座觸發銷,AS_ReleasePin,D-87,3 組字,1,直徑約 1/8 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249,B,,
+03-066,升降架槓桿,AS_ElevLever,BB-478,3 組字,1,臂長約 10.1 吋（由軸位、升降行程與連桿孔距 6 吋推得；目錄圖換算約 10.7）,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251,C,S021,在軸左端；由鍵盤左側往後上方伸到升降架下方
+03-067,升降架槓桿軸,AS_ElevLeverShaft,BB-434,3 組字,1,長約 20 吋,KB_Body,擺動,鋼,C51-2 p.250–251；LINE49,B,,沿鍵盤前緣
+03-068,升降架槓桿軸套管,AS_ElevShaftSleeve,BB-713,3 組字,1,直徑約 0.6 吋；長約 15 吋,AS_ElevLeverShaft,套在軸上,鋼,C51-2 p.250–251；LINE49,B,,正面照中鍵盤前緣的亮圓桿
+03-069,升降架手柄,AS_ElevHandle,BB-423,3 組字,1,長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251；LINE49,B,,在鍵盤右側；往下壓使升降架上升
+03-070,升降架連桿,AS_ElevLink,D-5392,3 組字,1,孔距約 6 吋,AS_ElevLever,平面運動,鋼,C51-2 p.251,C,S021,
+03-071,升降架平衡彈簧,AS_ElevSpring,H-3959,3 組字,1,外徑 1/2 吋；長 4 3/4；線徑 .074,AS_ElevLeverShaft,伸縮,鋼,C51-2 p.251、411,A,,
+03-072,間隔楔盒前板,AS_SBBoxFront,D-782,3 組字,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6；LINE49,B,,
+03-073,間隔楔盒後板,AS_SBBoxBack,D-783,3 組字,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-074,盒上軌（前）,AS_SBRailFront,D-431,3 組字,1,傾斜向右下,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-075,盒上軌（後）,AS_SBRailBack,D-167,3 組字,1,傾斜向右下,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-076,間隔楔盒 pawl,AS_SBPawl,D-186,3 組字,2,尖端薄,AS_SBBoxFront,上下平移,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-077,盒 pawl 彈簧,AS_SBPawlSpring,D-182,3 組字,2,片簧,AS_SBPawl,隨 pawl,鋼,C51-1 p.225,B,,後件料號 D-183
+03-078,盒 pawl 桿,AS_SBPawlLever,D-462,3 組字,1,長約 3.3 吋,AS_SBBoxFront,擺動,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-079,橫桿調整螺絲,AS_SBAdjustScrew,D-875,3 組字,1,8-32,AS_SBPawlLever,隨 pawl 桿,鋼,C51-1 p.225；LMP Fig. 1-6 #4、p.89,B,,裝在 pawl 桿後端，由橫桿頂起；螺紋依鎖緊螺帽 D-802
+03-080,間隔楔擋板（滑槽短板）,AS_SBDetainPlate,D-677,3 組字,1,高過第一支長楔下端 3/64–1/16 吋,AS_SBBoxBack,固定,鋼,LMP Fig. 1-6 #6、p.88；Harding p.87；C51-1 p.225,B,,Harding 稱短板唇部勾住楔下端；料號對應為判讀
+03-081,盒中央板,AS_SBCenterBar,D-487,3 組字,1,只容一支間隔楔,AS_SBBoxBack,固定,鋼,C51-1 p.225,B,,
+03-082,間隔楔滑槽（前）,AS_SBChuteFront,D-2414,3 組字,1,長約 6 吋,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-083,間隔楔滑槽（後）,AS_SBChuteBack,D-2415,3 組字,1,長約 6 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-084,間隔楔橫桿,AS_SBKeyLever,H-874,3 組字,1,模型長 4.2 吋（目錄圖換算約 9 吋）,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86,B,,左側是移轉通道，放不下 9 吋；長度與支點為偏離，待查
+03-085,橫桿支架,AS_SBKeyBracket,H-3795,3 組字,1,約 1.5 吋,FR_FacePlate,固定,鋼,C51-1 p.227,B,,
+03-086,間隔楔長楔,AS_SBWedge,J-3556,3 組字,12,長 3.775 吋、寬 .560 吋；連套片厚 .0375–.1035 吋,,自由件；長楔相對套片滑動,鋼,LMP p.85；C56 p.23–24；INT p.3、41；CM-C,B,,料號為整支；盒內 12 支；斜度 1:41 為推得（S020）
+03-087,間隔楔短套片,AS_SBSleeve,J-3554,3 組字,12,高 1.351 吋（底到耳頂）；耳高 .091 吋；耳寬約 .90 吋,,自由件,鋼,C56 p.24；HL p.91；LMP p.238、Figs. 1-10、6-17；CM-C,B,,停止銷 J-180 做在套片上
+03-088,組字機構螺絲,AS_Screw,,3 組字,46,6-32 至 1/4-32,AS_Block,固定,鋼,C51-1 p.202–233 圖,C,S039,
 04-001,傳送通道前板,DL_ChannelFront,D-1477,4 傳送與第一升降臂,1,30 em；前後軌間距 .566–.572 吋,FR_FacePlate,固定,鋼,C51-2 p.257；FP -27-；LINE49 照片,B,,長度由照片量
 04-002,傳送通道後板,DL_ChannelBack,D-5563,4 傳送與第一升降臂,1,30 em,FR_FacePlate,固定,鋼,C51-2 p.257；LINE49 照片,B,,長度由照片量
 04-003,傳送通道前軌,DL_ChannelRailFront,D-1123,4 傳送與第一升降臂,1,承托下耳,DL_ChannelFront,固定,鋼,C51-2 p.257,B,,
@@ -186,59 +192,60 @@
 04-012,長手指鉸銷,DL_LongFingerPin,D-3264,4 傳送與第一升降臂,1,1/8×7/16 吋,DL_LongFingerBlock,隨滑座,鋼,C51-2 p.255,A,,
 04-013,滑座頭,DL_SlideHead,D-3624,4 傳送與第一升降臂,1,寬 13/16 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255,A,,
 04-014,滑座導桿,DL_SlideRod,D-1638,4 傳送與第一升降臂,1,直徑約 .16 吋；長約 5.9 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP p.100,B,,長指座在上面調整位置，所以隨滑座移動
-04-015,升降架鎖扣釋放條（trail）,DL_ReleasingBar,D-1886,4 傳送與第一升降臂,1,長約 8 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP Fig. 3-9,B,,滑座左移時推開升降架鎖扣並擋住它再扣上
-04-016,傳送 pawl,DL_Pawl,D-214,4 傳送與第一升降臂,1,約 1.4 吋,DL_ChannelFront,擺動,鋼,C51-2 p.255；LMP p.102,B,,在右端扣住滑座
-04-017,傳送 pawl 彈簧,DL_PawlSpring,D-216,4 傳送與第一升降臂,1,尺寸推定,DL_ChannelFront,伸縮,鋼,C51-2 p.255,C,S022,
-04-018,滑座止擋,DL_SlideStop,D-1548,4 傳送與第一升降臂,1,約 1.2 吋,DL_ChannelFront,固定,鋼,C51-2 p.255,B,,
-04-019,滑座止擋螺絲,DL_SlideStopScrew,E-194,4 傳送與第一升降臂,1,3/8-16×1 3/16 吋,DL_SlideStop,固定,鋼,C51-2 p.255,A,,
-04-020,傳送連桿,DL_Link,D-4074,4 傳送與第一升降臂,1,孔距推定,DL_SlideHead,平面運動,鋼,C51-2 p.259,C,S022,
-04-021,傳送連桿螺絲,DL_LinkScrew,D-1404,4 傳送與第一升降臂,2,1/4 吋級,DL_Link,隨連桿,鋼,C51-2 p.259,B,,
-04-022,傳送長桿,DL_Lever,B-919,4 傳送與第一升降臂,1,軸到桿端 15.1 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259；LMP Fig. 3-9,C,S022,長度依行程推定
-04-023,傳送桿軸,DL_LeverShaft,B-111,4 傳送與第一升降臂,1,長約 14 吋,FR_Column,擺動,鋼,C51-2 p.259,B,,
-04-024,傳送桿夾緊螺絲,DL_LeverClampScrew,B-295,4 傳送與第一升降臂,2,1/2-12×1 1/2 吋,DL_Lever,固定,鋼,C51-2 p.259；HL p.100,A,,
-04-025,傳送凸輪滾子臂,DL_CamRollArm,B-917,4 傳送與第一升降臂,1,臂長推定,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259,C,S022,
-04-026,傳送凸輪滾子,DL_CamRoll,B-43,4 傳送與第一升降臂,1,直徑推定 1.5 吋,DL_CamRollPin,滾動,鋼,C51-2 p.259,C,S023,
-04-027,傳送凸輪滾子銷,DL_CamRollPin,B-322,4 傳送與第一升降臂,1,直徑約 1/2 吋,DL_CamRollArm,隨臂,鋼,C51-2 p.259,B,,
-04-028,傳送彈簧臂,DL_SpringArm,B-364,4 傳送與第一升降臂,1,約 4 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259,B,,
-04-029,傳送彈簧,DL_Spring,B-827,4 傳送與第一升降臂,1,外徑 1 3/8 吋；長 11 15/16；線徑 .146,DL_SpringArm,伸縮,鋼,C51-2 p.259、411,A,,
-04-030,傳送彈簧鉤,DL_SpringHook,B-35,4 傳送與第一升降臂,1,約 2 吋,FR_Column,固定,鋼,C51-2 p.259,B,,
-04-031,傳送氣缸,DL_AirCylinder,D-1888,4 傳送與第一升降臂,1,缸徑推定 1.25 吋,FR_Column,固定,鑄鐵,C51-2 p.261；LMP p.106,C,S022,
-04-032,傳送氣缸活塞,DL_AirPiston,D-691,4 傳送與第一升降臂,1,配合缸徑,DL_AirLink,左右平移,鋼,C51-2 p.261,C,S022,
-04-033,活塞皮墊圈,DL_AirPacking,D-692,4 傳送與第一升降臂,1,配合缸徑,DL_AirPiston,隨活塞,皮革,C51-2 p.261；LMP p.106,C,S022,
-04-034,活塞連桿,DL_AirLink,D-4572,4 傳送與第一升降臂,1,孔距推定 2.9 吋,DL_CamRollArm,平面運動,鋼,C51-2 p.261,C,S022,
-04-035,氣缸通氣調整件,DL_AirVent,D-3325,4 傳送與第一升降臂,1,約 0.5 吋,DL_AirCylinder,固定,黃銅,C51-2 p.261,B,,
-04-036,第一升降臂滑座,DL_FESlide,E-4249,4 傳送與第一升降臂,1,30 em；下行約 5、上行約 13 吋,DL_FEGibUpperR,垂直平移,鑄鐵,C52 p.5；LMP p.108、111；LINE49,B,,寬約 5.2 吋由照片量
-04-037,第一升降臂前夾板,DL_FEJawFront,E-1657,4 傳送與第一升降臂,1,厚 11/16 吋；長約 5.6 吋,DL_FESlide,隨滑座,鋼,C52 p.3；HL p.124,B,,模型目前厚 .495 吋，第二次交件處理
-04-038,第一升降臂後夾板,DL_FEJawBack,E-1552,4 傳送與第一升降臂,1,唇 .053 吋,DL_FESlide,隨滑座,鋼,C52 p.3,B,,
-04-039,夾板隔塊,DL_FESeparatingBlock,E-2754,4 傳送與第一升降臂,1,字模體寬 .562 吋,DL_FESlide,隨滑座,鋼,C52 p.3；LMP p.108,B,,
-04-040,第一升降臂 duplex rail,DL_FEDuplexRail,E-1219,4 傳送與第一升降臂,1,30 em,DL_FEJawFront,前後平移,鋼,C52 p.3；LMP p.108,B,,移轉高度時退開
-04-041,duplex rail 桿,DL_FEDuplexLever,E-379,4 傳送與第一升降臂,2,約 1 吋,DL_FEJawFront,擺動,鋼,C52 p.3；LMP p.108,B,,
-04-042,duplex rail 彈簧,DL_FEDuplexSpring,E-381,4 傳送與第一升降臂,2,尺寸推定,DL_FEJawFront,伸縮,鋼,C52 p.3；LMP p.108,C,S034,
-04-043,行擋塊,DL_FELineStop,E-5882,4 傳送與第一升降臂,1,約 0.8 吋,DL_FEJawFront,左右平移,黃銅,C52 p.3；LMP p.108,B,,
-04-044,前夾板螺絲,DL_FEJawScrew,G-716,4 傳送與第一升降臂,2,3/8-16×1 吋,DL_FEJawFront,隨滑座,鋼,C52 p.3；LMP p.108,A,,
-04-045,滑座右上導條,DL_FEGibUpperR,E-4761,4 傳送與第一升降臂,1,間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.5；LMP p.108,B,,
-04-046,滑座右下導條,DL_FEGibLowerR,E-2043,4 傳送與第一升降臂,1,間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.5；LMP p.108,B,,
-04-047,滑座左導條（上、下）,DL_FEGibL,E-819,4 傳送與第一升降臂,2,間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.5；LMP p.108,B,,
-04-048,滑座中央止擋螺絲,DL_FECenterScrew,E-429,4 傳送與第一升降臂,1,1/2-12,DL_FESlide,隨滑座,鋼,C52 p.5；LMP p.111,A,,坐在 vise cap 上
-04-049,滑座上位止擋螺絲,DL_FEStopScrew,BB-175,4 傳送與第一升降臂,1,3/8-16×1 1/2 吋,DL_FESlide,隨滑座,鋼,C52 p.5；LMP p.112,A,,
-04-050,第一升降臂連桿管,DL_FELinkTube,B-253,4 傳送與第一升降臂,1,孔心距 8 1/2 吋,DL_FEEyeboltLower,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
-04-051,連桿上眼螺栓,DL_FEEyeboltUpper,B-91,4 傳送與第一升降臂,1,端距 3/4 吋；左牙,DL_FELinkTube,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
-04-052,連桿下眼螺栓,DL_FEEyeboltLower,B-92,4 傳送與第一升降臂,1,端距 13/16 吋；右牙,DL_FELever,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
-04-053,連桿緩衝彈簧,DL_FELinkSpring,B-94,4 傳送與第一升降臂,1,外徑 3/4 吋；長 5 3/8 吋；21 圈,DL_FELinkTube,壓縮,鋼,C52 p.5、162,C,S034,線徑印刷值不可能成立，改用 .187 吋
-04-054,連桿銷,DL_FELinkPin,E-88,4 傳送與第一升降臂,2,3/8×1 5/16 吋,DL_FELever,平面運動,鋼,C52 p.5,A,,
-04-055,第一升降臂長桿,DL_FELever,BB-276,4 傳送與第一升降臂,1,軸到前端銷 37.8 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.5；EP31 Fig. 6,B,,由軸位與連桿位置算出
-04-056,第一升降臂輔助桿,DL_FEAuxLever,BB-117,4 傳送與第一升降臂,1,約 20 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.5；EP31 Fig. 7,B,,
-04-057,第一升降臂凸輪滾子,DL_FECamRoll,B-8,4 傳送與第一升降臂,1,直徑推定 1.88 吋,DL_FECamRollStud,滾動,鋼,C52 p.5,C,S023,
-04-058,凸輪滾子軸柱,DL_FECamRollStud,BB-118,4 傳送與第一升降臂,1,直徑約 5/8 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5,B,,
-04-059,第一升降臂與推出桿共用軸,DL_FELeverShaft,BB-150,4 傳送與第一升降臂,1,長約 32 吋,FR_Base,擺動,鋼,C52 p.51；EP31 Figs. 1、6,B,,左端伸出左支架外
-04-060,傳送與第一升降臂螺絲,DL_Screw,,4 傳送與第一升降臂,30,10-24 至 3/8-16,FR_FacePlate,固定,鋼,C51-2 p.253–261；C52 p.2–7 圖,C,S039,
+04-015,滑座行寬夾扣,DL_SlideClamp,D-1436,4 傳送與第一升降臂,1,約 .35 吋寬（圖版比例）,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255；EP31 Fig. 5,B,,擋住長指座左邊；扳機 D-1657 合為一件
+04-016,升降架鎖扣釋放條（trail）,DL_ReleasingBar,D-1886,4 傳送與第一升降臂,1,長約 8 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP Fig. 3-9,B,,滑座左移時推開升降架鎖扣並擋住它再扣上
+04-017,傳送 pawl,DL_Pawl,D-214,4 傳送與第一升降臂,1,約 1.4 吋,DL_ChannelFront,擺動,鋼,C51-2 p.255；LMP p.102,B,,在右端扣住滑座
+04-018,傳送 pawl 彈簧,DL_PawlSpring,D-216,4 傳送與第一升降臂,1,尺寸推定,DL_ChannelFront,伸縮,鋼,C51-2 p.255,C,S022,
+04-019,滑座止擋,DL_SlideStop,D-1548,4 傳送與第一升降臂,1,約 1.2 吋,DL_ChannelFront,固定,鋼,C51-2 p.255,B,,
+04-020,滑座止擋螺絲,DL_SlideStopScrew,E-194,4 傳送與第一升降臂,1,3/8-16×1 3/16 吋,DL_SlideStop,固定,鋼,C51-2 p.255,A,,
+04-021,傳送連桿,DL_Link,D-4074,4 傳送與第一升降臂,1,孔距推定,DL_SlideHead,平面運動,鋼,C51-2 p.259,C,S022,
+04-022,傳送連桿螺絲,DL_LinkScrew,D-1404,4 傳送與第一升降臂,2,1/4 吋級,DL_Link,隨連桿,鋼,C51-2 p.259,B,,
+04-023,傳送長桿,DL_Lever,B-919,4 傳送與第一升降臂,1,軸到桿端 15.1 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259；LMP Fig. 3-9,C,S022,長度依行程推定
+04-024,傳送桿軸,DL_LeverShaft,B-111,4 傳送與第一升降臂,1,長約 14 吋,FR_Column,擺動,鋼,C51-2 p.259,B,,
+04-025,傳送桿夾緊螺絲,DL_LeverClampScrew,B-295,4 傳送與第一升降臂,2,1/2-12×1 1/2 吋,DL_Lever,固定,鋼,C51-2 p.259；HL p.100,A,,
+04-026,傳送凸輪滾子臂,DL_CamRollArm,B-917,4 傳送與第一升降臂,1,臂長推定,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259,C,S022,
+04-027,傳送凸輪滾子,DL_CamRoll,B-43,4 傳送與第一升降臂,1,直徑推定 1.5 吋,DL_CamRollPin,滾動,鋼,C51-2 p.259,C,S023,
+04-028,傳送凸輪滾子銷,DL_CamRollPin,B-322,4 傳送與第一升降臂,1,直徑約 1/2 吋,DL_CamRollArm,隨臂,鋼,C51-2 p.259,B,,
+04-029,傳送彈簧臂,DL_SpringArm,B-364,4 傳送與第一升降臂,1,約 4 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259,B,,
+04-030,傳送彈簧,DL_Spring,B-827,4 傳送與第一升降臂,1,外徑 1 3/8 吋；長 11 15/16；線徑 .146,DL_SpringArm,伸縮,鋼,C51-2 p.259、411,A,,
+04-031,傳送彈簧鉤,DL_SpringHook,B-35,4 傳送與第一升降臂,1,約 2 吋,FR_Column,固定,鋼,C51-2 p.259,B,,
+04-032,傳送氣缸,DL_AirCylinder,D-1888,4 傳送與第一升降臂,1,缸徑推定 1.25 吋,FR_Column,固定,鑄鐵,C51-2 p.261；LMP p.106,C,S022,
+04-033,傳送氣缸活塞,DL_AirPiston,D-691,4 傳送與第一升降臂,1,配合缸徑,DL_AirLink,左右平移,鋼,C51-2 p.261,C,S022,
+04-034,活塞皮墊圈,DL_AirPacking,D-692,4 傳送與第一升降臂,1,配合缸徑,DL_AirPiston,隨活塞,皮革,C51-2 p.261；LMP p.106,C,S022,
+04-035,活塞連桿,DL_AirLink,D-4572,4 傳送與第一升降臂,1,孔距推定 2.9 吋,DL_CamRollArm,平面運動,鋼,C51-2 p.261,C,S022,
+04-036,氣缸通氣調整件,DL_AirVent,D-3325,4 傳送與第一升降臂,1,約 0.5 吋,DL_AirCylinder,固定,黃銅,C51-2 p.261,B,,
+04-037,第一升降臂滑座,DL_FESlide,E-4249,4 傳送與第一升降臂,1,30 em；下行約 5、上行約 13 吋,DL_FEGibUpperR,垂直平移,鑄鐵,C52 p.5；LMP p.108、111；LINE49,B,,寬約 5.2 吋由照片量
+04-038,第一升降臂前夾板,DL_FEJawFront,E-1657,4 傳送與第一升降臂,1,厚 11/16 吋；長約 5.6 吋,DL_FESlide,隨滑座,鋼,C52 p.3；HL p.124；LMP Fig. 1-10,B,,下段前面退進 .05 吋，讓開夾口蓋後緣
+04-039,第一升降臂後夾板,DL_FEJawBack,E-1552,4 傳送與第一升降臂,1,唇 .053 吋,DL_FESlide,隨滑座,鋼,C52 p.3,B,,
+04-040,夾板隔塊,DL_FESeparatingBlock,E-2754,4 傳送與第一升降臂,1,字模體寬 .562 吋,DL_FESlide,隨滑座,鋼,C52 p.3；LMP p.108,B,,
+04-041,第一升降臂 duplex rail,DL_FEDuplexRail,E-1219,4 傳送與第一升降臂,1,30 em,DL_FEJawFront,前後平移,鋼,C52 p.3；LMP p.108,B,,移轉高度時退開
+04-042,duplex rail 桿,DL_FEDuplexLever,E-379,4 傳送與第一升降臂,2,約 1 吋,DL_FEJawFront,擺動,鋼,C52 p.3；LMP p.108,B,,
+04-043,duplex rail 彈簧,DL_FEDuplexSpring,E-381,4 傳送與第一升降臂,2,尺寸推定,DL_FEJawFront,伸縮,鋼,C52 p.3；LMP p.108,C,S034,
+04-044,行擋塊,DL_FELineStop,E-5882,4 傳送與第一升降臂,1,約 0.8 吋,DL_FEJawFront,左右平移,黃銅,C52 p.3；LMP p.108,B,,
+04-045,前夾板螺絲,DL_FEJawScrew,G-716,4 傳送與第一升降臂,2,3/8-16×1 吋,DL_FEJawFront,隨滑座,鋼,C52 p.3；LMP p.108,A,,
+04-046,滑座右上導條,DL_FEGibUpperR,E-4761,4 傳送與第一升降臂,1,間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.5；LMP p.108,B,,
+04-047,滑座右下導條,DL_FEGibLowerR,E-2043,4 傳送與第一升降臂,1,間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.5；LMP p.108,B,,
+04-048,滑座左導條（上、下）,DL_FEGibL,E-819,4 傳送與第一升降臂,2,間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.5；LMP p.108,B,,
+04-049,滑座中央止擋螺絲,DL_FECenterScrew,E-429,4 傳送與第一升降臂,1,1/2-12,DL_FESlide,隨滑座,鋼,C52 p.5；LMP p.111,A,,坐在 vise cap 上
+04-050,滑座上位止擋螺絲,DL_FEStopScrew,BB-175,4 傳送與第一升降臂,1,3/8-16×1 1/2 吋,DL_FESlide,隨滑座,鋼,C52 p.5；LMP p.112,A,,
+04-051,第一升降臂連桿管,DL_FELinkTube,B-253,4 傳送與第一升降臂,1,孔心距 8 1/2 吋,DL_FEEyeboltLower,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
+04-052,連桿上眼螺栓,DL_FEEyeboltUpper,B-91,4 傳送與第一升降臂,1,端距 3/4 吋；左牙,DL_FELinkTube,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
+04-053,連桿下眼螺栓,DL_FEEyeboltLower,B-92,4 傳送與第一升降臂,1,端距 13/16 吋；右牙,DL_FELever,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
+04-054,連桿緩衝彈簧,DL_FELinkSpring,B-94,4 傳送與第一升降臂,1,外徑 3/4 吋；長 5 3/8 吋；21 圈,DL_FELinkTube,壓縮,鋼,C52 p.5、162,C,S034,線徑印刷值不可能成立，改用 .187 吋
+04-055,連桿銷,DL_FELinkPin,E-88,4 傳送與第一升降臂,2,3/8×1 5/16 吋,DL_FELever,平面運動,鋼,C52 p.5,A,,
+04-056,第一升降臂長桿,DL_FELever,BB-276,4 傳送與第一升降臂,1,軸到前端銷 37.8 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.5；EP31 Fig. 6,B,,由軸位與連桿位置算出
+04-057,第一升降臂輔助桿,DL_FEAuxLever,BB-117,4 傳送與第一升降臂,1,約 20 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.5；EP31 Fig. 7,B,,
+04-058,第一升降臂凸輪滾子,DL_FECamRoll,B-8,4 傳送與第一升降臂,1,直徑推定 1.88 吋,DL_FECamRollStud,滾動,鋼,C52 p.5,C,S023,
+04-059,凸輪滾子軸柱,DL_FECamRollStud,BB-118,4 傳送與第一升降臂,1,直徑約 5/8 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5,B,,
+04-060,第一升降臂與推出桿共用軸,DL_FELeverShaft,BB-150,4 傳送與第一升降臂,1,長約 32 吋,FR_Base,擺動,鋼,C52 p.51；EP31 Figs. 1、6,B,,左端伸出左支架外
+04-061,傳送與第一升降臂螺絲,DL_Screw,,4 傳送與第一升降臂,25,10-24 至 3/8-16,FR_FacePlate,固定,鋼,C51-2 p.253–261；C52 p.2–7 圖,C,S039,
 05-001,夾口架,JU_ViseFrame,E-2047,5 夾口與齊行,1,寬約 18 吋；高約 19 吋,JU_ViseShaft,固定（可前傾）,鑄鐵,C52 p.11；LMP p.123；LINE49 照片,B,,
 05-002,夾口蓋,JU_ViseCap,E-4729,5 夾口與齊行,1,約 15×2.4 吋,JU_ViseFrame,固定,鑄鐵,C52 p.11；LMP p.123；LINE49 照片,B,,
 05-003,夾口蓋螺絲,JU_ViseCapScrew,E-3,5 夾口與齊行,4,3/8-16×2 1/8 吋,JU_ViseCap,固定,鋼,C52 p.11；LMP p.123,A,,
 05-004,夾口架軸（兼鍋腳軸）,JU_ViseShaft,E-131,5 夾口與齊行,1,長約 16 1/2 吋,FR_Base,固定,鋼,C52 p.11；LMP p.123；EP31 Fig. 6,B,,長度由鍋腳與夾口架轂的位置算出
-05-005,夾口鎖緊螺絲與手柄,JU_ViseLockScrew,E-1875,5 夾口與齊行,2,左右各一；手柄長約 3 吋,JU_ViseFrame,旋轉（停在鎖緊位置）,鋼,C52 p.11；LMP p.123；LINE49 照片,B,,
-05-006,夾口鎖緊柱,JU_ViseLockStud,E-133,5 夾口與齊行,2,約 1 吋,FR_Column,固定,鋼,C52 p.11；LMP p.123,B,,左件料號 E-135
-05-007,夾口平衡彈簧,JU_ViseBalanceSpring,E-1260,5 夾口與齊行,1,外徑 1 1/2 吋；線徑 .250；長 13 1/4；53 圈,JU_ViseFrame,伸縮,鋼,C52 p.163,A,,
+05-005,夾口鎖緊螺絲與手柄,JU_ViseLockScrew,E-1875,5 夾口與齊行,2,左右各一；全長約 6 吋；手柄長約 3 吋,JU_ViseCap,旋轉（停在鎖緊位置）,鋼,C52 p.10–11；LMP p.123、Fig. 1-11；LINE49 照片,B,,
+05-006,夾口鎖緊柱,JU_ViseLockStud,E-133,5 夾口與齊行,2,露出約 2 吋,FR_Column,固定,鋼,C52 p.10–11；LMP p.123；EP31 Fig. 2 編號 23,B,,左件料號 E-135，座在模盤齒輪臂上（CA_MoldGearArm）
+05-007,夾口平衡彈簧,JU_ViseBalanceSpring,E-1260,5 夾口與齊行,1,外徑 1 1/2 吋；線徑 .250；長 13 1/4；53 圈,JU_ViseFrame,固定（夾口架放倒時才拉長）,鋼,C52 p.163；EP31 Fig. 2 編號 38,A,,
 05-008,左夾口,JU_JawLeft,E-1883,5 夾口與齊行,1,長約 5.2 吋,JU_JawLeftBlock,左右平移約 .02 吋,鋼,C52 p.17；LMP p.125,B,,端面決定行長
 05-009,左夾口座,JU_JawLeftBlock,E-1882,5 夾口與齊行,1,約 1.5 吋,JU_ViseFrame,左右平移,鋼,C52 p.17；LMP p.125,B,,
 05-010,右夾口,JU_JawRight,E-631,5 夾口與齊行,1,長約 1.8 吋,JU_JawRightBlock,左右微動,鋼,C52 p.17；LMP p.125,B,,微動量用來解除泵鎖定
@@ -257,8 +264,8 @@
 05-023,第一齊行推桿（左）,JU_RodFirst,E-71,5 夾口與齊行,1,長約 21 吋,JU_ViseFrame,上下平移,鋼,C52 p.19；LMP p.125,B,,長度由橫桿與長桿托墊的高度算出
 05-024,第二齊行推桿（右）,JU_RodSecond,E-2028,5 夾口與齊行,1,長約 21 吋,JU_ViseFrame,上下平移,鋼,C52 p.19；LMP p.125,B,,長度由橫桿與長桿托墊的高度算出
 05-025,齊行橫桿,JU_Bar,E-3615,5 夾口與齊行,1,長約 7 吋,JU_RodSecond,上下平移與傾斜,鋼,C52 p.21；LMP p.125,B,,推間隔楔下端；右端銷在右推桿、左端長孔浮動
-05-026,齊行斜撐桿,JU_Brace,E-3614,5 夾口與齊行,1,約 5 吋,JU_RodSecond,上下平移,鋼,C52 p.21；LMP p.125,B,,
-05-027,橫桿右端座,JU_BarStudBlock,,5 夾口與齊行,1,約 0.9 吋,JU_RodSecond,上下平移,鋼,LMP Fig. 2-11,B,,料號查不到
+05-026,齊行斜撐桿,JU_Brace,E-3614,5 夾口與齊行,1,約 12 吋,JU_BarStudBlock,上下平移,鋼,C52 p.20–21；LMP p.125,B,,長度由橫桿與推桿下段鑄座的位置算出；C52 p.20 照片與橫桿的比例約 11 吋
+05-027,斜撐下端鑄座,JU_BarStudBlock,,5 夾口與齊行,1,約 1.8 吋,JU_RodSecond,上下平移,鋼,LMP p.125、Fig. 2-11,B,,料號查不到；夾在右推桿下段、卡住斜撐下端（jawed casting）
 05-028,夾口閉合桿,JU_ViseClosingLever,BB-629,5 夾口與齊行,1,約 33 吋,JU_LeverShaft,繞軸擺動,鑄鐵,C52 p.19；LMP p.127；EP31 Fig. 6,B,,
 05-029,齊行桿,JU_JustificationLever,BB-619,5 夾口與齊行,1,約 33 吋,JU_LeverShaft,繞軸擺動,鑄鐵,C52 p.21；LMP p.127；EP31 Fig. 6,B,,
 05-030,夾口閉合凸輪滾子,JU_ViseClosingRoll,B-8,5 夾口與齊行,1,直徑推定 2 吋,JU_ViseClosingLever,滾動,鋼,C52 p.5、19,C,S023,
@@ -270,18 +277,27 @@
 05-036,安全停機桿,JU_VAStopRod,E-1094,5 夾口與齊行,1,被滑座壓低約 1/32 吋,JU_ViseFrame,上下平移,鋼,C52 p.22–23；LMP p.113,B,,
 05-037,安全停機 pawl,JU_VAPawl,E-59,5 夾口與齊行,1,間隙約 .010 吋,JU_VAStopRod,隨桿,鋼,C52 p.22–23；LMP p.113,B,,
 05-038,安全停機桿彈簧,JU_VASpring,E-62,5 夾口與齊行,1,尺寸推定,JU_VAStopRod,伸縮,鋼,C52 p.22–23,C,S034,
-05-039,模盤安全 dog,JU_VADog,E-350,5 夾口與齊行,1,約 2.5 吋,JU_ViseFrame,被模盤推前,鋼,C52 p.22–23；LMP p.113,B,,LMP p.113：裝在夾口架內、由模盤推前
-05-040,安全停機搖桿,JU_VALever,E-201,5 夾口與齊行,1,約 4 吋；兩臂比 60：98,JU_ViseFrame,擺動,鋼,C52 p.22–23,B,S043,30 em 用；臂比由 C52 p.22 照片的孔位量得；樞軸銷 B-222（1/4×1 3/16）
-05-041,安全停機連接桿,JU_VABar,E-406,5 夾口與齊行,1,長約 22 吋,FR_Column,平移,鋼,C52 p.22–23、126–127；LMP Fig. 7-21 編號 44；EP31 Fig. 2 編號 33,B,S043,前端只被搖桿頂到（夾口架要能翻下）、後叉套在端柱 45；走立柱左外側、疊在啟動連接桿上面
-05-042,安全停機調整螺絲,JU_VAScrew,E-204,5 夾口與齊行,1,3/8-16×1 7/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5、23、127,A,,同一料號在 C52 p.23 印成 7/16、p.127 印成 1 7/16；取後者
-05-043,安全停機壓桿鐘形臂支架,JU_VABracket,E-2091,5 夾口與齊行,1,約 1.5 吋,JU_ViseFrame,固定,鑄鐵,C52 p.22–23；LMP p.115 Fig. 4-10,B,,型錄名為 stop rod lever bracket：支撐鐘形臂；JU_VALever 的樞軸銷（B-222）座在夾口架上
-05-044,安全停機壓桿鐘形臂,JU_VARodLever,E-2090,5 夾口與齊行,1,臂長約 .6 與 .9 吋,JU_VABracket,擺動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 62,B,,推出時壓低停機桿；料號 A、尺寸依圖比例
-05-045,安全停機鐘形臂滾子,JU_VARodRoll,D-5738,5 夾口與齊行,1,外徑約 1/2 吋,JU_VARodLever,滾動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 63,B,,滾在第一升降滑座背面；料號 A（D-5738 為滾珠軸承式，另有實心 D-6397）、尺寸依圖比例
-05-046,模盤安全 dog 彈簧,JU_VADogSpring,E-64,5 夾口與齊行,1,外徑 11/32 吋；長 1 15/16；線徑 .048；15 圈,JU_VADog,壓縮,鋼,C52 p.23、162 Table 24,A,,
-05-047,泵安全停止長桿,JU_PumpStopLong,BB-561,5 夾口與齊行,1,間隙 1/32 吋,JU_ViseFrame,擺動,鋼,C52 p.107；LMP p.156–158,B,,
-05-048,泵安全停止短桿,JU_PumpStopShort,BB-564,5 夾口與齊行,1,約 5 吋,JU_PumpStopLong,擺動,鋼,C52 p.107,B,,
-05-049,泵安全停止桿,JU_PumpStopRod,BB-567,5 夾口與齊行,1,長約 14 吋,JU_PumpStopShort,平移,鋼,C52 p.107,B,,
-05-050,夾口與齊行螺絲,JU_Screw,,5 夾口與齊行,34,1/4-20 至 1/2-12,JU_ViseFrame,固定,鋼,C52 p.8–23 圖,C,S039,
+05-039,安全停機 pawl 彈簧,JU_VAPawlSpring,,5 夾口與齊行,1,外徑約 .15 吋；尺寸推定,JU_VAStopRod,固定（pawl 只在拆裝時擺動）,鋼,C52 p.22–23,C,S034,C52 p.23 印為 E-60，尚未列入料號核對表
+05-040,安全停機桿銷,JU_VARodPin,E-184,5 夾口與齊行,1,3/16×1 吋,JU_VAStopRod,隨桿,鋼,C52 p.22–23,A,,鐘形臂的橫臂壓在它的右端
+05-041,模盤安全 dog,JU_VADog,E-350,5 夾口與齊行,1,約 2.4 吋,JU_ViseFrame,被模盤推前,鋼,C52 p.22–23；LMP p.113,B,,LMP p.113：裝在夾口架內、由模盤推前；E-350 為總成，dog 單件 C52 p.23 印為 E-348
+05-042,模盤安全 dog 緩衝螺絲,JU_VADogBuffer,E-349,5 夾口與齊行,1,7/16-16×1/4 吋,JU_VADog,隨 dog,鋼,C52 p.22–23,A,,鎖在 dog 尾端，被鑄模體頂到；內端是彈簧座
+05-043,模盤安全 dog 銷,JU_VADogPin,E-61,5 夾口與齊行,1,1/8×3/4 吋,JU_ViseFrame,固定,鋼,C52 p.22–23,A,,
+05-044,安全停機搖桿樞軸銷,JU_VALeverPin,B-222,5 夾口與齊行,1,1/4×1 3/16 吋,JU_ViseFrame,固定,鋼,C52 p.22–23,A,,
+05-045,安全停機搖桿,JU_VALever,E-201,5 夾口與齊行,1,約 5 1/2 吋；兩臂比 60：98,JU_ViseFrame,擺動,鋼,C52 p.22–23,B,S043,30 em 用；臂比由 C52 p.22 照片的孔位量得；長度由停機桿 X −3.00 到連接桿 X 2.04 的距離算出
+05-046,安全停機連接桿,JU_VABar,E-406,5 夾口與齊行,1,長約 22 吋,FR_Column,平移,鋼,C52 p.22–23、126–127；LMP Fig. 7-21 編號 44；EP31 Fig. 2 編號 33,B,S043,前端只被搖桿頂到（夾口架要能翻下）、後叉套在端柱 45；走立柱左外側、疊在啟動連接桿上面
+05-047,安全停機調整螺絲,JU_VAScrew,E-204,5 夾口與齊行,1,3/8-16×1 7/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5、23、127,A,,同一料號在 C52 p.23 印成 7/16、p.127 印成 1 7/16；取後者
+05-048,安全停機壓桿鐘形臂支架,JU_VABracket,E-2091,5 夾口與齊行,1,約 1.5 吋,JU_ViseFrame,固定,鑄鐵,C52 p.22–23；LMP p.115 Fig. 4-10,B,,型錄名為 stop rod lever bracket：支撐鐘形臂；JU_VALever 的樞軸銷（B-222）座在夾口架上
+05-049,安全停機壓桿鐘形臂,JU_VARodLever,E-2090,5 夾口與齊行,1,臂長約 .6 與 .9 吋,JU_VABracket,擺動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 62,B,,推出時壓低停機桿；料號 A、尺寸依圖比例
+05-050,安全停機鐘形臂滾子,JU_VARodRoll,D-5738,5 夾口與齊行,1,外徑約 1/2 吋,JU_VARodLever,滾動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 63,B,,滾在第一升降滑座背面；料號 A（D-5738 為滾珠軸承式，另有實心 D-6397）、尺寸依圖比例
+05-051,模盤安全 dog 彈簧,JU_VADogSpring,E-64,5 夾口與齊行,1,外徑 11/32 吋；長 1 15/16；線徑 .048；15 圈,JU_VADog,壓縮,鋼,C52 p.23、162 Table 24,A,,
+05-052,泵安全停止托架,JU_PumpStopBracket,,5 夾口與齊行,1,約 2×3.5 吋,FR_Column,固定,鑄鐵,C52 p.106–107；EP31 Fig. 2 編號 19、22,B,,套在右鎖柱上；含長桿的直立柱。C52 p.107 印為 BB-559、BB-560，尚未列入料號核對表
+05-053,泵安全停止長桿,JU_PumpStopLong,BB-561,5 夾口與齊行,1,約 17 吋；停止塊移開後間隙 1/32 吋,JU_PumpStopBracket,擺動,鋼,C52 p.106–107；LMP p.156–158 Fig. 4-13 編號 36,B,,
+05-054,泵安全停止短桿,JU_PumpStopShort,BB-564,5 夾口與齊行,1,約 5 1/2 吋,FR_Column,擺動,鋼,C52 p.106–107；LMP p.156–158 Fig. 4-13 編號 39、40,B,,
+05-055,泵安全停止短桿柱銷,JU_PumpStopStud,,5 夾口與齊行,1,直徑約 1/4 吋,FR_Column,固定,鋼,C52 p.106–107,B,,C52 p.107 印為 BB-565，尚未列入料號核對表
+05-056,泵安全停止短桿止銷,JU_PumpStopPin,,5 夾口與齊行,1,1/8×5/16 吋,FR_Column,固定,鋼,C52 p.106–107；LMP p.157 編號 43,B,,C52 p.107 印為 D-330，尚未列入料號核對表
+05-057,泵安全停止桿彈簧,JU_PumpStopSpring,,5 夾口與齊行,1,外徑約 5/16 吋；尺寸推定,FR_Column,伸縮,鋼,C52 p.107；LMP p.157 編號 41,C,S034,C52 p.107 印為 G-346，尚未列入料號核對表
+05-058,泵安全停止桿,JU_PumpStopRod,BB-567,5 夾口與齊行,1,5/16 吋方；長約 8 吋,CA_PotCover,隨鍋,鋼,C52 p.106–107；EP31 Fig. 2 編號 8,B,,EP31 裝配步驟寫「to front top of Pot」；用途沒有文字說明
+05-059,夾口與齊行螺絲,JU_Screw,,5 夾口與齊行,34,1/4-20 至 1/2-12,JU_ViseFrame,固定,鋼,C52 p.8–23 圖,C,S039,
 06-001,模盤,CA_MoldDisk,F-1355,6 鑄造,1,四模；124 齒；節圓約 13.8 吋、外徑約 14 吋,CA_DiskStud,隨模滑座前後移動並旋轉,鑄鐵,C52 p.26–27；LMP Fig. 1-12；CM-C,B,,直徑與齒數由圖概算
 06-002,模盤軸柱,CA_DiskStud,F-2954,6 鑄造,1,空心通冷卻水,CA_MoldSlide,隨模滑座,鋼,C52 p.26–27；LMP p.134,B,,
 06-003,模盤前壓板,CA_DiskPlate,F-1692,6 鑄造,1,直徑約 4 吋,CA_DiskStud,隨模滑座,鋼,C52 p.26–27,B,,螺絲 F-1693 為 3/8-16×2 3/4 吋
@@ -316,7 +332,7 @@
 06-032,鑄模凸輪桿,CA_MoldCamLever,BB-612,6 鑄造,1,長度推定,CA_MoldCamLeverShaft,繞軸擺動,鑄鐵,C52 p.47；LMP p.137,C,S031,
 06-033,鑄模凸輪滾子,CA_MoldCamRoll,BB-136,6 鑄造,1,外徑 1.504×寬 .745×孔 .625 吋,CA_MoldCamRollPin,滾動,鋼,C52 p.47,A,,
 06-034,鑄模凸輪滾子偏心銷,CA_MoldCamRollPin,BB-269,6 鑄造,1,直徑約 1/2 吋,CA_MoldCamLever,隨桿,鋼,C52 p.47；HL p.126,A,,
-06-035,鑄模凸輪桿軸,CA_MoldCamLeverShaft,B-912,6 鑄造,1,長 13 9/16 吋,FR_Column,固定,鋼,C52 p.47,A,,
+06-035,鑄模凸輪桿軸,CA_MoldCamLeverShaft,B-912,6 鑄造,1,長 13 9/16 吋,CA_PumpBracket,固定,鋼,C52 p.47,A,,
 06-036,鑄模凸輪桿手柄,CA_MoldCamLeverHandle,BB-249,6 鑄造,1,約 5 吋,CA_MoldCamLever,隨桿,鋼,C52 p.47,B,,
 06-037,熔鉛坩堝,CA_Crucible,F-2578,6 鑄造,1,井內徑 2.000 吋；容量約 44 磅,CA_PotJacket,隨鍋擺動,鑄鐵,C52 p.83；LMP p.152–164；HL p.160,B,,
 06-038,鍋套,CA_PotJacket,F-4558,6 鑄造,1,約 13×12×12 吋,CA_PotLeg,隨鍋擺動,鑄鐵,C52 p.83；LMP Fig. 2-13,B,,外形依剖面圖比例
@@ -336,19 +352,49 @@
 06-052,泵柱塞,CA_Plunger,F-4049,6 鑄造,1,直徑 1.998 吋,CA_PlungerRod,上下平移,鑄鐵,C52 p.105；HL p.160,A,,
 06-053,柱塞桿,CA_PlungerRod,F-8359,6 鑄造,1,長約 9 吋,CA_PumpLever,上下平移,鋼,C52 p.105,B,,
 06-054,柱塞銷,CA_PlungerPin,F-1516,6 鑄造,1,3/8×1 41/64 吋,CA_PlungerRod,上下平移,鋼,C52 p.105,A,,
-06-055,泵桿軸,CA_PumpLeverShaft,,6 鑄造,1,直徑約 1 吋；長度推定,FR_Column,固定,鋼,EP31 Fig. 1 #45,B,,泵托架下軸；料號查不到
-06-056,泵桿,CA_PumpLever,B-916,6 鑄造,1,長度推定,CA_PumpLeverShaft,繞軸擺動,鑄鐵,C52 p.101；LMP p.155,C,S032,支軸在立柱後上方的托架
-06-057,泵彈簧桿,CA_PumpSpringLever,B-905,6 鑄造,1,長度推定,CA_PumpLever,隨泵桿擺動,鑄鐵,C52 p.101,C,S032,
-06-058,泵彈簧,CA_PumpSpring,B-319,6 鑄造,1,外徑 1 15/16 吋；長 8 15/16；29 1/2 圈,CA_PumpSpringLever,伸縮,鋼,C52 p.162–163,A,,兩表數字不同，採 Table 26
-06-059,泵凸輪滾子,CA_PumpCamRoll,BB-477,6 鑄造,1,外徑 2.000 吋,CA_PumpLever,滾動,鋼,C52 p.101；HL,B,,
-06-060,坩堝加熱器,CA_CrucibleHeater,,6 鑄造,2,約 8 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,Comet 手冊僅供配置參考
-06-061,噴口加熱器,CA_MouthHeater,,6 鑄造,1,約 6 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,
-06-062,電鍋控制盒,CA_ControlBox,,6 鑄造,1,約 6×5×3 吋,FR_Column,固定,鋼,C52 p.80 圖；MT,B,,料號查不到
-06-063,電鍋導線軟管,CA_Conduit,,6 鑄造,1,直徑約 0.6 吋,CA_ControlBox,隨鍋彎曲,鋼,LINE49 照片；C52 p.80 圖,B,,
-06-064,坩堝內熔鉛液面,CA_MetalBath,,6 鑄造,1,液面低於坩堝頂緣約 1/2 吋,CA_Crucible,隨鍋擺動,鉛合金,LMP ch.13,B,,示意
-06-065,熔鉛流動示意,CA_MetalFlow,,6 鑄造,1,喉管到噴口,CA_Crucible,依柱塞位置變形,鉛合金,LMP Fig. 2-13,B,,示意，非流體模擬
-06-066,鑄造機構螺絲,CA_Screw,,6 鑄造,36,1/4-20 至 1/2-12,CA_PotJacket,固定,鋼,C52 p.24–107 圖,C,S039,
-07-001,背刀,TR_KnifeBack,F-1190,7 推出與修整,1,30 em,CA_MoldSlide,隨模滑座,鋼,C52 p.27；LMP p.144,B,,把鉛條底修平到 .918 吋
+06-055,泵托架,CA_PumpBracket,A-735,6 鑄造,1,約 13×6×8 吋（推定）,FR_Column,固定,鑄鐵,C52 p.102–103；EP31 Fig. 1 #32、Fig. 2,B,,Pot Pump Bracket；鎖在立柱背面，承住上、下兩軸；外形由照片，尺寸由軸位推得
+06-056,泵托架螺栓,CA_PumpBracketBolt,A-133,6 鑄造,2,3/4-10×3 5/8、3/4-10×2 1/4 吋,CA_PumpBracket,固定,鋼,C52 p.103；EP5 步驟 18；EP31 p.45 #54,A,,上螺栓 A-133、下螺栓 A-26
+06-057,泵托架定位銷,CA_PumpBracketPin,A-945,6 鑄造,2,3/8×2 吋,CA_PumpBracket,固定,鋼,C52 p.103；EP5 步驟 18,A,,打到與表面齊平
+06-058,泵托架支撐托架,CA_PumpBracketSupport,A-970,6 鑄造,1,約 2×6×6 吋（推定）,FR_Arch,固定,鑄鐵,C52 p.102–103；EP31 Fig. 1 #31,B,,Pot Pump Bracket Support Bracket；鎖在拱架左腳外側，兩個軸轂承住上、下兩軸的右端
+06-059,支撐托架螺栓,CA_PumpSupportBolt,BB-122,6 鑄造,4,5/8-11×1 3/4 吋,CA_PumpBracketSupport,固定,鋼,C52 p.103；EP31 p.51 #42（4 hex）,A,,六角頭
+06-060,泵桿軸,CA_PumpLeverShaft,B-903,6 鑄造,1,直徑約 1 吋；長度推定,CA_PumpLever,隨泵桿擺動,鋼,C52 p.100–101；EP31 Fig. 1 #45,B,,泵托架下軸；與泵桿、彈簧桿以固定螺絲鎖在一起轉
+06-061,泵桿,CA_PumpLever,B-916,6 鑄造,1,長度推定,CA_PumpBracket,繞軸擺動,鑄鐵,C52 p.101；LMP p.155,C,S032,支軸在立柱後上方的托架
+06-062,泵彈簧桿,CA_PumpSpringLever,B-905,6 鑄造,1,臂長約 9.9 吋（推定）,CA_PumpLeverShaft,隨泵桿擺動,鑄鐵,C52 p.100–101；EP31 Fig. 1 #30,C,S032,S 形臂；經立柱後壁伸進立柱
+06-063,泵彈簧調整鉤桿,CA_PumpSpringHook,B-901,6 鑄造,1,直徑約 3/8 吋；長約 19 吋（圖上比例）,CA_PumpSpringNut,固定,鋼,C52 p.100–101；EP31 Fig. 5 #9,B,,上端鉤住彈簧，下端有長牙
+06-064,泵彈簧鉤托架,CA_PumpHookBracket,B-906,6 鑄造,1,約 3 吋（推定）,FR_Base,固定,鑄鐵,C52 p.100–101,B,,兩腳鎖在底座台面下；螺絲 C-496
+06-065,泵彈簧調整環形螺帽,CA_PumpSpringNut,I-3721,6 鑄造,1,長約 8 吋（圖上比例）,CA_PumpHookBracket,固定,鋼,C52 p.100–101；EP31 Fig. 5 #9,B,,轉它可調整泵彈簧拉力
+06-066,泵凸輪滾子銷,CA_PumpCamRollPin,BB-591,6 鑄造,1,直徑約 1/2 吋,CA_PumpLever,隨泵桿擺動,鋼,C52 p.101,B,,
+06-067,柱塞桿上銷,CA_PlungerRodPin,,6 鑄造,1,直徑約 1/2 吋,CA_PumpLever,隨泵桿擺動,鋼,C52 p.105 圖,B,,料號未對上
+06-068,泵彈簧,CA_PumpSpring,B-319,6 鑄造,1,外徑 1 15/16 吋；長 8 15/16；29 1/2 圈,CA_PumpSpringLever,伸縮,鋼,C52 p.162–163,A,,兩表數字不同，採 Table 26
+06-069,泵凸輪滾子,CA_PumpCamRoll,BB-477,6 鑄造,1,外徑 2.000 吋,CA_PumpLever,滾動,鋼,C52 p.101；HL,B,,
+06-070,坩堝加熱器,CA_CrucibleHeater,,6 鑄造,2,約 8 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,Comet 手冊僅供配置參考
+06-071,噴口加熱器,CA_MouthHeater,,6 鑄造,1,約 6 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,
+06-072,電鍋控制盒,CA_ControlBox,,6 鑄造,1,約 6×5×3 吋,FR_Column,固定,鋼,C52 p.80 圖；MT,B,,料號查不到
+06-073,電鍋導線軟管,CA_Conduit,,6 鑄造,1,直徑約 0.6 吋,CA_ControlBox,隨鍋彎曲,鋼,LINE49 照片；C52 p.80 圖,B,,
+06-074,坩堝內熔鉛液面,CA_MetalBath,,6 鑄造,1,液面低於坩堝頂緣約 1/2 吋,CA_Crucible,隨鍋擺動,鉛合金,LMP ch.13,B,,示意
+06-075,熔鉛流動示意,CA_MetalFlow,,6 鑄造,1,喉管到噴口,CA_Crucible,依柱塞位置變形,鉛合金,LMP Fig. 2-13,B,,示意，非流體模擬
+06-076,鍋凸輪滾子銷,CA_PotCamRollPin,B-67,6 鑄造,1,直徑約 1/2 吋,CA_PotLever,隨鍋桿,鋼,C52 p.99,B,,
+06-077,眼螺栓銷,CA_PotEyeboltPin,F-28,6 鑄造,1,直徑約 1/2 吋,CA_PotJacket,隨鍋擺動,鋼,C52 p.99,B,,
+06-078,鍋蓋加鉛口蓋板,CA_PotCoverFlap,F-7282,6 鑄造,1,約 2×2 吋（推定）,CA_PotCover,隨鍋擺動,鑄鐵,C52 p.80、83,B,,有鉸鏈，可掀開
+06-079,加鉛口蓋板鉸鏈銷,CA_PotCoverPin,F-2135,6 鑄造,1,約 1.6 吋（推定）,CA_PotCover,隨鍋擺動,鋼,C52 p.83,B,,
+06-080,加鉛口蓋板手把,CA_PotCoverHandle,F-264,6 鑄造,1,約 1 吋（推定）,CA_PotCoverFlap,隨鍋擺動,鋼,C52 p.80、83,B,,彈簧式隔熱手把
+06-081,控制盒門,CA_ControlBoxDoor,,6 鑄造,1,約 2.3×4.5 吋（推定）,CA_ControlBox,固定,鋼,C52 p.80 圖,C,S039,門的開法未查到
+06-082,控制盒門鎖,CA_ControlBoxLatch,,6 鑄造,1,約 0.3 吋（推定）,CA_ControlBoxDoor,固定,鋼,C52 p.80 圖,C,S039,
+06-083,控制盒指示燈,CA_PilotLamp,,6 鑄造,2,直徑約 0.4 吋（推定）,CA_ControlBoxDoor,固定,黃銅,C52 p.80 圖,B,,數量依圖
+06-084,控制盒開關,CA_ToggleSwitch,,6 鑄造,1,約 0.5 吋（推定）,CA_ControlBoxDoor,固定,鋼,C52 p.80 圖,B,,
+06-085,坩堝溫控器,CA_PotThermostat,,6 鑄造,1,約 2.4×3×1.5 吋（推定）,CA_PotJacket,隨鍋擺動,鋼,C52 p.80 圖,B,,貼在鍋套側面；料號未對上
+06-086,坩堝溫控器蓋,CA_PotThermostatCover,,6 鑄造,1,約 2.5×3.1 吋（推定）,CA_PotThermostat,隨鍋擺動,鋼,C52 p.80 圖,B,,四角螺絲
+06-087,坩堝溫控器旋鈕,CA_PotThermostatKnob,F-7856,6 鑄造,1,直徑約 0.9 吋（推定）,CA_PotThermostat,隨鍋擺動,塑料,C52 p.80,B,,
+06-088,噴口溫控盒托座,CA_MouthThermostatBracket,,6 鑄造,1,約 2×3.3 吋（推定）,FR_Base,固定,鋼,C52 p.80 圖；EP31 Fig. 6 #13,B,,夾在底座左前側
+06-089,噴口溫控盒,CA_MouthThermostat,,6 鑄造,1,約 2×2.4×3 吋（推定）,CA_MouthThermostatBracket,固定,鋼,C52 p.80 圖；EP31 Fig. 6 #13,B,,
+06-090,噴口溫控刻度盤（含面板與指針）,CA_MouthThermostatDial,,6 鑄造,1,面板 2×3、刻度盤直徑約 1.7 吋（推定）,CA_MouthThermostat,固定,鋼,C52 p.80 圖,B,,刻度 0 與左右 1–5；HOT、COLD 字樣未做；材質推定
+06-091,噴口溫控軟管,CA_ThermostatConduit,,6 鑄造,1,直徑約 0.4 吋（推定）,CA_MouthThermostat,固定,鋼,C52 p.80 圖,C,S039,走線路徑推定
+06-092,噴口加熱器端子座,CA_TerminalBlock,,6 鑄造,1,約 1.8×.8 吋（推定）,CA_PotJacket,隨鍋擺動,纖維,C52 p.80 圖,C,S039,位置推定
+06-093,噴口加熱器端子,CA_TerminalStud,,6 鑄造,4,直徑約 1/8 吋（推定）,CA_TerminalBlock,隨鍋擺動,黃銅,C52 p.80 圖,B,,四支並列
+06-094,噴口加熱器引線,CA_HeaterLead,,6 鑄造,2,直徑約 1/8 吋（推定）,CA_Crucible,隨鍋擺動,纖維,C52 p.80 圖,C,S039,走線推定
+06-095,鍋腳軸承蓋,CA_PotLegCap,F-570,6 鑄造,2,約 1.5×2.5 吋（推定）,CA_PotLeg,隨鍋腳,鋼,C52 p.80、83,B,,兩支螺絲 F-6220
+06-096,鑄造機構螺絲,CA_Screw,,6 鑄造,62,8-32×3/8 至 3/4×2,CA_PotJacket,固定,鋼,C52 p.11、24–31、47、83、99–103；EP5 步驟 18；EP31 p.6,C,S039,模盤壓板 F-1693 3/8-16×2 3/4（3）；上下導件 F-7572、F-58（2）；鑄模凸輪桿軸 A-132 1/4-24×7/16；鍋桿軸 F-31 1/4-20×1/2；泵桿 BB-244 5/16-18×5/8；彈簧桿 A-56 1/4-24×5/8；傘齒輪 F-202 1/4-24×3/8；鉤托架 C-496 3/8-16×2 3/8（2）；鍋回位凸輪片 B-65 14-24×3/4；回位凸輪 C-142 3/8-16×3/4（2）；方塊耐磨片 B-99 8-32×3/8（4）；上抵擋塊 1/4-24×1/2、下抵擋塊 8-32×1/2；齒輪臂 3/4×2（2）；支座 3/8×1 1/4（3）；鍋腳軸承蓋 F-6220（4，尺寸推定）；長軸煞車 F-719 1/4-24（2；原件長 1 7/8 吋，模型依夾塊厚度取 .90）。鍋腳（6）、鍋蓋（4）、定位銷座（4）、控制盒與溫控盒（14）、端子座（2）的料號查不到，尺寸推定
+07-001,背刀,TR_KnifeBack,F-1190,7 推出與修整,1,30 em,CA_MoldSlide,隨模滑座,鋼,C52 p.27；LMP p.144；LGM Part III p.15；HL（刀尖 40 度）,B,,刀刃貼鑄模底座與蓋的背面；把鉛條底修平到 .918 吋
 07-002,背刀調整螺絲,TR_KnifeBackScrew,F-248,7 推出與修整,2,5/16-18×1 1/2 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.27；LMP p.144,A,,
 07-003,背刀夾緊螺絲,TR_KnifeBackClamp,,7 推出與修整,2,約 3/8 吋,CA_MoldSlide,隨模滑座,鋼,LMP p.144,B,,料號查不到
 07-004,鑄模擦拭片,TR_MoldWiper,,7 推出與修整,1,約 5 吋,CA_MoldSlide,隨模滑座,毛氈,LMP ch.12,C,S030,
@@ -373,27 +419,36 @@
 07-023,推出 pawl 彈簧,TR_EjectorPawlSpring,BB-133,7 推出與修整,1,外徑 1/4 吋,TR_EjectorLever,伸縮,鋼,C52 p.163,B,,
 07-024,推出桿回位片,TR_EjectorShoe,BB-419,7 推出與修整,1,約 2 吋,TR_EjectorLever,隨桿,鋼,C52 p.51；LMP p.214,B,,
 07-025,推出片選擇器,TR_BladeController,F-2111,7 推出與修整,1,依行長選片,FR_Column,固定於設定行長,鋼,C52 p.55；LMP p.213,B,,
-07-026,選擇器手柄,TR_ControllerLever,F-4682,7 推出與修整,1,長約 6 吋,TR_BladeController,擺動,鋼,C52 p.55；LINE49 照片,B,,
-07-027,鉛條收集盤,TR_Galley,E-2051,7 推出與修整,1,約 17×6 吋；傾斜 31 度,TR_GalleyBracketL,固定,鋼,C52 p.77；LMP p.228；C56 p.25；LINE49 照片,B,,傾角 31 度見 C56 p.25
-07-028,收集盤左托架,TR_GalleyBracketL,E-1796,7 推出與修整,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
-07-029,收集盤右托架,TR_GalleyBracketR,E-2055,7 推出與修整,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
-07-030,鉛條行寬擋,TR_GalleyAdjuster,E-1597,7 推出與修整,1,約 5 吋,TR_Galley,固定,鋼,C52 p.77,B,,
-07-031,收集盤滑塊,TR_GalleySlide,E-864,7 推出與修整,1,約 2 吋,TR_Galley,左右平移,鋼,C52 p.77,B,,
-07-032,推鉛條桿,TR_SlugLever,B-773,7 推出與修整,1,長約 8 吋,TR_SlugArmShaft,擺動,鋼,C52 p.79；LMP p.231,B,,
-07-033,推鉛條操作臂,TR_SlugArm,B-785,7 推出與修整,1,約 3 吋,TR_SlugArmShaft,擺動,鋼,C52 p.79；LMP p.231,B,,
-07-034,推鉛條臂軸,TR_SlugArmShaft,B-780,7 推出與修整,1,長 3 1/8 吋,JU_ViseFrame,擺動,鋼,C52 p.79,A,,
-07-035,推鉛條凸輪片,TR_SlugCam,B-778,7 推出與修整,1,裝在第一升降滑座,DL_FESlide,隨滑座,鋼,C52 p.79；LMP p.231,B,,
-07-036,推鉛條連桿,TR_SlugLink,B-782,7 推出與修整,1,約 5 吋,TR_SlugArm,平面運動,鋼,C52 p.79,B,,
-07-037,推鉛條桿彈簧,TR_SlugSpring,,7 推出與修整,1,尺寸推定,TR_SlugArm,伸縮,鋼,LMP p.231,C,S034,
-07-038,鉛條滑道,TR_SlugChute,,7 推出與修整,1,約 5.5×6 吋,JU_ViseFrame,固定,鋼,LMP Fig. 4-16；LINE49 照片,B,,料號查不到
-07-039,鉛條（ETAOIN SHRDLU）,TR_Slug,,7 推出與修整,1,高 .918 吋；長 6 1/2 pica；10 點,,自由件；由鑄模推出後滑入收集盤,鉛合金,C52 p.43；LMP p.219,A,,字母鏡像且凸起
-07-040,修下的鉛屑,TR_SlugFin,,7 推出與修整,2,厚約 .01 吋,TR_KnifeBlock,自由件,鉛合金,LMP p.219,C,S033,
-07-041,推出與修整螺絲,TR_Screw,,7 推出與修整,30,8-32 至 3/8-16,JU_ViseFrame,固定,鋼,C52 p.50–79 圖,C,S039,
+07-026,選擇器手柄,TR_ControllerLever,F-4682,7 推出與修整,1,桿長約 11 吋；手柄約 3 1/2 吋,TR_ControllerBracket,擺動；停在設定行長,鋼,C52 p.54–55；LMP p.215、Fig. 2-14,B,,含手柄與掣子；示範中不動
+07-027,選擇器手柄托架,TR_ControllerBracket,,7 推出與修整,1,約 4 吋,FR_Column,固定,鑄鐵,C52 p.54–55；LMP Fig. 2-14,B,,C52 p.55 印為 F-2265，尚未列入料號核對表；承齒板的前臂為推定
+07-028,選擇器扇形齒板,TR_ControllerSegment,,7 推出與修整,1,約 3 1/4×1 吋,TR_ControllerBracket,固定,鋼,C52 p.54–55；LMP Fig. 2-14,B,,C52 p.55 印為 F-1472，尚未列入料號核對表
+07-029,選擇器手柄柱銷,TR_ControllerStud,,7 推出與修整,1,直徑約 3/8 吋,FR_Column,固定,鋼,C52 p.54–55,B,,C52 p.55 印為 F-1305，尚未列入料號核對表
+07-030,選擇器升降桿,TR_ControllerLift,,7 推出與修整,1,約 5 1/2 吋,FR_Column,上下；停在設定行長,鋼,C52 p.54–55；LMP p.215,B,,C52 p.55 印為 F-1689，尚未列入料號核對表
+07-031,選擇器升降桿導座,TR_ControllerLiftGuide,,7 推出與修整,1,約 3 1/2 吋,FR_Column,固定,鑄鐵,C52 p.54–55；LMP p.215,B,,C52 p.55 印為 F-1690，尚未列入料號核對表；裝在立柱左壁內側為推定
+07-032,選擇器升降桿滾輪,TR_ControllerRoll,,7 推出與修整,1,直徑約 3/8 吋,TR_ControllerLift,隨升降桿,鋼,C52 p.54–55,B,,C52 p.55 印為 F-1688，尚未列入料號核對表
+07-033,選擇器連接圓桿,TR_ControllerRod,,7 推出與修整,1,約 .20×5 1/2 吋,TR_ControllerLift,隨升降桿,鋼,C52 p.54–55；LMP p.215,B,,C52 p.55 印為 F-1298，尚未列入料號核對表
+07-034,鉛條收集盤,TR_Galley,E-2051,7 推出與修整,1,約 17×6 吋；傾斜 31 度,TR_GalleyBracketL,固定,鋼,C52 p.77；LMP p.228；C56 p.25；LINE49 照片,B,,傾角 31 度見 C56 p.25
+07-035,收集盤左托架,TR_GalleyBracketL,E-1796,7 推出與修整,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
+07-036,收集盤右托架,TR_GalleyBracketR,E-2055,7 推出與修整,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
+07-037,鉛條行寬擋,TR_GalleyAdjuster,E-1597,7 推出與修整,1,約 5 吋,TR_Galley,固定,鋼,C52 p.77,B,,
+07-038,收集盤滑塊,TR_GalleySlide,E-864,7 推出與修整,1,約 2 吋,TR_Galley,左右平移,鋼,C52 p.77,B,,
+07-039,推鉛條桿,TR_SlugLever,B-773,7 推出與修整,1,軸到推板約 4 1/2 吋,JU_ViseFrame,擺動,鋼,C52 p.78–79；LMP p.229–231、Fig. 4-16,B,,下端短軸插在夾口架右下的軸轂
+07-040,推鉛條操作臂,TR_SlugArm,B-785,7 推出與修整,1,軸到滑片約 3 3/4 吋,TR_SlugArmShaft,擺動,鋼,C52 p.78–79；LMP Fig. 4-16,B,,端部的單向滑片 B-786 屬第二段
+07-041,推鉛條臂軸,TR_SlugArmShaft,B-780,7 推出與修整,1,長 3 1/8 吋,TR_SlugArmBracket,擺動,鋼,C52 p.79,A,,
+07-042,推鉛條臂軸托架,TR_SlugArmBracket,,7 推出與修整,1,約 2 1/2 吋,JU_ViseFrame,固定,鑄鐵,C52 p.78–79；LMP Fig. 4-16,B,,C52 p.79 印為 B-779，尚未列入料號核對表
+07-043,推鉛條連桿臂,TR_SlugCrank,,7 推出與修整,1,孔距約 1.1 吋,TR_SlugArmShaft,擺動,鋼,C52 p.78–79；LMP Fig. 4-16,B,,C52 p.79 印為 B-781，尚未列入料號核對表
+07-044,推鉛條凸輪片,TR_SlugCam,B-778,7 推出與修整,1,約 1×4 吋,DL_FESlide,隨滑座,鋼,C52 p.78–79；LMP p.229–231,B,,
+07-045,推鉛條連桿,TR_SlugLink,B-782,7 推出與修整,1,孔距約 8.8 吋,TR_SlugCrank,平面運動,鋼,C52 p.78–79；LMP Fig. 4-16,B,,孔距由圖面比例量得；走在第一升降滑座前方（原圖在滑座後方）
+07-046,推鉛條臂扭簧,TR_SlugSpring,,7 推出與修整,1,線徑與圈數推定,TR_SlugArmBracket,扭轉變形,鋼,C52 p.78–79；LMP Fig. 4-16 編號 52,C,S034,C52 p.79 印為 B-775，尚未列入料號核對表
+07-047,鉛條滑道,TR_SlugChute,,7 推出與修整,1,約 5.5×6 吋,JU_ViseFrame,固定,鋼,LMP Fig. 4-16；LINE49 照片,B,,料號查不到
+07-048,鉛條（ETAOIN SHRDLU）,TR_Slug,,7 推出與修整,1,高 .918 吋；長 6 1/2 pica；10 點,,自由件；由鑄模推出後滑入收集盤,鉛合金,C52 p.43；LMP p.219,A,,字母鏡像且凸起
+07-049,修下的鉛屑,TR_SlugFin,,7 推出與修整,2,厚約 .01 吋,TR_Galley,自由件；落在收集盤上,鉛合金,LMP p.219,C,S033,
+07-050,推出與修整螺絲,TR_Screw,,7 推出與修整,30,8-32 至 3/8-16,JU_ViseFrame,固定,鋼,C52 p.50–79 圖,C,S039,
 08-001,移轉通道前板,RE_ChannelFront,D-6688,8 回收（移轉與第二升降臂）,1,約 9.2×6.2 吋,FR_FacePlate,固定,鋼,C51-2 p.269；LINE49 照片,B,,
 08-002,移轉通道後板,RE_ChannelBack,D-6690,8 回收（移轉與第二升降臂）,1,約 9.2×3 吋,FR_FacePlate,固定,鋼,C51-2 p.269,B,,上緣較低讓第二升降臂齒條後退
 08-003,間隔楔耳承軌,RE_SpacebandRail,,8 回收（移轉與第二升降臂）,2,承托楔耳,RE_ChannelFront,固定,鋼,LMP Fig. 6-17,B,,料號查不到；字模被提起後間隔楔留在此軌
 08-004,楔下端導軌,RE_WedgeRail,,8 回收（移轉與第二升降臂）,1,約 9 吋,RE_ChannelBack,固定,鋼,LMP Fig. 6-17,B,,料號查不到
-08-005,鉸接導軌,RE_HingedRail,,8 回收（移轉與第二升降臂）,1,約 2.5 吋,RE_ChannelFront,擺動,鋼,LMP Fig. 7-17,B,,料號查不到；讓間隔楔 pawl 通過
+08-005,鉸接導軌,RE_HingedRail,,8 回收（移轉與第二升降臂）,1,約 7.8 吋,RE_ChannelBack,擺動,鋼,LMP Fig. 7-17,B,,料號查不到；讓間隔楔 pawl 通過
 08-006,移轉滑座導軌,RE_SlideGuide,,8 回收（移轉與第二升降臂）,1,長約 14 吋,FR_FacePlate,固定,鋼,LMP Fig. 4-17；LINE49 照片,B,,料號查不到
 08-007,移轉滑座,RE_TransferSlide,D-463,8 回收（移轉與第二升降臂）,1,長約 6 吋,RE_SlideGuide,左右平移,鋼,C51-2 p.264–265；LMP p.236,B,,
 08-008,移轉手指,RE_TransferFinger,D-3154,8 回收（移轉與第二升降臂）,1,定位 5 5/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；LMP Fig. 4-17,B,,由夾板上方開口伸入
@@ -414,7 +469,7 @@
 08-023,移轉滑座釋放桿,RE_ReleasingLever,D-148,8 回收（移轉與第二升降臂）,1,升起間隙 1/32 吋,RE_SlideGuide,擺動,鋼,C51-2 p.265；LMP p.236,B,,
 08-024,釋放桿彈簧,RE_ReleasingSpring,D-154,8 回收（移轉與第二升降臂）,1,外徑 7/16 吋；長 2 1/4；線徑 .028；12 圈,RE_ReleasingLever,伸縮,鋼,C51-2 p.410,A,,
 08-025,移轉停止 pawl,RE_StopPawl,,8 回收（移轉與第二升降臂）,1,約 2 吋,RE_SlideGuide,擺動,鋼,LMP Fig. 3-17,B,,料號查不到
-08-026,移轉滑座緩衝塊,RE_Buffer,,8 回收（移轉與第二升降臂）,1,約 0.8 吋,RE_SlideGuide,固定,皮革,LMP Fig. 3-17,B,,料號查不到
+08-026,間隔楔桿緩衝塊,RE_Buffer,B-235,8 回收（移轉與第二升降臂）,1,約 0.7 吋,RE_SpacebandLever,隨桿,鋼,C51-2 p.267；LMP Fig. 7-17（編號 55）,B,,第二行程終點由移轉滑座的螺絲 54 頂住；墊圈組 B-234
 08-027,第一升降滑座上導件,RE_FEGuide,,8 回收（移轉與第二升降臂）,1,約 2 吋,RE_ChannelFront,固定,鋼,LMP Fig. 4-17,B,,料號查不到
 08-028,移轉通道中間齒條,RE_IntermediateBar,,8 回收（移轉與第二升降臂）,1,長約 5.5 吋,RE_FEGuide,固定,黃銅,LMP Fig. 4-17、p.237,B,,料號查不到；與夾板同長，夾板由下升進，所以沒有軌肋
 08-029,中間齒條 pawl,RE_IntermediatePawl,,8 回收（移轉與第二升降臂）,1,約 0.7 吋,RE_IntermediateBar,小幅擺動,鋼,LMP p.237,B,,料號查不到
@@ -435,8 +490,18 @@
 08-044,第二升降臂上導件,RE_SEUpperGuide,G-1354,8 回收（移轉與第二升降臂）,1,約 3 吋,DI_BracketL,固定,鋼,C51-2 p.276–277,B,,
 08-045,第二升降臂下導件,RE_SELowerGuide,,8 回收（移轉與第二升降臂）,1,約 3 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
 08-046,下導件調整板,RE_SEAdjustPlate,,8 回收（移轉與第二升降臂）,1,約 2 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
-08-047,移轉機構螺絲,RE_Screw,,8 回收（移轉與第二升降臂）,39,8-32 至 3/8-16,RE_ChannelFront,固定,鋼,C51-2 p.262–277 圖,C,S039,含桿端銷、滾子軸與彈簧銷；數量依模組實際固定點計
-09-001,分類器梁,DI_Beam,,9 分類,1,長約 34.5 吋（含分類箱與離合器兩端）,FR_Arch,固定,鑄鐵,EP31 Figs. 6、7；C51-2 p.304,B,,料號查不到
+08-047,連桿與長桿鉸銷,RE_SELinkPin,G-2053,8 回收（移轉與第二升降臂）,1,1/4 吋（推定）,RE_SELever,隨桿,鋼,C51-2 p.275；LMP Fig. 11-17,B,,直徑由圖版比例
+08-048,連桿與齒條板鉸銷,RE_SEHingePin,G-70,8 回收（移轉與第二升降臂）,1,1/8×2 13/32 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275；LMP Fig. 11-17（編號 111）,A,,
+08-049,連桿止動銷,RE_SELinkStopPin,B-13,8 回收（移轉與第二升降臂）,1,1/4×2 3/8 吋,RE_SEBarLink,隨連桿,鋼,C51-2 p.275,A,,
+08-050,齒條固定螺絲,RE_SEBarScrew,BB-138,8 回收（移轉與第二升降臂）,2,8-32×1/2 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275,A,,
+08-051,止擋掣子回復彈簧,RE_SEPawlSpring,G-78,8 回收（移轉與第二升降臂）,1,外徑約 .10 吋（圖版比例）,RE_SEPawlStud,伸縮,鋼,C51-2 p.275；LMP p.249（編號 112）,B,,
+08-052,止擋掣子彈簧銷,RE_SEPawlSpringPin,G-190,8 回收（移轉與第二升降臂）,1,直徑約 .05 吋（圖版比例）,RE_SEStopPawl,隨掣子,鋼,C51-2 p.275,B,,
+08-053,間隔楔 pawl 鎖片,RE_PawlLatch,,8 回收（移轉與第二升降臂）,1,約 1.7 吋,RE_ChannelFront,擺動（重鑄時才用）,鋼,LMP Fig. 7-17（編號 58）,B,,料號查不到；平時放下
+08-054,止擋掣子柱,RE_SEPawlStud,G-79,8 回收（移轉與第二升降臂）,1,約 0.7 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275；LMP p.249（編號 108）,B,,
+08-055,止擋掣子柱銷,RE_SEPawlPin,E-175,8 回收（移轉與第二升降臂）,1,1/16×7/16 吋,RE_SEPawlStud,隨齒條板,鋼,C51-2 p.275；LMP p.249（編號 109）,A,,
+08-056,止擋掣子柱塞,RE_SEPawlPlunger,G-132,8 回收（移轉與第二升降臂）,1,直徑約 0.1 吋；長約 0.65 吋,RE_SEBarPlate,前後平移,鋼,C51-2 p.275；LMP p.242（編號 113）,B,,齒條坐進分類箱時由上導座頂進
+08-057,移轉機構螺絲,RE_Screw,,8 回收（移轉與第二升降臂）,42,8-32 至 3/8-16,RE_ChannelFront,固定,鋼,C51-2 p.262–277 圖,C,S039,含桿端銷、滾子軸與彈簧銷；數量依模組實際固定點計
+09-001,分類器梁,DI_Beam,,9 分類,1,長約 34.5 吋（含分類箱與離合器兩端）,FR_Arch,固定,鑄鐵,EP31 Figs. 6、7、11；C51-2 p.304；DSC05521、DSC05524、DSC05526,B,,四個長圓孔由三張照片交會；料號查不到
 09-002,分類螺桿左軸承座,DI_BracketL,,9 分類,1,約 4×4 吋,DI_Beam,固定,鑄鐵,C51-2 p.308–311 圖,B,,料號查不到
 09-003,分類螺桿右軸承座,DI_BracketR,,9 分類,1,約 4×4 吋,DI_Beam,固定,鑄鐵,C51-2 p.308–311 圖,B,,料號查不到
 09-004,分類軌（七層齒，分段）,DI_Bar,G-204,9 分類,3,7 層齒；層距 .050 吋；總長約 23 吋,DI_Beam,固定,黃銅,C51-2 p.304–309；LMP p.294、Fig. 6-18,B,,分段數推定為 3
@@ -486,14 +551,14 @@
 09-048,抬升片支軸,DI_LiftPivot,,9 分類,1,直徑 .14 吋（推定）,DI_LiftLever,隨抬升桿,鋼,LMP p.250–255,C,S028,料號查不到
 09-049,抬升凸輪桿回位彈簧,DI_LiftReturnSpring,,9 分類,1,尺寸推定,DI_LiftCamLever,伸縮,鋼,LMP p.250–255；C51-2 p.282–287,C,S028,候選料號 G-243，尚未列入核對清單
 09-050,分類推桿導軌,DI_ShifterGuide,G-241,9 分類,1,長約 14 吋,DI_Beam,固定,鋼,C51-2 p.280–281；LINE49 照片,B,,
-09-051,分類推桿滑座,DI_ShifterSlide,G-1590,9 分類,1,約 4 吋,DI_ShifterGuide,左右平移,鋼,C51-2 p.278–279；LMP p.245,B,,
-09-052,分類推桿連桿,DI_ShifterLink,,9 分類,1,約 4 吋,DI_ShifterSlide,平面運動,鋼,LMP p.245,C,S025,
-09-053,分類推桿連桿的滑桿,DI_ShifterRod,,9 分類,1,直徑 3/8 吋；長約 14 吋（推定）,DI_ShifterLever,平面運動,鋼,C51-2 p.278–279；LMP p.245,C,S025,候選料號 B-634，尚未列入核對清單
+09-051,分類推桿滑座,DI_ShifterSlide,G-1590,9 分類,1,長約 10.7 吋,DI_ShifterGuide,左右平移,鋼,C51-2 p.278–279；LMP p.245；DSC05524,B,,左端吊耳接連桿：照片中連桿只在導軌左端
+09-052,分類推桿連桿,DI_ShifterLink,,9 分類,1,約 7 吋,DI_ShifterSlide,平面運動,鋼,LMP p.245,C,S025,
+09-053,分類推桿連桿的滑桿,DI_ShifterRod,,9 分類,1,直徑 3/8 吋；長約 6.5 吋（推定）,DI_ShifterLever,平面運動,鋼,C51-2 p.278–279；LMP p.245,C,S025,候選料號 B-634，尚未列入核對清單
 09-054,推桿連桿銷與錐銷,DI_ShifterPin,,9 分類,4,直徑 3/16、1/4 吋（推定）,DI_ShifterLever,隨兩端,鋼,C51-2 p.278–279,C,S025,連桿兩端各一、軸上兩支；料號查不到
 09-055,分類推桿臂（從動件側）,DI_ShifterArm,,9 分類,1,約 3.5 吋,DI_ShifterShaft,繞軸擺動,鋼,C51-2 p.278–279；LMP p.245（編號 84）,C,S025,料號查不到
-09-056,字模托盤,DI_MatrixTray,,9 分類,1,約 24 吋,DI_EntranceFrame,固定,鋼,EP31 p.31 步驟、Fig. 11（編號 3）,B,,第二次交件製作；料號查不到
-09-057,字模托盤托架,DI_MatrixTrayBracket,,9 分類,2,約 4 吋,DI_EntranceFrame,固定,鑄鐵,EP31 p.31 步驟、Fig. 11（編號 2、4）,B,,左右各一；第二次交件製作；料號查不到
-09-058,分類推桿連桿彈簧,DI_ShifterLinkSpring,G-1408,9 分類,1,外徑 15/32 吋；長 4 3/4；線徑 .044；46 圈,DI_ShifterLever,伸縮,鋼,C51-2 p.410,A,,
+09-056,字模托盤,DI_MatrixTray,,9 分類,1,寬 22.9 吋；斜長約 7.8 吋,DI_MatrixTrayBracket,固定,鋼,EP31 p.31 步驟、Fig. 11（編號 3）,B,,位置由 Fig. 11 的相機反算；料號查不到
+09-057,字模托盤托架,DI_MatrixTrayBracket,,9 分類,2,約 8.5 吋,DI_EntranceBracket,固定,鑄鐵,EP31 p.31 步驟、Fig. 11（編號 2、4）；EP5 步驟 45,B,,左右各一；外形推定；料號查不到
+09-058,分類推桿連桿彈簧,DI_ShifterLinkSpring,G-1408,9 分類,1,外徑 15/32 吋；長 4 3/4；線徑 .044；46 圈,DI_ShifterLever,伸縮,鋼,C51-2 p.410,A,,正常循環中長度不變；過載時才伸縮
 09-059,分類推桿長桿,DI_ShifterLever,B-313,9 分類,1,長約 38 吋,DI_ShifterShaft,繞軸擺動,鋼,C51-2 p.278–279；LMP p.245,C,S025,
 09-060,分類推桿軸,DI_ShifterShaft,,9 分類,1,直徑 3/4 吋；長約 7.5 吋（推定）,FR_CamBracketL,繞軸擺動,鋼,LMP p.245,C,S025,
 09-061,分類推桿凸輪從動件,DI_ShifterRider,B-76,9 分類,1,約 3 吋,DI_ShifterArm,擺動,鋼,C51-2 p.278–279,B,,
@@ -511,7 +576,7 @@
 09-073,隔片鎖緊螺絲,DI_PartitionScrew,I-3270,9 分類,5,8-32 級,DI_PartitionBar,固定,鋼,C51-2 p.334–335,B,,數量推定
 09-074,槽道入口彈簧,DI_EntranceSpring,I-1173,9 分類,2,外徑 7/16 吋；長 3 1/2；線徑 .063,DI_EntranceFrame,伸縮,鋼,C51-2 p.411,A,,
 09-075,槽道入口鎖扣,DI_EntranceLatch,I-1013,9 分類,2,約 1.5 吋,DI_EntranceFrame,固定,鋼,C51-2 p.338–339,B,,
-09-076,分類機構螺絲,DI_Screw,,9 分類,49,8-32 至 3/8-16,DI_Beam,固定,鋼,C51-2 p.282–339 圖,C,S039,
+09-076,分類機構螺絲,DI_Screw,,9 分類,57,8-32 至 5/8 吋,DI_Beam,固定,鋼,C51-2 p.282–339 圖,C,S039,
 10-001,馬達,DR_Motor,C-1192,10 動力與控制,1,直徑約 11 吋、長約 2.7 吋,DR_MotorBracket,固定,鑄鐵,C52 p.144–145；EP31 p.14、Figs. 6、11,B,,外形由照片量
 10-002,馬達轉軸,DR_MotorRotor,,10 動力與控制,1,直徑約 5/8 吋,DR_Motor,連續旋轉 850 rpm,鋼,C56 p.33；C52 p.144,C,S037,
 10-003,馬達小齒輪,DR_MotorPinion,,10 動力與控制,1,21 齒；面寬 1 1/16 吋,DR_MotorRotor,連續旋轉,鋼,C56 p.33；C52 p.147,B,,21 齒料號查不到；目錄列 19、22、28 齒
@@ -559,7 +624,7 @@
 10-045,啟動手柄支銷,DR_StartPin,E-150,10 動力與控制,1,約 4 吋,DR_StartBracket,固定,鋼,C52 p.126–127,B,S043,固定螺絲 BB-148（8-32×5/16）
 10-046,啟動與停止手柄,DR_StartLever,E-147,10 動力與控制,1,約 6 吋,DR_StartPin,擺動,鋼,C52 p.126–127；LMP Fig. 7-21 編號 46；LINE49 照片；EP31 #13–14,B,S043,示範流程中停在中間位置
 10-047,啟動手柄連桿,DR_StartLink,E-149,10 動力與控制,1,約 2 吋,DR_StartLever,平面運動,鋼,C52 p.126–127；LMP Fig. 7-21 編號 48,B,,銷接螺絲 E-151、肩螺絲 E-154；與手柄組成過死點的肘節
-10-048,啟動連接桿,DR_StartRod,E-152,10 動力與控制,1,約 17 吋；扁桿,DR_StartLink,平移,鋼,C52 p.126–127；LMP Fig. 7-21 編號 66；EP31 Fig. 2 編號 32,B,S043,走立柱左外側；後叉套在端柱上
+10-048,啟動連接桿,DR_StartRod,E-152,10 動力與控制,1,約 18 吋；扁桿,FR_Column,平移,鋼,C52 p.126–127；LMP Fig. 7-21 編號 66；EP31 Fig. 2 編號 32,B,S043,走立柱左外側；後叉套在端柱上
 10-049,連接桿偏心柱,DR_StartEccentric,E-250,10 動力與控制,1,約 3/8-16,DR_StartRod,隨連接桿,鋼,C52 p.127；LMP Fig. 6-21 編號 52,B,S043,螺帽 E-165；往前拉手柄時推直立啟動桿的下臂
 10-050,主凸輪軸,DR_CamShaft,C-26,10 動力與控制,1,直徑約 3 1/4 吋；長約 29 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP Fig. 1-13,B,,直徑以大齒輪外徑校正圖面比例量得
 10-051,主凸輪軸擋圈,DR_CamCollar,C-91,10 動力與控制,2,長 1.995–2.020 吋（選配）,DR_CamShaft,隨凸輪軸,鋼,C52 p.142–143,A,,長度用來調軸向間隙
@@ -593,10 +658,10 @@
 10-079,緩衝柱塞開口銷,DR_SafetyBufferCotter,C-123,10 動力與控制,1,直徑約 1/8 吋,DR_SafetyBuffer,隨柱塞,鋼,C52 p.143,B,,
 10-080,安全掣子緩衝調整螺絲,DR_SafetyBufferScrew,E-194,10 動力與控制,1,3/8-16×1 3/16 吋,DR_SafetyPawl,隨掣子,鋼,C52 p.143；LMP p.241 編號 49,A,,螺帽 C-93、鎖緊墊圈 G-3999
 10-081,安全掣子止擋螺絲,DR_PawlStopScrew,G-113,10 動力與控制,1,3/8-16×1 3/16 吋,DR_SafetyPawl,隨掣子,鋼,C52 p.143,A,,螺帽 C-93、鎖緊墊圈 G-3999
-10-082,掣子調整螺絲,DR_PawlAdjustScrew,C-47,10 動力與控制,2,3/8-16×1 1/2 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.143；LMP Figs. 2-21、3-21 編號 67、70,A,,各一支；螺帽 C-93
-10-083,掣子螺絲螺帽,DR_PawlNut,C-93,10 動力與控制,4,3/8-16；對邊 1/2 吋；厚 1/8,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.143、163 Table 27,A,,
+10-082,掣子調整螺絲,DR_PawlAdjustScrew,C-47,10 動力與控制,2,3/8-16×1 1/2 吋,DR_StopPawl,隨掣子,鋼,C52 p.143；LMP p.283 Figs. 2-21、3-21 編號 67、70,A,,停機、安全掣子各一支；鎖在掣子上，尖端頂住凸輪鑄件的凸耳 68、71；螺帽 C-93
+10-083,掣子螺絲螺帽,DR_PawlNut,C-93,10 動力與控制,4,3/8-16；對邊 1/2 吋；厚 1/8,DR_SafetyPawl,隨掣子,鋼,C52 p.143、163 Table 27,A,,C-47 兩支、E-194、G-113 各一個
 10-084,掣子彈簧,DR_PawlSpring,C-52,10 動力與控制,2,外徑 19/32 吋；長 1 1/2；線徑 .045；10 圈,DR_Cam10Delivery,壓縮,鋼,C52 p.162,A,,
-10-085,掣子鉸銷,DR_PawlPin,C-122,10 動力與控制,2,約 3/8 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.142–143,B,,在凸輪轂端、沿切線方向
+10-085,掣子鉸銷,DR_PawlPin,C-122,10 動力與控制,2,直徑約 1/4 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.142–143,B,,在凸輪轂端、沿切線方向；直徑由照片比例（.20–.25）
 10-086,掣子鉸銷開口銷,DR_PawlCotter,E-42,10 動力與控制,2,直徑約 1/8 吋,DR_PawlPin,隨凸輪軸,鋼,C52 p.143,B,,
 10-087,凸輪固定螺栓,DR_CamBolt,C-1567,10 動力與控制,3,長 7 15/16 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.137,A,,
 10-088,中間軸,DR_InterShaft,C-1400,10 動力與控制,1,長 22 3/8 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133,A,,
