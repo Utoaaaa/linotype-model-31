@@ -1,0 +1,759 @@
+part_no,name_en,source,models
+H-4433,"Keyboard, assembled",Catalog 51 Pt1 p2-3 (PDF 12-13),5;31
+A-722,Keyboard frame,Catalog 51 Pt1 p5 (PDF 15),5;29;30;31;32
+H-2279,"Keyboard body, assembled",Catalog 51 Pt1 p5 (PDF 15),5;29;30;31;32
+H-2281,Keyboard top plate,Catalog 51 Pt1 p5 (PDF 15),5;29;30;31;32
+H-1,"Keyboard side plate, l.h.",Catalog 51 Pt1 p5 (PDF 15),5;29;30;31;32
+H-2270,"Keyboard side plate, r.h.",Catalog 51 Pt1 p5 (PDF 15),5;29;30;31;32
+H-2481,"Keyboard post, r.h.",Catalog 51 Pt1 p5 (PDF 15),5;29;30;31;32
+H-2482,"Keyboard post, l.h.",Catalog 51 Pt1 p5 (PDF 15),29;30;31;32
+H-3225,Keyboard tray,"Catalog 51 Pt1 p2, p5 (PDF 12, 15)",5;29;30;31;32
+H-2368,Keyboard key lever locking plate,Catalog 51 Pt1 p5 (PDF 15),5;29;30;31;32
+H-2367,Keyboard key lever locking plate latch,"Catalog 51 Pt1 p2, p5 (PDF 12, 15)",5;29;30;31;32
+H-4039,Keyboard pivot screw (with spring),Catalog 51 Pt1 p6-7 (PDF 16-17),5;29;30;31;32
+H-2492,Keyboard locking screw,Catalog 51 Pt1 p6-7 (PDF 16-17); 同名另有 H-2496,5;29;30;31;32
+H-74,Keyboard key button,Catalog 51 Pt1 p10-11 (PDF 20-21); 鍵帽尺寸查不到,5;29;30;31;32
+H-2296,"Keyboard key button, double face, assembled",Catalog 51 Pt1 p10-11 (PDF 20-21),29;30;31;32
+H-2256,"Keyboard key lever, first bank",Catalog 51 Pt1 p10-11 (PDF 20-21); 數量由每列 15 鍵推導 (LMP ch3 p47),5;29;30;31;32
+H-2257,"Keyboard key lever, second bank",Catalog 51 Pt1 p10-11 (PDF 20-21); em/en/thin space 三鍵改用 H-2607,5;29;30;31;32
+H-2607,"Keyboard key lever, second bank, em/en/thin space",Catalog 51 Pt1 p10-11 (PDF 20-21); em、en、thin 各列一次,5;29;30;31;32
+H-2258,"Keyboard key lever, third bank",Catalog 51 Pt1 p10-11 (PDF 20-21); 數量由每列 15 鍵推導,5;29;30;31;32
+H-2259,"Keyboard key lever, fourth bank",Catalog 51 Pt1 p10-11 (PDF 20-21); 數量由每列 15 鍵推導,5;29;30;31;32
+H-2260,"Keyboard key lever, fifth bank",Catalog 51 Pt1 p10-11 (PDF 20-21); 數量由每列 15 鍵推導,5;29;30;31;32
+H-2261,"Keyboard key lever, sixth bank",Catalog 51 Pt1 p10-11 (PDF 20-21); 數量由每列 15 鍵推導,5;29;30;31;32
+H-489,Keyboard key lever fulcrum rod,Catalog 51 Pt1 p10-11 (PDF 20-21); 每列一支 (LMP ch3 p47),5;29;30;31;32
+H-2246,Spaceband key,Catalog 51 Pt1 p10-11 (PDF 20-21),5;29;30;31;32
+H-2609,Spaceband key hinge rod,Catalog 51 Pt1 p10-11 (PDF 20-21),5;29;30;31;32
+H-2611,"Spaceband key hinge rod, assembled",Catalog 51 Pt1 p10-11 (PDF 20-21),5;29;30;31;32
+H-3213,Em/en/thin space key lever operating lever extension knob,Catalog 51 Pt1 p10-11 (PDF 20-21),5;29;30;31;32
+H-824,"Keyboard key bar (first, third and fifth banks)",Catalog 51 Pt1 p18-19 (PDF 28-29); 行程 LMP ch3 p49,5;29;30;31;32
+H-825,"Keyboard key bar (second, fourth and sixth banks)",Catalog 51 Pt1 p18-19 (PDF 28-29); 行程 LMP ch3 p49,5;29;30;31;32
+H-705,Keyboard spaceband key bar,Catalog 51 Pt1 p18-19 (PDF 28-29),5;29;30;31;32
+H-2284,"Keyboard key bar frame, assembled",Catalog 51 Pt1 p18-19 (PDF 28-29),5;29;30;31;32
+H-2366,"Keyboard key bar guide, upper",Catalog 51 Pt1 p18-19 (PDF 28-29),5;29;30;31;32
+H-2272,"Keyboard key bar guide, lower (front and back)",Catalog 51 Pt1 p18-19 (PDF 28-29); 前後各一,5;29;30;31;32
+H-15,Keyboard cam yoke trigger,Catalog 51 Pt1 p14-15 (PDF 24-25),5;29;30;31;32
+H-145,Keyboard cam yoke trigger hinge rod / locking rod / yoke hinge rod,Catalog 51 Pt1 p14-17 (PDF 24-27),5;29;30;31;32
+H-875,Keyboard cam yoke,Catalog 51 Pt1 p16-17 (PDF 26-27),5;29;30;31;32
+H-2253,"Keyboard cam, assembled",Catalog 51 Pt1 p16-17 (PDF 26-27),5;29;30;31;32
+H-913,"Keyboard cam and yoke, assembled","Catalog 51 Pt1 p3, p16-17 (PDF 13, 26-27)",5;29;30;31;32
+H-999,"Keyboard spaceband cam, assembled",Catalog 51 Pt1 p16-17 (PDF 26-27),5;31;32
+H-1000,"Keyboard spaceband cam and yoke, assembled",Catalog 51 Pt1 p16-17 (PDF 26-27),5;31;32
+H-2432,Keyboard cam spring plunger,Catalog 51 Pt1 p16-17 (PDF 26-27); 間隙 LMP ch3 Fig 6-3 p51,5;29;30;31;32
+H-2435,Keyboard cam yoke spring,Catalog 51 Pt1 p16-17 (PDF 26-27),5;29;30;31;32
+H-887,"Keyboard cam yoke frame, front",Catalog 51 Pt1 p14-15 (PDF 24-25),5;29;30;31;32
+H-888,"Keyboard cam yoke frame, back",Catalog 51 Pt1 p14-15 (PDF 24-25),5;31;32
+H-4432,"Keyboard cam yoke frame, front, assembled",Catalog 51 Pt1 p14-15 (PDF 24-25),5;29;30;31;32
+H-1001,"Keyboard cam yoke frame, back, assembled",Catalog 51 Pt1 p14-15 (PDF 24-25),5;31;32
+H-2376,"Keyboard cam stop strip, back, r.h.",Catalog 51 Pt1 p14-15 (PDF 24-25),5;31;32
+H-2377,"Keyboard cam stop strip, back, l.h.",Catalog 51 Pt1 p14-15 (PDF 24-25),5;29;30;31;32
+H-2378,"Keyboard cam stop strip, front, r.h.",Catalog 51 Pt1 p14-15 (PDF 24-25),5;29;30;31;32
+H-2379,"Keyboard cam stop strip, front, l.h.",Catalog 51 Pt1 p14-15 (PDF 24-25),5;29;30;31;32
+H-2601,Keyboard cam rubber roll (ceylon red),"Catalog 51 Pt1 p12-13 (PDF 22-23); 直徑與轉速為通用建議 Harding-Loomis p5, p17 (PDF 27, 39)",29;30;31;32
+H-4780,Keyboard cam rubber roll (black rubber),Catalog 51 Pt1 p12-13 (PDF 22-23); H-2601 的替代品,5;29;30;31;32
+H-2472,"Keyboard cam rubber roll shaft, front",Catalog 51 Pt1 p12-13 (PDF 22-23),5;29;30;31;32
+H-2468,"Keyboard cam rubber roll shaft, back",Catalog 51 Pt1 p12-13 (PDF 22-23),5;29;30;31;32
+H-555,Keyboard cam rubber roll shaft gear,"Catalog 51 Pt1 p3, p12-13 (PDF 13, 22-23); 數量由總裝圖判讀",5;29;30;31;32
+H-2478,Keyboard cam rubber roll shaft gear guard,Catalog 51 Pt1 p12-13 (PDF 22-23),5;31;32
+H-1586,Keyboard cam rubber roll shaft pulley,Catalog 51 Pt1 p12-13 (PDF 22-23),5;31;32
+H-2897,"Rubber roll assembling tool, assembled",Catalog 51 Pt1 p12-13 (PDF 22-23); LMP ch3 p54,29;30;31;32
+H-2483,"Keyboard rod, short",Catalog 51 Pt1 p18-19 (PDF 28-29),5;29;30;31;32
+H-2580,"Keyboard rod guide, lower, assembled",Catalog 51 Pt1 p18-19 (PDF 28-29),5;29;30;31;32
+H-2521,"Keyboard rod, long, frame","Catalog 51 Pt1 p50, p53 (PDF 60, 63); 列於 Parts Not Illustrated，但 p50 總裝圖有標",5;31;32
+H-4199,"Keyboard rod, long, frame, assembled (to serial No. 52742)",Catalog 51 Pt1 p50 (PDF 60),31
+H-4600,"Keyboard rod, long, frame, assembled (serial No. 52743 to 61818)",Catalog 51 Pt1 p50 (PDF 60),5;31;32
+H-5682,"Keyboard rod, long, frame, assembled (from serial No. 61819)",Catalog 51 Pt1 p50 (PDF 60),31;32
+H-4083,"Keyboard rod No. 1-11 and 84-90, long (early Model 31)",Catalog 51 Pt1 p51 (PDF 61); 其餘鍵桿號逐支見該表,31;32
+H-4475,"Keyboard rod No. 1-5, long (later Model 31)",Catalog 51 Pt1 p51 (PDF 61); 其餘鍵桿號逐支見該表,5;31;32
+H-3582,Keyboard rod spring,Catalog 51 Pt1 p52-53 (PDF 62-63); 首位機型數字掃描似 6，依表頭讀為 5,5;31;32
+H-4081,"Keyboard rod guide, upper",Catalog 51 Pt1 p52-53 (PDF 62-63); 序號 52742 以前,31
+H-4450,"Keyboard rod guide, upper (above serial No. 52742)",Catalog 51 Pt1 p52-53 (PDF 62-63),5;31
+H-2518,"Keyboard rod, long, guide, lower",Catalog 51 Pt1 p52-53 (PDF 62-63),5;31;32
+H-2502,"Spaceband lever key rod, assembled",Catalog 51 Pt1 p52-53 (PDF 62-63),5;31;32
+J-4684,Escapement lever,Catalog 51 Pt1 p72-73 (PDF 82-83); 比例 LMP ch4 p70-71,5;31;32
+J-3321,Escapement lever operating lever,Catalog 51 Pt1 p72-73 (PDF 82-83),5;31;32
+J-4810,Escapement lever rod,Catalog 51 Pt1 p72-73 (PDF 82-83),5;31;32
+J-3322,Escapement lever operating lever rod,Catalog 51 Pt1 p72-73 (PDF 82-83),5;31;32
+J-4807,Escapement lever guide support,Catalog 51 Pt1 p72-73 (PDF 82-83),5;31;32
+J-4806,"Escapement lever, long, guide",Catalog 51 Pt1 p72-73 (PDF 82-83); 序號 52742 之後改 J-5643,31;32
+J-4814,"Escapement lever, short, guide",Catalog 51 Pt1 p72-73 (PDF 82-83); 序號 52742 之後改 J-5644,31;32
+J-4811,Escapement lever safety locking shaft,Catalog 51 Pt1 p72-73 (PDF 82-83),31
+J-4817,Escapement lever locking shaft operating link,Catalog 51 Pt1 p72-73 (PDF 82-83),31
+J-6222,"Escapement lever cover, assembled",Catalog 51 Pt1 p72-73 (PDF 82-83); J-6263 同名,31;32
+J-5551,"Escapement, assembled",Catalog 51 Pt1 p76-77 (PDF 86-87); 每個庫框一組 (Erection Procedure p20),5;29;30;31;32
+J-1317,Escapement verge,Catalog 51 Pt1 p76-78 (PDF 86-88),5;29;30;31;32
+J-1314,Escapement pawl (thicker),Catalog 51 Pt1 p76-78 (PDF 86-88),5;29;30;31;32
+J-6290,Escapement pawl (thinner),Catalog 51 Pt1 p76-78 (PDF 86-88),5;29;30;31;32
+J-1273,Escapement verge spring,Catalog 51 Pt1 p76-77 (PDF 86-87),5;29;30;31;32
+J-5700,Escapement verge plunger,Catalog 51 Pt1 p76-77 (PDF 86-87); 另有 J-1318 (29;30;31;32),5;29;30;31;32
+J-1319,Escapement verge plunger bar,Catalog 51 Pt1 p76-77 (PDF 86-87),5;29;30;31;32
+J-362,Escapement verge hinge rod,Catalog 51 Pt1 p76-77 (PDF 86-87),5;29;30;31;32
+J-1183,Escapement bar,Catalog 51 Pt1 p76-77 (PDF 86-87),5;29;30;31;32
+J-1747,"Escapement verge partition rack, assembled",Catalog 51 Pt1 p76-77 (PDF 86-87),5;29;30;31;32
+J-1778,Escapement guard,Catalog 51 Pt1 p76-77 (PDF 86-87),5;29;30;31;32
+J-3149,Escapement spring bar,Catalog 51 Pt1 p76-77 (PDF 86-87),5;29;30;31;32
+J-5527,"Escapement end piece, l.h.",Catalog 51 Pt1 p76-77 (PDF 86-87),5;31;32
+J-3146,"Escapement end piece, r.h.",Catalog 51 Pt1 p76-77 (PDF 86-87),5;29;30;31;32
+I-503,"Magazine, Standard No. 5, full length, brass, with pi channel",Catalog 51 Pt1 p81 (PDF 91),5;29;30;31;32
+I-3882,"Magazine, Standard No. 5, full length, Linolite, without pi channel",Catalog 51 Pt1 p81 (PDF 91); 容量 Accessories Catalog 56 p19,5;29;30;31;32
+I-4829,"Magazine, Standard No. 5, 3/4 length, Linolite, without pi channel",Catalog 51 Pt1 p81 (PDF 91),5;29;30;31;32
+I-3895,"Magazine, Standard No. 5, short, Linolite, without pi channel",Catalog 51 Pt1 p81 (PDF 91); 容量 Accessories Catalog 56 p19,5;29;30;31;32
+I-399,"Magazine rail (90 character, full length)",Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-401,Magazine intermediate bar (90 character),Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-402,Magazine end bar (90 character),Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-236,Magazine partition,Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-237,Magazine partition,Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-239,Magazine partition,Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-2576,Magazine partition,Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-242,Magazine binding screw,Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-444,Magazine dowel,Catalog 51 Pt1 p82-83 (PDF 92-93),5;29;30;31;32
+I-336,"Magazine matrix channel guard strip, assembled",Catalog 51 Pt1 p84-85 (PDF 94-95),5;29;30;31;32
+I-2293,"Magazine matrix locking bar, assembled",Catalog 51 Pt1 p84-85 (PDF 94-95),5;29;30;31;32
+I-4909,"Magazine matrix locking strip, assembled",Catalog 51 Pt1 p84-85 (PDF 94-95),5;29;30;31;32
+I-2495,Magazine matrix locking strip latch,Catalog 51 Pt1 p84-85 (PDF 94-95),5;29;30;31;32
+J-2429,"Escapement cover, assembled (90 character)",Catalog 51 Pt1 p84-85 (PDF 94-95),5;29;30;31;32
+I-5852,"Magazine frame matrix guard, assembled (90 character)",Catalog 51 Pt1 p92-93 (PDF 102-103),29;30;31;32
+I-447,Magazine scale,Catalog 51 Pt1 p92-93 (PDF 102-103),5;29;30;31;32
+I-3621,"Magazine locking latch, r.h.",Catalog 51 Pt1 p92-93 (PDF 102-103),5;29;30;31;32
+I-3622,"Magazine locking latch, l.h.",Catalog 51 Pt1 p92-93 (PDF 102-103),5;29;30;31;32
+I-5892,"Magazine frame guide, r.h.",Catalog 51 Pt1 p96-97 (PDF 106-107),31;32
+I-5893,"Magazine frame guide, l.h.",Catalog 51 Pt1 p96-97 (PDF 106-107),31;32
+I-3296,"Magazine, lower, lifting bar",Catalog 51 Pt1 p96-97 (PDF 106-107),29;30;31;32
+I-3299,"Magazine, intermediate and upper, lifting bar",Catalog 51 Pt1 p96-97 (PDF 106-107); 數量由兩中框一上框推導,29;30;31;32
+I-3291,Magazine lifting bar cam,Catalog 51 Pt1 p96-97 (PDF 106-107),5;29;30;31;32
+I-5894,Magazine lifting bar cam shaft,Catalog 51 Pt1 p96-97 (PDF 106-107),5;29;30;31;32
+I-5825,Magazine frame elevating handle,Catalog 51 Pt1 p102-103 (PDF 112-113),31;32
+I-5830,Magazine frame elevating shaft,Catalog 51 Pt1 p102-103 (PDF 112-113),31;32
+I-5409,"Magazine frame separating link, long, r.h.",Catalog 51 Pt1 p102-103 (PDF 112-113),31;32
+I-5410,"Magazine frame separating link, long, l.h.",Catalog 51 Pt1 p102-103 (PDF 112-113),31;32
+I-5416,"Magazine frame separating link, intermediate, l.h.",Catalog 51 Pt1 p102-103 (PDF 112-113),31;32
+I-5938,"Magazine frame separating link, intermediate, r.h.",Catalog 51 Pt1 p102-103 (PDF 112-113),31;32
+I-3307,"Magazine frame separating link, short, l.h.",Catalog 51 Pt1 p102-103 (PDF 112-113),31;32
+I-5937,"Magazine frame separating link, short, r.h.",Catalog 51 Pt1 p102-103 (PDF 112-113),5;31;32
+I-5903,"Magazine supporting arm, r.h.",Catalog 51 Pt1 p102-103 (PDF 112-113),5;31;32
+I-5904,"Magazine supporting arm, l.h.",Catalog 51 Pt1 p102-103 (PDF 112-113),5;31;32
+I-5837,"Magazine frame, lower, guide rail, r.h.",Catalog 51 Pt1 p117 (PDF 127); p97 同號只標 29;30,31;32
+I-5838,"Magazine frame, lower, guide rail, l.h.",Catalog 51 Pt1 p117 (PDF 127); p97 同號只標 29;30,31;32
+I-4918,Magazine elevating crank assembly,Catalog 51 Pt1 p118 (PDF 128); 行程 LMP ch27 p344-346; 序號 57100 起改 I-7807,29;31
+I-5150,Magazine elevating shaft crank,Catalog 51 Pt1 p121 (PDF 131); p118 Model 31 圖上印 G-5150,29;30;31;32
+I-4913,Magazine elevating shaft crank shaft,"Catalog 51 Pt1 p118, p121 (PDF 128, 131)",29;31
+I-5146,Magazine elevating shaft crank detent,"Catalog 51 Pt1 p118, p121 (PDF 128, 131)",29;30;31;32
+I-5847,"Magazine elevating shaft connecting shaft, lower",Catalog 51 Pt1 p125 (PDF 135); 同名另有 I-8002,31;32
+I-4920,"Magazine elevating shaft connecting shaft, upper",Catalog 51 Pt1 p125 (PDF 135),29;30;31;32
+I-4962,Magazine elevating shaft worm,Catalog 51 Pt1 p133 (PDF 143),29;30;31;32
+I-4973,Magazine elevating shaft spring drum shaft worm gear,Catalog 51 Pt1 p133 (PDF 143); LMP ch27 p344,29;30;31;32
+I-4935,Magazine elevating shaft spring drum shaft gear,Catalog 51 Pt1 p133 (PDF 143),29;30;31;32
+I-5867,Magazine elevating shaft gear and spring drum shaft,"Catalog 51 Pt1 p119, p133 (PDF 129, 143)",31;32
+I-5635,"Magazine elevating shaft spring drum, r.h., assembled","Catalog 51 Pt1 p119, p133 (PDF 129, 143); 同名另有 I-6189",29;30;31;32
+I-5636,"Magazine elevating shaft spring drum, l.h., assembled","Catalog 51 Pt1 p119, p133 (PDF 129, 143); 同名另有 I-6190",29;30;31;32
+I-5848,Magazine elevating shaft stop shoe,Catalog 51 Pt1 p131 (PDF 141); 缺口 Erection Procedure Fig 8 (PDF 20); 同名另有 I-7986,31;32
+I-7991,Magazine elevating shaft stop pawl,Catalog 51 Pt1 p131 (PDF 141); 同名另有 I-5851 (31;32),29;30;31;32
+I-5890,"Magazine elevating shaft and bracket, assembled","Catalog 51 Pt1 p119, p131 (PDF 129, 141); 後期料號 I-8024 與 I-8062 兩頁互相矛盾",31;32
+D-4611,"Assembler entrance, assembled",Cat.51 Pt1 p202-203 (PDF 212-213),5·31·32
+D-2987,"Assembler entrance plate, assembled",Cat.51 Pt1 p203 (PDF 213),5·31·32
+D-3317,"Assembler entrance plate guide, assembled",Cat.51 Pt1 p203 (PDF 213),5·31·32
+D-3316,Assembler entrance guide extension,Cat.51 Pt1 p203 (PDF 213),5·29·30·31·32
+D-3328,"Assembler entrance guide extension, short",Cat.51 Pt1 p203 (PDF 213),5·29·30·31·32
+D-2678,Assembler entrance guide adjusting bracket,Cat.51 Pt1 p203 (PDF 213),5·31·32
+D-2735,Assembler entrance guide bracket,Cat.51 Pt1 p203 (PDF 213),5·31·32
+D-6194,Assembler entrance stop screw,Cat.51 Pt1 p203 (PDF 213),5·29·30·31·32
+J-505,"Assembling guide locking rod, lower",Cat.51 Pt1 p203 (PDF 213),5·31·32
+J-4821,"Assembling guide locking rod, upper",Cat.51 Pt1 p203 (PDF 213),5·31·32
+J-2508,"Assembling guides, lower (set; guide 1 J-2508 / 2 and 4 J-5513 / 3 J-3034 / 5 J-3035 / 6-11 J-2511 to J-2516 / 12-27 J-2518 to J-2533 / 28 J-2533)",Cat.51 Pt1 p207 (PDF 217),5·31
+D-5024,"Assembler entrance cover, assembled",Cat.51 Pt1 p209 (PDF 219),5·31
+D-5023,"Assembler entrance cover hinge and strip, assembled",Cat.51 Pt1 p209 (PDF 219),5·31
+D-3162,Assembler entrance cover hinge,Cat.51 Pt1 p209 (PDF 219),5·31·32
+D-327,"Assembler entrance cover hinge pin, long",Cat.51 Pt1 p209 (PDF 219),5·31·32
+D-331,"Assembler entrance cover hinge pin, short",Cat.51 Pt1 p209 (PDF 219),5·31·32
+D-4571,Assembler entrance cover support,Cat.51 Pt1 p209 (PDF 219),5·31·32
+D-4488,Assembler entrance flexible buffer,Cat.51 Pt1 p209 (PDF 219),5·31·32
+D-4489,"Assembler entrance flexible buffer, assembled",Cat.51 Pt1 p209 (PDF 219),5·31·32
+D-3548,Assembler entrance flexible buffer holder,Cat.51 Pt1 p209 (PDF 219),5·31·32
+D-3554,"Assembler entrance flexible buffer bracket, assembled",Cat.51 Pt1 p209 (PDF 219),5·31·32
+D-1483,Assembler entrance cover latch,Cat.51 Pt1 p205 (PDF 215),5·31·32
+D-4404,"Assembler entrance cover latch, assembled",Cat.51 Pt1 p205 (PDF 215),5·31·32
+D-865,"Matrix delivery belt, black leather","Cat.51 Pt1 p231, p233 (PDF 241, 243)",5·31
+D-4059,"Matrix delivery belt, composition","Cat.51 Pt1 p231, p233 (PDF 241, 243)",31
+D-829,"Matrix delivery belt supporting plate, assembled",Cat.51 Pt1 p205 (PDF 215),5·31·32
+J-115,Belt supporting plate bracket,Cat.51 Pt1 p205 (PDF 215),5·31·32
+D-5410,Matrix delivery belt idle pulley (oilite),Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-5411,Belt idle pulley stud,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-107,Belt idle pulley stud washer,Cat.51 Pt1 p205 (PDF 215),29·30·31·32
+E-165,Belt idle pulley stud nut,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-5452,Belt tension pulley,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-5453,Belt tension pulley arm,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-5454,Belt tension pulley arm support,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-5455,Belt tension pulley spring,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-5456,Belt tension pulley stud,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-5749,"Belt tension pulley arm, assembled",Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-3245,Matrix delivery belt driving pulley,Cat.51 Pt1 p230-231 (PDF 240-241); FP -21- (PDF 22),5·29·30·31·32
+D-3318,Chute finger (new style),Cat.51 Pt1 p205 (PDF 215); FP -22- (PDF 23),5·29·30·31·32
+D-3319,Chute finger spring,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-4389,Chute finger screw,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-1663,Chute finger stud,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
+D-5446,Chute finger (old style),FP -22- (PDF 23),All models（舊式）
+D-3324,"Chute back rail, assembled (small star)",Cat.51 Pt1 p231-233 (PDF 241-243),5·29·31
+D-1711,Chute back rail (90 character),Cat.51 Pt1 p231-233 (PDF 241-243),5·29·31
+D-4169,"Chute front rail, assembled",Cat.51 Pt1 p231-233 (PDF 241-243),5·29·30·31·32
+D-3497,Chute front rail spring,Cat.51 Pt1 p231-233 (PDF 241-243),5·29·30·31·32
+D-559,Chute back rail spring,Cat.51 Pt1 p231-233 (PDF 241-243),5·29·30·31·32
+D-5016,Chute block (small star),Cat.51 Pt1 p231-233 (PDF 241-243),5·29·31
+F-1266,Chute front rail screw,Cat.51 Pt1 p231-233 (PDF 241-243),5·29·30·31·32
+D-18,Matrix catch spring,"Cat.51 Pt1 p231 (PDF 241); FP -16-, -21- (PDF 17, 22)",5·29·30·31·32
+D-5019,"Assembler, assembled (small star)",Cat.51 Pt1 p229 (PDF 239),5·29·31
+D-6437,"Assembler, assembled (from serial 57100)",Cat.51 Pt1 p229 (PDF 239),5·29·31
+D-6591,"Assembler, assembled (fast speed)",Cat.51 Pt1 p229 (PDF 239),5·29·31
+D-6435,Assembler plate,Cat.51 Pt1 p231 (PDF 241),5·29·30·31·32
+D-5963,Assembler cover,Cat.51 Pt1 p231 (PDF 241),5·29·30·31·32
+D-1896,Assembler pulley,Cat.51 Pt1 p231 (PDF 241),5·29·30·31·32
+D-6653,"Assembler loose pulley, assembled",Cat.51 Pt1 p231 (PDF 241),5·29·30·31·32
+D-6650,Assembler pulley shaft,Cat.51 Pt1 p231 (PDF 241),5·29·30·31·32
+D-3043,Assembler pulley gear,Cat.51 Pt1 p230-231 (PDF 240-241),5·29·30·31·32
+D-1897,Assembler pulley gear (fast),Cat.51 Pt1 p230-231 (PDF 240-241),5·29·31
+D-5657,"Intermediate gear, assembled",Cat.51 Pt1 p230-231 (PDF 240-241),5·29·30·31·32
+D-9,Intermediate gear (fast),Cat.51 Pt1 p230-231 (PDF 240-241),5·29·31
+D-5654,Star idle pinion,Cat.51 Pt1 p230-231 (PDF 240-241),5·29·30·31·32
+D-2626,Assembler driving belt,Cat.51 Pt1 p231 (PDF 241); LMP p80,5·29·30·31·32
+D-1973,Driving belt shifter,Cat.51 Pt1 p231 (PDF 241),5·29·30·31·32
+D-3243,"Driving belt shifter, assembled",Cat.51 Pt1 p231 (PDF 241),5·29·30·31·32
+D-5221,"Assembler star, small",Cat.51 Pt1 p232-233 (PDF 242-243),5·29·31
+D-6,"Assembler star, small",Cat.51 Pt1 p232-233 (PDF 242-243),29·31
+D-2031,"Assembler star, large",Cat.51 Pt1 p232-233 (PDF 242-243),29·30·31·32
+D-5912,"Star wheel, medium",FP -21- (PDF 22),All models
+D-5761,Star pinion,Cat.51 Pt1 p232-233 (PDF 242-243),5·29·30·31·32
+D-6488,Star pinion (fast),Cat.51 Pt1 p232-233 (PDF 242-243),5·29·31
+D-5762,Star friction disk,Cat.51 Pt1 p232-233 (PDF 242-243),5·29·30·31·32
+D-316,Star friction spring,Cat.51 Pt1 p233 (PDF 243); Pt2 p410 (PDF 177),5·29·30·31·32
+D-5760,Star shaft,Cat.51 Pt1 p232-233 (PDF 242-243),29·30·31·32
+D-6489,Star shaft,Cat.51 Pt1 p232 (PDF 242),5·29·30·31·32
+D-6490,Star shaft,Cat.51 Pt1 p232 (PDF 242),5·29·30·31·32
+D-6491,Star shaft (90 character),Cat.51 Pt1 p232-233 (PDF 242-243),5·29·31
+D-6596,Star shaft,Cat.51 Pt1 p232 (PDF 242),5·29·30·31·32
+D-6597,"Star shaft (fast speed, small star, 90 character)",Cat.51 Pt1 p232-233 (PDF 242-243),5·29·31
+D-6598,"Adjustable star shaft, assembled (slow)",Cat.51 Pt1 p232-233 (PDF 242-243),5·29·30·31·32
+D-6599,"Adjustable star shaft, assembled (fast)",Cat.51 Pt1 p232-233 (PDF 242-243),5·29·31
+D-5682,"Assembler slide, assembled, 30 em (small star)",Cat.51 Pt2 p234-235 (PDF 1-2),5·29·31
+D-5678,"Assembler slide, 30 em (small star)",Cat.51 Pt2 p234-235 (PDF 1-2),5·29·31
+D-3856,Assembler slide finger,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-882,"Assembler slide scale, 30 em",Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-1659,"Assembler slide clamp, assembled, 30 em",Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-1656,Assembler slide clamp,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-1657,Assembler slide clamp trigger,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-1658,Assembler slide clamp bracket,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-1227,Assembler slide clamp spring,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-1660,Assembler slide clamp adjusting screw,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-54,"Assembler slide stop, 30 em",Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-3072,Assembler slide bracket,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-1662,Assembler slide bracket pawl,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-3073,Assembler slide anti-friction roll,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-1966,Assembler slide brake trip,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-5727,Assembler slide brake operating lever,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-2172,Brake operating lever adjusting screw,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-4540,"Assembler slide brake, assembled (with fiber shoe)",Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-4390,Assembler slide brake,Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-5422,Assembler slide brake facing (fiber),Cat.51 Pt2 p237 (PDF 4); 數量依 LMP Fig 1-7,5·29·30·31·32
+D-1378,Assembler slide brake spring,"Cat.51 Pt2 p237 (PDF 4), p411 (PDF 178)",5·29·30·31·32
+D-4431,Assembler slide return spring,Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-4430,Assembler slide return spring drum,Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-4436,Assembler slide return spring cover,Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-5481,"Return spring extension and clip, assembled (woven band)",Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-5598,"Return spring extension, assembled",Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-4351,Assembler slide roll bracket,Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-4354,"Assembler slide roll bracket and finger, assembled",Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-2954,Assembler slide roll,Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-6389,"Spaceband buffer finger, 30 em",Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-4499,"Assembler slide release extension finger, assembled",Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
+D-2418,"Spaceband box, assembled","Cat.51 Pt1 p223, p225 (PDF 233, 235)",5·29·30·31·32
+D-782,"Spaceband box plate, front",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-783,"Spaceband box plate, back",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-431,"Spaceband box top rail, front",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-167,"Spaceband box top rail, back",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-186,Spaceband box pawl,Cat.51 Pt1 p225 (PDF 235); 數量依 LMP Fig 1-6,5·29·30·31·32
+D-182,"Spaceband box pawl spring, front",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-183,"Spaceband box pawl spring, back",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-185,Spaceband box pawl lifting screw,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-462,"Spaceband box pawl lever, assembled",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-497,"Spaceband box pawl lever and spring, assembled",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-178,"Spaceband box pawl lever, back",Cat.51 Pt1 p227 (PDF 237),5·29·30·31·32
+D-179,"Spaceband box pawl lever, front",Cat.51 Pt1 p227 (PDF 237),5·29·30·31·32
+D-180,Spaceband box pawl lever hinge pin,Cat.51 Pt1 p227 (PDF 237),5·29·30·31·32
+D-487,Spaceband box center bar,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-170,Spaceband box center bar bracket,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-402,Spaceband box center bar pin,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-2417,"Spaceband box chute, assembled",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-2414,"Spaceband box chute side, front",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-2415,"Spaceband box chute side, back",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-2416,"Spaceband box chute plate, long",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-677,"Spaceband box chute plate, short",Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-547,Spaceband box chute hinge plate,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-549,Spaceband box chute hinge plate handle,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-875,Spaceband key lever adjusting screw,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-192,Spaceband lever pawl latch,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+D-235,Spaceband box screw,Cat.51 Pt1 p225 (PDF 235),5·29·30·31·32
+H-874,"Spaceband key lever, assembled",Cat.51 Pt1 p227 (PDF 237),5·29·30·31·32
+H-1240,Spaceband key lever hinge pin,Cat.51 Pt1 p227 (PDF 237),5·29·30·31·32
+H-3795,Spaceband key lever bracket,Cat.51 Pt1 p227 (PDF 237),5·31·32
+H-3221,Spaceband lever guide,Cat.51 Pt1 p227 (PDF 237),31·32
+D-498,Spaceband lever key rod pin,Cat.51 Pt1 p227 (PDF 237),5·29·30·31·32
+D-6660,"Assembling elevator, assembled, 30 em (small star, from serial 64387)","Cat.51 Pt2 p240, p243 (PDF 7, 10)",5·29·31
+D-6065,"Assembling elevator, assembled, 30 em (small star, from serial 55835)",Cat.51 Pt2 p243 (PDF 10),5·29·31
+D-5856,"Assembling elevator, assembled, 30 em (small star, from serial 53894)",Cat.51 Pt2 p243 (PDF 10),29·31
+D-5148,"Assembling elevator, assembled, 30 em (small star, from serial 52397)",Cat.51 Pt2 p243 (PDF 10),29·31
+D-5139,"Assembling elevator front plate, 30 em",Cat.51 Pt2 p243 (PDF 10),5·29·30·31·32
+D-6051,Assembling elevator back plate (small star),Cat.51 Pt2 p243 (PDF 10),5·29·30·31·32
+D-5144,"Assembling elevator back rail, 30 em (small star)",Cat.51 Pt2 p247 (PDF 14),5·29·31
+D-72,Assembling elevator latch,Cat.51 Pt2 p247 (PDF 14),5·29·30·31·32
+D-74,Assembling elevator latch spring,Cat.51 Pt2 p247 (PDF 14),5·29·30·31·32
+D-5142,Assembling elevator back rail pawl (small star),Cat.51 Pt2 p247 (PDF 14),5·29·31
+D-80,Assembling elevator back rail pawl spring,"Cat.51 Pt2 p247 (PDF 14), p410 (PDF 177)",5·29·30·31·32
+D-3663,"Assembling elevator matrix support rail, 30 em",Cat.51 Pt2 p247 (PDF 14),29·30·31·32
+D-3664,"Assembling elevator matrix support rail spring, 30 em","Cat.51 Pt2 p247 (PDF 14), p410 (PDF 177)",29·30·31·32
+D-4211,Assembling elevator matrix support rail cam,Cat.51 Pt2 p243 (PDF 10),29·30·31·32
+D-6584,Assembling elevator matrix retaining rail,Cat.51 Pt2 p247 (PDF 14),5·29·30·31·32
+D-2314,"Long duplex rail, 30 em",Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-3047,Short duplex rail,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-3142,Long duplex rail operating lever,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-571,Short duplex rail lever,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-573,Long duplex rail lever,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-1049,Long duplex rail finger,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-1361,Duplex rail cap,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-2210,Duplex rail lever rod,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-5126,Auxiliary line safety lever cam,Cat.51 Pt2 p248-249 (PDF 15-16),5·29·30·31·32
+D-93,"Assembling elevator gib, l.h., 30 em",Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-5964,"Assembling elevator gib, r.h.",Cat.51 Pt2 p248-249 (PDF 15-16),5·29·30·31·32
+D-2340,"Assembling elevator gib, r.h.",Cat.51 Pt2 p248-249 (PDF 15-16),5·29·30·31·32
+D-646,"Assembling elevator matrix buffer, front",Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-3345,"Assembling elevator matrix buffer, back",Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-5558,"Detaining plate, front (small star)",Cat.51 Pt2 p249 (PDF 16),5·29·31
+D-100,"Detaining plate, back (small star)",Cat.51 Pt2 p249 (PDF 16),5·29·31
+D-97,Assembling elevator stop,Cat.51 Pt2 p249 (PDF 16); FP -25- (PDF 26),5·29·30·31·32
+D-4207,"Assembling elevator stop bar, assembled",Cat.51 Pt2 p249 (PDF 16); FP -25- (PDF 26),5·29·30·31·32
+D-4206,Assembling elevator banking plate,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-87,Delivery slide releasing wire,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-88,Delivery slide releasing wire bushing,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-4381,Delivery slide releasing wire adjusting screw,Cat.51 Pt2 p249 (PDF 16),5·29·30·31·32
+D-5147,"Gate and stop pin, assembled, 30 em (small star)",Cat.51 Pt2 p240 圖版 (PDF 7)；名稱讀自 p245 低解析畫面 (PDF 12),29·31
+D-6056,"Gate and stop pin, assembled (small star)",Cat.51 Pt2 p240 圖版 (PDF 7)；名稱讀自 p245 低解析畫面 (PDF 12),5·29·31
+D-6668,"Gate and stop pin, assembled, 90 character (small star)",Cat.51 Pt2 p240 圖版 (PDF 7)；名稱讀自 p245 低解析畫面 (PDF 12),5·29·31
+D-5132,"Gate spring, 30 em",Cat.51 Pt2 p240 圖版 (PDF 7)；名稱讀自 p245 低解析畫面 (PDF 12),5·29·30·31·32
+D-6529,Gate em scale strip,FP -25- (PDF 26); Cat.51 索引 (Pt2 PDF 182),All models（依 FP）
+BB-480,"Assembling elevator lever, assembled",Cat.51 Pt2 p251 (PDF 18),5·29·30·31·32
+BB-478,Assembling elevator lever,Cat.51 Pt2 p251 (PDF 18),5·29·30·31·32
+BB-423,Assembling elevator lever handle,Cat.51 Pt2 p251 (PDF 18),5·29·30·31·32
+BB-434,Assembling elevator lever shaft,Cat.51 Pt2 p251 (PDF 18),5·29·30·31·32
+D-5392,Assembling elevator lever link,Cat.51 Pt2 p251 (PDF 18),5·29·30·31·32
+BB-479,Assembling elevator lever link retaining spring,Cat.51 Pt2 p251 (PDF 18),5·29·30·31·32
+H-3959,Assembling elevator counterbalance spring,"Cat.51 Pt2 p251 (PDF 18), p411 (PDF 178)",5·29·30·31·32
+H-374,Assembling elevator counterbalance spring,"Cat.51 Pt2 p251 (PDF 18), p411 (PDF 178)",29·30·31·32
+D-6402,"Delivery slide, assembled, 30 em (small star)",Cat.51 Pt2 p253-255 (PDF 20-22),5·29·31
+D-5499,Delivery slide with releasing bar (small star),Cat.51 Pt2 p253-255 (PDF 20-22),29·31
+D-5487,Delivery slide bar,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-5496,Delivery slide long finger block,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-1637,Delivery slide short finger block,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-847,Delivery slide short finger (small star),Cat.51 Pt2 p255 (PDF 22),5·29·31
+D-3265,"Delivery slide long finger, assembled",Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-3259,"Delivery slide long finger, upper",Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-3260,"Delivery slide long finger, lower",Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-3264,Delivery slide long finger pin,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-3266,"Delivery slide long finger spring, long",Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-1065,Delivery slide long finger friction spring,"Cat.51 Pt2 p255 (PDF 22), p410 (PDF 177)",5·29·30·31·32
+D-2317,Duplex rail spring (long and short),"Cat.51 Pt2 p249 (PDF 16), p410 (PDF 177)",5·29·30·31·32
+D-1152,Assembler slide bracket pawl spring,"Cat.51 Pt2 p235 (PDF 2), p410 (PDF 177)",5·29·30·31·32
+D-194,Assembler driving belt shifter spring,Cat.51 Pt1 p231 (PDF 241); Pt2 p410 (PDF 177),5·29·30·31·32
+D-3267,"Delivery slide long finger spring, short",Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-1063,Delivery slide long finger friction,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-3821,Delivery slide long finger friction spring,"Cat.51 Pt2 p255 (PDF 22), p410 (PDF 177)",5·29·30·31·32
+D-1436,"Delivery slide clamp, assembled",Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-1638,"Delivery slide rod, 30 em",Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-3624,Delivery slide head,Cat.51 Pt2 p254-255 (PDF 21-22),5·29·30·31·32
+D-1221,Delivery slide head,Cat.51 Pt2 p254-255 (PDF 21-22),29·30·31·32
+D-5488,Delivery slide locking rack,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-5491,Delivery slide locking pawl,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-1886,"Delivery slide releasing bar, assembled, 30 em",Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-214,Delivery pawl,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-216,Delivery pawl spring,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-206,Delivery slide releasing pin,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-1548,Delivery slide stop,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+E-194,Delivery slide stop adjusting screw,Cat.51 Pt2 p255 (PDF 22),5·29·30·31·32
+D-6408,"Delivery channel, assembled (small star, from serial 55835)",Cat.51 Pt2 p257 (PDF 24),5·29·31
+D-1477,"Delivery channel front plate, 30 em",Cat.51 Pt2 p257 (PDF 24),5·29·30·31·32
+D-5563,"Delivery channel back plate, 30 em",Cat.51 Pt2 p257 (PDF 24),5·29·30·31·32
+D-1123,"Delivery channel front rail, assembled (small star)",Cat.51 Pt2 p257 (PDF 24),5·29·31
+D-2296,Delivery channel back rail (small star),Cat.51 Pt2 p257 (PDF 24),5·29·31
+D-1302,Delivery channel aligning piece (small star),Cat.51 Pt2 p257 (PDF 24),5·29·30·31·32
+D-1301,Delivery channel aligning piece screw,Cat.51 Pt2 p257 (PDF 24),5·29·30·31·32
+D-2915,"Auxiliary line safety lever, 30 em",Cat.51 Pt2 p257 (PDF 24),5·29·30·31·32
+D-6068,Assembling elevator gate operating cam,Cat.51 Pt2 p257 (PDF 24); 索引 (PDF 182),5·29·30·31·32
+B-919,"Delivery lever, 30 em",Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+B-917,"Delivery lever cam roll arm and shaft, assembled",Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+B-43,Delivery lever cam roll,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+B-322,Delivery lever cam roll pin,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+B-111,Delivery lever shaft,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+B-364,"Delivery lever spring arm, 30 em",Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+B-827,"Delivery lever spring, 30 em","Cat.51 Pt2 p259 (PDF 26), p411 (PDF 178)",5·31·32
+B-35,Delivery lever spring hook,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+D-4074,"Delivery lever link, assembled, 30 em",Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+D-1404,Delivery lever link screw,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+B-295,Delivery lever clamping screw,Cat.51 Pt2 p259 (PDF 26); 數量依 Harding p100,5·29·30·31·32
+B-44,Delivery lever pin,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
+D-4574,"Delivery air cushion cylinder and piston, assembled",Cat.51 Pt2 p261 (PDF 28),5·31·32
+D-1888,Delivery air cushion cylinder,Cat.51 Pt2 p261 (PDF 28),5·29·30·31·32
+D-691,Delivery air cushion piston,Cat.51 Pt2 p261 (PDF 28),5·29·30·31·32
+D-692,Delivery air cushion piston packing,Cat.51 Pt2 p261 (PDF 28),5·29·30·31·32
+D-693,Delivery air cushion packing ring,Cat.51 Pt2 p261 (PDF 28),5·29·30·31·32
+D-694,Delivery air cushion valve,Cat.51 Pt2 p261 (PDF 28),5·29·30·31·32
+D-3325,Delivery air cushion vent,Cat.51 Pt2 p261 (PDF 28),5·29·30·31·32
+D-4572,Delivery air cushion piston link,Cat.51 Pt2 p261 (PDF 28),5·31·32
+D-4573,"Delivery air cushion piston, assembled",Cat.51 Pt2 p261 (PDF 28),5·31·32
+D-697,Delivery air cushion link hinge pin,Cat.51 Pt2 p261 (PDF 28),5·29·30·31·32
+E-1657,"First elevator jaw, front (30 em)",Catalog 52 p.3 (PDF 13),5-29..36 (30 em)
+E-1658,"First elevator jaw, front and bar, assembled (30 em)",Catalog 52 p.3 (PDF 13),5-29..36 (30 em)
+E-1552,"First elevator jaw, back (30 em) (A=.053"" lip)",Catalog 52 p.3 (PDF 13),5-29..36 (30 em)
+E-4388,"First elevator jaw, back (30 em) (A=.038"" lip)",Catalog 52 p.3 (PDF 13),5-29..36 (30 em)
+E-4447,"First elevator jaw, back (30 em) (six pocket mold disk) (A=.053"" lip)",Catalog 52 p.3 (PDF 13),5-29..36 (30 em; six pocket option)
+E-1120,"First elevator jaw, front, key",Catalog 52 p.3 (PDF 13),5-29..36
+E-2754,First elevator jaw separating block,Catalog 52 p.3 (PDF 13),5-29..36
+E-1208,First elevator jaw adjusting bar (30 em),Catalog 52 p.3 (PDF 13),5-29..36 (30 em)
+E-1219,First elevator jaw duplex rail (30 em),Catalog 52 p.3 (PDF 13); second number E-4397 on same page,5-29..36 (30 em)
+E-4397,First elevator jaw duplex rail (30 em),Catalog 52 p.3 (PDF 13); see also E-1219,5-29..36 (30 em)
+E-379,First elevator jaw duplex rail lever,Catalog 52 p.3 (PDF 13); LMP ch10 p.108,5-29..36
+E-381,First elevator jaw duplex rail lever spring,Catalog 52 p.3 (PDF 13); LMP ch10 p.108,5-29..36
+E-355,"First elevator jaw, back, spring pawl",Catalog 52 p.3 (PDF 13),5-29..36
+E-1262,"First elevator jaw, front, spring pawl (30 em)",Catalog 52 p.3 (PDF 13),5-29..36 (30 em)
+E-5882,"First elevator jaw line stop (30 em), assembled",Catalog 52 p.3 (PDF 13),5-29..36 (30 em)
+G-716,First elevator jaw screw,Catalog 52 p.3 (PDF 13),5-29..36
+E-993,"First elevator slide safety stop plate, assembled",Catalog 52 p.3 (PDF 13),5-29..36
+E-4249,First elevator slide (30 em),Catalog 52 p.5 (PDF 15),5-29..36 (30 em)
+E-2043,"First elevator slide gib, lower, r.h. (30 em)",Catalog 52 p.5 (PDF 15),5-29..36 (30 em)
+E-4761,"First elevator slide gib, upper, r.h. (30 em)",Catalog 52 p.5 (PDF 15),5-29..36 (30 em)
+E-819,"First elevator slide gib, upper, l.h.",Catalog 52 p.5 (PDF 15),5-29..36
+E-429,"First elevator slide adjusting screw, upper",Catalog 52 p.5 (PDF 15),5-29..36
+BB-175,"First elevator slide stop adjusting screw, lower",Catalog 52 p.5 (PDF 15),5-29..36
+E-792,First elevator slide stop,Catalog 52 p.5 (PDF 15),5-29..36
+BB-276,First elevator lever (30 em),Catalog 52 p.5 (PDF 15),5-29..36 (30 em)
+BB-117,"First elevator, auxiliary, lever",Catalog 52 p.5 (PDF 15),5-29..36
+BB-171,"First elevator, auxiliary, lever, assembled",Catalog 52 p.5 (PDF 15),5-29..36
+BB-150,First elevator and ejector lever shaft (30 em),Catalog 52 p.5 (PDF 15) and p.51 (PDF 63),5-29..36 (30 em)
+B-8,First elevator cam roll,Catalog 52 p.5 (PDF 15),5-29..36
+BB-118,First elevator cam roll stud,Catalog 52 p.5 (PDF 15),5-29..36
+B-271,"First elevator lever link, assembled",Catalog 52 p.5 (PDF 15),5-29..36
+B-253,"First elevator lever link casing, assembled",Catalog 52 p.5 (PDF 15),5-29..36
+B-91,"First elevator lever link eyebolt, upper",Catalog 52 p.5 (PDF 15),5-29..36
+B-92,"First elevator lever link eyebolt, lower",Catalog 52 p.5 (PDF 15),5-29..36
+B-94,First elevator lever link spring,Catalog 52 p.5 (PDF 15); Table 24 p.162 (PDF 180),5-29..36
+E-88,"First elevator lever link hinge pin, upper",Catalog 52 p.5 (PDF 15),5-29..36
+E-1480,"First elevator slide filling piece .218"", assembled",Catalog 52 p.7 (PDF 17),5-29..36
+E-4376,"First elevator slide filling piece, assembled",Catalog 52 p.7 (PDF 17),5-29..36
+E-1854,"First elevator jaw, back, guard, assembled (30 em)",Catalog 52 p.7 (PDF 17),5-29..36 (30 em)
+E-2047,Vise frame (30 em),Catalog 52 p.11 (PDF 21) Parts Not Illustrated,5-29..36 (30 em)
+E-4987,"Vise cap and frame, assembled (30 em)",Catalog 52 p.11 (PDF 21) Parts Not Illustrated,5-29..36 (30 em)
+E-4729,Vise cap (30 em) (use with adjustable bushing),Catalog 52 p.11 (PDF 21),5-29..36 (30 em)
+E-3,Vise cap screw,Catalog 52 p.11 (PDF 21),5-29..36
+E-131,Vise frame shaft (30 em),Catalog 52 p.11 (PDF 21),5-29..36 (30 em)
+E-1875,"Vise locking screw, assembled (30 em)",Catalog 52 p.11 (PDF 21),5-29..36 (30 em)
+E-133,"Vise locking stud, r.h., assembled (30 em)",Catalog 52 p.11 (PDF 21),5-29..36 (30 em)
+E-135,"Vise locking stud, l.h., assembled (30 em)",Catalog 52 p.11 (PDF 21),5-29..36 (30 em)
+E-1260,Vise balance spring (30 em),Catalog 52 p.11 (PDF 21); Table 26 p.163 (PDF 181),5-29..36 (30 em)
+E-493,"Mold banking block, upper (30 em)",Catalog 52 p.11 (PDF 21),5-29..36 (30 em)
+E-2044,"Mold banking block, lower (30 em)",Catalog 52 p.11 (PDF 21),5-29..36 (30 em)
+E-1884,"Vise jaw, l.h., assembled (30 em)",Catalog 52 p.17 (PDF 29),5-29..36 (30 em)
+E-1883,"Vise jaw, l.h. (30 em)",Catalog 52 p.17 (PDF 29),5-29..36 (30 em)
+E-1882,"Vise jaw, l.h., block (30 em)",Catalog 52 p.17 (PDF 29),5-29..36 (30 em)
+E-1886,"Vise jaw, r.h., assembled (30 em)",Catalog 52 p.17 (PDF 29),5-29..36 (30 em)
+E-631,"Vise jaw, r.h. (30 em)",Catalog 52 p.17 (PDF 29),5-29..36 (30 em)
+E-1885,"Vise jaw, r.h., block (30 em)",Catalog 52 p.17 (PDF 29),5-29..36 (30 em)
+E-1894,"Vise jaw, r.h., anti-friction roll",Catalog 52 p.17 (PDF 29),5-29..36
+E-578,"Vise jaw, l.h., wedge",Catalog 52 p.15 (PDF 25),5-29..36
+E-1877,"Vise jaw, l.h., wedge block",Catalog 52 p.15 (PDF 25),5-29..36
+E-1889,"Vise jaw, l.h., wedge block spring",Catalog 52 p.15 (PDF 25); Table 24 p.162 (PDF 180),5-29..36
+E-1962,"Vise jaw, l.h., wedge bracket, assembled (30 em)",Catalog 52 p.15 (PDF 25),5-29..36 (30 em)
+E-692,"Vise jaw, l.h., wedge spring",Catalog 52 p.15 (PDF 25),5-29..36
+E-1876,"Vise jaw, l.h., adjusting rod (30 em)",Catalog 52 p.15 (PDF 25),5-29..36 (30 em)
+E-1965,"Vise jaw, l.h., adjusting bar, assembled (30 em)",Catalog 52 p.15 (PDF 25),5-29..36 (30 em)
+E-1879,"Vise jaw, l.h., adjusting rod locking pin (A=1/8"")",Catalog 52 p.15 (PDF 25),5-29..36
+E-1897,"Vise jaw, l.h., em scale (30 em)",Catalog 52 p.15 (PDF 25),5-29..36 (30 em)
+E-582,"Vise jaw, l.h., wedge adjusting bushing",Catalog 52 p.15 (PDF 25),5-29..36
+E-71,"Vise justification rod, first (30 em)",Catalog 52 p.19 (PDF 31),5-29..36 (30 em)
+E-2028,"Vise justification rod, second (30 em)",Catalog 52 p.19 (PDF 31),5-29..36 (30 em)
+E-2080,"Vise justification rod, first, assembled (30 em)",Catalog 52 p.19 (PDF 31) Parts Not Illustrated,5-29..36 (30 em)
+E-2029,"Vise justification rod, second, assembled (30 em)",Catalog 52 p.19 (PDF 31) Parts Not Illustrated,5-29..36 (30 em)
+E-3615,Vise justification bar (30 em),Catalog 52 p.21 (PDF 33); also E-3619,5-29..36 (30 em)
+E-3619,Vise justification bar (30 em),Catalog 52 p.21 (PDF 33); also E-3615,5-29..36 (30 em)
+E-3614,Vise justification bar brace,Catalog 52 p.21 (PDF 33),5-29..36
+BB-629,"Vise closing lever, assembled (30 em) (use with BB-630)",Catalog 52 p.19 (PDF 31),5-31-32-33-34 (30 em)
+BB-177,"Vise closing lever, assembled (use with B-8)",Catalog 52 p.19 (PDF 31),5-31-32
+F-32,Vise closing lever spring,Catalog 52 p.19 (PDF 31),5-29..36
+BB-619,"Justification lever, assembled (30 em) (use with BB-630)",Catalog 52 p.21 (PDF 33),5-29..36 (30 em)
+BB-178,"Justification lever, assembled (use with B-8)",Catalog 52 p.21 (PDF 33),5-29-30-31-32
+BB-1,Justification lever spring,Catalog 52 p.21 (PDF 33); Table 24 p.162 (PDF 180),5-29..36
+BB-80,Justification and vise closing lever shaft (30 em),Catalog 52 p.21 (PDF 33); first letter partly filled in print,5-29..36 (30 em)
+F-35,Justification lever spring adjusting nut,Catalog 52 p.21 (PDF 33),5-29..36
+E-1094,"Vise automatic stop rod, assembled (30 em)",Catalog 52 p.22-23 (PDF 34-35),5-29..36 (30 em)
+E-59,Vise automatic stop rod pawl,Catalog 52 p.22-23 (PDF 34-35),5-29..36
+E-62,Vise automatic stop rod spring (30 em),Catalog 52 p.22-23 (PDF 34-35),5-29..36 (30 em)
+E-350,"Vise automatic stop mold disk dog, assembled",Catalog 52 p.22-23 (PDF 34-35); Table 24 p.162 (PDF 180),5-29..36
+E-201,Vise automatic stop lever (30 em),Catalog 52 p.22-23 (PDF 34-35),5-29..36 (30 em)
+E-406,Vise automatic stop connecting bar,Catalog 52 p.22-23 (PDF 34-35),5-29..36
+E-204,Vise automatic stop screw,Catalog 52 p.5 (PDF 15) and p.23 (PDF 35),5-29..36
+E-2091,"Vise automatic stop rod lever bracket, assembled",Catalog 52 p.22-23 (PDF 34-35),5-29..36
+F-2252,"Mold disk pinion and driving pinion, assembled (30 em)",Catalog 52 p.24-25 (PDF 36-37),5-29..36 (30 em)
+F-2251,"Mold disk pinion and bushing, assembled (30 em)",Catalog 52 p.24-25 (PDF 36-37),5-29..36 (30 em)
+F-711,"Mold disk pinion flange and shaft, assembled",Catalog 52 p.24-25 (PDF 36-37),5-29..36
+F-644,Mold driving pinion shaft,Catalog 52 p.24-25 (PDF 36-37),5-29..36
+F-68,Mold driving pinion,Catalog 52 p.24-25 (PDF 36-37),5-29..36
+F-66,Mold driving gear,Catalog 52 p.24-25 (PDF 36-37),5-29..36
+F-721,Mold turning bevel pinion (with square block),Catalog 52 p.24-25 (PDF 36-37),5-29..36
+F-724,"Mold turning bevel pinion, assembled",Catalog 52 p.24-25 (PDF 36-37),5-29..36
+F-722,Mold turning bevel pinion facing,Catalog 52 p.24-25 (PDF 36-37),5-29..36
+F-8900,Mold turning square block shaft,Catalog 52 p.24-25 (PDF 36-37),5-29..36
+F-6837,"Mold driving pinion shaft friction clamp, assembled (30 em)",Catalog 52 p.24-25 (PDF 36-37),5-29..36 (30 em)
+F-1355,"Mold disk, water-cooled, four universal adjustable, assembled (30 em)",Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em)
+F-1271,"Mold disk, water-cooled, two universal adjustable and two head-letter, assembled (30 em)",Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em)
+F-6829,"Mold disk, water-cooled, (30 em) assembled (six pocket)",Catalog 52 p.32-33 (PDF 44-45),5-29..36 (30 em; six pocket option)
+F-1264,Mold disk locking stud,Catalog 52 p.26-27 (PDF 38-39),5-29..36
+F-1265,Mold disk locking stud keeper,Catalog 52 p.26-27 (PDF 38-39),5-29..36
+E-995,"Mold disk locking stud block, l.h., assembled",Catalog 52 p.31 (PDF 43),5-29..36
+E-537,"Mold disk locking stud block, r.h.",Catalog 52 p.31 (PDF 43),5-29..36
+F-2954,"Mold disk stud, assembled (30 em)",Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em)
+F-1692,Mold disk plate (30 em),Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em)
+F-1968,"Mold disk slide and facing, assembled (30 em)",Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em)
+F-1197,"Mold disk guide, upper (30 em)",Catalog 52 p.29 (PDF 41),5-29..36 (30 em)
+F-1198,"Mold disk guide, lower (30 em)",Catalog 52 p.29 (PDF 41),5-29..36 (30 em)
+F-6660,Mold disk guide support screw,Catalog 52 p.29 (PDF 41),5-29..36
+F-1190,"Knife, back (30 em)",Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em)
+F-248,"Knife, back, adjusting screw",Catalog 52 p.26-27 (PDF 38-39),5-29..36
+F-1407,"Mold, universal adjustable, four-pocket (without liners)",Catalog 52 p.43 (PDF 55),5-29..36 (30 em)
+F-6786,"Mold, universal adjustable, six-pocket (without liners)",Catalog 52 p.43 (PDF 55),5-29..36 (30 em; six pocket option)
+F-7643,"Mold, recessed, newspaper type, 12 em, four-pocket (without liners)",Catalog 52 p.43 (PDF 55),5-29..36 (30 em)
+F-1904,"Mold, advertising, four-pocket (without liners)",Catalog 52 p.43 (PDF 55),5-29..36 (30 em)
+F-516,"L.H. liner (universal adjustable, four-pocket)",Catalog 52 p.43 (PDF 55),5-29..36 (30 em)
+F-517,"R.H. liner (universal adjustable, four-pocket)",Catalog 52 p.43 (PDF 55),5-29..36 (30 em)
+F-584,"Mold cap clamping screw, long (30 em)",Catalog 52 p.27 (PDF 39) and p.43 (PDF 55),5-29..36 (30 em)
+F-65,Mold fastening screw,Catalog 52 p.43 (PDF 55),5-29..36
+BB-612,Mold cam lever,Catalog 52 p.47 (PDF 59),5-29..36
+BB-70,Mold cam roll,Catalog 52 p.47 (PDF 59),5-29..36
+BB-136,Mold cam roll,Catalog 52 p.47 (PDF 59),5-29..36
+BB-269,Mold cam roll eccentric pin,Catalog 52 p.47 (PDF 59),5-29..36
+B-912,Mold cam lever shaft (30 em),Catalog 52 p.47 (PDF 59),5-29..36 (30 em)
+BB-249,Mold cam lever handle,Catalog 52 p.47 (PDF 59),5-29..36
+BB-420,"Ejector lever, assembled (30 em)",Catalog 52 p.51 (PDF 63),5-31-32-33-34 (30 em)
+BB-165,"Ejector lever adjustable pawl, assembled",Catalog 52 p.51 (PDF 63); Table 26 p.163 (PDF 181),5-29..36
+BB-419,Ejector lever shoe,Catalog 52 p.51 (PDF 63),5-29..36
+BB-386,"Ejector lever link, assembled (30 em)",Catalog 52 p.51 (PDF 63),5-29..36 (30 em)
+F-2606,Ejector slide (30 em),Catalog 52 p.53 (PDF 65),5-29..36 (30 em)
+F-2328,"Ejector blade guide, assembled (30 em)",Catalog 52 p.53 (PDF 65),5-29..36 (30 em)
+F-1460,Ejector blade (2 em),Catalog 52 p.53 (PDF 65),5-29..36
+F-1461,Ejector blade (4 em),Catalog 52 p.53 (PDF 65); page also lists F-1727 (4 em),5-29..36
+F-1826,Ejector blade link,Catalog 52 p.53 (PDF 65),5-29..36
+F-2111,Ejector blade controller (30 em),Catalog 52 p.55 (PDF 67),5-29..36 (30 em)
+F-4682,"Ejector blade controller lever, assembled (30 em)",Catalog 52 p.55 (PDF 67) Parts Not Illustrated,5-29..36 (30 em)
+E-290,"Knife, l.h. (30 em)",Catalog 52 p.63 (PDF 81),5-29..36 (30 em)
+E-1530,"Knife, r.h. (30 em)",Catalog 52 p.63 (PDF 81),5-29..36 (30 em)
+E-1526,"Knife, r.h., spring plate, assembled (30 em)",Catalog 52 p.63 (PDF 81),5-29..36 (30 em)
+E-2346,"Knife, r.h., block (30 em)",Catalog 52 p.65 (PDF 83),5-29..36 (30 em)
+E-2330,"Knife, r.h., slide",Catalog 52 p.65 (PDF 83),5-29..36
+E-2344,"Knife, r.h., sector turn knob",Catalog 52 p.65 (PDF 83),5-29..36
+E-2342,"Knife, r.h., sector",Catalog 52 p.65 (PDF 83),5-29..36
+E-2354,"Knife, r.h., setting screw",Catalog 52 p.65 (PDF 83),5-29..36
+E-3284,"Knife, r.h., point scale (5-45 pt.)",Catalog 52 p.65 (PDF 83),5-29..36
+E-928,"Knife, r.h., slide spring",Catalog 52 p.65 (PDF 83); Table 24 p.162 (PDF 180),5-29..36
+E-2051,"Galley, assembled (30 em)",Catalog 52 p.77 (PDF 95),5-29..36 (30 em)
+E-1796,"Galley bracket, l.h. (30 em)",Catalog 52 p.77 (PDF 95),5-29..36 (30 em)
+E-2055,"Galley bracket, r.h., assembled (30 em)",Catalog 52 p.77 (PDF 95),5-29..36 (30 em)
+E-1597,"Galley slug adjuster, assembled (30 em)",Catalog 52 p.77 (PDF 95),5-29..36 (30 em)
+E-864,"Galley slide, assembled (30 em)",Catalog 52 p.77 (PDF 95),5-29..36 (30 em)
+B-773,"Slug lever, assembled (30 em)",Catalog 52 p.79 (PDF 97),5-29..36 (30 em)
+B-778,Slug lever operating cam,Catalog 52 p.5 (PDF 15) and p.79 (PDF 97),5-29..36
+B-785,Slug lever operating arm,Catalog 52 p.79 (PDF 97),5-29..36
+B-780,Slug lever operating arm shaft,Catalog 52 p.79 (PDF 97),5-29..36
+B-782,Slug lever link (30 em),Catalog 52 p.79 (PDF 97),5-29..36 (30 em)
+F-7322,"Pot, micro-therm, assembled",Catalog 52 p.83 (PDF 101) Parts Not Illustrated,5-29-30-31-32
+F-2578,"Pot, electric, crucible (30 em)",Catalog 52 p.83 (PDF 101),5-29..36 (30 em)
+F-4558,"Pot, electric, jacket",Catalog 52 p.83 (PDF 101); plate p.80 (PDF 98) label looks like F-4658 or F-4558,5-29..36
+F-2556,"Pot crucible mouthpiece, single row of holes (30 em)",Catalog 52 p.83 (PDF 101),5-29..36 (30 em)
+F-8889,Pot mouthpiece screw,Catalog 52 p.83 (PDF 101),5-29..36
+F-4545,Pot leg bushing,Catalog 52 p.80 and p.83 (PDF 98 and 101),5-29..36
+F-4544,Pot leg adjusting screw,Catalog 52 p.83 (PDF 101),5-29..36
+B-63,Pot lever,Catalog 52 p.99 (PDF 117),5-29..36
+B-268,"Pot lever, assembled",Catalog 52 p.99 (PDF 117),5-29..36
+B-66,Pot cam roll,Catalog 52 p.99 (PDF 117),5-29..36
+F-27,Pot lever spring,Catalog 52 p.99 (PDF 117),5-29..36
+F-536,Pot lever eyebolt,Catalog 52 p.99 (PDF 117),5-29..36
+F-30,Pot lever shaft,Catalog 52 p.99 (PDF 117),5-29..36
+B-64,Pot return cam shoe,Catalog 52 p.99 (PDF 117),5-29..36
+F-361,Pot balancing spring (30 em),Catalog 52 p.99 (PDF 117),5-29..36 (30 em)
+B-916,"Pot pump lever, assembled (30 em)",Catalog 52 p.101 (PDF 119),5-29..36 (30 em)
+B-905,Pot pump spring lever (30 em),Catalog 52 p.101 (PDF 119),5-29..36 (30 em)
+B-911,Pot pump lever spring,Catalog 52 p.101 (PDF 119); Table 26 p.163 (PDF 181),5-29..36
+B-319,Pot pump lever spring (30 em),Catalog 52 p.101 (PDF 119); Tables 24 and 26 (PDF 180-181),5-29..36 (30 em)
+BB-477,Pot pump cam roll,Catalog 52 p.101 (PDF 119),5-29..36
+F-4049,Pot pump plunger (without adjusting screw and nut),Catalog 52 p.105 (PDF 123),5-29..36
+F-8361,"Pot pump plunger, assembled (30 em)",Catalog 52 p.105 (PDF 123),5-29..36 (30 em)
+F-8359,Pot pump plunger rod (30 em),Catalog 52 p.105 (PDF 123),5-29..36 (30 em)
+F-1516,Pot pump plunger pin,Catalog 52 p.105 (PDF 123),5-29..36
+BB-561,"Pot pump safety stop lever, long (30 em)",Catalog 52 p.107 (PDF 125),5-29..36 (30 em)
+BB-564,"Pot pump safety stop lever, short (30 em)",Catalog 52 p.107 (PDF 125),5-29..36 (30 em)
+BB-567,"Pot, electric, pump safety stop rod (30 em)",Catalog 52 p.107 (PDF 125),5-29..36 (30 em)
+C-2000,"Cam shaft and cams, assembled",Catalog 52 p.137 (PDF 155),5-31-32
+C-1563,Mold cam and driving gear,Catalog 52 p.137 (PDF 155); listed as assembled,5-29..36
+C-218,"Mold turning segment, short",Catalog 52 p.137 (PDF 155),5-29..36
+C-219,"Mold turning segment, long",Catalog 52 p.137 (PDF 155),5-29..36
+C-183,"Ejector cam, assembled",Catalog 52 p.137 (PDF 155),5-29..36
+C-1560,"Mold cam shoe, large (30 em)",Catalog 52 p.137 and p.141 (PDF 155 and 159),5-29..36 (30 em)
+C-1651,"Mold cam shoe, small (30 em)",Catalog 52 p.137 and p.141 (PDF 155 and 159),5-29..36 (30 em)
+C-1562,Pot return cam (30 em),Catalog 52 p.99 and p.141 (PDF 117 and 159),5-29..36 (30 em)
+C-1138,Pot pump cam shoe (semi quick-drop),Catalog 52 p.141 (PDF 159); LMP ch13 p.209 names it semi quick-drop,5-29..36
+C-1886,Justification and second elevator cam,Catalog 52 p.137 (PDF 155),5-31-32
+C-1477,Driving shaft,C52 p.128-129,"5,29-36"
+C-1478,"Driving shaft, assembled",C52 p.128-129,"5,29-36 (30 em)"
+C-230,"Driving shaft pinion, assembled",C52 p.128-129,"5,29-36 (30 em)"
+C-10,Driving shaft pinion collar,C52 p.128-129,"5,29-36"
+C-98,Pinion pin / collar pin,C52 p.129,"5,29-36"
+C-1188,"Geared driving pulley, spiral, assembled",C52 p.128-129,"5,29-36"
+C-489,"Driving shaft pulley, assembled",C52 p.128-129,"5,29-36"
+C-490,"Friction pulley, assembled",C52 p.128-129,"5,29-36"
+C-1017,Loose pulley,C52 p.128-129,"5,29-36"
+C-2202,Pulley bushing,C52 p.128-129,"5,29-36"
+C-233,Clutch rod,C52 p.128-129,"5,29-36"
+C-4,Clutch rod spring,C52 p.128-129; LMP21,"5,29-36"
+C-117,Clutch rod collar,C52 p.128-129,"5,29-36"
+C-8,Clutch flange,C52 p.128-129; LMP21 p.277,"5,29-36"
+C-1444,Clutch flange screw,C52 p.128-129,"5,29-36"
+C-1299,Clutch spring adjusting bushing,C52 p.128-129,"5,29-36"
+C-237,"Clutch, assembled",C52 p.130-131,"5,29-36"
+C-1476,Clutch arm,C52 p.130-131,"5,29-36"
+C-1475,Clutch arm key,C52 p.130-131,"5,29-36"
+C-125,Friction shoe,C52 p.130-131; LMP21 p.277,"5,29-36"
+C-18,Friction buffer (leather),C52 p.130-131; LMP21,"5,29-36"
+C-231,Buffer screw,C52 p.130-131,"5,29-36"
+C-126,Friction link,C52 p.130-131,"5,29-36"
+C-232,Friction link collar,C52 p.130-131,"5,29-36"
+C-23,"Friction link pin, short",C52 p.131,"5,29-36"
+C-209,"Friction link pin, long",C52 p.131,"5,29-36"
+A-600,Driving shaft bearing,C52 p.130-131,"5,29-36 (30 em)"
+BB-13,Automatic stop forked lever,C52 p.127,"5,29-36"
+B-289,Forked lever fulcrum pin,C52 p.127,"5,29-36"
+BB-197,"Automatic stopping lever, upper",C52 p.127,"5,29-36"
+BB-198,"Automatic stopping lever, lower",C52 p.127,"5,29-36"
+BB-404,Lower stopping lever fulcrum pin,C52 p.127,"5,29-36"
+BB-392,Vertical starting lever,C52 p.127,"5,29-36"
+BB-199,Vertical starting lever shaft,C52 p.127,"5,29-36"
+E-147,Starting and stopping lever,C52 p.127,"5,29-36"
+E-149,Starting and stopping lever link,C52 p.127,"5,29-36"
+E-152,Starting lever connecting rod,C52 p.127,"5,29-36"
+C-188,Stopping pawl,C52 p.142-143,"5,29-36 (30 em)"
+C-190,"Stopping pawl, assembled",C52 p.142-143; LMP21 p.279,"5,29-36 (30 em)"
+C-1268,Safety pawl,C52 p.142-143,"5,29-36 (30 em)"
+C-1269,"Safety pawl, assembled",C52 p.142-143,"5,29-36 (30 em)"
+C-52,Pawl spring,"C52 p.142, p.162 Table 24","5,29-36"
+C-122,Pawl hinge pin,C52 p.142-143,"5,29-36"
+C-1400,Intermediate shaft,C52 p.132-133,"5,31"
+C-584,Intermediate shaft driving pulley,C52 p.132-133,見頁面機型欄
+C-1402,Intermediate distributor driving pulley,C52 p.132-133,未限機型（專用號皆不含 31）
+D-2627,Assembler driving belt pulley,C52 p.132-133,"5,29-32"
+D-2628,Assembler driving belt gear,C52 p.132-133,見頁面機型欄
+D-2629,Assembler driving belt driven gear,C52 p.132-133,見頁面機型欄
+H-2075,Keyboard driving pulley,C52 p.132-133,見頁面機型欄
+C-1661,"Intermediate driving belt, assembled",C52 p.132-133,見頁面機型欄
+C-1623,Idler pulley,C52 p.134-135,29-36
+C-1192,Geared motor A.C. 50-60 cycle 110 V,C52 p.144-145,"5,29-36"
+C-1189,"Geared motor pinion, spiral, 22 teeth",C52 p.147,"5,29-36"
+C-1234,"Geared motor pinion, spiral, 19 teeth",C52 p.147,"5,29-36"
+C-1497,"Geared motor pinion, spiral, 28 teeth",C52 p.147,"5,29-36"
+C-2132,"V-belt motor pulley, 6 2/3 lines per minute",C52 p.150-153,"5,29-36"
+C-2135,V-belt jack shaft,C52 p.150-153,"5,29-36"
+C-26,Cam shaft,C52 p.136-137,須按序號確認
+C-91,Cam shaft collar,C52 p.142-143,"5,29-36"
+C-1586,First elevator cam,C52 p.136-137,須按序號確認
+C-132,Distributor shifter cam,C52 p.136-137,須按序號確認
+C-1550,Vise closing and mold turning cam,C52 p.136-137,須按序號確認
+C-1553,Pot and pump cam,C52 p.136-137,須按序號確認
+C-1565,Delivery and elevator transfer cam,C52 p.136-137,須按序號確認
+C-54,Cam bolt,C52 p.137,"5,29-36"
+C-1567,Cam bolt,C52 p.137,"5,29-36"
+B-358,Transfer lever,C51 p.264-265,見頁面機型欄
+B-113,Transfer lever shaft,C51 p.264-265,見頁面機型欄
+B-50,Transfer lever spring,"C51 p.264, p.411 Table 30",見頁面機型欄
+B-292,Transfer cam roll lever,C51 p.264-265,見頁面機型欄
+B-61,Transfer cam roll,C51 p.264-265,29-32
+D-222,Transfer slide link,C51 p.264-265,30 em
+D-463,"Transfer slide, assembled",C51 p.264-265; LMP17 p.236,30 em
+D-3154,"Transfer slide finger, assembled",C51 p.264-265,見頁面機型欄
+B-471,Transfer slide adjusting screw,C51 p.264-265,見頁面機型欄
+B-654,"Turnbuckle, assembled",C51 p.264-265,見頁面機型欄
+D-148,Transfer slide releasing lever,C51 p.262-263; LMP17 p.236,30 em
+D-154,Releasing lever spring,"C51 p.263, p.410 Table 29",見頁面機型欄
+B-359,Spaceband lever,C51 p.266-267,30 em
+B-112,Spaceband lever shaft,C51 p.266-267,見頁面機型欄
+B-243,Spaceband lever pawl,C51 p.266-267,30 em
+B-104,Spaceband lever pawl spring,"C51 p.267, p.410 Table 29",30 em
+D-6688,Intermediate channel front plate,C51 p.269,30 em
+D-6690,"Intermediate channel back plate, assembled",C51 p.269,30 em
+B-488,Second elevator lever,C51 p.272-273,"5,31,32 (30 em)"
+B-307,Second elevator cam lever,C51 p.272-273,30 em
+B-309,Second elevator cam roll,C51 p.272-273,"5,31,32"
+B-223,Second elevator lever shaft,C51 p.272-273,30 em
+B-3,Second elevator adjusting bolt,C51 p.272-273,見頁面機型欄
+B-4,Second elevator adjusting spring,"C51 p.272, p.410 Table 29",見頁面機型欄
+B-238,Second elevator starting spring,"C51 p.272, p.410 Table 29",見頁面機型欄
+G-2041,"Second elevator, assembled",C51 p.274-275,"5,31,32 (30 em)"
+G-1821,Second elevator bar,C51 p.274-275,30 em
+G-136,Second elevator bar plate,C51 p.274-275; LMP17,30 em
+G-1269,Second elevator bar link,C51 p.274-275,"31,32 (30 em)"
+G-183,Second elevator link spring,"C51 p.272-273, p.411 Table 30",見頁面機型欄
+B-331,Second elevator safety pawl,C51 p.276-277,"5,31,32"
+G-1354,Second elevator upper guide,C51 p.276-277,"5,31,32"
+B-313,Distributor shifter lever,C51 p.278-279,含 31
+B-76,Shifter cam rider,C51 p.278-279,含 31
+B-75,Shifter cam rider spring,"C51 p.278, p.410 Table 29",含 31
+B-79,Shifter lever spring,C51 p.278-279,含 31
+G-1408,Shifter link spring,"C51 p.278, p.410 Table 29",含 31
+G-1590,"Shifter slide, assembled",C51 p.278-279,"31,32"
+G-241,Shifter slide guide,C51 p.280-281,"5,31,32 (30 em)"
+G-3645,"Distributor box, assembled",C51 p.282-287,31
+G-2042,Matrix lift cam,"C51 p.282-287, 305",見頁面機型欄
+G-3192,"Matrix lift, assembled",C51 p.282-287,見頁面機型欄
+G-96,Matrix lift lever,C51 p.282-287,見頁面機型欄
+G-435,"Matrix lift cam lever, assembled",C51 p.282-287,見頁面機型欄
+G-101,Matrix lift cam roll,C51 p.282-287,見頁面機型欄
+G-98,Matrix lift spring,"C51 p.282-287, p.410 Table 29",見頁面機型欄
+G-2413,Distributor box bar point,C51 p.282-287,31
+G-2381,"Distributor, assembled",C51 p.304,31
+G-204,"Distributor bar, assembled",C51 p.308-309; LMP23 p.294,"5,31"
+G-1584,Distributor bar screw,C51 p.308-309,31
+G-2029,Distributor back screw,C51 p.308-309,"5,31"
+G-1881,"Distributor front screw, upper",C51 p.310-311,"5,31"
+G-1883,"Distributor front screw, lower",C51 p.310-311,"5,31"
+G-50,"Distributor screw gear, large",C51 p.308-311,見頁面機型欄
+G-48,"Distributor front screw upper gear, small",C51 p.310-311,見頁面機型欄
+G-1524,Distributor front screw lower gear,C51 p.310-311,見頁面機型欄
+G-1526,"Distributor screw automatic, upper",C51 p.310-311,見頁面機型欄
+G-1525,"Distributor screw automatic, lower",C51 p.310-311,見頁面機型欄
+G-1527,Distributor screw automatic spring,"C51 p.310-311, p.411 Table 30","5,31"
+G-886,Distributor screw guard,C51 p.315,31
+G-2379,"Distributor belt, assembled",C51 p.313,"31,32"
+G-2380,Distributor clutch pulley,C51 p.330-333,31
+G-3079,Distributor clutch shaft,C51 p.330-333,31
+G-36,Distributor clutch shaft gear,C51 p.330-333,見頁面機型欄
+G-394,Distributor clutch pulley washer (leather),"C51 p.330-333, p.409 Table 28",見頁面機型欄
+G-2001,"Distributor clutch flange, assembled",C51 p.330-333,見頁面機型欄
+G-32,Distributor clutch flange spring,"C51 p.330-333, p.410 Table 29",見頁面機型欄
+I-1027,Distributor clutch spring,"C51 p.330-333, p.411 Table 30",見頁面機型欄
+G-3592,Distributor clutch balancing spring,"C51 p.330-333, p.410 Table 29",見頁面機型欄
+G-1538,Distributor clutch lever,C51 p.330-333,見頁面機型欄
+I-6167,"Channel entrance, assembled",C51 p.334-335,31
+I-3275,Channel entrance frame,C51 p.334-335,"31,32"
+I-3274,Channel entrance partition plate,C51 p.334-335,"31,32"
+I-3270,Channel entrance partition locking strip,C51 p.334-335,"31,32"
+I-628,Channel entrance partition locking rod,C51 p.334-335,"5,31,32"
+I-680,Channel entrance partition locking bar,C51 p.334-335,"5,31,32"
+I-3271,"Channel entrance partition, crimped",C51 p.338-339,"31,32"
+I-3272,Channel entrance partition lug,C51 p.338-339,"31,32"
+I-6176,"Channel entrance partition lug, assembled",C51 p.338-339,"31,32"
+I-1173,Channel entrance spring,"C51 p.338-339, p.411 Table 30","5,31"
+I-1013,Channel entrance latch,C51 p.338-339,"31,32"
+J-3556,Spaceband (thick),Accessories Catalog 56 p.24（PDF 26）頁面影像,通用
+J-3554,Slide for thick spacebands,Accessories Catalog 56 p.24（PDF 26）頁面影像,通用
+J-180,Spaceband stop pin,Accessories Catalog 56 p.24（PDF 26）頁面影像,通用
+E-2359,Universal Knife Block (30 em),Accessories Catalog 56 p.25（PDF 27）頁面影像,30 em Linotypes
+BB-133,Ejector lever pawl spring,Catalog 52 Table 26 p.163（PDF 181）頁面影像,5·29–36

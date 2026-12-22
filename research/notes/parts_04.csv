@@ -28,13 +28,13 @@ First elevator lever (30 em),BB-276,first_elevator,,length not given,Catalog 52 
 "First elevator, auxiliary, lever",BB-117,first_elevator,,length not given,Catalog 52 p.5 (PDF 15),5-29..36,yes
 "First elevator, auxiliary, lever, assembled",BB-171,first_elevator,,,Catalog 52 p.5 (PDF 15),5-29..36,yes
 First elevator and ejector lever shaft (30 em),BB-150,first_elevator,,,Catalog 52 p.5 (PDF 15) and p.51 (PDF 63),5-29..36 (30 em),yes
-First elevator cam roll,B-8,first_elevator,,"same number as vise closing and justification cam roll; new roll measures 2.000"" (Harding p.118, OCR only)",Catalog 52 p.5 (PDF 15),5-29..36,yes
+First elevator cam roll,B-8,first_elevator,,same number as vise closing and justification cam roll,Catalog 52 p.5 (PDF 15),5-29..36,yes
 First elevator cam roll stud,BB-118,first_elevator,,,Catalog 52 p.5 (PDF 15),5-29..36,yes
 "First elevator lever link, assembled",B-271,first_elevator,,"hole centers 8 1/2""; 3/4"" upper end, 13/16"" lower end (LMP ch10 Fig.4-10)",Catalog 52 p.5 (PDF 15),5-29..36,yes
 "First elevator lever link casing, assembled",B-253,first_elevator,,,Catalog 52 p.5 (PDF 15),5-29..36,yes
 "First elevator lever link eyebolt, upper",B-91,first_elevator,,left-hand thread (LMP ch10 p.110),Catalog 52 p.5 (PDF 15),5-29..36,yes
 "First elevator lever link eyebolt, lower",B-92,first_elevator,,right-hand thread (LMP ch10 p.110),Catalog 52 p.5 (PDF 15),5-29..36,yes
-First elevator lever link spring,B-94,first_elevator,,"A 3/4"" dia., B 5 3/8"" long, C .261, 21 coils",Catalog 52 p.5 (PDF 15); Table 24 p.162 (PDF 180),5-29..36,yes
+First elevator lever link spring,B-94,first_elevator,,"A 3/4"" dia., B 5 3/8"" long, C .261 as printed (doubtful: 21 x .261 exceeds B), 21 coils",Catalog 52 p.5 (PDF 15); Table 24 p.162 (PDF 180),5-29..36,yes
 "First elevator lever link hinge pin, upper",E-88,first_elevator,,"3/8"" x 1 5/16""",Catalog 52 p.5 (PDF 15),5-29..36,yes
 "First elevator slide filling piece .218"", assembled",E-1480,first_elevator,,".218""; for 4-14 pt two-letter and one-letter display",Catalog 52 p.7 (PDF 17),5-29..36,yes
 "First elevator slide filling piece, assembled",E-4376,first_elevator,,".218"" and .125"" pieces; 4-14, 18 and 24 pt two-letter",Catalog 52 p.7 (PDF 17),5-29..36,yes
@@ -71,14 +71,14 @@ Vise balance spring (30 em),E-1260,vise,,"A 1 1/2"", C .250, D 13 1/4"", 53 coil
 "Vise justification rod, second (30 em)",E-2028,justification,1,,Catalog 52 p.19 (PDF 31),5-29..36 (30 em),yes
 "Vise justification rod, first, assembled (30 em)",E-2080,justification,1,,Catalog 52 p.19 (PDF 31) Parts Not Illustrated,5-29..36 (30 em),yes
 "Vise justification rod, second, assembled (30 em)",E-2029,justification,1,,Catalog 52 p.19 (PDF 31) Parts Not Illustrated,5-29..36 (30 em),yes
-Vise justification bar (30 em),E-3615,justification,1,,Catalog 52 p.21 (PDF 33); also E-3619,5-29..36 (30 em),yes
-Vise justification bar (30 em),E-3619,justification,1,,Catalog 52 p.21 (PDF 33); also E-3615,5-29..36 (30 em),yes
+Vise justification bar (30 em),E-3615,justification,,alternative to E-3619,Catalog 52 p.21 (PDF 33); also E-3619,5-29..36 (30 em),yes
+Vise justification bar (30 em),E-3619,justification,,alternative to E-3615,Catalog 52 p.21 (PDF 33); also E-3615,5-29..36 (30 em),yes
 Vise justification bar brace,E-3614,justification,1,,Catalog 52 p.21 (PDF 33),5-29..36,yes
-"Vise closing lever, assembled (30 em) (use with BB-630)",BB-629,justification,1,length not given,Catalog 52 p.19 (PDF 31),5-31-32-33-34 (30 em),yes
-"Vise closing lever, assembled (use with B-8)",BB-177,justification,1,length not given; alternative version,Catalog 52 p.19 (PDF 31),5-31-32,yes
+"Vise closing lever, assembled (30 em) (use with BB-630)",BB-629,justification,,length not given; alternative to BB-177,Catalog 52 p.19 (PDF 31),5-31-32-33-34 (30 em),yes
+"Vise closing lever, assembled (use with B-8)",BB-177,justification,,length not given; alternative to BB-629,Catalog 52 p.19 (PDF 31),5-31-32,yes
 Vise closing lever spring,F-32,justification,1,,Catalog 52 p.19 (PDF 31),5-29..36,yes
-"Justification lever, assembled (30 em) (use with BB-630)",BB-619,justification,1,length not given,Catalog 52 p.21 (PDF 33),5-29..36 (30 em),yes
-"Justification lever, assembled (use with B-8)",BB-178,justification,1,length not given; alternative version,Catalog 52 p.21 (PDF 33),5-29-30-31-32,yes
+"Justification lever, assembled (30 em) (use with BB-630)",BB-619,justification,,length not given; alternative to BB-178,Catalog 52 p.21 (PDF 33),5-29..36 (30 em),yes
+"Justification lever, assembled (use with B-8)",BB-178,justification,,length not given; alternative to BB-619,Catalog 52 p.21 (PDF 33),5-29-30-31-32,yes
 Justification lever spring,BB-1,justification,1,"A 2 7/8"", B 14"", C 11/32"", 19 coils",Catalog 52 p.21 (PDF 33); Table 24 p.162 (PDF 180),5-29..36,yes
 Justification and vise closing lever shaft (30 em),BB-80,justification,1,,Catalog 52 p.21 (PDF 33); first letter partly filled in print,5-29..36 (30 em),yes
 "Justification lever spring adjusting nut",F-35,justification,,"7/8""-9 x 1 7/16""",Catalog 52 p.21 (PDF 33),5-29..36,yes
@@ -101,9 +101,9 @@ Mold driving gear,F-66,mold_driving,1,larger spur on jack shaft,Catalog 52 p.24-
 Mold turning bevel pinion facing,F-722,mold_driving,2,"qty: two facings per Harding p.140 (OCR only); shoe clearance about .002"" (LMP ch12 p.135)",Catalog 52 p.24-25 (PDF 36-37),5-29..36,yes
 Mold turning square block shaft,F-8900,mold_driving,1,,Catalog 52 p.24-25 (PDF 36-37),5-29..36,yes
 "Mold driving pinion shaft friction clamp, assembled (30 em)",F-6837,mold_driving,1,,Catalog 52 p.24-25 (PDF 36-37),5-29..36 (30 em),yes
-"Mold disk, water-cooled, four universal adjustable, assembled (30 em)",F-1355,mold_disk,1,four pockets; diameter not given,Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em),yes
-"Mold disk, water-cooled, two universal adjustable and two head-letter, assembled (30 em)",F-1271,mold_disk,1,four pockets; diameter not given,Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em),yes
-"Mold disk, water-cooled, (30 em) assembled (six pocket)",F-6829,mold_disk,1,six pockets; option,Catalog 52 p.32-33 (PDF 44-45),5-29..36 (30 em; six pocket option),yes
+"Mold disk, water-cooled, four universal adjustable, assembled (30 em)",F-1355,mold_disk,,four pockets; diameter not given; alternative to F-1271 and F-6829,Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em),yes
+"Mold disk, water-cooled, two universal adjustable and two head-letter, assembled (30 em)",F-1271,mold_disk,,four pockets; diameter not given; alternative to F-1355 and F-6829,Catalog 52 p.26-27 (PDF 38-39),5-29..36 (30 em),yes
+"Mold disk, water-cooled, (30 em) assembled (six pocket)",F-6829,mold_disk,,six pockets; option; alternative to F-1355 and F-1271,Catalog 52 p.32-33 (PDF 44-45),5-29..36 (30 em; six pocket option),yes
 Mold disk locking stud,F-1264,mold_disk,4,"new stud .350"" (Harding p.136, PDF 158); qty for four-mold disk",Catalog 52 p.26-27 (PDF 38-39),5-29..36,yes
 Mold disk locking stud keeper,F-1265,mold_disk,4,,Catalog 52 p.26-27 (PDF 38-39),5-29..36,yes
 "Mold disk locking stud block, l.h., assembled",E-995,mold_disk,1,,Catalog 52 p.31 (PDF 43),5-29..36,yes
@@ -125,8 +125,8 @@ Mold disk guide support screw,F-6660,mold_slide,1,"nut A-116 1/2""-12 x 7/8""",C
 "Mold cap clamping screw, long (30 em)",F-584,mold,,"1/4""-24 x 19/32""; three cap screws per mold (LMP ch12)",Catalog 52 p.27 (PDF 39) and p.43 (PDF 55),5-29..36 (30 em),yes
 Mold fastening screw,F-65,mold,,"1/4""-24 x .715""; four per mold (LMP ch12)",Catalog 52 p.43 (PDF 55),5-29..36,yes
 Mold cam lever,BB-612,mold_slide,1,length not given; page also lists BB-387,Catalog 52 p.47 (PDF 59),5-29..36,yes
-Mold cam roll,BB-70,mold_slide,1,"1.502"" x .495"" x .623""",Catalog 52 p.47 (PDF 59),5-29..36,yes
-Mold cam roll,BB-136,mold_slide,1,"1.504"" x .745"" x .625""; same number also listed as Mold cam lever roll",Catalog 52 p.47 (PDF 59),5-29..36,yes
+Mold cam roll,BB-70,mold_slide,,"1.502"" x .495"" x .623""",Catalog 52 p.47 (PDF 59),5-29..36,yes
+Mold cam roll,BB-136,mold_slide,,"1.504"" x .745"" x .625""; same number also listed as Mold cam lever roll",Catalog 52 p.47 (PDF 59),5-29..36,yes
 Mold cam roll eccentric pin,BB-269,mold_slide,1,"wear limit .498"" (Harding p.126, PDF 148)",Catalog 52 p.47 (PDF 59),5-29..36,yes
 Mold cam lever shaft (30 em),B-912,mold_slide,1,"13 9/16"" long",Catalog 52 p.47 (PDF 59),5-29..36 (30 em),yes
 Mold cam lever handle,BB-249,mold_slide,1,,Catalog 52 p.47 (PDF 59),5-29..36,yes
@@ -178,9 +178,9 @@ Pot return cam shoe,B-64,pot,1,,Catalog 52 p.99 (PDF 117),5-29..36,yes
 Pot balancing spring (30 em),F-361,pot,1,,Catalog 52 p.99 (PDF 117),5-29..36 (30 em),yes
 "Pot pump lever, assembled (30 em)",B-916,pump,1,length not given; page also lists B-670,Catalog 52 p.101 (PDF 119),5-29..36 (30 em),yes
 Pot pump spring lever (30 em),B-905,pump,1,page also lists B-412,Catalog 52 p.101 (PDF 119),5-29..36 (30 em),yes
-Pot pump lever spring,B-911,pump,1,"A 1 15/16"", B 12 1/4"", C .225, D 10 1/8"", 44 coils",Catalog 52 p.101 (PDF 119); Table 26 p.163 (PDF 181),5-29..36,yes
-Pot pump lever spring (30 em),B-319,pump,1,"Table 26: A 1 15/16"", B 8 15/16"", C .225, D 6 7/8"", 29 1/2 coils; Table 24 prints A 2 15/16"", B 6.638",Catalog 52 p.101 (PDF 119); Tables 24 and 26 (PDF 180-181),5-29..36 (30 em),yes
-Pot pump cam roll,BB-477,pump,1,,Catalog 52 p.101 (PDF 119),5-29..36,yes
+Pot pump lever spring,B-911,pump,,"A 1 15/16"", B 12 1/4"", C .225, D 10 1/8"", 44 coils; alternative to B-319",Catalog 52 p.101 (PDF 119); Table 26 p.163 (PDF 181),5-29..36,yes
+Pot pump lever spring (30 em),B-319,pump,,"alternative to B-911; Table 26: A 1 15/16"", B 8 15/16"", C .225, D 6 7/8"", 29 1/2 coils; Table 24 prints A 2 15/16"", B 6.638",Catalog 52 p.101 (PDF 119); Tables 24 and 26 (PDF 180-181),5-29..36 (30 em),yes
+Pot pump cam roll,BB-477,pump,1,"new roll measures 2.000"" (Harding p.118, OCR only; not tied to this number)",Catalog 52 p.101 (PDF 119),5-29..36,yes
 Pot pump plunger (without adjusting screw and nut),F-4049,pump,1,"new plunger 1.998"" dia. (Harding p.160, PDF 182)",Catalog 52 p.105 (PDF 123),5-29..36,yes
 "Pot pump plunger, assembled (30 em)",F-8361,pump,1,,Catalog 52 p.105 (PDF 123),5-29..36 (30 em),yes
 Pot pump plunger rod (30 em),F-8359,pump,1,,Catalog 52 p.105 (PDF 123),5-29..36 (30 em),yes

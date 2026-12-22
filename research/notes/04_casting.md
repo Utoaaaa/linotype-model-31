@@ -16,7 +16,7 @@
 
 頁碼換算：LMP PDF n＝印刷頁 ch10 107+n、ch11 122+n、ch12 132+n、ch13 151+n、ch14 212+n、ch15 218+n、ch16 225+n、ch22 285+n。Harding PDF＝印刷頁+22。Cat.52 的差值會變，見第 H 節。
 
-未註明者一律指 30 em 機。
+未註明者一律指 30 em 機。`parts_04.csv` 的 qty：dimensions 欄有寫出處的才是資料所載，其餘填 1 是推定；互為替代的料號 qty 留空。
 
 ## A. 第一升降臂（凸輪 1）
 
@@ -32,7 +32,7 @@
 **Link**
 - 孔心距 **8 1/2"**（215.9 mm）；端距上 3/4"、下 13/16"。LMP ch10 p.115 Fig.4-10。Harding（僅 OCR）的下端同為 13/16"
 - 管內壓縮彈簧，可壓縮不可伸長。上 eyebolt 左牙、下 eyebolt 右牙，轉管即可調長。LMP ch10 p.110
-- 彈簧 B-94：直徑 3/4"、長 5 3/8"、C .261、21 圈。Cat.52 Table 24，p.162（PDF 180）
+- 彈簧 B-94：直徑 3/4"、長 5 3/8"、C .261（照印；若是線徑，21 圈就超過自由長，數字存疑）、21 圈。Cat.52 Table 24，p.162（PDF 180）
 
 **行程**（LMP ch10 p.111–113，通用）
 
@@ -50,6 +50,8 @@
 - 下位：center screw（1/2"-12），由接觸轉回略小於 1/8 圈；45-pt display 用 .005"。LMP ch10 p.111–112
 - 上位：slide stop adjusting screw，lower，BB-175，3/8"-16 x 1 1/2"。Cat.52 p.5（PDF 15）
 - filling piece（flap）墊高 slide 改用 auxiliary 字位：7/32"／.218"；另有 .268"、.343"。LMP ch10 p.114–117；Cat.52 p.7（PDF 17）
+
+**高度關係**：normal 位置時 jaw 軌略低於 delivery channel 的軌。降到底時 center screw 抵住 vise cap，matrix 下耳上方留 .010"；再上升 .010" 才與鑄模對齊。LMP ch10 p.111–112
 
 **與夾口、鑄模的前後關係**：由後到前為鍋嘴 → 鑄模 → 字模（夾在左右 vise jaw 間）→ elevator jaw → vise cap。`[看圖]` LMP ch10 p.118 Fig.7-10、8-10（把握高）
 
@@ -104,7 +106,7 @@
 - recessed mold（10–14 pt）減重約 1/3。LMP ch12
 
 ### C2. 模盤
-- **四模或六模**：LMP p.134 說一般四模、特殊機六模。Line 1949 p.[4]（PDF 4，影像）的 Model 31 頁把 Six-Mold Disk 列為**加價選配**。→ `[推算]` Model 31 標準為四模盤；沒有找到直接寫「31 標配四模」的句子。
+- **四模或六模**：LMP p.134 說一般四模、特殊機六模。Line 1949 p.[4]（PDF 4，影像）的 Model 31 頁把 Six-Mold Disk 列為**加價選配**。型錄對 30 em 機另列只裝兩個模的盤：F-1270、F-1273、F-1491（Cat.52 p.27，未限機型）。→ **Model 31 出廠裝幾個模：查不到**；確定的只有六模是選配。`[推算]` 建模用四模盤最合理（LMP 稱一般為四模）。
 - 30 em 四模盤料號依模具組合而異：F-1355（4 UA）、F-1271（2 UA＋2 HL）、F-1572、F-1646、F-1871。Cat.52 p.26–27（PDF 38–39）。六模盤 F-6829，p.32–33（PDF 44–45）
 - 形狀：前面平，後緣凸緣切齒，中央大軸承套在空心 stud 上（stud 通冷卻水）。LMP ch12 p.133–134 Fig.1-12
 - **直徑、厚度、齒數：查不到。** 找過 LMP ch12、22，GM III，Cat.52 p.24–35，Harding ch.XIII–XV。
@@ -140,7 +142,7 @@
 ## D. 熔鉛鍋與泵（凸輪 7、8）
 
 **坩堝**
-- 容量：LMP ch13 p.152、164 為約 **44 lb**（20 kg，電鍋相同）；Harding p.145 為約 38 lb（僅 OCR）。以 LMP 為準
+- 容量：LMP ch13 p.152、164 為約 **44 lb**（20 kg，電鍋相同）；Harding p.145 為約 38 lb（僅 OCR）。兩者並列，建議採 LMP（原廠）
 - 液面正常在坩堝頂緣下約 1/2"。LMP ch13
 - 外形：後方深井與鍋身，前方喉管上升到 mouthpiece。`[看圖]` LMP ch13 p.154 Fig.2-13 剖面（把握高，最適合建模）；Cat.52 p.80（PDF 98）是 30 em Micro-Therm 整鍋外觀，含控制盒、電纜與鍋腿
 - 井側兩孔進料。Model 31 整鍋料號 F-7322（5, 29, 30, 31, 32）。Cat.52 p.83（PDF 101）
@@ -162,7 +164,7 @@
 - 兩條彎腿樞在 **vise frame 軸**上，腿下端軸承可用螺絲上下、前後調整。LMP ch13 p.152
 - pot lever 吊在鍋後上方的軸，下端經 eyebolt 與彈簧推鍋；凸輪 8 推 roller。LMP ch13 p.154 Fig.2-13；Cat.52 p.80 左下細部、p.98–99（PDF 116–117）
 - 鍋前進兩次：face alignment、lockup。後退靠重力，卡住時由凸輪 9 上的 pot return cam 拉回。LMP ch13 p.155
-- lockup 彈簧：7 1/2 圈、1/4" 線、外徑 1 5/16"、長 2 3/8"。鎖緊時圈間 3/64"–1/16"。冷鍋嘴壓力 550–650 lb、熱時約 900 lb。Harding p.147–148（PDF 169–170，影像；引 Pottle）
+- lockup 彈簧：7 1/2 圈、1/4" 線、直徑 1 5/16"、長 2 3/8"。鎖緊時圈間 3/64"–1/16"。冷鍋嘴壓力 550–650 lb、熱時約 900 lb。Harding p.147–148（PDF 169–170，影像；引 Pottle）
 - LMP 的 lockup 間隙：pot lever spring 處 **3/16"**。ch12 p.138、ch13 p.154
 - 擺動行程（英吋或角度）：**查不到**。找過 LMP ch13 全章、Harding 鍋章、Cat.52 p.80–109
 
@@ -203,7 +205,7 @@ Comet 30 em 鍋標稱 2800 W（僅 OCR），不宜套到 Model 31。
 ## G. 動作順序與主凸輪
 
 凸輪從機器後方由右數起（LMP ch22 p.286–289 Fig.1-22）：1 first elevator、2 distributor shifter、3 mold turning、4 vise closing、5 justification、6 second elevator、7 pump、8 pot、9 mold cam＋主齒輪（132 齒）、10 delivery & transfer。
-Cat.52 p.136（PDF 154）的 30 em 凸輪組：3＋4 合鑄（vise closing and mold turning）、5＋6 合鑄、7＋8 合鑄。Model 31 整組 C-2000／C-1587（5, 31, 32），p.137。
+Cat.52 p.136（PDF 154）的 30 em 凸輪組：3＋4（vise closing and mold turning）、5＋6、7＋8 各為同一個零件。Model 31 整組 C-2000／C-1587（5, 31, 32），p.137。
 
 | 步驟（LMP ch22） | 動作 | 凸輪 |
 |---|---|---|

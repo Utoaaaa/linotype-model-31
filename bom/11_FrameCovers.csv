@@ -1,0 +1,27 @@
+物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
+FR_Base,底座,,1,四腳；腳距見 EP31 p.3 平面圖,,固定,鑄鐵,EP31 p.3、Fig. 1；LINE49 照片,B,,腳座位置為 A 級；其餘形狀由照片
+FR_FootScrew,調平腳螺絲,,4,約 3/4 吋,FR_Base,固定,鋼,EP31 p.3、Fig. 1,B,,
+FR_FootPad,腳墊,,4,直徑約 2 1/4 吋,FR_FootScrew,固定,鑄鐵,EP31 p.3 平面圖,B,,
+FR_Column,立柱,,1,高約 45 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、3、6,B,,機架主體；形狀由照片與軸位決定
+FR_FacePlate,面板架,,1,約 38×29 吋,FR_Column,固定,鑄鐵,EP31 Figs. 3、6、8；LINE49,B,,支撐鍵盤、組字與傳送機構
+FR_Arch,拱架,,1,腳距約 29 吋,FR_FacePlate,固定,鑄鐵,EP31 Figs. 6、8；LINE49 照片,B,,跨過字模庫並支撐分類器梁
+FR_CamBracketL,主凸輪軸左軸承座,,1,約 6×5 吋,FR_Column,固定,鑄鐵,EP31 Fig. 7；LMP ch.22,B,,
+FR_CamBracketR,主凸輪軸右軸承座,,1,約 6×5 吋,FR_Column,固定,鑄鐵,EP31 Fig. 7；LMP ch.22,B,,
+FR_ShaftBearing,機架桿軸軸承套,,12,內徑 3/4–1 1/4 吋,FR_Column,固定,黃銅,LMP ch.10–17,C,S039,
+FR_ViseShaftBearing,夾口架軸承座,,2,約 3 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、6,B,,
+FR_Nameplate,銘牌（LINOTYPE）,,1,寬約 13 吋,FR_Arch,固定,黃銅,LINE49 照片,B,,弧形；字樣依照片
+FR_CoverUpperLeft,左上護蓋,,1,約 9.4×4.2 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片,B,,
+FR_CoverSlide,移轉滑座錐形蓋,,1,約 8×2.6 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片,B,,
+FR_CoverRight,右側傳動護蓋,,1,約 9×13 吋,FR_FacePlate,固定（可拆）,鋼,LINE49 照片；CM-A,B,,
+FR_CoverCam,凸輪側護蓋,,1,約 14×16 吋,FR_Column,固定（可拆）,鋼,EP31 Fig. 6；CM-A,B,,
+FR_SortsTray,字模雜件盤,,1,約 13×9 吋,FR_SortsArm,固定,鋼,LINE49 照片,B,,右側托臂上
+FR_SortsArm,雜件盤托臂,,1,長約 12 吋,FR_FacePlate,固定,鑄鐵,LINE49 照片,B,,
+FR_PiTube,雜字疊字器管,,1,長約 18 吋,FR_Arch,固定,黃銅,LINE49 照片；C51-2 p.334 圖,B,,分類軌右端掉落的 pi 字模
+FR_PiBox,雜字盒,,1,約 5×3 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
+FR_Step,操作踏板,,1,約 44×5 吋,FR_Base,固定,鋼,EP31 p.3 平面圖,B,,
+FR_Lamp,工作燈,,1,約 6 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
+FR_AirPipe,模盤冷卻水管,,2,直徑約 1/2 吋,FR_Column,固定,黃銅,LMP p.134；C52 p.27,B,,進出水各一
+FR_BoltLarge,機架螺栓,,36,1/2-12 至 3/4-10,FR_Column,固定,鋼,EP31 #1–160,C,S039,
+FR_Dowel,機架定位銷,,24,直徑 1/4–3/8 吋,FR_Column,固定,鋼,EP31 #1–160；LMP p.111,C,S039,
+FR_OilCup,油杯,,14,直徑約 3/8 吋,FR_Column,固定,黃銅,LUB；LMP Fig. 1-21,B,,位置依潤滑手冊類別配置
+FR_Screw,護蓋與面板螺絲,,40,8-32 至 3/8-16,FR_FacePlate,固定,鋼,LINE49 照片,C,S039,

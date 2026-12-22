@@ -8,7 +8,7 @@
 | **EP32** | archive/ErectionProcedureForTheModel32BlueStreakLinotype/…_text.pdf | 直接給 PDF 頁次 |
 | **WT** | archive/LinotypeWeightsForExport/…_text.pdf | 無印刷頁碼，給 PDF 頁次與 Sheet 編號 |
 | **LMP23 / LMP27 / LMP31** | lmp/LMP-chapter23、27、31.pdf | 給書內頁碼（p.290–294、343–353、382–390） |
-| **FIN** | archive/LinotypeFinishingProcedure/…_text.pdf | 給 PDF 頁次；印刷頁碼約 = PDF 頁次 − 1（前段）／−2（p.32–42）／−3（p.53 以後） |
+| **FIN** | archive/LinotypeFinishingProcedure/…_text.pdf | 給 PDF 頁次；印刷頁碼約 = PDF 頁次 − 1（前段）／−2（p.35–38 已核；p.32 仍是 −1）／−3（p.53 以後） |
 | **LINE49** | archive/MLCTheLinotypeLine1949/line1949_text.pdf | PDF p.4 = 印刷 p.4（交辦清單外的補充） |
 | **CAT56** | archive/linotype-accessories-and-supplies-catalog-56/…56.pdf | 印刷 p.31 = PDF p.33（交辦清單外的補充） |
 | **EP5** | archive/InstructionsForErectingBlueStreakModel5Linotype/…_text.pdf | 印刷 p.2 = PDF p.2（交辦清單外，Model 5，僅作對照） |
@@ -28,7 +28,7 @@
 | 代號 | 原文值 | 公制 | 圖上所指 |
 |---|---|---|---|
 | A | 81 inches | 2057.4 mm | 虛線框全寬（左邊線到分類器右端）**⚠ 見 A2，疑似不適用 Model 31** |
-| B | 62 inches | 1574.8 mm | 全深（踏階後緣到鍵盤手把前端） |
+| B | 62 inches | 1574.8 mm | 全深（`[看圖]` 後方網底長方塊後緣到鍵盤旁手把前端） |
 | Height | 79 inches | 2006.6 mm | 整機高 |
 | C / D | 6 / 16¾ | 152.4 / 425.5 | 左後腳孔中心 X / Y |
 | E / F | 7 / 41½ | 177.8 / 1054.1 | 左前腳孔中心 X / Y |
@@ -44,25 +44,27 @@
 
 由上表直接相減：左後↔右後腳 41¼"；左前↔右前腳 40¼"；左側前後腳 24¾"；右側前後腳 34¾"。底座是**不對稱**的四腳 X 形，右側兩腳較長、張得較開。
 
-### A2. ⚠ 全寬 A = 81" 與圖面、照片都不合，Model 31 較可能是約 61"
+### A2. ⚠ 全寬 A：Model 31 冊子印 81"，照片量得約 61"，**未決**
 
-- EP31（Model 31）與 EP32 PDF p.5（Model 32）的圖與數字**完全相同**，都寫 A=81。但 Model 32 右側多了副字模庫與較長的分類器（LMP23 p.293 圖 3-23），兩機不應同寬。
-- EP5 PDF p.1（Model 5）同一張圖，寫 **A—61 inches**、B—62、S—3½、T—49½、Height—78½，其餘幾乎相同（G 印為 47½，EP31 為 47¼）。
-- `[看圖]` 圖面量測：C、D、F、G、H、J、Q 等標註的圖上長度換算成一致比例（誤差約 1–4%），用同一比例量 A 得到約 61"，不是 81"。把握高。
-- `[看圖]` LINE49 p.4 的 Model 31 正面照，左側 Metal Pan 到分類器右端約為 62"（用前後腳距內插比例，透視誤差大）。把握中。
-- 結論：原文就是印 81"，但 81" 應是 Model 32 的值被沿用。**建模請先採約 61"（1549 mm），並保留為待確認**；Sorts Box 另外突出約 3½"（借 Model 5 的 S）。
+- **原文值是 81"**。EP31（Model 31）與 EP32 PDF p.5（Model 32）的尺寸文字完全相同。
+- EP5 PDF p.1（Model 5，放大核對）用同一張底圖，寫 A—61 inches、B—62、S—3½、T—49½、Height—78½、G—47½。31/32 的圖說改過 Height、G，也刪了 S、T，所以 81" 不能直接當成漏改。
+- `[看圖]` 佔地圖上的 A 按比例是約 60¾"。但這張底圖與 Model 5 共用，只能說明**底圖**按 61" 畫，不能證明 Model 31 的寬度。
+- `[看圖]` 唯一的獨立證據是 LINE49 PDF p.4 的 Model 31 照片。用四腳座標校正透視後（做法見 A6），Metal Pan 左緣 X≈1"，分類器右端旋鈕 X≈62"，Sorts Box 最右約 X≈64"。把握中（±3"）。照片中看不到任何東西伸到 81"。
+- `[推定]` 81" 可能是 Model 32 的寬度（右側多副庫）或含操作空間，原文都沒說。建議建模時以照片的約 61–62" 擺分類器右端，並把 81" 記為與原文不符的待確認項。
 
-### A3. 底座細部：`[看圖]` 從 EP31 PDF p.3 按比例量（比例由 A1 已知尺寸校正；±½"，把握中）
+### A3. 底座細部：`[看圖]` 從 EP31 PDF p.3 按比例量（3600 px 影像；比例由 A1 已知尺寸校正；±½"，把握中）
+
+底圖與 Model 5 共用，所以是「冊子所示」，不保證是 Model 31 鑄件的實測形狀。
 
 | 項目 | 量得 |
 |---|---|
-| 底座中央圓筒中心 | X ≈ 20¾"，Y ≈ 30½" |
-| 圓筒內徑 | ≈ 9½–10" |
+| 底座中央圓筒中心 | X ≈ 20½"，Y ≈ 30½" |
+| 圓筒內徑 | ≈ 10" |
 | 腳座圓盤外徑 | ≈ 2¼" |
-| 後方兩個圓座（有十字中心線） | (X≈10¾", Y≈18¾") 與 (X≈20", Y≈18¾")，間距約 9¼"。推測是 Vise Closing／Justification Lever 彈簧的底座（對照 Fig. 1 的 12、16），圖上沒有文字說明 |
-| Step（後踏階） | 長約 44"、深約 5"，後緣 = Y 0，兩根支腳在 X≈5½" 與 29" |
-| 鍵盤鍵面 | X ≈ 30–44½"，前緣 Y ≈ 56½"；右側手把伸到 Y ≈ 62"（即 B） |
-| 分類器深度帶（右端示意塊） | Y ≈ 14–21½" |
+| 後方兩個圓座（有十字中心線） | (X≈10¾", Y≈18¾") 與 (X≈19¾", Y≈18¾")，間距約 9"。`[推定]` 是 Vise Closing／Justification Lever 彈簧的底座（對照 Fig. 1 的 12、16），圖上沒有文字說明 |
+| 後方網底長方塊（圖上**沒有標名**；`[推定]` 是 Step 踏階） | X ≈ 2–45¾"、深約 5"，後緣 = Y 0，兩根支桿在 X≈5½" 與 28¾" |
+| 鍵盤 | X ≈ 29½–44¼"，前緣 Y ≈ 57"；右側手把伸到 Y ≈ 62"（即 B） |
+| 分類器深度帶（右端示意塊） | Y ≈ 14¼–21½" |
 
 ### A4. 重量與箱裝尺寸（WT，適用 Model 31，外銷）
 
@@ -96,13 +98,32 @@
 |---|---|---|
 | 相鄰字模庫間距（= 換庫一段行程） | [原文] "two and one-half inches, the distance between magazines" = 63.5 mm | LMP27 p.346；Models 8/14/29/30/31/32 共用機構 |
 | 四庫總行程 | 3 × 2½" = 7½"（自行計算） | 同上 |
-| 字模庫斜角 | `[看圖]` 約 36–38°（與水平），升降滑柱與之垂直，約 52–54° | EP31 Fig. 8（PDF p.20）、LMP27 Fig. 3-27（p.347）；把握中 |
+| 字模庫斜角 | `[看圖]` 與水平夾角：EP31 Fig. 8 約 34–37°（兩次量測）；LMP27 Fig. 3-27 約 35–39°。升降滑柱與之垂直，約 51–56° | EP31 PDF p.20、LMP27 p.347；把握中 |
 | Vise cap 端面規／front jaw 對 first elevator slide 的量規 | 外形 5" × 7"，槽寬 3.281，下階 3.284 | FIN PDF p.63（手繪量規，機型未標） |
 | Elevator jaws 量規 | .582（new type）／.7565／.576（old type）／.56575 | FIN PDF p.63 |
 | Transfer channel 量規 | .787 / .596 | FIN PDF p.63 |
 | Delivery channel 量規 | .760 / .573 | FIN PDF p.63 |
 
-**查不到**：主凸輪軸、驅動軸、模盤中心、分類器梁、鍵盤的離地高度；立柱與底座的高度、壁厚；驅動軸到凸輪軸中心距。已查 EP31 全文、EP32 全文、WT 全文、LMP23、LMP31、FIN（OCR 全文，並看了數頁影像；FIN PDF p.21–34、39–49 OCR 殘缺，未逐頁看影像，見文末）。只能從 F 節列的照片量比例。
+**查不到**：主凸輪軸、驅動軸、模盤中心、分類器梁、鍵盤的離地高度；立柱與底座的高度、壁厚；驅動軸到凸輪軸中心距。已查 EP31 全文、EP32 全文、WT 全文、LMP23、LMP27（p.343–353）、LMP31、FIN（OCR 全文，並看了數頁影像；FIN PDF p.21–34、39–49 OCR 殘缺，未逐頁看影像，見文末）。
+
+### A6. 從照片估的離地高度（`[看圖]`，**低把握，±4"**，只供抓比例）
+
+照片：LINE49 PDF p.4（Model 31，頁面影像 1006 × 1400 px）。做法：
+1. 前腳距 40¼" 對應約 490 px（12.2 px/in），後腳距 41¼" 對應約 407 px（9.9 px/in），比例隨深度 Y 線性內插。
+2. 後腳底 y≈855、前腳底 y≈968，推得視線高約 48½"、水平線 y≈376。
+3. 高度 = 48½ −（y − 376）÷ 該深度比例。用梁頂檢查得約 79"，與印的 79 inches 相符。
+
+| 項目 | 影像 y（px） | 假設深度 Y | 估計高度 |
+|---|---|---|---|
+| 分類器梁頂 | 77 | 15" | 79" |
+| 分類器螺桿 | 130–150 | 18" | 71–73" |
+| 使用中字模庫前下緣 | 345 | 42" | 51" |
+| 第一升降滑座頂（vise 上緣附近） | 480 | 45" | 40" |
+| 左側圓輪（`[推定]` 模盤小齒輪 21） | 645 | 45" | 27" |
+| 鍵盤後緣／前緣 | 640／705 | 49"／57" | 27"／24" |
+| Galley 下緣附近 | 735 | 50" | 20" |
+
+深度 Y 是假設值，差 5" 高度約差 1"。主凸輪軸與模盤中心在照片中被遮住，無法估。
 
 ---
 
@@ -141,6 +162,25 @@
 
 （以下標題的頁碼是 EP31 印刷頁；「固定」欄括號內的頁碼一律是 **WT 的 PDF 頁次**。）
 
+**方向欄哪些是推定**：EP31 多半只寫 "Assemble A to B"，沒寫移動方向。下列各列的方向是我依構造、插圖或拆機表推的，做動畫前請對圖確認：
+
+| 列 | 推定內容 | 依據 |
+|---|---|---|
+| 3 | 立柱由上放下 | WT p.41 #62 吊離底座 |
+| 4、5、6 | 軸往前或往後穿 | 原文只寫哪一端先帶零件、哪一端後加 |
+| 9、79 | 從右端套入 | 原文只寫 slip on／assemble to Driving Shaft；Fig. 6 |
+| 19 | 凸輪組由上放入 | WT p.36 #60、LMP31 #61 是整組吊起 |
+| 22、23 | 蓋由上蓋下；Tie Rod 往前旋入 | 原文只寫穿過 Cap 旋入立柱 |
+| 39 | 由左往右套 | 原文只寫裝在左端 |
+| 61、62、71 | 滑座前後向；模盤、小齒輪由前端套上 | 原文只寫插入鳩尾座、裝到軸上 |
+| 84 | 升降軸由上沿斜向插入 | WT p.34 #39 由上抽出 |
+| 95、104、108 | 面板由前；下架由上放下；各架由下往上疊 | WT 拆法反推 |
+| 113 | 字模庫由前方推入 | LMP23 抽出法反推 |
+| 128 | 滑座由上往下放入 | WT p.56 #13 往上取出 |
+| 159 | 柱塞由上放入 | 構造 |
+
+原文**有寫**方向的：#12 立柱後面、#13 立柱前面、#32 往前滑、#69 從後端插入、#85 推入。
+
 ### C1. 底座、立柱、驅動軸（#1–10 在 p.3；#11–17 在 p.4）
 
 | # | 動作 | 方向／方式 | 固定（WT） |
@@ -165,7 +205,7 @@
 
 原文腳註：不要鬆開 Elevator Transfer Cam Roll Lever 或 Delivery Lever 的螺絲，出廠已定位（EP31 印刷 p.3 頁尾；EP32 PDF p.8 同）。
 
-### C2. 凸輪組、夾鉗架、鍋、模齒輪臂（p.4、6）
+### C2. 凸輪組、夾鉗架、鍋、模齒輪臂（#18–21 在 p.4；#22–33 在 p.6）
 
 | # | 動作 | 方向／方式 | 固定（WT） |
 |---|---|---|---|
@@ -186,7 +226,7 @@
 | 32 | Mold Gear Arm Support 3（Fig. 2）→ Base | **往前滑**到上承面貼住 Arm 加工面；先手旋、確認方正再上扳手 | 3 hex（p.45 #45 `[OCR]`） |
 | 33 | Crucible Temperature Control Relay and Switch Box 9（Fig. 1）→ Mold Gear Arm | | |
 
-### C3. 後方槓桿、支架、分類器架、鍋泵（p.8、10）
+### C3. 後方槓桿、支架、分類器架、鍋泵（#34–46 在 p.8；#47–55 在 p.10）
 
 | # | 動作 | 方向／方式 | 固定（WT） |
 |---|---|---|---|
@@ -213,7 +253,7 @@
 | 54 | Distributor Shifter Lever Spring 4（Fig. 1） | 掛 Hub 與 Spring Screw | |
 | 55 | Pot Pump Lever Retaining Rod 3（Fig. 4）→ Pot Pump Lever；Spring 6（Fig. 2）→ Pot Balance Spring Base | 轉凸輪到 Shoe 2 與 Cam 8 間隙 ¾" 以下（roller 1 在 Cam 7 高點），調 Support Screw 4 至 Rod 剛好自由，Lock Nut 5 鎖定 | |
 
-### C4. 夾鉗頭、模盤滑座、推出器（p.10、12）
+### C4. 夾鉗頭、模盤滑座、推出器（#56–57 在 p.10；#58–71 在 p.12）
 
 | # | 動作 | 方向／方式 | 固定（WT） |
 |---|---|---|---|
@@ -234,7 +274,7 @@
 | 70 | Mold Disk Slide Safety Stop Link 4、Bracket 5（Fig. 13）→ 上 Guide 22 與 Mold Gear Arm | | |
 | 71 | Mold Disk Pinion 21（Fig. 5）→ Mold Turning Shaft | 前端套入 | |
 
-### C5. 前導支架、通道入口支架、離合器、馬達、升降筒（p.12、14、16）
+### C5. 前導支架、通道入口支架、離合器、馬達、升降筒（#72 在 p.12；#73–84 在 p.14，#84 續到 p.16；#85 在 p.16）
 
 | # | 動作 | 方向／方式 | 固定（WT） |
 |---|---|---|---|
@@ -253,7 +293,7 @@
 | 84 | Elevating Shaft 19 放回並對時 | 拆 Gear Cover 11；軸**由上沿斜向插入**；Stop Pawl 7 進 Stop Shoe 6 **最低槽**（position A）；扇形齒輪 10 的鑽點 13 對準 Bracket 緣點 12（position B）。不合則拉起脫離 Rack 8、轉扇形齒輪再放下 | 下端 stop（p.34 #39） |
 | 85 | Intermediate Shaft 7（Fig. 6） | 橫推穿過 Distributor Bracket Support 與 Bushing Bracket；邊推邊套：Keyboard Driving Pulley＋Belt、Assembler Driving Belt Gear、Intermediate Shaft Driving Pulley | 2 set screws＋2 Woodruff keys（p.40 #46） |
 
-### C6. 鍵盤、面板（p.16、18）
+### C6. 鍵盤、面板（#86–94 在 p.16；#95–100 在 p.18）
 
 | # | 動作 | 方向／方式 | 固定（WT） |
 |---|---|---|---|
@@ -273,7 +313,7 @@
 | 99 | Distributor Driving Pulley 7（Fig. 11）→ Intermediate Shaft 端 | | |
 | 100 | 連接 Stop Pawl 機構 6、7、14、16（Fig. 7） | | |
 
-### C7. 字模庫架、字模庫、分類器（p.18、20、22）
+### C7. 字模庫架、字模庫、分類器（#101–105 在 p.18；#106–120 在 p.20，#120 續到 p.22）
 
 | # | 動作 | 方向／方式 | 固定（WT） |
 |---|---|---|---|
@@ -298,7 +338,7 @@
 | 119 | Distributor Shifter Slide 14（Fig. 10）放入分類器導槽，接 Shifter Lever Link | | stop screw（p.31 #12） |
 | 120 | Channel Entrance 1（Fig. 11）→ Support Brackets，彈簧接 Distributor Bracket | | 2 studs＋1 spring（p.31 #1） |
 
-### C8. 面板小件、第一升降滑座、刀座（p.22、24）
+### C8. 面板小件、第一升降滑座、刀座（#121–133 在 p.22；#134–137 在 p.24）
 
 | # | 動作 | 方向／方式 | 固定（WT） |
 |---|---|---|---|
@@ -309,7 +349,7 @@
 | 125 | Line Delivery Link → Lever 24（Fig. 2）與 Delivery Slide | | 1 螺絲（p.44 #29） |
 | 126 | Finger 31（Fig. 5）→ Elevator Transfer Slide 29；Slide 與 Link → Lever 18（Fig. 2） | | finger 2 螺絲；hinge pin（p.43–44 #27–28） |
 | 127 | First Elevator Jaw Line Stop Transfer Rod Cover 30（Fig. 5）→ Face Plate | | 2 螺絲（#26） |
-| 128 | **First Elevator Slide 13（Fig. 5）→ Vise Frame**，Gibs 24 固定；同時裝 Knife Wiper Bar Link 11、Rod 4、Galley Brackets 6（R.H.）、17（L.H.） | 從正面貼上。必須在 Face Plate 之後，因為要對齊 Delivery／Intermediate Channel（p.1） | galley brackets 各 2 螺絲（p.42） |
+| 128 | **First Elevator Slide 13（Fig. 5）→ Vise Frame**，Gibs 24 固定；同時裝 Knife Wiper Bar Link 11、Rod 4、Galley Brackets 6（R.H.）、17（L.H.） | `[推定]` 由上往下放入（拆法是往上取出，見 D4）。必須在 Face Plate 之後，因為要對齊 Delivery／Intermediate Channel（p.1） | galley brackets 各 2 螺絲（p.42） |
 | 129 | First Elevator Slide Link 12（Fig. 5）→ First Elevator Lever；檢查對齊 | | wing pin（p.42 #8） |
 | 130 | Knife Wiper Operating Lever 28（Fig. 5）→ Slide | | 1 螺絲 |
 | 131 | Slug Lever 10（Fig. 5）→ Vise Frame；Operating Arm Shaft Bracket 14；Link 接 Slug Lever 背面 | | bracket 2 螺絲；set screw（p.42 #5） |
@@ -320,7 +360,7 @@
 | 136 | Ejector Blade Scale Bar 7（Fig. 5）進 Delivery Channel Plate 槽，接 Lever 8 | | 1 螺絲（p.43 #17） |
 | 137 | Knife Wiper Bar 1（Fig. 13）→ Link 11 | | cotter pin |
 
-### C9. 分類盒、第二升降、組字入口、收尾（p.24、26、28–30）
+### C9. 分類盒、第二升降、組字入口、收尾（#138–144 在 p.24；#145–156 在 p.26；#157–160 在 p.28–30）
 
 | # | 動作 | 方向／方式 | 固定 |
 |---|---|---|---|
@@ -432,11 +472,11 @@ bushings 寬度各異，必須原位裝回（p.390）。LMP31 #50：Blue Streak 
 | Driving pulley／clutch | 往右 `[看圖]` | Fig. 6 |
 | First elevator cam | 往左 | EP31 p.8（裝在左端） |
 | First elevator slide | 往上抬出、離開正面 | WT p.56 #13 `[OCR]` |
-| Mold disk slide | 往前抽出（vise 須先打開） | LMP31 #47；EP31 p.12 鳩尾座 |
+| Mold disk slide | `[推定]` 往前抽出（vise 開到第二位置） | LMP31 #47 只寫 vise 位置；EP31 p.12 鳩尾座 |
 | Ejector lever link | 往後抽出 | EP31 p.12（由後插入） |
-| Keyboard | 鬆 hinge 與 locking screw 後往前搬離 | WT p.39 #27–30 |
+| Keyboard | 鬆 hinge 與 locking screw 後搬離；`[推定]` 往前 | WT p.39 #27–30 |
 | Face plate | 往前 | EP31 p.18 `[看圖]` |
-| Tie rod | 往後旋出 | EP31 p.6（穿 cap 旋入立柱） |
+| Tie rod | `[推定]` 往後旋出 | EP31 p.6（穿 cap 旋入立柱） |
 | Column、Distributor Bracket | 吊索往上 | WT p.36 #66、p.41 #62 |
 
 ---
@@ -503,6 +543,34 @@ bushings 寬度各異，必須原位裝回（p.390）。LMP31 #50：Blue Streak 
 | Channel entrance ↔ magazines | .015–.035 | p.55 `[OCR]` |
 | Magazine ↔ brass front：Space／Drop | .025–.045／.015–.030（taper .010） | p.59 |
 
+### E3b. FIN 其餘數值（除另註外都是 `[OCR]`，定稿前請看該頁影像）
+
+| PDF 頁 | 項目與值 |
+|---|---|
+| p.4 | Mold disk retaining plate：.002 塞尺不得通過 |
+| p.5 | Back mold wiper overthrow 1/8"；ejector blades 與 mold 平行 .002 內；square pinion shoe 與齒輪 .002 |
+| p.6 | First elevator slide 上下 .008（24 點雙字母模 .005）；jaw 對 delivery channel 最大約 .004、對 intermediate channel .010；gibs 間 shake 最大 .003 |
+| p.7 | Slug lever cam rider 對 cam 1/8"；slug lever 游隙 1/32"；dowels 3/16" 與 1/8" |
+| p.8 | Mold slide shake .003–.006 |
+| p.10 | Intermediate bar 對 second elevator bar .004–.006；safety lever 高於 slide block 1/32"；stopping pawl 離 upper lever .010 |
+| p.12 | Ejector lever shoe 對 cam shoe 最大 .030；vise automatic rod pawl 游隙 .005 |
+| p.13 | 左、右 vise jaw 對 liner 各 overhang .005；pot pump safety lever 1/32" |
+| p.14 | Safety lever 清開 pump lever block 約 1/4"–1/2"（分數 OCR 不清）；plunger relief valve 約 1/32"；R.H. jaw 游隙約 .006；slug 平行 .002 內 |
+| p.15 | 加減速 shoes 對 square pinion 最大 .006 |
+| p.16 | Assembling elevator hook 上下最大 .006；elevator back plate 對 assembler back plate 最大 .019；assembler plate 超前不逾 .005 |
+| p.17 | Assembler rail 對 elevator rail 最大 .015；chute finger 對 rails 3/32"；catch spring 突出 1/32"；star wheel 對 slide finger 約 .015 |
+| p.18 | Elevator gate 對 assembler cover .010–.015 |
+| p.19 | Distributor box bar 對 second elevator bar .002；shifter pusher 對 box rails .004–.010 |
+| p.35（影像） | Vise jaw／cap 尺寸 .681、.691 |
+| p.36（影像） | Mold 對 vise jaws taper .003；resilient lever roller 側隙 ≤ .015 |
+| p.38（影像） | Justification bar 對 vise jaw blocks .020–1/16"；vise closing lever 對 mold arm brackets ≤ .030；closing lever 兩側平行 .010 內 |
+| p.50 | Matrix guard 對 distributor screw .005–.010；對 matrices .005–.015 |
+| p.52 | Bar point 對 box rails ≥ .030；second elevator 接合時 ≤ .038 |
+| p.53（影像） | Box matrix guard pawl 對 guard .010–.030；second elevator upper guide 對 link yoke 約 .004 |
+| p.54 | Clutch lever screw 對 clutch flange collar 約 1/32" |
+| p.55 | Channel entrance 側隙 ≤ .025；locating block 對槽 ≤ .002；"Drop" 0–.010；partition 自機後看往右超出約 .015 |
+| p.59（影像） | Frame 螺絲處 .004 |
+
 ### E4. LMP31 p.382–386（通用）
 
 | # | 項目 | 值 |
@@ -525,7 +593,7 @@ bushings 寬度各異，必須原位裝回（p.390）。LMP31 #50：Blue Streak 
 | 39 | Spaceband pawls 低於 box rails | 1/32" |
 | 42 | Distributor box lift 高於 rails | 1/32" |
 | 44 | Matrix 底 ↔ channel entrance 隔板 | 約 .043" |
-| 49 | Pump stop lever ↔ stop | 1/32"（EP31 對 31 寫 1/64"，**以 EP31 為準**） |
+| 49 | Pump stop lever ↔ stop | 1/32"（EP31 p.10 寫 Stop Levers 與 Catch Block 為 1/64"；兩處是否量同一間隙未確認，並列） |
 
 ---
 
@@ -535,7 +603,7 @@ bushings 寬度各異，必須原位裝回（p.390）。LMP31 #50：Blue Streak 
 
 | 圖 | PDF 頁 | 內容 | 比例參考 |
 |---|---|---|---|
-| 佔地圖 | **p.3** | 底座俯視、四腳座標、踏階、鍵盤、分類器端、Sorts Box | ★★★ 唯一有尺寸且按比例的圖（A 除外） |
+| 佔地圖 | **p.3** | 底座俯視、四腳座標、鍵盤、分類器端、Sorts Box | ★★★ 唯一有尺寸且按比例的圖（A 除外） |
 | Fig. 1 | p.8 | **左後方**看：底座、下方兩根橫軸、彈簧、L.H. bracket、mold gear arm、鍋、pot pump bracket | ★★ 軸的上下關係 |
 | Fig. 2 | p.10 | **左前方**看：立柱（含開窗）、鳩尾座、pot pump 桿、三支前方桿件、彈簧、底座 | ★★★ 立柱造型 |
 | Fig. 3、4 | p.12 | 後方槓桿近照；**本機轉出的影像只有半頁、沒有標號與圖說**，EP32 PDF p.14 也一樣 | PDFKit 報 JBIG2 解碼錯誤，可能是解碼問題；建議用別的 PDF 閱讀器再開一次 |
@@ -566,7 +634,7 @@ bushings 寬度各異，必須原位裝回（p.390）。LMP31 #50：Blue Streak 
 
 ## G. 查不到與未核對清單
 
-1. 主軸、模盤中心、分類器梁、鍵盤的離地高度與彼此距離。
+1. 主軸、模盤中心、分類器梁、鍵盤的離地高度與彼此距離（原文無；部分有照片估值，見 A6）。
 2. 底座高、立柱高寬、各部壁厚。
 3. Model 31 專屬馬達型號、鉛鍋規格與溫度（EP31 指向別冊 "Instructions to Linotype Operators and Machinists"，不在 raw/）。
 4. S、T 的 Model 31 值；A 的正確值（見 A2）。

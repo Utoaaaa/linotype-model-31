@@ -1,0 +1,77 @@
+物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
+DR_Motor,馬達,C-1192,1,約 6.5 吋直徑×9 吋,DR_MotorBracket,固定,鑄鐵,C52 p.144–145；LINE49 照片,B,,外形由照片量
+DR_MotorRotor,馬達轉軸,,1,直徑約 5/8 吋,DR_Motor,連續旋轉 850 rpm,鋼,C56 p.33；C52 p.144,C,S037,
+DR_MotorPinion,馬達小齒輪,,1,21 齒；面寬 1 1/16 吋,DR_MotorRotor,連續旋轉,鋼,C56 p.33；C52 p.147,B,,21 齒料號查不到；目錄列 19、22、28 齒
+DR_MotorBracket,馬達座,,1,約 8×6 吋,FR_Column,固定,鑄鐵,C52 p.144–145 圖；LINE49,B,,料號查不到
+DR_MotorGuard,馬達齒輪護罩,,1,約 7×9 吋,DR_MotorBracket,固定,鋼,C52 p.144–145 圖；LINE49,B,,料號查不到
+DR_PulleyGear,驅動齒輪輪,C-1188,1,256 齒；寬 15/16 吋,DR_DriveShaft,連續旋轉,鑄鐵,C52 p.128–129,A,,內緣為離合器摩擦面
+DR_PulleyBushing,驅動輪軸套,C-2202,1,約 2.5 吋,DR_PulleyGear,連續旋轉,黃銅,C52 p.128–129,B,,
+DR_DriveShaft,驅動軸,C-1477,1,長約 20 吋,DR_DriveBearing,離合器接合時旋轉,鋼,C52 p.128–129,B,,
+DR_DriveBearing,驅動軸承座,A-600,1,約 9 吋,FR_Column,固定,鑄鐵,C52 p.130–131,B,,
+DR_DrivePinion,驅動軸小齒輪,C-230,1,12 齒,DR_DriveShaft,離合器接合時旋轉,鋼,C52 p.128–129；LMP p.287,B,,由 132 齒與 11：1 推得
+DR_PinionCollar,小齒輪擋圈,C-10,1,約 1.5 吋,DR_DriveShaft,離合器接合時旋轉,鋼,C52 p.128–129,B,,
+DR_PinionPin,小齒輪銷,C-98,2,5/16×1 7/8 吋,DR_DrivePinion,離合器接合時旋轉,鋼,C52 p.129,A,,
+DR_ClutchArm,離合器臂,C-1476,1,約 13 吋,DR_DriveShaft,離合器接合時旋轉,鑄鐵,C52 p.130–131；LMP Fig. 1-21,B,,
+DR_ClutchArmKey,離合器臂鍵,C-1475,1,約 1/4 吋方,DR_DriveShaft,離合器接合時旋轉,鋼,C52 p.130–131,B,,
+DR_FrictionShoe,離合器摩擦蹄,C-125,2,約 4.5 吋弧長,DR_ClutchArm,徑向平移,鑄鐵,C52 p.131；LMP p.277,B,,
+DR_FrictionBuffer,離合器皮襯,C-18,2,厚約 .125 吋,DR_FrictionShoe,隨摩擦蹄,皮革,C52 p.130–131；LMP ch.21,A,,
+DR_BufferScrew,皮襯螺絲,C-231,8,8-32×5/16 吋,DR_FrictionShoe,隨摩擦蹄,鋼,C52 p.130–131,A,,每片 4 顆由圖推算
+DR_FrictionLink,離合器連桿,C-126,2,約 3 吋,DR_FrictionLinkCollar,平面運動,鋼,C52 p.130–131,B,,
+DR_FrictionLinkCollar,離合器連桿環,C-232,1,約 1.5 吋,DR_ClutchRod,軸向平移,鋼,C52 p.130–131,B,,
+DR_FrictionLinkPin,離合器連桿銷,C-209,4,1/4×1 1/16 吋,DR_FrictionLink,平面運動,鋼,C52 p.131,A,,短銷料號 C-23
+DR_ClutchRod,離合器桿,C-233,1,長約 21 吋,DR_DriveShaft,旋轉且軸向平移,鋼,C52 p.128–129；LMP p.277,B,,
+DR_ClutchSpring,離合器彈簧,C-4,1,張力 16 磅；尺寸推定,DR_ClutchRod,壓縮,鋼,C52 p.128–129；LMP ch.21,C,S037,
+DR_ClutchRodCollar,離合器桿擋圈,C-117,1,約 1.2 吋,DR_ClutchRod,軸向平移,鋼,C52 p.128–129,B,,
+DR_ClutchFlange,離合器凸緣,C-8,1,間隙 15/32 與 1/32 吋,DR_ClutchRod,軸向平移,鋼,C52 p.129；LMP p.277,B,,
+DR_ForkedLever,停機叉桿,BB-13,1,約 6 吋,DR_ForkedPin,擺動,鑄鐵,C52 p.127；LMP ch.21,B,,
+DR_ForkedPin,停機叉桿銷,B-289,1,約 3/8 吋,FR_Column,固定,鋼,C52 p.127,B,,
+DR_StopLeverUpper,自動停機桿（上）,BB-197,1,約 7 吋,DR_StopLeverShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
+DR_StopLeverLower,自動停機桿（下）,BB-198,1,約 7 吋,DR_StopLeverShaft,擺動,鋼,C52 p.127；LMP p.279,B,,
+DR_StopLeverShaft,停機桿支軸,,1,約 4 吋,FR_Column,固定,鋼,C52 p.127 圖,B,,料號查不到
+DR_StopLeverPin,下停機桿銷,BB-404,1,1/4×11/16 吋,DR_StopLeverLower,隨桿,鋼,C52 p.127,A,,
+DR_StopLeverScrew,上停機桿調整螺絲,E-204,1,3/8-16×1 7/16 吋,DR_StopLeverUpper,隨桿,鋼,C52 p.127,A,,
+DR_VerticalLever,直立啟動桿,BB-392,1,約 14 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP ch.21,B,,
+DR_VerticalShaft,直立啟動桿軸,BB-199,1,約 5 吋,FR_Column,固定,鋼,C52 p.127,B,,
+DR_StartLever,啟動與停止手柄,E-147,1,約 6 吋,JU_ViseFrame,擺動,鋼,C52 p.127；LINE49 照片,B,,
+DR_StartLink,啟動手柄連桿,E-149,1,約 3 吋,DR_StartLever,平面運動,鋼,C52 p.127,B,,
+DR_StartRod,啟動連接桿,E-152,1,約 16 吋,DR_StartLink,平移,鋼,C52 p.127,B,,
+DR_CamShaft,主凸輪軸,C-26,1,直徑約 2 吋；長約 24 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP ch.22,B,,直徑依擋圈 1.995–2.020 吋
+DR_CamCollar,主凸輪軸擋圈,C-91,2,內徑 1.995 吋級,DR_CamShaft,隨凸輪軸,鋼,C52 p.142–143,A,,
+DR_CamBearing,主凸輪軸承,,2,內徑約 2 吋,FR_CamBracketL,固定,黃銅,LMP ch.22；EP31 Fig. 7,C,S039,
+DR_Cam01FirstElevator,凸輪 1 第一升降臂,C-1586,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+DR_Cam02Shifter,凸輪 2 分類推桿,C-132,1,外徑推定,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.136–137；LMP p.286,C,S023,
+DR_Cam03MoldTurning,凸輪 3 模盤轉動,C-1550,1,齒段節圓直徑約 14 吋,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 4 同一鑄件
+DR_Cam04ViseClosing,凸輪 4 夾口閉合,,1,外徑推定,DR_Cam03MoldTurning,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+DR_Cam05Justification,凸輪 5 齊行,C-1886,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 6 同一鑄件
+DR_Cam06SecondElevator,凸輪 6 第二升降臂,,1,外徑推定,DR_Cam05Justification,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+DR_Cam07Pump,凸輪 7 泵,C-1553,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,與凸輪 8 同一鑄件
+DR_Cam08Pot,凸輪 8 鍋,,1,外徑推定,DR_Cam07Pump,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+DR_Cam09MoldGear,凸輪 9 鑄模凸輪與大齒輪,C-1563,1,132 齒,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.287,B,,側面溝槽推動模滑座
+DR_Cam10Delivery,凸輪 10 傳送與移轉,C-1565,1,外徑推定,DR_CamShaft,隨凸輪軸,鑄鐵,C52 p.136–137；LMP p.286,C,S023,
+DR_SegmentShort,模盤轉動短齒段,C-218,1,7 齒,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.142–143；LMP p.134,B,,齒數由圖版數得
+DR_SegmentLong,模盤轉動長齒段,C-219,1,21 齒,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.142–143；LMP p.134,B,,齒數由圖版數得
+DR_SquareShoe,方塊鎖定 shoe,,2,弧長補足齒段之間,DR_Cam03MoldTurning,隨凸輪軸,鋼,LMP p.135–137,B,,料號查不到
+DR_MoldShoeLarge,鑄模凸輪片（大）,C-1560,1,厚約 .395 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.142–143；GM3 p.17,B,,
+DR_MoldShoeSmall,鑄模凸輪片（小）,C-1651,1,約 3 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.142–143,B,,
+DR_EjectorCam,推出凸輪,C-183,1,裝在大齒輪緣,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.137；LMP p.214,B,,
+DR_PotReturnCam,鍋回位凸輪,C-1562,1,約 3 吋,DR_Cam09MoldGear,隨凸輪軸,鋼,C52 p.99、143；LMP p.155,B,,
+DR_PumpCamShoe,泵凸輪片,C-1138,1,陡降段,DR_Cam07Pump,隨凸輪軸,鋼,C52 p.143；LMP p.155,B,,
+DR_EjectorLug,推出桿回位凸耳,,1,裝在凸輪 10,DR_Cam10Delivery,隨凸輪軸,鋼,LMP p.214,B,,料號查不到
+DR_SafetyPawlCam,第二升降臂安全 pawl 凸輪片,,1,裝在凸輪 10,DR_Cam10Delivery,隨凸輪軸,鋼,LMP p.244,B,,料號查不到
+DR_StopPawl,停機 pawl,C-188,1,離凸輪面 15/16 吋,DR_Cam10Delivery,隨凸輪軸並擺動,鋼,C52 p.142–143；LMP p.279,B,,
+DR_SafetyPawl,安全 pawl,C-1268,1,約 3 吋,DR_Cam10Delivery,隨凸輪軸並擺動,鋼,C52 p.142–143；LMP p.279,B,,
+DR_PawlSpring,pawl 彈簧,C-52,2,外徑 19/32 吋；長 1 1/2；線徑 .045；10 圈,DR_Cam10Delivery,壓縮,鋼,C52 p.162,A,,
+DR_PawlPin,pawl 鉸銷,C-122,2,約 3/8 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52 p.142–143,B,,
+DR_CamBolt,凸輪固定螺栓,C-1567,3,長 7 15/16 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.137,A,,
+DR_InterShaft,中間軸,C-1400,1,長 22 3/8 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133,A,,
+DR_InterBracket,中間軸座,,2,約 4 吋,FR_Column,固定,鑄鐵,C52 p.132–133 圖；EP31 Fig. 6,B,,料號查不到
+DR_InterPulley,中間軸驅動輪,C-584,1,直徑約 10 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；LINE49 照片,B,,
+DR_DistPulley,分類器驅動輪,C-1402,1,外徑 4 1/2 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
+DR_AssemblerPulley,組字器驅動輪,D-2627,1,外徑 4 1/16 吋,DR_AssemblerShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
+DR_AssemblerShaft,組字器皮帶輪軸,,1,約 5 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到
+DR_BevelDriver,組字器螺旋傘齒輪（主動）,D-2628,1,齒數推定,DR_InterShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
+DR_BevelDriven,組字器螺旋傘齒輪（從動）,D-2629,1,齒數推定,DR_AssemblerShaft,連續旋轉,鋼,C52 p.132–133,C,S027,
+DR_KeyboardPulley,鍵盤驅動輪,H-2075,1,直徑由 280 rpm 推算,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；HL p.17,C,S027,
+DR_InterBelt,中間軸平皮帶,C-1661,1,寬約 1.2 吋,,循環,皮革,C52 p.132–133,B,,長度依軸位
+DR_Idler,皮帶惰輪,C-1623,1,直徑約 3 吋,FR_Column,連續旋轉,鑄鐵,C52 p.134–135,B,,
+DR_Screw,傳動機構螺絲,,40,1/4-20 至 1/2-12,FR_Column,固定,鋼,C52 p.126–153 圖,C,S039,

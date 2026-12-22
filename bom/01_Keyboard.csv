@@ -1,0 +1,44 @@
+物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
+KB_Body,鍵盤本體底座,H-2279,1,寬約 17.2 吋；深約 13 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.5；LINE49 照片,B,,
+KB_SidePlateL,鍵盤左側板,H-1,1,高約 6 吋,KB_Body,固定,鑄鐵,C51-1 p.5,B,,
+KB_SidePlateR,鍵盤右側板,H-2270,1,高約 6 吋,KB_Body,固定,鑄鐵,C51-1 p.5,B,,
+KB_TopPlate,鍵盤面板,H-2281,1,鍵列前後 6 列、左右 15 行,KB_Body,固定,鋼,C51-1 p.5；LMP p.47,B,,每鍵一個長槽
+KB_Post,鍵盤支柱,H-2481,2,直徑約 0.75 吋,KB_Body,固定,鋼,C51-1 p.5,B,,左件料號 H-2482
+KB_FrontBar,鍵盤前緣圓桿,,1,直徑約 0.6 吋；長約 16.5 吋,KB_Body,固定,鋼,LINE49 照片,B,,料號查不到
+KB_KeyButton,鍵帽,H-74,90,鍵距約 0.93 吋；約 0.5 吋方,KB_KeyLever,隨鍵桿擺動,塑料,C51-1 p.10；EP31 p.3 平面圖,B,,左 30 黑、中 30 藍、右 30 白
+KB_KeyLever,鍵桿,H-2256,90,六種長度；厚約 0.05 吋,KB_FulcrumRod,繞支桿擺動,鋼,C51-1 p.10–11；LMP p.47,B,,六列料號 H-2256 至 H-2261
+KB_FulcrumRod,鍵桿支桿,H-489,6,每列一支,KB_Body,固定,鋼,C51-1 p.10–11；LMP p.47,B,,直徑推定
+KB_LockingPlate,鍵桿鎖板,H-2368,1,長約 15 吋,KB_Body,固定,鋼,C51-1 p.5,B,,停在開放位置
+KB_KeyBar,鍵桿立桿（weight）,H-824,90,行程約 1/8 吋,KB_KeyBarGuideLower,上下平移,鋼,C51-1 p.18–19；LMP p.49,B,,二四六列料號 H-825
+KB_KeyBarGuideUpper,立桿上導板,H-2366,1,每鍵一槽,KB_Body,固定,鋼,C51-1 p.18–19,B,,
+KB_KeyBarGuideLower,立桿下導板,H-2272,1,每鍵一槽,KB_Body,固定,鋼,C51-1 p.18–19,B,,
+KB_Trigger,凸輪架 trigger,H-15,90,厚約 0.05 吋,KB_TriggerRod,繞鋼線擺動,鋼,C51-1 p.14–15；LMP p.49,B,,
+KB_TriggerRod,trigger 鉸鏈鋼線,H-145,2,直徑 1/16 吋,KB_YokeFrame,固定,鋼,C51-1 p.14–17；LMP p.54,B,,前後各一
+KB_CamYoke,凸輪架（yoke）,H-875,90,長約 2.6 吋,KB_YokeRod,繞鉸桿擺動,鋼,C51-1 p.16–17；LMP p.49–51,B,,前唇壓在 trigger 上
+KB_YokeRod,凸輪架鉸桿,,2,直徑約 3/16 吋,KB_YokeFrame,固定,鋼,LMP p.49,C,S014,
+KB_Cam,鍵盤凸輪,H-2253,90,外徑約 0.93 吋；厚約 0.10 吋,KB_CamYoke,隨 yoke；放開後轉一圈,鋼,C51-1 p.16–17；LMP p.49–53,C,S014,偏心且部分有齒
+KB_YokeFrame,凸輪架框（前、後）,H-887,2,長約 16 吋,KB_Body,固定,鑄鐵,C51-1 p.14–15,B,,後件料號 H-888
+KB_CamStopStrip,凸輪停止片,H-2376,4,前後各分左右,KB_YokeFrame,固定,鋼,C51-1 p.14–15；LMP p.55,B,,其餘料號 H-2377 至 H-2379
+KB_RubberRoll,橡膠滾筒,H-2601,2,直徑 1 吋,KB_RollShaft,隨軸連續旋轉,橡膠,C51-1 p.12–13；HL p.5,B,,目錄列 Model 31；直徑出自通用維修書
+KB_RollShaft,滾筒軸（前、後）,H-2472,2,直徑約 5/8 吋；軸距約 3.15 吋,KB_Body,連續旋轉 280 rpm,鋼,C51-1 p.12–13；EP31 Fig. 6,B,,後軸料號 H-2468
+KB_RollGear,滾筒軸齒輪,H-555,2,兩件同齒數,KB_RollShaft,隨軸旋轉且互相嚙合,鋼,C51-1 p.12–13,C,S014,齒數依照片軸距配置
+KB_RollGearGuard,滾筒齒輪護罩,H-2478,1,約 4.5×7.5 吋,KB_Body,固定,鋼,C51-1 p.12–13,B,,
+KB_RollPulley,滾筒軸皮帶輪,H-1586,1,寬 3/8 吋,KB_RollShaft,隨後軸旋轉,鑄鐵,C51-1 p.12–13,B,,直徑推定
+KB_RollBearing,滾筒軸承,,4,內徑約 5/8 吋,KB_Body,固定,黃銅,C51-1 p.12–13 圖,C,S039,
+KB_SpacebandKey,間隔楔鍵,H-2246,1,長約 7 吋,KB_SpacebandKeyRod,隨鉸桿擺動,鋼,C51-1 p.10–11；LMP p.52,B,,在鍵盤左側
+KB_SpacebandKeyRod,間隔楔鍵鉸桿,H-2609,1,長 16 1/4 吋,KB_Body,擺動,鋼,C51-1 p.10–11,A,,
+KB_SpacebandKeyBar,間隔楔立桿,H-705,1,同鍵桿立桿,KB_KeyBarGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
+KB_SpacebandTrigger,間隔楔 trigger,,1,同一般 trigger,KB_TriggerRod,繞鋼線擺動,鋼,LMP p.53,C,S014,
+KB_SpacebandYoke,間隔楔凸輪架,H-1000,1,長約 2.6 吋,KB_YokeRod,繞鉸桿擺動,鋼,C51-1 p.16–17,B,,
+KB_SpacebandCam,間隔楔凸輪,H-999,1,比一般凸輪略大,KB_SpacebandYoke,放開後轉一圈,鋼,C51-1 p.16–17；LMP p.53,C,S014,
+KB_SpacebandRod,間隔楔直立連桿,H-2502,1,長約 13 吋,KB_SpacebandYoke,上下平移,鋼,C51-1 p.52–53；LMP p.86,B,,
+KB_ShortKeyrod,短鍵桿,H-2483,90,鉤段 .250 吋,KB_KeyrodGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
+KB_LongKeyrod,長鍵桿,H-4475,90,長約 17 吋,KB_KeyrodGuideUpper,上下平移,鋼,C51-1 p.50–53,C,S014,各桿料號不同；長度依空間配置
+KB_KeyrodFrame,鍵桿框架,H-2521,1,寬約 17.5 吋,FR_FacePlate,固定,鋼,C51-1 p.50–51,B,,
+KB_KeyrodGuideUpper,鍵桿上導板,H-4450,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
+KB_KeyrodGuideLower,鍵桿下導板,H-2518,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
+KB_CopyTray,稿架托盤,,1,約 9.2×4.5 吋,KB_CopyTrayArm,固定,鋼,LINE49 照片,B,,料號查不到；X 形壓筋
+KB_CopyTrayArm,稿架支臂,,2,直徑約 0.4 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
+KB_CopyTrayKnob,稿架固定旋鈕,,1,直徑約 1.1 吋,KB_CopyTray,固定,鋼,LINE49 照片,B,,
+KB_DriveBelt,鍵盤傳動皮帶,,1,寬約 3/8 吋,,隨輪速循環,皮革,C51-1 p.3 後視圖,C,S014,中間軸到滾筒軸
+KB_Screw,鍵盤固定螺絲,,34,8-32 至 1/4-20,KB_Body,固定,鋼,C51-1 p.2–19 圖,C,S039,

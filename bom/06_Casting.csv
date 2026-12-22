@@ -1,0 +1,64 @@
+物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
+CA_MoldDisk,模盤,F-1355,1,四模；124 齒；節圓約 15.5 吋,CA_DiskStud,隨模滑座前後移動並旋轉,鑄鐵,C52 p.26–27；LMP Fig. 1-12；CM-C,B,,直徑與齒數由圖概算
+CA_DiskStud,模盤軸柱,F-2954,1,空心通冷卻水,CA_MoldSlide,隨模滑座,鋼,C52 p.26–27；LMP p.134,B,,
+CA_DiskPlate,模盤前壓板,F-1692,1,直徑約 4 吋,CA_DiskStud,隨模滑座,鋼,C52 p.26–27,B,,螺絲 F-1693 為 3/8-16×2 3/4 吋
+CA_LockStud,模盤定位銷,F-1264,4,.350 吋,CA_MoldDisk,隨模盤,鋼,C52 p.26–27；HL p.136,B,,
+CA_LockStudKeeper,定位銷固定片,F-1265,4,約 0.8 吋,CA_MoldDisk,隨模盤,鋼,C52 p.26–27,B,,
+CA_StudBlockL,左定位銷座,E-995,1,約 1.5 吋,JU_ViseFrame,固定,鋼,C52 p.31；LMP p.133,B,,
+CA_StudBlockR,右定位銷座,E-537,1,約 1.5 吋；定位銷 3/16 吋,JU_ViseFrame,固定,鋼,C52 p.31；LMP p.133,B,,
+CA_BankingBlockUpper,上抵擋塊,E-493,1,厚約 .940 吋,JU_ViseFrame,固定,鋼,C52 p.11；HL p.137,B,,
+CA_BankingBlockLower,下抵擋塊,E-2044,1,厚約 .940 吋,JU_ViseFrame,固定,鋼,C52 p.11；HL p.137,B,,
+CA_MoldBody,鑄模本體,F-1407,4,前後厚 .875 吋；30 em,CA_MoldDisk,隨模盤,鋼,C52 p.43；LMP p.139–141,B,,料號為整組
+CA_MoldCap,鑄模蓋,,4,前後厚 .875 吋；肋槽深約 .015 吋,CA_MoldDisk,隨模盤,鋼,C52 p.43；LMP p.139–141,B,,
+CA_MoldLinerL,左襯片,F-516,4,厚＝字級；錐度 .003 吋,CA_MoldBody,隨模盤,鋼,C52 p.43；LMP p.139,B,,
+CA_MoldLinerR,右襯片,F-517,4,厚＝字級；錐度 .003 吋,CA_MoldBody,隨模盤,鋼,C52 p.43；LMP p.139,B,,
+CA_MoldScrew,鑄模固定螺絲,F-65,16,1/4-24×.715 吋,CA_MoldBody,隨模盤,鋼,C52 p.43；LMP p.139,A,,
+CA_MoldCapScrew,鑄模蓋壓緊螺絲,F-584,12,1/4-24×19/32 吋,CA_MoldDisk,隨模盤,鋼,C52 p.43；LMP p.139,A,,
+CA_DiskPinion,模盤小齒輪,F-2251,1,31 齒；直徑為模盤四分之一,CA_PinionShaft,旋轉,鋼,C52 p.24–25；LMP p.135,B,,齒數由模盤齒數推得
+CA_DiskPinionHandle,小齒輪凸緣與手把,F-711,1,直徑約 2.8 吋,CA_PinionShaft,旋轉,鋼,C52 p.24–25；LINE49 照片,B,,
+CA_PinionShaft,模盤傳動長軸,F-644,1,長約 26 吋,FR_Column,旋轉,鋼,C52 p.24–25；LMP Fig. 5-12,B,,
+CA_DrivingPinion,長軸後端小齒輪,F-68,1,20 齒（推定）,CA_PinionShaft,旋轉,鋼,C52 p.24–25；LMP p.134,C,S030,
+CA_DrivingGear,方塊軸大齒輪,F-66,1,40 齒（推定）,CA_BlockShaft,旋轉,鋼,C52 p.24–25；LMP p.134,C,S030,與小齒輪 2：1
+CA_BevelPinion,模盤轉動傘齒輪與方塊,F-721,1,14 齒,CA_BlockShaft,旋轉,鋼,C52 p.24–25；HL p.140,B,,
+CA_BevelFacing,方塊耐磨片,F-722,2,約 1.2 吋,CA_BevelPinion,旋轉,鋼,C52 p.24–25；HL p.140,B,,
+CA_BlockShaft,方塊軸,F-8900,1,長約 5 吋,FR_Column,旋轉,鋼,C52 p.24–25,B,,
+CA_PinionBrake,長軸摩擦煞車,F-6837,1,皮革襯,FR_Column,固定,鑄鐵,C52 p.24–25；LMP Fig. 6-12,B,,
+CA_PinionBearing,模盤傳動軸承,,4,內徑約 1 吋,FR_Column,固定,黃銅,LMP Fig. 5-12,C,S039,
+CA_MoldSlide,模滑座,F-1968,1,前臂向左伸出；工作行程 .625 吋（推定）,FR_Column,前後平移,鑄鐵,C52 p.26–27；LMP p.137；GM3 p.17,C,S031,
+CA_DiskGuideUpper,模盤上導件,F-1197,1,約 3 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.29,B,,
+CA_DiskGuideLower,模盤下導件,F-1198,1,約 3 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.29,B,,
+CA_SlideSupportScrew,模滑座支撐螺絲,F-6660,1,螺帽 1/2-12×7/8 吋,FR_Column,固定,鋼,C52 p.29；LMP p.137,A,,
+CA_MoldCamLever,鑄模凸輪桿,BB-612,1,長度推定,CA_MoldCamLeverShaft,繞軸擺動,鑄鐵,C52 p.47；LMP p.137,C,S031,
+CA_MoldCamRoll,鑄模凸輪滾子,BB-136,1,外徑 1.504×寬 .745×孔 .625 吋,CA_MoldCamRollPin,滾動,鋼,C52 p.47,A,,
+CA_MoldCamRollPin,鑄模凸輪滾子偏心銷,BB-269,1,直徑約 1/2 吋,CA_MoldCamLever,隨桿,鋼,C52 p.47；HL p.126,A,,
+CA_MoldCamLeverShaft,鑄模凸輪桿軸,B-912,1,長 13 9/16 吋,FR_Column,固定,鋼,C52 p.47,A,,
+CA_MoldCamLeverHandle,鑄模凸輪桿手柄,BB-249,1,約 5 吋,CA_MoldCamLever,隨桿,鋼,C52 p.47,B,,
+CA_Crucible,熔鉛坩堝,F-2578,1,井內徑 2.000 吋；容量約 44 磅,CA_PotJacket,隨鍋擺動,鑄鐵,C52 p.83；LMP p.152–164；HL p.160,B,,
+CA_PotJacket,鍋套,F-4558,1,約 13×12×12 吋,CA_PotLeg,隨鍋擺動,鑄鐵,C52 p.83；LMP Fig. 2-13,B,,外形依剖面圖比例
+CA_PotCover,鍋蓋,,1,約 9×8 吋,CA_PotJacket,隨鍋擺動,鑄鐵,LMP Fig. 2-13；C52 p.80,B,,料號查不到
+CA_Mouthpiece,噴口板,F-2556,1,30 孔；30 em,CA_Crucible,隨鍋擺動,鋼,C52 p.83；LMP p.158–159、206,A,,孔徑前 .070、後 .062 吋
+CA_MouthpieceScrew,噴口螺絲,F-8889,13,1/4-24×3/8 吋,CA_Mouthpiece,隨鍋擺動,鋼,C52 p.83；LMP p.158,A,,
+CA_PotLeg,鍋腳,,2,長約 13 吋,JU_ViseShaft,繞 vise 軸擺動,鑄鐵,LMP p.152；C52 p.80,B,,料號查不到
+CA_PotLegBushing,鍋腳軸套,F-4545,2,約 1.4 吋,CA_PotLeg,隨鍋腳,黃銅,C52 p.80、83,B,,
+CA_PotLegScrew,鍋腳調整螺絲,F-4544,8,3/8-16×1 5/16 吋,CA_PotLeg,隨鍋腳,鋼,C52 p.83；LMP p.152,A,,
+CA_PotLever,鍋桿,B-63,1,長度推定,CA_PotLeverShaft,繞軸擺動,鑄鐵,C52 p.99；LMP p.154,C,S032,
+CA_PotLeverShaft,鍋桿軸,F-30,1,長約 9 吋,FR_Column,固定,鋼,C52 p.99,B,,
+CA_PotCamRoll,鍋凸輪滾子,B-66,1,直徑推定 2 吋,CA_PotLever,滾動,鋼,C52 p.99,C,S023,
+CA_PotLeverSpring,鍋鎖緊彈簧,F-27,1,外徑 1 5/16 吋；長 2 3/8；線徑 1/4；7 1/2 圈,CA_PotEyebolt,壓縮,鋼,C52 p.99；HL p.147,A,,
+CA_PotEyebolt,鍋桿眼螺栓,F-536,1,約 6 吋,CA_PotJacket,隨鍋擺動,鋼,C52 p.99,B,,
+CA_PotBalanceSpring,鍋平衡彈簧,F-361,1,尺寸推定,CA_PotJacket,伸縮,鋼,C52 p.99,C,S032,
+CA_PotReturnShoe,鍋回位凸輪片,B-64,1,約 1.2 吋,CA_PotLever,隨鍋桿,鋼,C52 p.99；LMP p.155,B,,
+CA_Plunger,泵柱塞,F-4049,1,直徑 1.998 吋,CA_PlungerRod,上下平移,鑄鐵,C52 p.105；HL p.160,A,,
+CA_PlungerRod,柱塞桿,F-8359,1,長約 9 吋,CA_PumpLever,上下平移,鋼,C52 p.105,B,,
+CA_PlungerPin,柱塞銷,F-1516,1,3/8×1 41/64 吋,CA_PlungerRod,上下平移,鋼,C52 p.105,A,,
+CA_PumpLever,泵桿,B-916,1,長度推定,CA_PotLeverShaft,繞軸擺動,鑄鐵,C52 p.101；LMP p.155,C,S032,
+CA_PumpSpringLever,泵彈簧桿,B-905,1,長度推定,CA_PotLeverShaft,繞軸擺動,鑄鐵,C52 p.101,C,S032,
+CA_PumpSpring,泵彈簧,B-319,1,外徑 1 15/16 吋；長 8 15/16；29 1/2 圈,CA_PumpSpringLever,伸縮,鋼,C52 p.162–163,A,,兩表數字不同，採 Table 26
+CA_PumpCamRoll,泵凸輪滾子,BB-477,1,外徑 2.000 吋,CA_PumpLever,滾動,鋼,C52 p.101；HL,B,,
+CA_CrucibleHeater,坩堝加熱器,,2,約 8 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,Comet 手冊僅供配置參考
+CA_MouthHeater,噴口加熱器,,1,約 6 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,
+CA_ControlBox,電鍋控制盒,,1,約 6×5×3 吋,FR_Column,固定,鋼,C52 p.80 圖；MT,B,,料號查不到
+CA_Conduit,電鍋導線軟管,,1,直徑約 0.6 吋,CA_ControlBox,隨鍋彎曲,鋼,LINE49 照片；C52 p.80 圖,B,,
+CA_MetalBath,坩堝內熔鉛液面,,1,液面低於坩堝頂緣約 1/2 吋,CA_Crucible,隨鍋擺動,鉛合金,LMP ch.13,B,,示意
+CA_MetalFlow,熔鉛流動示意,,1,喉管到噴口,CA_Crucible,依柱塞位置變形,鉛合金,LMP Fig. 2-13,B,,示意，非流體模擬
+CA_Screw,鑄造機構螺絲,,36,1/4-20 至 1/2-12,CA_PotJacket,固定,鋼,C52 p.24–107 圖,C,S039,

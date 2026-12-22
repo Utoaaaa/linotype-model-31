@@ -1,0 +1,48 @@
+物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
+RE_ChannelFront,移轉通道前板,D-6688,1,約 9.2×6.2 吋,FR_FacePlate,固定,鋼,C51-2 p.269；LINE49 照片,B,,
+RE_ChannelBack,移轉通道後板,D-6690,1,約 9.2×3 吋,FR_FacePlate,固定,鋼,C51-2 p.269,B,,上緣較低讓第二升降臂齒條後退
+RE_SpacebandRail,間隔楔耳承軌,,2,承托楔耳,RE_ChannelFront,固定,鋼,LMP Fig. 6-17,B,,料號查不到；字模被提起後間隔楔留在此軌
+RE_WedgeRail,楔下端導軌,,1,約 9 吋,RE_ChannelBack,固定,鋼,LMP Fig. 6-17,B,,料號查不到
+RE_HingedRail,鉸接導軌,,1,約 2.5 吋,RE_ChannelFront,擺動,鋼,LMP Fig. 7-17,B,,料號查不到；讓間隔楔 pawl 通過
+RE_SlideGuide,移轉滑座導軌,,1,長約 14 吋,FR_FacePlate,固定,鋼,LMP Fig. 4-17；LINE49 照片,B,,料號查不到
+RE_TransferSlide,移轉滑座,D-463,1,長約 6 吋,RE_SlideGuide,左右平移,鋼,C51-2 p.264–265；LMP p.236,B,,
+RE_TransferFinger,移轉手指,D-3154,1,定位 5 5/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；LMP Fig. 4-17,B,,由夾板上方開口伸入
+RE_TransferLink,移轉連桿,D-222,1,約 6 吋,RE_TransferSlide,平面運動,鋼,C51-2 p.264–265,C,S025,
+RE_TransferLever,移轉長桿,B-358,1,約 13 吋（推定）,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17,C,S025,
+RE_TransferShaft,移轉軸,B-113,1,長約 26 吋,FR_Column,擺動,鋼,C51-2 p.264–265,B,,前後向
+RE_TransferSpring,移轉彈簧,B-50,1,外徑 1 3/8 吋；長 8.160；線徑 .160,RE_TransferHook,伸縮,鋼,C51-2 p.264、411,A,,
+RE_TransferHook,移轉彈簧臂,,1,約 4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,B,,料號查不到
+RE_TransferCamLever,移轉凸輪滾子桿,B-292,1,臂長推定,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265,C,S025,
+RE_TransferCamRoll,移轉凸輪滾子,B-61,1,直徑推定 1.5 吋,RE_TransferCamLever,滾動,鋼,C51-2 p.264–265,C,S023,
+RE_TransferAdjustScrew,移轉滑座調整螺絲,B-471,1,8-32×7/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265,A,,
+RE_ShortArm,間隔楔桿驅動短臂,,1,約 3 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,C,S025,
+RE_Turnbuckle,鬆緊螺旋扣,B-654,1,約 9 吋,RE_ShortArm,平面運動,鋼,C51-2 p.264–265；LMP p.240,C,S025,
+RE_SpacebandLever,間隔楔長桿,B-359,1,約 20 吋（推定）,RE_SpacebandLeverShaft,繞軸擺動,鑄鐵,C51-2 p.266–267,C,S025,
+RE_SpacebandLeverShaft,間隔楔桿軸,B-112,1,長約 14 吋,FR_Column,擺動,鋼,C51-2 p.266–267,B,,
+RE_SpacebandPawl,間隔楔 pawl,B-243,1,最近距離 1/8 吋,RE_SpacebandLever,隨桿並小幅擺動,鋼,C51-2 p.266–267；LMP Fig. 7-17,B,,
+RE_SpacebandPawlSpring,間隔楔 pawl 彈簧,B-104,1,外徑 7/32 吋；長 1 3/16；線徑 .020；13 圈,RE_SpacebandLever,伸縮,鋼,C51-2 p.410,A,,
+RE_ReleasingLever,移轉滑座釋放桿,D-148,1,升起間隙 1/32 吋,RE_SlideGuide,擺動,鋼,C51-2 p.265；LMP p.236,B,,
+RE_ReleasingSpring,釋放桿彈簧,D-154,1,外徑 7/16 吋；長 2 1/4；線徑 .028；12 圈,RE_ReleasingLever,伸縮,鋼,C51-2 p.410,A,,
+RE_StopPawl,移轉停止 pawl,,1,約 2 吋,RE_SlideGuide,擺動,鋼,LMP Fig. 3-17,B,,料號查不到
+RE_Buffer,移轉滑座緩衝塊,,1,約 0.8 吋,RE_SlideGuide,固定,皮革,LMP Fig. 3-17,B,,料號查不到
+RE_FEGuide,第一升降滑座上導件,,1,約 2 吋,RE_ChannelFront,固定,鋼,LMP Fig. 4-17,B,,料號查不到
+RE_IntermediateBar,移轉通道中間齒條,,1,長約 1.6 吋,RE_FEGuide,固定,黃銅,LMP Fig. 4-17、p.237,B,,料號查不到
+RE_IntermediatePawl,中間齒條 pawl,,1,約 0.7 吋,RE_IntermediateBar,小幅擺動,鋼,LMP p.237,B,,料號查不到
+RE_DuplexBlock,duplex rail 操作塊,,2,約 1 吋,RE_ChannelFront,固定,鋼,LMP Fig. 4-17、p.108,B,,料號查不到
+RE_SEShaft,第二升降臂軸,B-223,1,長 23 1/8 吋,FR_Column,擺動,鋼,C51-2 p.272–273,A,,
+RE_SELever,第二升降臂長桿,B-488,1,約 42 吋,RE_SEShaft,繞軸擺動,鑄鐵,C51-2 p.272–273；EP31 Fig. 6,B,,臂長由兩端位置聯立
+RE_SECamLever,第二升降臂凸輪桿,B-307,1,約 11 吋,RE_SEShaft,繞軸擺動,鑄鐵,C51-2 p.272–273,B,,
+RE_SECamRoll,第二升降臂凸輪滾子,B-309,1,直徑推定 2 吋,RE_SECamLever,滾動,鋼,C51-2 p.272–273,C,S023,
+RE_SEBolt,第二升降臂緩衝螺栓,B-3,1,1/2-12,RE_SECamLever,隨桿,鋼,C51-2 p.272–273,B,,長度印刷值疑誤
+RE_SECushionSpring,第二升降臂緩衝彈簧,B-4,1,外徑 1 1/16 吋；長 1 5/8；線徑 3/16；5 圈,RE_SEBolt,壓縮,鋼,C51-2 p.410,A,,
+RE_SEStartSpring,第二升降臂起動彈簧,B-238,1,外徑 1 1/32 吋；長 13；線徑 .175；47 圈,RE_SELever,伸縮,鋼,C51-2 p.410,A,,
+RE_SEBarPlate,第二升降臂齒條板,G-136,1,缺口寬約 15/16 吋,RE_SEBarLink,平面運動（保持直立）,鋼,C51-2 p.274–275；LMP p.249,B,,
+RE_SEBar,第二升降臂齒條,G-1821,1,7 層齒；長約 5.8 吋,RE_SEBarPlate,隨齒條板,黃銅,C51-2 p.274–275；LMP p.238,B,,
+RE_SEBarLink,齒條板連桿,G-1269,1,約 3 吋,RE_SELever,平面運動,鋼,C51-2 p.274–275；LMP Fig. 3-17,B,,
+RE_SELinkSpring,齒條板連桿彈簧,G-183,1,外徑 3/8 吋；長 5；線徑 .045,RE_SELever,伸縮,鋼,C51-2 p.411,A,,
+RE_SEStopPawl,齒條右端止擋 pawl,,1,約 0.7 吋,RE_SEBarPlate,小幅擺動,鋼,LMP p.243,B,,料號查不到
+RE_SESafetyPawl,第二升降臂安全 pawl,B-331,1,約 4 吋,FR_Column,擺動,鋼,C51-2 p.276–277；LMP p.244,B,,
+RE_SEUpperGuide,第二升降臂上導件,G-1354,1,約 3 吋,DI_BracketL,固定,鋼,C51-2 p.276–277,B,,
+RE_SELowerGuide,第二升降臂下導件,,1,約 3 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
+RE_SEAdjustPlate,下導件調整板,,1,約 2 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
+RE_Screw,移轉機構螺絲,,34,8-32 至 3/8-16,RE_ChannelFront,固定,鋼,C51-2 p.262–277 圖,C,S039,

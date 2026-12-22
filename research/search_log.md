@@ -1,7 +1,9 @@
 # 搜尋紀錄
 
-`parts.csv` 中標為 C 級的項目，必須在 `search_ref` 欄填入這裡的編號，表示「找過、沒找到」。
-日期皆為 2026-12-22，除非另外註明。
+`parts.csv`、`timing.csv` 中標為 C 級的項目，必須在「搜尋紀錄」欄填入這裡的編號，表示「找過、沒找到」。
+日期皆為 2026-12-22。來源簡稱見 `sources.md`；頁碼為印刷頁。
+
+## 一、找資料的過程
 
 | 編號 | 位置 | 查詢內容 | 結果 | 結論 |
 |---|---|---|---|---|
@@ -13,8 +15,64 @@
 | S006 | linotype.org | Linotype Machine Principles 目錄與 /OnLineDocs/ | 36 章＋索引皆有 PDF | 全部下載 |
 | S007 | gutenberg.org | 49667、69975 | 兩書 HTML＋插圖 | 下載 |
 | S008 | WebSearch（extended） | `Linotype Model 31 Blue Streak machine photograph museum` | 多個博物館頁面，多為正面照 | 列為候選 |
-| S009 | WebSearch（standard） | `"Model 31" Linotype restoration photos rear view cams distributor` | 沒有 Model 31 背面全機照 | 背面改用 EP31 Fig. 1、3、7、11 |
+| S009 | WebSearch（standard） | `"Model 31" Linotype restoration photos rear view cams distributor` | 沒有 Model 31 背面全機照 | 背面改用 EP31 Figs. 1、3、7、11 |
 | S010 | Wikimedia Commons API | `linotype machine`（約 190 個檔名） | 零件近照、示意圖 | 挑 20 張 |
 | S011 | Wikimedia Commons API | `"Model 31" linotype`（8 個檔名） | Tallahassee 1 張、Washington Post 5 張 | 全部下載 |
-| S012 | EP31、EP32、Weights for Export、LMP 第 23／31 章、Finishing Procedure 全文 | 主凸輪軸、驅動軸、模盤中心、分類器梁、鍵盤的離地高度；底座與立柱高度、壁厚 | 沒有數字 | 只能從照片量比例（B）或推測（C） |
-| S013 | 同 S012 | Model 31 整機全寬 | EP31 印 81"，但圖面量得約 61"、Model 5 同圖印 61" | 衝突，取 61"，見 sources.md |
+
+## 二、找過但沒有資料的項目
+
+| 編號 | 項目 | 找過哪裡 | 結論與替代做法 |
+|---|---|---|---|
+| S012 | 主凸輪軸、驅動軸、模盤中心、分類器梁、鍵盤的離地高度；底座與立柱高度、壁厚 | EP31、EP32、WT、LMP ch.23／31、FP 全文 | 沒有數字；位置由照片校正（B），壁厚推定（C） |
+| S013 | Model 31 整機全寬 | EP31 印 81"；圖面與照片約 61"；Model 5 同圖印 61" | 衝突，取 61"，見 `sources.md` 四之 1 |
+| S014 | 鍵距、鍵帽尺寸、鍵盤凸輪直徑、鍵桿長度 | LMP ch.3；UMI66 pp.99–112；C51-1 pp.2–19、50–53；HL（OCR） | 沒有數字；鍵距由照片與平面圖量（B），其餘依配合推定（C） |
+| S015 | 字模 V 口深寬、齒寬、bar-point slot 與 font slot 尺寸 | LMP ch.2、ch.20；UMI66 全冊；CMM p.7 | 齒距 .050"、齒尖間距 1/32"、夾角 64° 有印；其餘由 LMP Fig. 6-18 比例量（B） |
+| S016 | 字模庫全長、寬、厚、傾角、下緣槽距 | LMP ch.4、ch.27；C51-1 pp.78–87；HL、C56（OCR） | 沒有數字；由 EP31 Fig. 8 量（B） |
+| S017 | 擒縱 pawl 行程、verge 擺角、兩 pawl 間距 | LMP ch.4；C51-1 pp.76–78；HL（OCR）；CMM | 沒有數字；由 CMM p.7 剖面與字模長度推算（B／C） |
+| S018 | 組字入口斜面角度、輸送帶寬、兩輪直徑、傾角 | LMP pp.79–84；C51-1 pp.202–233；FP -15-～-24-；HL pp.58–72 | 沒有數字；傾角由 LINE49 照片量約 41°（B），輪徑由帶長與照片反推（C） |
+| S019 | 星輪材質、轉速；組字器齒輪齒數 | LMP pp.80–83；C51-1 pp.229–233；HL pp.64–67 | 沒有數字；齒數依中心距配置（C） |
+| S020 | 間隔楔總長、寬、套片長、錐角 | LMP pp.85–89；HL pp.84–95；C56 pp.23–24；INT pp.41–42 | 總長只有 INT 的約 4"（B）；寬與套片由 CM-C 照片比例（B） |
+| S021 | 組字升降架整體寬高 | LMP pp.93–97；C51-2 pp.240–249 | 沒有數字；由 LINE49 照片量（B） |
+| S022 | 傳送氣缸內徑與行程、傳送秒數、返回角度 | LMP pp.98–107；C51-2 pp.254–261 | 沒有數字（C） |
+| S023 | 主凸輪外徑、寬度、輪廓、滾子直徑 | LMP ch.22；C52 pp.136–143；C51-2 pp.264–273 | 只有 mold cam roll 1.502" 有印；其餘依行程與空間推定（C） |
+| S024 | 第二升降臂臂長、擺角、齒條長 | LMP ch.17；C51-2 pp.272–277 | 沒有數字；由照片與兩端位置聯立（B） |
+| S025 | transfer lever、spaceband lever 臂長；distributor shifter 行程 | LMP ch.17；C51-2 pp.264–267、278–281 | 沒有數字；由 5⅝" 定位與通道長度推算（C） |
+| S026 | 分類軌長度與截面、螺桿外徑、螺距、軸距 | C51-2 pp.304–311；LMP ch.18、19、23 | 螺距只有「two-pitch」；其餘由 LMP Fig. 6-18 比例量（B） |
+| S027 | 分類器轉速、齒輪齒數、離合器 pulley 直徑 | LMP ch.19、21；C51-2 pp.308–311、330–333；C52 pp.132–135 | 沒有數字（C） |
+| S028 | matrix lift 行程 | C51-2 pp.282–287；LMP ch.18；GM4、HL（OCR） | 沒有數字；由字模耳須高過 rail 1/32"–1/16" 推算（B） |
+| S029 | 字模庫上緣與 channel entrance 的相對高度 | C51-2 pp.334–339；GM4（OCR）；LMP ch.23 | 沒有數字；由照片量（B） |
+| S030 | 模盤直徑、厚度、齒數；傘齒輪與正齒輪齒數 | LMP ch.12、22；GM3；C52 pp.24–35；HL ch.XIII–XV | 盤齒數由圖概算（B）；其餘依中心距配置（C） |
+| S031 | mold slide 工作行程 | LMP ch.11、12；GM3；HL pp.124–140；C52 pp.26–29 | 沒有數字；須大於鎖定銷長 .350"（C） |
+| S032 | 鍋擺動量、柱塞行程 | LMP ch.13；HL 鍋章；C52 pp.80–109 | 沒有數字（C） |
+| S033 | ejector 總行程 | LMP ch.14；C52 pp.50–55；HL | 沒有數字；須大於鑄模厚加修刀座厚（C） |
+| S034 | 第一升降、夾口、齊行、鍋、pump、推出各槓桿臂長 | LMP ch.10–14；C52 pp.4–21、50–51、98–101 | 沒有數字；由軸位（照片）與行程推算（B／C） |
+| S035 | vise frame、vise cap 外形尺寸 | LMP ch.11；C52 pp.8–17 | 沒有數字；由照片與圖版比例量（B） |
+| S036 | justification bar 兩次行程 | LMP ch.11、22；C52 pp.18–21；HL ch.XIII | 沒有數字；依間隔楔滑動量計算（C） |
+| S037 | 馬達外形、軸徑；離合器彈簧 C-4、shifter 彈簧 B-79 尺寸 | LMP ch.21；C52 pp.144–147、162–163；C51-2 pp.410–411 | 沒有數字；外形由照片量（B），彈簧推定（C） |
+| S038 | 字模庫框本體的料號與尺寸 | C51-1 pp.92–103；Pt1／Pt2 OCR | 料號查不到；尺寸由字模庫與照片推算（B） |
+| S039 | 螺絲、銷、墊圈、軸承在各零件上的實際數量與位置 | C51、C52 各頁只有單件清單，沒有數量欄 | 依圖版可見位置與鎖固需要配置（C） |
+| S040 | 護蓋、標牌、托盤、檯面尺寸 | LINE49；EP31 圖；C51-1 pp.2–5、208–209 | 沒有數字；由照片量（B） |
+| S041 | 各零件的倒角、圓角與鑄件補強筋 | 目錄圖版與 LMP 插圖 | 只有外觀，沒有數字（C） |
+| S042 | 模盤轉動齒段的齒數 | C52 pp.137、142；LMP ch.12；HL p.140 | 由圖版數得 7 與 21，與 HL 的 14 齒相符（B） |
+
+## 三、時序（timing.csv）搜尋
+
+| 編號 | 查詢字串或位置 | 結果 |
+|---|---|---|
+| T01 | WebSearch `linotype cam timing chart degrees main cam shaft` | 無角度資料 |
+| T02 | WebSearch `linotype main cam diagram first elevator cam vise closing cam justification cam contour patent` | 數件專利，無時序圖 |
+| T03 | WebSearch `linotype machine cycle timing cam shaft revolution seconds per line "lines per minute" Model 31 cam speed` | 只有週期速度 |
+| T04 | WebSearch（extended）`"linotype" patent "timing diagram" OR "timing chart" main cam shaft "degrees" first elevator casting pump plunger` | 無時序圖 |
+| T05 | WebSearch `circuitousroot linotype main cams cam shaft contour drawing Mergenthaler cams timing` | 只有鑄字機凸輪文章，不適用 |
+| T06 | WebSearch `metaltype linotype main cams timing sequence cam number justification casting ejecting revolution of cams` | 得 Intertype 1929 手冊 |
+| T07 | WebSearch `Legros Grant "Typographical Printing-Surfaces" linotype cams diagram` | 改由 archive.org 全文取得順序與轉速 |
+| T08 | WebSearch `Linotype Setzmaschine Exzenter Kurvendiagramm Hauptwelle Grad Arbeitsdiagramm` | 無 |
+| T09 | WebSearch `Intertype OR Linotype patent slug casting machine "degrees" main cam shaft rotation high speed cam` | 無 |
+| T10 | WebSearch `linotype.org OR metaltype.co.uk forum linotype cam "degrees" OR "timing diagram"` | 無 |
+| T11 | WebSearch `"Linotype" "Model 31" "lines per minute" Blue Streak speed` | 無 Model 31 專屬速度 |
+| T12 | WebSearch `Linotype mold turning cam segment teeth "mold disk" three-quarter turn patent cam` | 無主軸角度 |
+| T13 | WebSearch `site:circuitousroot.com linotype cams "timing" OR "cam"` | 無專頁 |
+| T14 | WebSearch `Intertype high speed "Monarch" OR "Comet" linecasting machine patent main cams contours cycle` | 無 |
+| T15 | Google Patents 8 件（US436532、US734746、US816841、US838064、US1107399、US2112177、US2683525、US2846055）說明書文字 | 沒有主軸時序角度；附圖沒有看 |
+| T16 | archive.org 全文檢索 degree、rpm、timing、dwell（L&G、TTS、SV47、Thompson、瑞典文手冊等） | 只有順序與轉速，沒有角度 |
+| T17 | INT Figs. 168–175、GM3 p.17 圖面量測 | 得 first elevator、second elevator、mold cam、mold turning、pot 的輪廓角度（±10–20°），屬其他廠牌或相對角度 |

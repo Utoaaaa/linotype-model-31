@@ -1,0 +1,157 @@
+name_en,part_no,mechanism,qty,dimensions,source,models,verified_on_page_image
+"Driving shaft",C-1477,drive,1,"未印尺寸","C52 p.128-129","5,29-36",yes
+"Driving shaft, assembled",C-1478,drive,1,"30 em","C52 p.128-129","5,29-36 (30 em)",yes
+"Driving shaft pinion, assembled",C-230,drive,1,"齒數未印；12T 為推算 (132/11)","C52 p.128-129","5,29-36 (30 em)",yes
+"Driving shaft pinion collar",C-10,drive,1,"","C52 p.128-129","5,29-36",yes
+"Pinion pin / collar pin",C-98,drive,,"5/16"" x 1 7/8""","C52 p.129","5,29-36",yes
+"Geared driving pulley, spiral, assembled",C-1188,drive,1,"256 teeth; 15/16"" wide","C52 p.128-129","5,29-36",yes
+"Driving shaft pulley, assembled",C-489,drive,1,"belt drive 版","C52 p.128-129","5,29-36",yes
+"Friction pulley, assembled",C-490,drive,1,"belt drive 版","C52 p.128-129","5,29-36",yes
+"Loose pulley",C-1017,drive,1,"belt drive 版","C52 p.128-129","5,29-36",yes
+"Pulley bushing",C-2202,drive,1,"","C52 p.128-129","5,29-36",yes
+"Clutch rod",C-233,clutch,1,"","C52 p.128-129","5,29-36",yes
+"Clutch rod spring",C-4,clutch,1,"張力 16 lb (LMP21)；尺寸查不到","C52 p.128-129; LMP21","5,29-36",yes
+"Clutch rod collar",C-117,clutch,1,"","C52 p.128-129","5,29-36",yes
+"Clutch flange",C-8,clutch,1,"咬合間隙 15/32"" 與 1/32"" (LMP21 Fig.1-21)","C52 p.128-129; LMP21 p.277","5,29-36",yes
+"Clutch flange screw",C-1444,clutch,1,"","C52 p.128-129","5,29-36",yes
+"Clutch spring adjusting bushing",C-1299,clutch,1,"","C52 p.128-129","5,29-36",yes
+"Clutch, assembled",C-237,clutch,1,"","C52 p.130-131","5,29-36",yes
+"Clutch arm",C-1476,clutch,1,"","C52 p.130-131","5,29-36",yes
+"Clutch arm key",C-1475,clutch,1,"","C52 p.130-131","5,29-36",yes
+"Friction shoe",C-125,clutch,2,"","C52 p.130-131; LMP21 p.277","5,29-36",yes
+"Friction buffer (leather)",C-18,clutch,2,"厚約 .125"" (LMP21)","C52 p.130-131; LMP21","5,29-36",yes
+"Buffer screw",C-231,clutch,8,"8-32 x 5/16""；數量由每片 4 孔推算","C52 p.130-131","5,29-36",yes
+"Friction link",C-126,clutch,2,"","C52 p.130-131","5,29-36",yes
+"Friction link collar",C-232,clutch,1,"","C52 p.130-131","5,29-36",yes
+"Friction link pin, short",C-23,clutch,,"1/4"" x 15/16""","C52 p.131","5,29-36",yes
+"Friction link pin, long",C-209,clutch,,"1/4"" x 1 1/16""","C52 p.131","5,29-36",yes
+"Driving shaft bearing",A-600,drive,1,"30 em","C52 p.130-131","5,29-36 (30 em)",yes
+"Automatic stop forked lever",BB-13,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Forked lever fulcrum pin",B-289,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Automatic stopping lever, upper",BB-197,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Automatic stopping lever, lower",BB-198,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Lower stopping lever fulcrum pin",BB-404,automatic stop,1,"1/4"" x 11/16""","C52 p.127","5,29-36",yes
+"Upper stopping lever adjusting screw",E-204,automatic stop,1,"3/8""-16 x 1 7/16""","C52 p.127","5,29-36",yes
+"Vertical starting lever",BB-392,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Vertical starting lever shaft",BB-199,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Starting and stopping lever",E-147,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Starting and stopping lever link",E-149,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Starting lever connecting rod",E-152,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Vise automatic stop connecting bar",E-406,automatic stop,1,"","C52 p.127","5,29-36",yes
+"Stopping pawl",C-188,automatic stop,1,"30 em","C52 p.142-143","5,29-36 (30 em)",yes
+"Stopping pawl, assembled",C-190,automatic stop,1,"30 em；離 cam 面 15/16"" (LMP21)","C52 p.142-143; LMP21 p.279","5,29-36 (30 em)",yes
+"Safety pawl",C-1268,automatic stop,1,"30 em","C52 p.142-143","5,29-36 (30 em)",yes
+"Safety pawl, assembled",C-1269,automatic stop,1,"30 em","C52 p.142-143","5,29-36 (30 em)",yes
+"Pawl spring",C-52,automatic stop,2,"A 19/32""; B 1 1/2""; C .045""; 10 coils","C52 p.142, p.162 Table 24","5,29-36",yes
+"Pawl hinge pin",C-122,automatic stop,,"","C52 p.142-143","5,29-36",yes
+"Intermediate shaft",C-1400,intermediate shaft,1,"22 3/8"" long","C52 p.132-133","5,31",yes
+"Intermediate shaft driving pulley",C-584,intermediate shaft,1,"","C52 p.132-133","見頁面機型欄",yes
+"Intermediate distributor driving pulley",C-1402,intermediate shaft,1,"4 1/2"" O.D.","C52 p.132-133","未限機型（專用號皆不含 31）",yes
+"Assembler driving belt pulley",D-2627,intermediate shaft,1,"4 1/16"" O.D.","C52 p.132-133","5,29-32",yes
+"Assembler driving belt gear",D-2628,intermediate shaft,1,"spiral bevel (看圖)","C52 p.132-133","見頁面機型欄",yes
+"Assembler driving belt driven gear",D-2629,intermediate shaft,1,"","C52 p.132-133","見頁面機型欄",yes
+"Keyboard driving pulley",H-2075,intermediate shaft,1,"","C52 p.132-133","見頁面機型欄",yes
+"Intermediate driving belt, assembled",C-1661,intermediate shaft,1,"平皮帶 (看圖)","C52 p.132-133","見頁面機型欄",yes
+"Idler pulley",C-1623,intermediate shaft,1,"","C52 p.134-135","29-36",yes
+"Geared motor A.C. 50-60 cycle 110 V",C-1192,motor,1,"馬力與 rpm 未印","C52 p.144-145","5,29-36",yes
+"Geared motor pinion, spiral, 22 teeth",C-1189,motor,1,"22 teeth; face 1 1/16""","C52 p.147","5,29-36",yes
+"Geared motor pinion, spiral, 19 teeth",C-1234,motor,1,"19 teeth; face 1 1/16""","C52 p.147","5,29-36",yes
+"Geared motor pinion, spiral, 28 teeth",C-1497,motor,1,"28 teeth; face 1 1/16""","C52 p.147","5,29-36",yes
+"V-belt motor pulley, 6 2/3 lines per minute",C-2132,motor,1,"2.750"" O.D.; 5/8"" bore","C52 p.150-153","5,29-36",yes
+"V-belt jack shaft",C-2135,motor,1,"","C52 p.150-153","5,29-36",yes
+"Cam shaft",C-26,cams,1,"30 em；尺寸未印","C52 p.136-137","須按序號確認",yes
+"Cam shaft collar",C-91,cams,1,"D 分級 1.995"" 至 2.020""","C52 p.142-143","5,29-36",yes
+"First elevator cam",C-1586,cams,1,"外徑、寬度未印；另有 C-1981","C52 p.136-137","須按序號確認",yes
+"Distributor shifter cam",C-132,cams,1,"","C52 p.136-137","須按序號確認",yes
+"Vise closing and mold turning cam",C-1550,cams,1,"外徑、寬度未印","C52 p.136-137","須按序號確認",yes
+"Justification and second elevator cam",C-1886,cams,1,"外徑、寬度未印；另有 C-1895","C52 p.136-137","5,31,32",yes
+"Pot and pump cam",C-1553,cams,1,"外徑、寬度未印；另有 C-1990","C52 p.136-137","須按序號確認",yes
+"Mold cam and driving gear, assembled",C-1563,cams,1,"132 teeth (LMP22 p.287)","C52 p.136-137; LMP22","須按序號確認",yes
+"Delivery and elevator transfer cam",C-1565,cams,1,"外徑、寬度未印","C52 p.136-137","須按序號確認",yes
+"Cam shaft and cams, assembled",C-2000,cams,1,"","C52 p.136-137","5,31,32",yes
+"Mold turning segment, short",C-218,cams,1,"齒數未印；看圖約 7 (±1)","C52 p.142-143","5,29-36",yes
+"Mold turning segment, long",C-219,cams,1,"齒數未印；看圖約 21 (±1)","C52 p.142-143","5,29-36",yes
+"Cam bolt",C-54,cams,,"7 5/16"" long","C52 p.137","5,29-36",yes
+"Cam bolt",C-1567,cams,,"7 15/16"" long","C52 p.137","5,29-36",yes
+"Transfer lever",B-358,transfer,1,"臂長未印","C51 p.264-265","見頁面機型欄",yes
+"Transfer lever shaft",B-113,transfer,1,"","C51 p.264-265","見頁面機型欄",yes
+"Transfer lever spring",B-50,transfer,1,"A 1 3/8""; B 8.160""; C .160""","C51 p.264, p.411 Table 30","見頁面機型欄",yes
+"Transfer cam roll lever",B-292,transfer,1,"臂長未印","C51 p.264-265","見頁面機型欄",yes
+"Transfer cam roll",B-61,transfer,1,"直徑未印","C51 p.264-265","29-32",yes
+"Transfer slide link",D-222,transfer,1,"30 em","C51 p.264-265","30 em",yes
+"Transfer slide, assembled",D-463,transfer,1,"finger 定位 5 5/8"" (LMP17 Fig.4-17)","C51 p.264-265; LMP17 p.236","30 em",yes
+"Transfer slide finger, assembled",D-3154,transfer,1,"","C51 p.264-265","見頁面機型欄",yes
+"Transfer slide adjusting screw",B-471,transfer,1,"8-32 x 7/8""","C51 p.264-265","見頁面機型欄",yes
+"Turnbuckle, assembled",B-654,transfer,1,"","C51 p.264-265","見頁面機型欄",yes
+"Transfer slide releasing lever",D-148,transfer,1,"升起間隙 1/32"" (LMP17)","C51 p.262-263; LMP17 p.236","30 em",yes
+"Releasing lever spring",D-154,transfer,1,"A 7/16""; B 2 1/4""; C .028""; 12 coils","C51 p.263, p.410 Table 29","見頁面機型欄",yes
+"Spaceband lever",B-359,transfer,1,"臂長未印","C51 p.266-267","30 em",yes
+"Spaceband lever shaft",B-112,transfer,1,"","C51 p.266-267","見頁面機型欄",yes
+"Spaceband lever pawl",B-243,transfer,1,"30 em","C51 p.266-267","30 em",yes
+"Spaceband lever pawl spring",B-104,transfer,1,"A 7/32""; B 1 3/16""; C .020""; 13 coils","C51 p.267, p.410 Table 29","30 em",yes
+"Intermediate channel front plate",D-6688,transfer,1,"30 em","C51 p.269","30 em",yes
+"Intermediate channel back plate, assembled",D-6690,transfer,1,"30 em","C51 p.269","30 em",yes
+"Second elevator lever",B-488,second elevator,1,"臂長未印","C51 p.272-273","5,31,32 (30 em)",yes
+"Second elevator cam lever",B-307,second elevator,1,"臂長未印","C51 p.272-273","30 em",yes
+"Second elevator cam roll",B-309,second elevator,1,"直徑未印","C51 p.272-273","5,31,32",yes
+"Second elevator lever shaft",B-223,second elevator,1,"23 1/8"" long","C51 p.272-273","30 em",yes
+"Second elevator adjusting bolt",B-3,second elevator,1,"1/2""-12 x 25/32"" (照印，疑誤)","C51 p.272-273","見頁面機型欄",yes
+"Second elevator adjusting spring",B-4,second elevator,1,"A 1 1/16""; B 1 5/8""; C 3/16""; 5 coils","C51 p.272, p.410 Table 29","見頁面機型欄",yes
+"Second elevator starting spring",B-238,second elevator,1,"A 1 1/32""; B 13""; C .175""; 47 coils","C51 p.272, p.410 Table 29","見頁面機型欄",yes
+"Second elevator, assembled",G-2041,second elevator,1,"30 em","C51 p.274-275","5,31,32 (30 em)",yes
+"Second elevator bar",G-1821,second elevator,1,"長度、齒形未印","C51 p.274-275","30 em",yes
+"Second elevator bar plate",G-136,second elevator,1,"缺口寬約 15/16"" (LMP17 p.249)","C51 p.274-275; LMP17","30 em",yes
+"Second elevator bar link",G-1269,second elevator,1,"","C51 p.274-275","31,32 (30 em)",yes
+"Second elevator link spring",G-183,second elevator,1,"A 3/8""; B 5""; C .045""","C51 p.272-273, p.411 Table 30","見頁面機型欄",yes
+"Second elevator safety pawl",B-331,second elevator,1,"","C51 p.276-277","5,31,32",yes
+"Second elevator upper guide",G-1354,second elevator,1,"","C51 p.276-277","5,31,32",yes
+"Distributor shifter lever",B-313,distributor shifter,1,"長度未印","C51 p.278-279","含 31",yes
+"Shifter cam rider",B-76,distributor shifter,1,"","C51 p.278-279","含 31",yes
+"Shifter cam rider spring",B-75,distributor shifter,1,"A 13/16""; B 3 27/32""; C .135""; 15 coils","C51 p.278, p.410 Table 29","含 31",yes
+"Shifter lever spring",B-79,distributor shifter,1,"尺寸查不到","C51 p.278-279","含 31",yes
+"Shifter link spring",G-1408,distributor shifter,1,"A 15/32""; B 4 3/4""; C .044""; 46 coils","C51 p.278, p.410 Table 29","含 31",yes
+"Shifter slide, assembled",G-1590,distributor shifter,1,"另有 G-4112 (5,31,32)","C51 p.278-279","31,32",yes
+"Shifter slide guide",G-241,distributor shifter,1,"30 em；42 em 為 G-2865","C51 p.280-281","5,31,32 (30 em)",yes
+"Distributor box, assembled",G-3645,distributor box,1,"small assembler star","C51 p.282-287","31",yes
+"Matrix lift cam",G-2042,distributor box,1,"行程未印","C51 p.282-287, 305","見頁面機型欄",yes
+"Matrix lift, assembled",G-3192,distributor box,1,"","C51 p.282-287","見頁面機型欄",yes
+"Matrix lift lever",G-96,distributor box,1,"","C51 p.282-287","見頁面機型欄",yes
+"Matrix lift cam lever, assembled",G-435,distributor box,1,"","C51 p.282-287","見頁面機型欄",yes
+"Matrix lift cam roll",G-101,distributor box,1,"直徑未印","C51 p.282-287","見頁面機型欄",yes
+"Matrix lift spring",G-98,distributor box,1,"A 7/32""; B 11/16""; C .016""; 13 coils","C51 p.282-287, p.410 Table 29","見頁面機型欄",yes
+"Distributor box bar point",G-2413,distributor box,1,"","C51 p.282-287","31",yes
+"Distributor, assembled",G-2381,distributor,1,"30 em；42 em 為 G-2863","C51 p.304","31",yes
+"Distributor bar, assembled",G-204,distributor,1,"長度、截面未印；31 為分段式，段數未載","C51 p.308-309; LMP23 p.294","5,31",yes
+"Distributor bar screw",G-1584,distributor,,"3/8""-16 x 2 1/4""","C51 p.308-309","31",yes
+"Distributor back screw",G-2029,distributor,1,"直徑、螺距未印；左旋 (看圖)","C51 p.308-309","5,31",yes
+"Distributor front screw, upper",G-1881,distributor,1,"直徑、螺距未印；右旋 (看圖)","C51 p.310-311","5,31",yes
+"Distributor front screw, lower",G-1883,distributor,1,"直徑、螺距未印；右旋 (看圖)","C51 p.310-311","5,31",yes
+"Distributor screw gear, large",G-50,distributor,2,"齒數未印；看圖約 24-28","C51 p.308-311","見頁面機型欄",yes
+"Distributor front screw upper gear, small",G-48,distributor,1,"齒數未印","C51 p.310-311","見頁面機型欄",yes
+"Distributor front screw lower gear",G-1524,distributor,1,"齒數未印","C51 p.310-311","見頁面機型欄",yes
+"Distributor screw automatic, upper",G-1526,distributor,1,"","C51 p.310-311","見頁面機型欄",yes
+"Distributor screw automatic, lower",G-1525,distributor,1,"","C51 p.310-311","見頁面機型欄",yes
+"Distributor screw automatic spring",G-1527,distributor,,"A .172""; B 5/8""; C .024""","C51 p.310-311, p.411 Table 30","5,31",yes
+"Distributor screw guard",G-886,distributor,1,"","C51 p.315","31",yes
+"Distributor belt, assembled",G-2379,distributor,1,"圓皮帶 (看圖)；長度未印","C51 p.313","31,32",yes
+"Distributor clutch pulley",G-2380,distributor clutch,1,"直徑未印；V 形雙槽 (看圖)","C51 p.330-333","31",yes
+"Distributor clutch shaft",G-3079,distributor clutch,1,"","C51 p.330-333","31",yes
+"Distributor clutch shaft gear",G-36,distributor clutch,1,"齒數未印","C51 p.330-333","見頁面機型欄",yes
+"Distributor clutch pulley washer (leather)",G-394,distributor clutch,1,"內徑 1 1/2""; 外徑 3 1/8""; 厚 1/8""","C51 p.330-333, p.409 Table 28","見頁面機型欄",yes
+"Distributor clutch flange, assembled",G-2001,distributor clutch,1,"","C51 p.330-333","見頁面機型欄",yes
+"Distributor clutch flange spring",G-32,distributor clutch,1,"A 5/8""; B 1 13/16""; C .049""; 10 coils","C51 p.330-333, p.410 Table 29","見頁面機型欄",yes
+"Distributor clutch spring",I-1027,distributor clutch,2,"A 1/4""; B .896""; C .032""","C51 p.330-333, p.411 Table 30","見頁面機型欄",yes
+"Distributor clutch balancing spring",G-3592,distributor clutch,1,"A 1/2""; B 15/16""; C .063""; 3 1/2 coils","C51 p.330-333, p.410 Table 29","見頁面機型欄",yes
+"Distributor clutch lever",G-1538,distributor clutch,1,"","C51 p.330-333","見頁面機型欄",yes
+"Channel entrance, assembled",I-6167,channel entrance,1,"序號 53875 起為 I-6736","C51 p.334-335","31",yes
+"Channel entrance frame",I-3275,channel entrance,1,"","C51 p.334-335","31,32",yes
+"Channel entrance partition plate",I-3274,channel entrance,1,"","C51 p.334-335","31,32",yes
+"Channel entrance partition locking strip",I-3270,channel entrance,1,"","C51 p.334-335","31,32",yes
+"Channel entrance partition locking rod",I-628,channel entrance,,"22 31/32"" long","C51 p.334-335","5,31,32",yes
+"Channel entrance partition locking bar",I-680,channel entrance,,"","C51 p.334-335","5,31,32",yes
+"Channel entrance partition, crimped",I-3271,channel entrance,52,"Nos. 1-14, 19-29, 34-60；數量由編號推算","C51 p.338-339","31,32",yes
+"Channel entrance partition lug",I-3272,channel entrance,36,"Nos. 30-33, 61-92；數量由編號推算","C51 p.338-339","31,32",yes
+"Channel entrance partition lug, assembled",I-6176,channel entrance,4,"Nos. 15, 16, 17, 18","C51 p.338-339","31,32",yes
+"Channel entrance spring",I-1173,channel entrance,,"A 7/16""; B 3 1/2""; C .063""","C51 p.338-339, p.411 Table 30","5,31",yes
+"Channel entrance latch",I-1013,channel entrance,,"","C51 p.338-339","31,32",yes
+"Matrix lift lever hinge pin",G-100,distributor box,1,"","HL OCR 行 13005 起","混合機型",no

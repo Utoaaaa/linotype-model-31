@@ -22,6 +22,12 @@ def url_for(rel):
         return f"https://www.gutenberg.org/ebooks/{p[1]}"
     if p[0] == "archive" and len(p) >= 3:
         return f"https://archive.org/download/{p[1]}/" + urllib.parse.quote("/".join(p[2:]))
+    if p[:2] == ["web", "timing-ia"] and p[2] != "crops":   # n12.jpg＝第 12 頁影像；text_djvu.txt＝全文
+        return f"https://archive.org/details/{p[2]}"
+    if p[:2] == ["web", "timing-patents"]:
+        return f"https://patents.google.com/patent/{os.path.splitext(p[2])[0]}/en"
+    if "crops" in p:
+        return "（由同資料夾的頁面影像裁切，非另外下載）"
     return ""
 
 

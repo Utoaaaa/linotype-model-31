@@ -1,0 +1,42 @@
+物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
+TR_KnifeBack,背刀,F-1190,1,30 em,CA_MoldSlide,隨模滑座,鋼,C52 p.27；LMP p.144,B,,把鉛條底修平到 .918 吋
+TR_KnifeBackScrew,背刀調整螺絲,F-248,2,5/16-18×1 1/2 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.27；LMP p.144,A,,
+TR_KnifeBackClamp,背刀夾緊螺絲,,2,約 3/8 吋,CA_MoldSlide,隨模滑座,鋼,LMP p.144,B,,料號查不到
+TR_MoldWiper,鑄模擦拭片,,1,約 5 吋,CA_MoldSlide,隨模滑座,毛氈,LMP ch.12,C,S030,
+TR_KnifeBlock,修刀座,E-2346,1,約 2.2×1.6 吋,JU_ViseFrame,固定,鑄鐵,C52 p.65；LMP Fig. 1-15,B,,
+TR_KnifeLeft,左修刀,E-290,1,30 em,TR_KnifeBlock,固定,鋼,C52 p.63；LMP p.219,B,,
+TR_KnifeRight,右修刀,E-1530,1,30 em,TR_KnifeSlide,依字級左右平移,鋼,C52 p.63；LMP p.219,B,,
+TR_KnifeSlide,右修刀滑座,E-2330,1,約 5 吋,TR_KnifeBlock,依字級左右平移,鋼,C52 p.65,B,,
+TR_KnifeSpringPlate,鉛條彈簧導板,E-1526,1,位移 .005 吋,TR_KnifeSlide,彈性,鋼,C52 p.63；LMP p.223,B,,
+TR_KnifeSector,字級選擇扇形輪,E-2342,1,直徑約 1.6 吋,TR_KnifeBlock,旋轉,鋼,C52 p.65；LMP p.221,B,,
+TR_KnifeKnob,字級選擇旋鈕,E-2344,1,直徑約 1 吋,TR_KnifeSector,旋轉,鋼,C52 p.65；LMP p.221,B,,
+TR_KnifeSetScrew,字級定位螺絲,E-2354,20,.310-32×7/16 吋,TR_KnifeSector,旋轉,鋼,C52 p.65；LMP p.219,A,,5–45 點
+TR_KnifeScale,字級刻度板,E-3284,1,5–45 點,TR_KnifeBlock,固定,黃銅,C52 p.65,A,,
+TR_KnifeSpring,右修刀滑座彈簧,E-928,1,外徑 3/8 吋；長 2 15/16；線徑 .051；24 圈,TR_KnifeSlide,伸縮,鋼,C52 p.162,A,,
+TR_BladeWide,推出片（4 em）,F-1461,1,厚 .054 吋；寬 4 em,TR_EjectorSlide,前後平移約 2.35 吋,鋼,C52 p.53；LMP p.213,A,,行程為推定（S033）
+TR_Blade,推出片（2 em）,F-1460,13,厚 .054 吋；寬 2 em,TR_EjectorSlide,依行長選用後前後平移,鋼,C52 p.53；LMP p.213,A,,
+TR_BladeGuide,推出片導座,F-2328,1,約 5.4×2 吋,FR_Column,固定,鋼,C52 p.53,B,,
+TR_BladeLink,推出片連接片,F-1826,14,約 0.8 吋,TR_Blade,隨推出片,鋼,C52 p.53,B,,
+TR_EjectorSlide,推出滑座,F-2606,1,行程推定,FR_Column,前後平移,鋼,C52 p.53；LMP p.214,C,S033,
+TR_EjectorLink,推出連桿,BB-386,1,約 6 吋,TR_EjectorLever,平面運動,鋼,C52 p.51,C,S033,
+TR_EjectorLever,推出桿,BB-420,1,長約 24 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.51；LMP Fig. 2-14；EP31 Fig. 7,B,,長度由軸位算出
+TR_EjectorPawl,推出桿可調 pawl,BB-165,1,約 2 吋,TR_EjectorLever,擺動,鋼,C52 p.51；LMP p.214,B,,
+TR_EjectorPawlSpring,推出 pawl 彈簧,BB-133,1,外徑 1/4 吋,TR_EjectorLever,伸縮,鋼,C52 p.163,B,,
+TR_EjectorShoe,推出桿回位片,BB-419,1,約 2 吋,TR_EjectorLever,隨桿,鋼,C52 p.51；LMP p.214,B,,
+TR_BladeController,推出片選擇器,F-2111,1,依行長選片,FR_Column,固定於設定行長,鋼,C52 p.55；LMP p.213,B,,
+TR_ControllerLever,選擇器手柄,F-4682,1,長約 6 吋,TR_BladeController,擺動,鋼,C52 p.55；LINE49 照片,B,,
+TR_Galley,鉛條收集盤,E-2051,1,約 17×6 吋；傾斜 31 度,TR_GalleyBracketL,固定,鋼,C52 p.77；LMP p.228；C56 p.25；LINE49 照片,B,,傾角 31 度見 C56 p.25
+TR_GalleyBracketL,收集盤左托架,E-1796,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
+TR_GalleyBracketR,收集盤右托架,E-2055,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
+TR_GalleyAdjuster,鉛條行寬擋,E-1597,1,約 5 吋,TR_Galley,固定,鋼,C52 p.77,B,,
+TR_GalleySlide,收集盤滑塊,E-864,1,約 2 吋,TR_Galley,左右平移,鋼,C52 p.77,B,,
+TR_SlugLever,推鉛條桿,B-773,1,長約 8 吋,TR_SlugArmShaft,擺動,鋼,C52 p.79；LMP p.231,B,,
+TR_SlugArm,推鉛條操作臂,B-785,1,約 3 吋,TR_SlugArmShaft,擺動,鋼,C52 p.79；LMP p.231,B,,
+TR_SlugArmShaft,推鉛條臂軸,B-780,1,長 3 1/8 吋,JU_ViseFrame,擺動,鋼,C52 p.79,A,,
+TR_SlugCam,推鉛條凸輪片,B-778,1,裝在第一升降滑座,DL_FESlide,隨滑座,鋼,C52 p.79；LMP p.231,B,,
+TR_SlugLink,推鉛條連桿,B-782,1,約 5 吋,TR_SlugArm,平面運動,鋼,C52 p.79,B,,
+TR_SlugSpring,推鉛條桿彈簧,,1,尺寸推定,TR_SlugArm,伸縮,鋼,LMP p.231,C,S034,
+TR_SlugChute,鉛條滑道,,1,約 5.5×6 吋,JU_ViseFrame,固定,鋼,LMP Fig. 4-16；LINE49 照片,B,,料號查不到
+TR_Slug,鉛條（ETAOIN SHRDLU）,,1,高 .918 吋；長 6 1/2 pica；10 點,,自由件；由鑄模推出後滑入收集盤,鉛合金,C52 p.43；LMP p.219,A,,字母鏡像且凸起
+TR_SlugFin,修下的鉛屑,,2,厚約 .01 吋,TR_KnifeBlock,自由件,鉛合金,LMP p.219,C,S033,
+TR_Screw,推出與修整螺絲,,30,8-32 至 3/8-16,JU_ViseFrame,固定,鋼,C52 p.50–79 圖,C,S039,
