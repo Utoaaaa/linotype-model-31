@@ -4,44 +4,43 @@
 01-003,鍵盤右側板,KB_SidePlateR,H-2270,1 鍵盤,1,高約 6 吋,KB_Body,固定,鑄鐵,C51-1 p.5,B,,
 01-004,鍵盤面板,KB_TopPlate,H-2281,1 鍵盤,1,鍵列前後 6 列、左右 15 行,KB_Body,固定,鋼,C51-1 p.5；LMP p.47,B,,每鍵一個長槽
 01-005,鍵盤支柱,KB_Post,H-2481,1 鍵盤,2,直徑約 0.75 吋,KB_Body,固定,鋼,C51-1 p.5,B,,左件料號 H-2482
-01-006,鍵盤前緣圓桿,KB_FrontBar,,1 鍵盤,1,直徑約 0.6 吋；長約 16.5 吋,KB_Body,固定,鋼,LINE49 照片,B,,料號查不到
-01-007,鍵帽,KB_KeyButton,H-74,1 鍵盤,90,鍵距約 0.93 吋；約 0.5 吋方,KB_KeyLever,隨鍵桿擺動,塑料,C51-1 p.10；EP31 p.3 平面圖,B,,左 30 黑、中 30 藍、右 30 白
-01-008,鍵桿,KB_KeyLever,H-2256,1 鍵盤,90,六種長度；厚約 0.05 吋,KB_FulcrumRod,繞支桿擺動,鋼,C51-1 p.10–11；LMP p.47,B,,六列料號 H-2256 至 H-2261
-01-009,鍵桿支桿,KB_FulcrumRod,H-489,1 鍵盤,6,每列一支,KB_Body,固定,鋼,C51-1 p.10–11；LMP p.47,B,,直徑推定
-01-010,鍵桿鎖板,KB_LockingPlate,H-2368,1 鍵盤,1,長約 15 吋,KB_Body,固定,鋼,C51-1 p.5,B,,停在開放位置
-01-011,鍵桿立桿（weight）,KB_KeyBar,H-824,1 鍵盤,90,行程約 1/8 吋,KB_KeyBarGuideLower,上下平移,鋼,C51-1 p.18–19；LMP p.49,B,,二四六列料號 H-825
-01-012,立桿上導板,KB_KeyBarGuideUpper,H-2366,1 鍵盤,1,每鍵一槽,KB_Body,固定,鋼,C51-1 p.18–19,B,,
-01-013,立桿下導板,KB_KeyBarGuideLower,H-2272,1 鍵盤,1,每鍵一槽,KB_Body,固定,鋼,C51-1 p.18–19,B,,
-01-014,凸輪架 trigger,KB_Trigger,H-15,1 鍵盤,90,厚約 0.05 吋,KB_TriggerRod,繞鋼線擺動,鋼,C51-1 p.14–15；LMP p.49,B,,
-01-015,trigger 鉸鏈鋼線,KB_TriggerRod,H-145,1 鍵盤,2,直徑 1/16 吋,KB_YokeFrame,固定,鋼,C51-1 p.14–17；LMP p.54,B,,前後各一
-01-016,凸輪架（yoke）,KB_CamYoke,H-875,1 鍵盤,90,長約 2.6 吋,KB_YokeRod,繞鉸桿擺動,鋼,C51-1 p.16–17；LMP p.49–51,B,,前唇壓在 trigger 上
-01-017,凸輪架鉸桿,KB_YokeRod,,1 鍵盤,2,直徑約 3/16 吋,KB_YokeFrame,固定,鋼,LMP p.49,C,S014,
-01-018,鍵盤凸輪,KB_Cam,H-2253,1 鍵盤,90,外徑約 0.93 吋；厚約 0.10 吋,KB_CamYoke,隨 yoke；放開後轉一圈,鋼,C51-1 p.16–17；LMP p.49–53,C,S014,偏心且部分有齒
-01-019,凸輪架框（前、後）,KB_YokeFrame,H-887,1 鍵盤,2,長約 16 吋,KB_Body,固定,鑄鐵,C51-1 p.14–15,B,,後件料號 H-888
-01-020,凸輪停止片,KB_CamStopStrip,H-2376,1 鍵盤,4,前後各分左右,KB_YokeFrame,固定,鋼,C51-1 p.14–15；LMP p.55,B,,其餘料號 H-2377 至 H-2379
-01-021,橡膠滾筒,KB_RubberRoll,H-2601,1 鍵盤,2,直徑 1 吋,KB_RollShaft,隨軸連續旋轉,橡膠,C51-1 p.12–13；HL p.5,B,,目錄列 Model 31；直徑出自通用維修書
-01-022,滾筒軸（前、後）,KB_RollShaft,H-2472,1 鍵盤,2,直徑約 5/8 吋；軸距約 3.15 吋,KB_Body,連續旋轉 280 rpm,鋼,C51-1 p.12–13；EP31 Fig. 6,B,,後軸料號 H-2468
-01-023,滾筒軸齒輪,KB_RollGear,H-555,1 鍵盤,2,兩件同齒數,KB_RollShaft,隨軸旋轉且互相嚙合,鋼,C51-1 p.12–13,C,S014,齒數依照片軸距配置
-01-024,滾筒齒輪護罩,KB_RollGearGuard,H-2478,1 鍵盤,1,約 4.5×7.5 吋,KB_Body,固定,鋼,C51-1 p.12–13,B,,
-01-025,滾筒軸皮帶輪,KB_RollPulley,H-1586,1 鍵盤,1,寬 3/8 吋,KB_RollShaft,隨後軸旋轉,鑄鐵,C51-1 p.12–13,B,,直徑推定
-01-026,滾筒軸承,KB_RollBearing,,1 鍵盤,4,內徑約 5/8 吋,KB_Body,固定,黃銅,C51-1 p.12–13 圖,C,S039,
-01-027,間隔楔鍵,KB_SpacebandKey,H-2246,1 鍵盤,1,長約 7 吋,KB_SpacebandKeyRod,隨鉸桿擺動,鋼,C51-1 p.10–11；LMP p.52,B,,在鍵盤左側
-01-028,間隔楔鍵鉸桿,KB_SpacebandKeyRod,H-2609,1 鍵盤,1,長 16 1/4 吋,KB_Body,擺動,鋼,C51-1 p.10–11,A,,
-01-029,間隔楔立桿,KB_SpacebandKeyBar,H-705,1 鍵盤,1,同鍵桿立桿,KB_KeyBarGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
-01-030,間隔楔 trigger,KB_SpacebandTrigger,,1 鍵盤,1,同一般 trigger,KB_TriggerRod,繞鋼線擺動,鋼,LMP p.53,C,S014,
-01-031,間隔楔凸輪架,KB_SpacebandYoke,H-1000,1 鍵盤,1,長約 2.6 吋,KB_YokeRod,繞鉸桿擺動,鋼,C51-1 p.16–17,B,,
-01-032,間隔楔凸輪,KB_SpacebandCam,H-999,1 鍵盤,1,比一般凸輪略大,KB_SpacebandYoke,放開後轉一圈,鋼,C51-1 p.16–17；LMP p.53,C,S014,
-01-033,間隔楔直立連桿,KB_SpacebandRod,H-2502,1 鍵盤,1,長約 13 吋,KB_SpacebandYoke,上下平移,鋼,C51-1 p.52–53；LMP p.86,B,,
-01-034,短鍵桿,KB_ShortKeyrod,H-2483,1 鍵盤,90,鉤段 .250 吋,KB_KeyrodGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
-01-035,長鍵桿,KB_LongKeyrod,H-4475,1 鍵盤,90,長約 17 吋,KB_KeyrodGuideUpper,上下平移,鋼,C51-1 p.50–53,C,S014,各桿料號不同；長度依空間配置
-01-036,鍵桿框架,KB_KeyrodFrame,H-2521,1 鍵盤,1,寬約 17.5 吋,FR_FacePlate,固定,鋼,C51-1 p.50–51,B,,
-01-037,鍵桿上導板,KB_KeyrodGuideUpper,H-4450,1 鍵盤,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
-01-038,鍵桿下導板,KB_KeyrodGuideLower,H-2518,1 鍵盤,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
-01-039,稿架托盤,KB_CopyTray,,1 鍵盤,1,約 9.2×4.5 吋,KB_CopyTrayArm,固定,鋼,LINE49 照片,B,,料號查不到；X 形壓筋
-01-040,稿架支臂,KB_CopyTrayArm,,1 鍵盤,2,直徑約 0.4 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
-01-041,稿架固定旋鈕,KB_CopyTrayKnob,,1 鍵盤,1,直徑約 1.1 吋,KB_CopyTray,固定,鋼,LINE49 照片,B,,
-01-042,鍵盤傳動皮帶,KB_DriveBelt,,1 鍵盤,1,寬約 3/8 吋,,隨輪速循環,皮革,C51-1 p.3 後視圖,C,S014,中間軸到滾筒軸
-01-043,鍵盤固定螺絲,KB_Screw,,1 鍵盤,34,8-32 至 1/4-20,KB_Body,固定,鋼,C51-1 p.2–19 圖,C,S039,
+01-006,鍵帽,KB_KeyButton,H-74,1 鍵盤,90,鍵距約 0.93 吋；約 0.5 吋方,KB_KeyLever,隨鍵桿擺動,塑料,C51-1 p.10；EP31 p.3 平面圖,B,,左 30 黑、中 30 藍、右 30 白
+01-007,鍵桿,KB_KeyLever,H-2256,1 鍵盤,90,六種長度；厚約 0.05 吋,KB_FulcrumRod,繞支桿擺動,鋼,C51-1 p.10–11；LMP p.47,B,,六列料號 H-2256 至 H-2261
+01-008,鍵桿支桿,KB_FulcrumRod,H-489,1 鍵盤,6,每列一支,KB_Body,固定,鋼,C51-1 p.10–11；LMP p.47,B,,直徑推定
+01-009,鍵桿鎖板,KB_LockingPlate,H-2368,1 鍵盤,1,長約 15 吋,KB_Body,固定,鋼,C51-1 p.5,B,,停在開放位置
+01-010,鍵桿立桿（weight）,KB_KeyBar,H-824,1 鍵盤,90,行程約 1/8 吋,KB_KeyBarGuideLower,上下平移,鋼,C51-1 p.18–19；LMP p.49,B,,二四六列料號 H-825
+01-011,立桿上導板,KB_KeyBarGuideUpper,H-2366,1 鍵盤,1,每鍵一槽,KB_Body,固定,鋼,C51-1 p.18–19,B,,
+01-012,立桿下導板,KB_KeyBarGuideLower,H-2272,1 鍵盤,1,每鍵一槽,KB_Body,固定,鋼,C51-1 p.18–19,B,,
+01-013,凸輪架 trigger,KB_Trigger,H-15,1 鍵盤,90,厚約 0.05 吋,KB_TriggerRod,繞鋼線擺動,鋼,C51-1 p.14–15；LMP p.49,B,,
+01-014,trigger 鉸鏈鋼線,KB_TriggerRod,H-145,1 鍵盤,2,直徑 1/16 吋,KB_YokeFrame,固定,鋼,C51-1 p.14–17；LMP p.54,B,,前後各一
+01-015,凸輪架（yoke）,KB_CamYoke,H-875,1 鍵盤,90,長約 2.6 吋,KB_YokeRod,繞鉸桿擺動,鋼,C51-1 p.16–17；LMP p.49–51,B,,前唇壓在 trigger 上
+01-016,凸輪架鉸桿,KB_YokeRod,,1 鍵盤,2,直徑約 3/16 吋,KB_YokeFrame,固定,鋼,LMP p.49,C,S014,
+01-017,鍵盤凸輪,KB_Cam,H-2253,1 鍵盤,90,平均直徑約 1.12 吋（滾筒直徑 1、280 rpm、一圈 .24 秒推得）；厚約 0.10 吋,KB_CamYoke,隨 yoke；放開後轉一圈,鋼,C51-1 p.16–17；LMP p.49–53,C,S014,偏心且部分有齒
+01-018,凸輪架框（前、後）,KB_YokeFrame,H-887,1 鍵盤,2,長約 16 吋,KB_Body,固定,鑄鐵,C51-1 p.14–15,B,,後件料號 H-888
+01-019,凸輪停止片,KB_CamStopStrip,H-2376,1 鍵盤,4,前後各分左右,KB_YokeFrame,固定,鋼,C51-1 p.14–15；LMP p.55,B,,其餘料號 H-2377 至 H-2379
+01-020,橡膠滾筒,KB_RubberRoll,H-2601,1 鍵盤,2,直徑 1 吋,KB_RollShaft,隨軸連續旋轉,橡膠,C51-1 p.12–13；HL p.5,B,,目錄列 Model 31；直徑出自通用維修書
+01-021,滾筒軸（前、後）,KB_RollShaft,H-2472,1 鍵盤,2,直徑約 5/8 吋；軸距約 3.15 吋,KB_Body,連續旋轉 280 rpm,鋼,C51-1 p.12–13；EP31 Fig. 6,B,,後軸料號 H-2468
+01-022,滾筒軸齒輪,KB_RollGear,H-555,1 鍵盤,2,兩件同齒數,KB_RollShaft,隨軸旋轉且互相嚙合,鋼,C51-1 p.12–13,C,S014,齒數依照片軸距配置
+01-023,滾筒齒輪護罩,KB_RollGearGuard,H-2478,1 鍵盤,1,約 4.5×7.5 吋,KB_Body,固定,鋼,C51-1 p.12–13,B,,
+01-024,滾筒軸皮帶輪,KB_RollPulley,H-1586,1 鍵盤,1,寬 3/8 吋,KB_RollShaft,隨後軸旋轉,鑄鐵,C51-1 p.12–13,B,,直徑推定
+01-025,滾筒軸承,KB_RollBearing,,1 鍵盤,4,內徑約 5/8 吋,KB_Body,固定,黃銅,C51-1 p.12–13 圖,C,S039,
+01-026,間隔楔鍵,KB_SpacebandKey,H-2246,1 鍵盤,1,長約 7 吋,KB_SpacebandKeyRod,隨鉸桿擺動,鋼,C51-1 p.10–11；LMP p.52,B,,在鍵盤左側
+01-027,間隔楔鍵鉸桿,KB_SpacebandKeyRod,H-2609,1 鍵盤,1,長 16 1/4 吋,KB_Body,擺動,鋼,C51-1 p.10–11,A,,
+01-028,間隔楔立桿,KB_SpacebandKeyBar,H-705,1 鍵盤,1,同鍵桿立桿,KB_KeyBarGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
+01-029,間隔楔 trigger,KB_SpacebandTrigger,,1 鍵盤,1,同一般 trigger,KB_TriggerRod,繞鋼線擺動,鋼,LMP p.53,C,S014,
+01-030,間隔楔凸輪架,KB_SpacebandYoke,H-1000,1 鍵盤,1,長約 2.6 吋,KB_YokeRod,繞鉸桿擺動,鋼,C51-1 p.16–17,B,,
+01-031,間隔楔凸輪,KB_SpacebandCam,H-999,1 鍵盤,1,比一般凸輪略大,KB_SpacebandYoke,放開後轉一圈,鋼,C51-1 p.16–17；LMP p.53,C,S014,
+01-032,間隔楔直立連桿,KB_SpacebandRod,H-2502,1 鍵盤,1,長約 13 吋,KB_SpacebandYoke,上下平移,鋼,C51-1 p.52–53；LMP p.86,B,,
+01-033,短鍵桿,KB_ShortKeyrod,H-2483,1 鍵盤,90,鉤段 .250 吋,KB_KeyrodGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
+01-034,長鍵桿,KB_LongKeyrod,H-4475,1 鍵盤,90,長約 17 吋,KB_KeyrodGuideUpper,上下平移,鋼,C51-1 p.50–53,C,S014,各桿料號不同；長度依空間配置
+01-035,鍵桿框架,KB_KeyrodFrame,H-2521,1 鍵盤,1,寬約 17.5 吋,FR_FacePlate,固定,鋼,C51-1 p.50–51,B,,
+01-036,鍵桿上導板,KB_KeyrodGuideUpper,H-4450,1 鍵盤,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
+01-037,鍵桿下導板,KB_KeyrodGuideLower,H-2518,1 鍵盤,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
+01-038,稿架托盤,KB_CopyTray,,1 鍵盤,1,約 9.2×4.5 吋,KB_CopyTrayArm,固定,鋼,LINE49 照片,B,,料號查不到；X 形壓筋
+01-039,稿架支臂,KB_CopyTrayArm,,1 鍵盤,2,直徑約 0.4 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
+01-040,稿架固定旋鈕,KB_CopyTrayKnob,,1 鍵盤,1,直徑約 1.1 吋,KB_CopyTray,固定,鋼,LINE49 照片,B,,
+01-041,鍵盤傳動皮帶,KB_DriveBelt,,1 鍵盤,1,寬約 3/8 吋,,隨輪速循環,皮革,C51-1 p.3 後視圖,C,S014,中間軸到滾筒軸
+01-042,鍵盤固定螺絲,KB_Screw,,1 鍵盤,34,8-32 至 1/4-20,KB_Body,固定,鋼,C51-1 p.2–19 圖,C,S039,
 02-001,字模庫上板,MG_PlateUpper,I-3882,2 字模庫與擒縱,4,91 槽；上緣槽距 1/4 吋；槽深 1/16 吋,MG_Frame,固定（可整庫抽出）,黃銅,C51-1 p.81；LMP p.57–58,B,,料號為整庫總成；長寬由 EP31 Fig. 8 量
 02-002,字模庫下板,MG_PlateLower,,2 字模庫與擒縱,4,91 槽；上緣槽距 1/4 吋；槽深 1/16 吋,MG_Frame,固定（可整庫抽出）,黃銅,LMP p.57–58,B,,
 02-003,字模庫側條,MG_SideRail,I-399,2 字模庫與擒縱,8,長約 24.75 吋,MG_PlateLower,固定,鋼,C51-1 p.82–83,B,,
@@ -88,7 +87,7 @@
 02-044,框架分離手柄,MG_ElevatingHandle,I-5825,2 字模庫與擒縱,1,長約 7 吋,MG_FrameGuide,擺動,鋼,C51-1 p.102–103；EP31 Fig. 10,B,,
 02-045,取庫承接臂,MG_SupportArm,I-5903,2 字模庫與擒縱,2,長約 12 吋,FR_Arch,擺動,鋼,C51-1 p.102–103,B,,左件料號 I-5904
 02-046,字模庫與框架螺絲,MG_Screw,,2 字模庫與擒縱,40,1/4-20 至 3/8-16,MG_Frame,固定,鋼,C51-1 p.92–103 圖,C,S039,
-03-001,組字入口上板（傾斜段）,AS_EntrancePlateUpper,D-2987,3 組字,1,寬約 17.5 吋；斜 37 度,FR_FacePlate,固定,鑄鐵,C51-1 p.203；LMP p.79,B,,料號為整塊總成
+03-001,組字入口上板（傾斜段）,AS_EntrancePlateUpper,D-2987,3 組字,1,寬約 17.5 吋；斜面約 32.5 度（由字模庫下端與導片位置推得）,FR_FacePlate,固定,鑄鐵,C51-1 p.203；LMP p.79,B,,料號為整塊總成
 03-002,組字入口下板（垂直段）,AS_EntrancePlateLower,,3 組字,1,下緣沿輸送帶傾斜,FR_FacePlate,固定,鑄鐵,LMP p.79；C51-1 p.202 圖,B,,
 03-003,組字導片,AS_Guide,J-2508,3 組字,28,28 片；相鄰間距小於 3/4 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.207；LMP p.79,B,,料號為第一片；其餘 J-5513 至 J-2533
 03-004,導片上鎖桿,AS_GuideRodUpper,J-4821,3 組字,1,長 15 7/8 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.203,A,,
@@ -98,17 +97,17 @@
 03-008,入口蓋彈性緩衝片,AS_CoverBuffer,D-4488,3 組字,2,約 14×1 吋,AS_EntranceCover,固定,橡膠,C51-1 p.209,B,,
 03-009,入口蓋鎖扣,AS_CoverLatch,D-1483,3 組字,1,約 1.5 吋,AS_EntranceCover,固定,鋼,C51-1 p.205,B,,
 03-010,字模輸送帶,AS_Belt,D-4059,3 組字,1,長 43 3/4 吋；寬推定 0.5 吋,AS_BeltPulley,隨輪循環,皮革,C51-1 p.231–233,C,S018,長度為 A 級；寬度查不到
-03-011,輸送帶支撐板,AS_BeltPlate,D-829,3 組字,1,長約 12 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205,B,,
+03-011,輸送帶支撐板,AS_BeltPlate,D-829,3 組字,1,長 14 15/64 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205,B,,
 03-012,輸送帶驅動輪,AS_BeltPulley,D-3245,3 組字,1,三輻；直徑推定 3.2 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.230–231；LMP Fig. 1-5,C,S018,
-03-013,輸送帶惰輪,AS_IdlerPulley,D-5410,3 組字,1,直徑推定 2 吋,AS_IdlerStud,連續旋轉,黃銅,C51-1 p.205；LMP Fig. 3-5,C,S018,
+03-013,輸送帶惰輪,AS_IdlerPulley,D-5410,3 組字,1,直徑推定 3.2 吋（與驅動輪相同，皮帶長 43 3/4 吋才吻合）,AS_IdlerStud,連續旋轉,黃銅,C51-1 p.205；LMP Fig. 3-5,C,S018,
 03-014,惰輪軸柱,AS_IdlerStud,D-5411,3 組字,1,3/8-16,AS_BeltPlate,固定（可調張力）,鋼,C51-1 p.205,B,,
 03-015,組字座,AS_Block,D-6435,3 組字,1,約 6×5 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.231；LMP Fig. 1-5,B,,
 03-016,組字驅動軸,AS_PulleyShaft,D-6650,3 組字,1,直徑約 1/2 吋,AS_Block,連續旋轉,鋼,C51-1 p.231,B,,
 03-017,固定驅動輪,AS_TightPulley,D-1896,3 組字,1,直徑約 3 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,
 03-018,空轉輪,AS_LoosePulley,D-6653,3 組字,1,直徑約 3 吋,AS_PulleyShaft,停在軸上,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,皮帶移到此輪時組字器停止
-03-019,組字驅動齒輪,AS_PulleyGear,D-3043,3 組字,1,齒數推定,AS_PulleyShaft,連續旋轉,鋼,C51-1 p.230–231,C,S019,
-03-020,組字中間齒輪,AS_IntermediateGear,D-5657,3 組字,1,齒數推定,AS_Block,連續旋轉,鋼,C51-1 p.230–231,C,S019,
-03-021,星輪小齒輪,AS_StarPinion,D-5761,3 組字,1,齒數推定,AS_StarShaft,經摩擦片帶動星輪軸,鋼,C51-1 p.232–233；LMP p.80,C,S019,
+03-019,組字驅動齒輪,AS_PulleyGear,D-3043,3 組字,1,24 齒（推定）,AS_PulleyShaft,連續旋轉,鋼,C51-1 p.230–231,C,S019,
+03-020,組字中間齒輪,AS_IntermediateGear,D-5657,3 組字,1,28 齒（推定）,AS_Block,連續旋轉,鋼,C51-1 p.230–231,C,S019,
+03-021,星輪小齒輪,AS_StarPinion,D-5761,3 組字,1,28 齒（推定）,AS_StarShaft,經摩擦片帶動星輪軸,鋼,C51-1 p.232–233；LMP p.80,C,S019,
 03-022,星輪軸,AS_StarShaft,D-6491,3 組字,1,長 2.440 吋,AS_Block,連續旋轉,鋼,C51-1 p.232–233,A,,90 字元用
 03-023,星輪,AS_StarWheel,D-5221,3 組字,1,外徑 1 吋；四臂；方孔,AS_StarShaft,連續旋轉,鋼,C51-1 p.232–233,A,,材質查不到（S019）
 03-024,星輪摩擦片,AS_FrictionDisk,D-5762,3 組字,1,直徑約 0.8 吋,AS_StarShaft,連續旋轉,黃銅,C51-1 p.232–233；LMP p.83,B,,
@@ -148,26 +147,27 @@
 03-058,字模緩衝塊（前）,AS_BufferFront,D-646,3 組字,1,約 0.9×0.1 吋,AS_ElevFront,隨升降架,纖維,C51-2 p.249；LMP p.95,B,,尺寸依通道
 03-059,字模緩衝塊（後）,AS_BufferBack,D-3345,3 組字,1,約 0.9×0.1 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249；LMP p.95,B,,尺寸依通道
 03-060,傳送滑座觸發銷,AS_ReleasePin,D-87,3 組字,1,直徑約 1/8 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249,B,,
-03-061,升降架槓桿,AS_ElevLever,BB-478,3 組字,1,臂長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.251,C,S021,
-03-062,升降架槓桿軸,AS_ElevLeverShaft,BB-434,3 組字,1,長約 20 吋,FR_FacePlate,擺動,鋼,C51-2 p.251,B,,
-03-063,升降架手柄,AS_ElevHandle,BB-423,3 組字,1,長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.251；LINE49,B,,在鍵盤右側
-03-064,升降架連桿,AS_ElevLink,D-5392,3 組字,1,孔距約 6 吋,AS_ElevLever,平面運動,鋼,C51-2 p.251,C,S021,
-03-065,升降架平衡彈簧,AS_ElevSpring,H-3959,3 組字,1,外徑 1/2 吋；長 4 3/4；線徑 .074,AS_ElevLeverShaft,伸縮,鋼,C51-2 p.251、411,A,,
-03-066,間隔楔盒前板,AS_SBBoxFront,D-782,3 組字,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6；LINE49,B,,
-03-067,間隔楔盒後板,AS_SBBoxBack,D-783,3 組字,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-068,盒上軌（前）,AS_SBRailFront,D-431,3 組字,1,傾斜向右下,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-069,盒上軌（後）,AS_SBRailBack,D-167,3 組字,1,傾斜向右下,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-070,間隔楔盒 pawl,AS_SBPawl,D-186,3 組字,2,尖端薄,AS_SBBoxFront,上下平移,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-071,盒 pawl 彈簧,AS_SBPawlSpring,D-182,3 組字,2,片簧,AS_SBPawl,隨 pawl,鋼,C51-1 p.225,B,,後件料號 D-183
-03-072,盒 pawl 桿,AS_SBPawlLever,D-462,3 組字,1,長約 3.3 吋,AS_SBBoxFront,擺動,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-073,盒中央板,AS_SBCenterBar,D-487,3 組字,1,只容一支間隔楔,AS_SBBoxBack,固定,鋼,C51-1 p.225,B,,
-03-074,間隔楔滑槽（前）,AS_SBChuteFront,D-2414,3 組字,1,長約 6 吋,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-075,間隔楔滑槽（後）,AS_SBChuteBack,D-2415,3 組字,1,長約 6 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-03-076,間隔楔橫桿,AS_SBKeyLever,H-874,3 組字,1,長約 9 吋,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86,B,,
-03-077,橫桿支架,AS_SBKeyBracket,H-3795,3 組字,1,約 1.5 吋,FR_FacePlate,固定,鋼,C51-1 p.227,B,,
-03-078,間隔楔長楔,AS_SBWedge,J-3556,3 組字,12,總長約 4 吋；連套片厚 .0375–.1035 吋,,自由件；長楔相對套片滑動,鋼,LMP p.85；C56 p.23–24；INT p.41；CM-C,B,,料號為整支；盒內 12 支
-03-079,間隔楔短套片,AS_SBSleeve,J-3554,3 組字,12,耳高 .091 吋；耳寬約 .90 吋,,自由件,鋼,C56 p.24；HL p.91；LMP p.238；CM-C,B,,
-03-080,組字機構螺絲,AS_Screw,,3 組字,46,6-32 至 1/4-32,AS_Block,固定,鋼,C51-1 p.202–233 圖,C,S039,
+03-061,升降架槓桿,AS_ElevLever,BB-478,3 組字,1,臂長約 10.7 吋（由軸位與升降行程推得）,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251,C,S021,在軸左端；由鍵盤左側往後上方伸到升降架下方
+03-062,升降架槓桿軸,AS_ElevLeverShaft,BB-434,3 組字,1,長約 20 吋,KB_Body,擺動,鋼,C51-2 p.250–251；LINE49,B,,沿鍵盤前緣
+03-063,升降架槓桿軸套管,AS_ElevShaftSleeve,BB-713,3 組字,1,直徑約 0.6 吋；長約 15 吋,AS_ElevLeverShaft,套在軸上,鋼,C51-2 p.250–251；LINE49,B,,正面照中鍵盤前緣的亮圓桿
+03-064,升降架手柄,AS_ElevHandle,BB-423,3 組字,1,長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251；LINE49,B,,在鍵盤右側；往下壓使升降架上升
+03-065,升降架連桿,AS_ElevLink,D-5392,3 組字,1,孔距約 6 吋,AS_ElevLever,平面運動,鋼,C51-2 p.251,C,S021,
+03-066,升降架平衡彈簧,AS_ElevSpring,H-3959,3 組字,1,外徑 1/2 吋；長 4 3/4；線徑 .074,AS_ElevLeverShaft,伸縮,鋼,C51-2 p.251、411,A,,
+03-067,間隔楔盒前板,AS_SBBoxFront,D-782,3 組字,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6；LINE49,B,,
+03-068,間隔楔盒後板,AS_SBBoxBack,D-783,3 組字,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-069,盒上軌（前）,AS_SBRailFront,D-431,3 組字,1,傾斜向右下,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-070,盒上軌（後）,AS_SBRailBack,D-167,3 組字,1,傾斜向右下,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-071,間隔楔盒 pawl,AS_SBPawl,D-186,3 組字,2,尖端薄,AS_SBBoxFront,上下平移,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-072,盒 pawl 彈簧,AS_SBPawlSpring,D-182,3 組字,2,片簧,AS_SBPawl,隨 pawl,鋼,C51-1 p.225,B,,後件料號 D-183
+03-073,盒 pawl 桿,AS_SBPawlLever,D-462,3 組字,1,長約 3.3 吋,AS_SBBoxFront,擺動,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-074,盒中央板,AS_SBCenterBar,D-487,3 組字,1,只容一支間隔楔,AS_SBBoxBack,固定,鋼,C51-1 p.225,B,,
+03-075,間隔楔滑槽（前）,AS_SBChuteFront,D-2414,3 組字,1,長約 6 吋,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-076,間隔楔滑槽（後）,AS_SBChuteBack,D-2415,3 組字,1,長約 6 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+03-077,間隔楔橫桿,AS_SBKeyLever,H-874,3 組字,1,長約 9 吋,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86,B,,
+03-078,橫桿支架,AS_SBKeyBracket,H-3795,3 組字,1,約 1.5 吋,FR_FacePlate,固定,鋼,C51-1 p.227,B,,
+03-079,間隔楔長楔,AS_SBWedge,J-3556,3 組字,12,總長約 4 吋；連套片厚 .0375–.1035 吋,,自由件；長楔相對套片滑動,鋼,LMP p.85；C56 p.23–24；INT p.41；CM-C,B,,料號為整支；盒內 12 支
+03-080,間隔楔短套片,AS_SBSleeve,J-3554,3 組字,12,耳高 .091 吋；耳寬約 .90 吋,,自由件,鋼,C56 p.24；HL p.91；LMP p.238；CM-C,B,,
+03-081,組字機構螺絲,AS_Screw,,3 組字,46,6-32 至 1/4-32,AS_Block,固定,鋼,C51-1 p.202–233 圖,C,S039,
 04-001,傳送通道前板,DL_ChannelFront,D-1477,4 傳送與第一升降臂,1,30 em；前後軌間距 .566–.572 吋,FR_FacePlate,固定,鋼,C51-2 p.257；FP -27-；LINE49 照片,B,,長度由照片量
 04-002,傳送通道後板,DL_ChannelBack,D-5563,4 傳送與第一升降臂,1,30 em,FR_FacePlate,固定,鋼,C51-2 p.257；LINE49 照片,B,,長度由照片量
 04-003,傳送通道前軌,DL_ChannelRailFront,D-1123,4 傳送與第一升降臂,1,承托下耳,DL_ChannelFront,固定,鋼,C51-2 p.257,B,,
@@ -182,7 +182,7 @@
 04-012,長手指鉸銷,DL_LongFingerPin,D-3264,4 傳送與第一升降臂,1,1/8×7/16 吋,DL_LongFingerBlock,隨滑座,鋼,C51-2 p.255,A,,
 04-013,滑座頭,DL_SlideHead,D-3624,4 傳送與第一升降臂,1,寬 13/16 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255,A,,
 04-014,滑座導桿,DL_SlideRod,D-1638,4 傳送與第一升降臂,1,直徑約 3/8 吋；長約 19 吋,DL_ChannelFront,固定,鋼,C51-2 p.255,B,,
-04-015,滑座釋放桿,DL_ReleasingBar,D-1886,4 傳送與第一升降臂,1,約 2 吋,DL_ChannelFront,擺動,鋼,C51-2 p.255,B,,
+04-015,升降架鎖扣釋放條（trail）,DL_ReleasingBar,D-1886,4 傳送與第一升降臂,1,長約 8 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP Fig. 3-9,B,,滑座左移時推開升降架鎖扣並擋住它再扣上
 04-016,傳送 pawl,DL_Pawl,D-214,4 傳送與第一升降臂,1,約 1.4 吋,DL_ChannelFront,擺動,鋼,C51-2 p.255；LMP p.102,B,,在右端扣住滑座
 04-017,傳送 pawl 彈簧,DL_PawlSpring,D-216,4 傳送與第一升降臂,1,尺寸推定,DL_ChannelFront,伸縮,鋼,C51-2 p.255,C,S022,
 04-018,滑座止擋,DL_SlideStop,D-1548,4 傳送與第一升降臂,1,約 1.2 吋,DL_ChannelFront,固定,鋼,C51-2 p.255,B,,
@@ -318,7 +318,7 @@
 06-041,鍋腳軸套,CA_PotLegBushing,F-4545,6 鑄造,2,約 1.4 吋,CA_PotLeg,隨鍋腳,黃銅,C52 p.80、83,B,,
 06-042,鍋腳調整螺絲,CA_PotLegScrew,F-4544,6 鑄造,8,3/8-16×1 5/16 吋,CA_PotLeg,隨鍋腳,鋼,C52 p.83；LMP p.152,A,,
 06-043,鍋桿,CA_PotLever,B-63,6 鑄造,1,長度推定,CA_PotLeverShaft,繞軸擺動,鑄鐵,C52 p.99；LMP p.154,C,S032,
-06-044,鍋桿軸,CA_PotLeverShaft,F-30,6 鑄造,1,長約 9 吋,FR_Column,固定,鋼,C52 p.99,B,,
+06-044,鍋桿軸,CA_PotLeverShaft,F-30,6 鑄造,1,長約 9 吋,CA_PotJacket,隨鍋擺動,鋼,C52 p.98–99；LMP Fig. 2-13,B,,裝在鍋身上方的耳座
 06-045,鍋凸輪滾子,CA_PotCamRoll,B-66,6 鑄造,1,直徑推定 2 吋,CA_PotLever,滾動,鋼,C52 p.99,C,S023,
 06-046,鍋鎖緊彈簧,CA_PotLeverSpring,F-27,6 鑄造,1,外徑 1 5/16 吋；長 2 3/8；線徑 1/4；7 1/2 圈,CA_PotEyebolt,壓縮,鋼,C52 p.99；HL p.147,A,,
 06-047,鍋桿眼螺栓,CA_PotEyebolt,F-536,6 鑄造,1,約 6 吋,CA_PotJacket,隨鍋擺動,鋼,C52 p.99,B,,
@@ -327,8 +327,8 @@
 06-050,泵柱塞,CA_Plunger,F-4049,6 鑄造,1,直徑 1.998 吋,CA_PlungerRod,上下平移,鑄鐵,C52 p.105；HL p.160,A,,
 06-051,柱塞桿,CA_PlungerRod,F-8359,6 鑄造,1,長約 9 吋,CA_PumpLever,上下平移,鋼,C52 p.105,B,,
 06-052,柱塞銷,CA_PlungerPin,F-1516,6 鑄造,1,3/8×1 41/64 吋,CA_PlungerRod,上下平移,鋼,C52 p.105,A,,
-06-053,泵桿,CA_PumpLever,B-916,6 鑄造,1,長度推定,CA_PotLeverShaft,繞軸擺動,鑄鐵,C52 p.101；LMP p.155,C,S032,
-06-054,泵彈簧桿,CA_PumpSpringLever,B-905,6 鑄造,1,長度推定,CA_PotLeverShaft,繞軸擺動,鑄鐵,C52 p.101,C,S032,
+06-053,泵桿,CA_PumpLever,B-916,6 鑄造,1,長度推定,FR_Column,繞軸擺動,鑄鐵,C52 p.101；LMP p.155,C,S032,支軸在立柱後上方的托架
+06-054,泵彈簧桿,CA_PumpSpringLever,B-905,6 鑄造,1,長度推定,CA_PumpLever,隨泵桿擺動,鑄鐵,C52 p.101,C,S032,
 06-055,泵彈簧,CA_PumpSpring,B-319,6 鑄造,1,外徑 1 15/16 吋；長 8 15/16；29 1/2 圈,CA_PumpSpringLever,伸縮,鋼,C52 p.162–163,A,,兩表數字不同，採 Table 26
 06-056,泵凸輪滾子,CA_PumpCamRoll,BB-477,6 鑄造,1,外徑 2.000 吋,CA_PumpLever,滾動,鋼,C52 p.101；HL,B,,
 06-057,坩堝加熱器,CA_CrucibleHeater,,6 鑄造,2,約 8 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,Comet 手冊僅供配置參考
@@ -486,10 +486,10 @@
 09-058,槽道入口彈簧,DI_EntranceSpring,I-1173,9 分類,2,外徑 7/16 吋；長 3 1/2；線徑 .063,DI_EntranceFrame,伸縮,鋼,C51-2 p.411,A,,
 09-059,槽道入口鎖扣,DI_EntranceLatch,I-1013,9 分類,2,約 1.5 吋,DI_EntranceFrame,固定,鋼,C51-2 p.338–339,B,,
 09-060,分類機構螺絲,DI_Screw,,9 分類,40,8-32 至 3/8-16,DI_Beam,固定,鋼,C51-2 p.282–339 圖,C,S039,
-10-001,馬達,DR_Motor,C-1192,10 動力與控制,1,約 6.5 吋直徑×9 吋,DR_MotorBracket,固定,鑄鐵,C52 p.144–145；LINE49 照片,B,,外形由照片量
+10-001,馬達,DR_Motor,C-1192,10 動力與控制,1,直徑約 11 吋、長約 2.7 吋,DR_MotorBracket,固定,鑄鐵,C52 p.144–145；EP31 p.14、Figs. 6、11,B,,外形由照片量
 10-002,馬達轉軸,DR_MotorRotor,,10 動力與控制,1,直徑約 5/8 吋,DR_Motor,連續旋轉 850 rpm,鋼,C56 p.33；C52 p.144,C,S037,
 10-003,馬達小齒輪,DR_MotorPinion,,10 動力與控制,1,21 齒；面寬 1 1/16 吋,DR_MotorRotor,連續旋轉,鋼,C56 p.33；C52 p.147,B,,21 齒料號查不到；目錄列 19、22、28 齒
-10-004,馬達座,DR_MotorBracket,,10 動力與控制,1,約 8×6 吋,FR_Column,固定,鑄鐵,C52 p.144–145 圖；LINE49,B,,料號查不到
+10-004,馬達座,DR_MotorBracket,,10 動力與控制,1,約 8×6 吋,FR_CamBracketR,固定,鑄鐵,C52 p.144–145 圖；EP31 p.14,B,,料號查不到；鎖在右凸輪軸支架與上蓋
 10-005,馬達齒輪護罩,DR_MotorGuard,,10 動力與控制,1,約 7×9 吋,DR_MotorBracket,固定,鋼,C52 p.144–145 圖；LINE49,B,,料號查不到
 10-006,驅動齒輪輪,DR_PulleyGear,C-1188,10 動力與控制,1,256 齒；寬 15/16 吋,DR_DriveShaft,連續旋轉,鑄鐵,C52 p.128–129,A,,內緣為離合器摩擦面
 10-007,驅動輪軸套,DR_PulleyBushing,C-2202,10 動力與控制,1,約 2.5 吋,DR_PulleyGear,連續旋轉,黃銅,C52 p.128–129,B,,
@@ -519,7 +519,7 @@
 10-031,上停機桿調整螺絲,DR_StopLeverScrew,E-204,10 動力與控制,1,3/8-16×1 7/16 吋,DR_StopLeverUpper,隨桿,鋼,C52 p.127,A,,
 10-032,直立啟動桿,DR_VerticalLever,BB-392,10 動力與控制,1,約 14 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP ch.21,B,,
 10-033,直立啟動桿軸,DR_VerticalShaft,BB-199,10 動力與控制,1,約 5 吋,FR_Column,固定,鋼,C52 p.127,B,,
-10-034,啟動與停止手柄,DR_StartLever,E-147,10 動力與控制,1,約 6 吋,JU_ViseFrame,擺動,鋼,C52 p.127；LINE49 照片,B,,
+10-034,啟動與停止手柄,DR_StartLever,E-147,10 動力與控制,1,約 6 吋,FR_Column,擺動,鋼,C52 p.127；LINE49 照片；EP31 #13–14,B,,座在立柱前面
 10-035,啟動手柄連桿,DR_StartLink,E-149,10 動力與控制,1,約 3 吋,DR_StartLever,平面運動,鋼,C52 p.127,B,,
 10-036,啟動連接桿,DR_StartRod,E-152,10 動力與控制,1,約 16 吋,DR_StartLink,平移,鋼,C52 p.127,B,,
 10-037,主凸輪軸,DR_CamShaft,C-26,10 動力與控制,1,直徑約 3 1/4 吋；長約 29 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP Fig. 1-13,B,,直徑以大齒輪外徑校正圖面比例量得
@@ -552,7 +552,7 @@
 10-064,凸輪固定螺栓,DR_CamBolt,C-1567,10 動力與控制,3,長 7 15/16 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.137,A,,
 10-065,中間軸,DR_InterShaft,C-1400,10 動力與控制,1,長 22 3/8 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133,A,,
 10-066,中間軸座,DR_InterBracket,,10 動力與控制,2,約 4 吋,FR_Column,固定,鑄鐵,C52 p.132–133 圖；EP31 Fig. 6,B,,料號查不到
-10-067,中間軸驅動輪,DR_InterPulley,C-584,10 動力與控制,1,直徑約 10 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；LINE49 照片,B,,
+10-067,中間軸驅動輪,DR_InterPulley,C-584,10 動力與控制,1,直徑約 4 1/16 吋（由中間軸 240 rpm 推得）,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；EP31 Fig. 11,C,S027,
 10-068,分類器驅動輪,DR_DistPulley,C-1402,10 動力與控制,1,外徑 4 1/2 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
 10-069,組字器驅動輪,DR_AssemblerPulley,D-2627,10 動力與控制,1,外徑 4 1/16 吋,DR_AssemblerShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
 10-070,組字器皮帶輪軸,DR_AssemblerShaft,,10 動力與控制,1,約 5 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到

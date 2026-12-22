@@ -1,8 +1,8 @@
 物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
-DR_Motor,馬達,C-1192,1,約 6.5 吋直徑×9 吋,DR_MotorBracket,固定,鑄鐵,C52 p.144–145；LINE49 照片,B,,外形由照片量
+DR_Motor,馬達,C-1192,1,直徑約 11 吋、長約 2.7 吋,DR_MotorBracket,固定,鑄鐵,C52 p.144–145；EP31 p.14、Figs. 6、11,B,,外形由照片量
 DR_MotorRotor,馬達轉軸,,1,直徑約 5/8 吋,DR_Motor,連續旋轉 850 rpm,鋼,C56 p.33；C52 p.144,C,S037,
 DR_MotorPinion,馬達小齒輪,,1,21 齒；面寬 1 1/16 吋,DR_MotorRotor,連續旋轉,鋼,C56 p.33；C52 p.147,B,,21 齒料號查不到；目錄列 19、22、28 齒
-DR_MotorBracket,馬達座,,1,約 8×6 吋,FR_Column,固定,鑄鐵,C52 p.144–145 圖；LINE49,B,,料號查不到
+DR_MotorBracket,馬達座,,1,約 8×6 吋,FR_CamBracketR,固定,鑄鐵,C52 p.144–145 圖；EP31 p.14,B,,料號查不到；鎖在右凸輪軸支架與上蓋
 DR_MotorGuard,馬達齒輪護罩,,1,約 7×9 吋,DR_MotorBracket,固定,鋼,C52 p.144–145 圖；LINE49,B,,料號查不到
 DR_PulleyGear,驅動齒輪輪,C-1188,1,256 齒；寬 15/16 吋,DR_DriveShaft,連續旋轉,鑄鐵,C52 p.128–129,A,,內緣為離合器摩擦面
 DR_PulleyBushing,驅動輪軸套,C-2202,1,約 2.5 吋,DR_PulleyGear,連續旋轉,黃銅,C52 p.128–129,B,,
@@ -32,7 +32,7 @@ DR_StopLeverPin,下停機桿銷,BB-404,1,1/4×11/16 吋,DR_StopLeverLower,隨桿
 DR_StopLeverScrew,上停機桿調整螺絲,E-204,1,3/8-16×1 7/16 吋,DR_StopLeverUpper,隨桿,鋼,C52 p.127,A,,
 DR_VerticalLever,直立啟動桿,BB-392,1,約 14 吋,DR_VerticalShaft,擺動,鋼,C52 p.127；LMP ch.21,B,,
 DR_VerticalShaft,直立啟動桿軸,BB-199,1,約 5 吋,FR_Column,固定,鋼,C52 p.127,B,,
-DR_StartLever,啟動與停止手柄,E-147,1,約 6 吋,JU_ViseFrame,擺動,鋼,C52 p.127；LINE49 照片,B,,
+DR_StartLever,啟動與停止手柄,E-147,1,約 6 吋,FR_Column,擺動,鋼,C52 p.127；LINE49 照片；EP31 #13–14,B,,座在立柱前面
 DR_StartLink,啟動手柄連桿,E-149,1,約 3 吋,DR_StartLever,平面運動,鋼,C52 p.127,B,,
 DR_StartRod,啟動連接桿,E-152,1,約 16 吋,DR_StartLink,平移,鋼,C52 p.127,B,,
 DR_CamShaft,主凸輪軸,C-26,1,直徑約 3 1/4 吋；長約 29 吋,FR_CamBracketL,每行轉一圈,鋼,C52 p.136–137；LMP Fig. 1-13,B,,直徑以大齒輪外徑校正圖面比例量得
@@ -65,7 +65,7 @@ DR_PawlPin,pawl 鉸銷,C-122,2,約 3/8 吋,DR_Cam10Delivery,隨凸輪軸,鋼,C52
 DR_CamBolt,凸輪固定螺栓,C-1567,3,長 7 15/16 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.137,A,,
 DR_InterShaft,中間軸,C-1400,1,長 22 3/8 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133,A,,
 DR_InterBracket,中間軸座,,2,約 4 吋,FR_Column,固定,鑄鐵,C52 p.132–133 圖；EP31 Fig. 6,B,,料號查不到
-DR_InterPulley,中間軸驅動輪,C-584,1,直徑約 10 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；LINE49 照片,B,,
+DR_InterPulley,中間軸驅動輪,C-584,1,直徑約 4 1/16 吋（由中間軸 240 rpm 推得）,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；EP31 Fig. 11,C,S027,
 DR_DistPulley,分類器驅動輪,C-1402,1,外徑 4 1/2 吋,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
 DR_AssemblerPulley,組字器驅動輪,D-2627,1,外徑 4 1/16 吋,DR_AssemblerShaft,連續旋轉,鑄鐵,C52 p.132–133,A,,
 DR_AssemblerShaft,組字器皮帶輪軸,,1,約 5 吋,DR_InterBracket,連續旋轉,鋼,C52 p.132–133 圖,B,,料號查不到

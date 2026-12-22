@@ -769,6 +769,68 @@ def free(k, t):
     return {1: FE.free, 2: SH.free, 6: SE.free, 7: PUMP.free}.get(k, lambda _t: 0.0)(t) > 0
 
 
+_ARM = {1: FE.lever, 4: lambda t: JU.lever("vc", t), 5: lambda t: JU.lever("ju", t), 6: SE.lever, 7: PUMP.lever,
+        8: lambda t: POT.angle(t) + POT.lever(t), 9: MS.lever, 10: lambda t: DL.angle_of(DL.left_cam(t)), 11: TR.lever}
+
+
+def _roll_rate(k, t, h=0.05):
+    """滾子在凸輪角 t 純滾動時的 (世界轉速／凸輪轉速, 滾子中心, 接觸點)。平面為 (y, z)，端面凸輪為 (x, z)。
+
+    溝槽凸輪（9）假設滾子貼著內壁；端面凸輪只看滾子平面內的速度，沿滾子軸向的滑動不計。
+    """
+    f, r, kind = CAMS[k]
+    c = np.array(f(t))
+    dc = (np.array(f(min(t + h, 360.0))) - np.array(f(max(t - h, 0.0)))) / ((min(t + h, 360.0) - max(t - h, 0.0)) * D)
+    if kind == "axial":
+        w = np.array([0.0, (DL if k == 10 else TR).ROLL_Y - AX[0]]) - dc
+        tau = w / np.linalg.norm(w)
+        n = np.array([-tau[1], tau[0]])
+        n = n if n[0] < 0 else -n
+        return float(np.linalg.norm(w) / (r * np.array([n[1], -n[0]]) @ tau)), c, c + r * n
+    q = c - np.array(AX)
+    w = np.array([-q[1], q[0]]) - dc
+    tau = w / np.linalg.norm(w)
+    n = np.array([-tau[1], tau[0]])
+    n = n if n @ q < 0 else -n
+    s = float(np.array([-n[1], n[0]]) @ tau)
+    return float((np.linalg.norm(w) + r * s) / (r * s)), c, c + r * n
+
+
+@lru_cache(None)
+def _spin(k):
+    t = np.linspace(0, 360, 1441)
+    u = np.array([0.0 if free(k, float(x)) else _roll_rate(k, float(x))[0] for x in t])
+    return t, np.concatenate([[0.0], np.cumsum((u[1:] + u[:-1]) / 2 * np.diff(t))])
+
+
+def spin(k, t):
+    """凸輪 k 的滾子相對於它的桿的自轉角（度）：貼著凸輪時純滾動，離開凸輪時停住。凸輪 2 的從動件是圓頭，不自轉。
+
+    用法：A.drive(滾子, "rx"（凸輪 10、11 為 "ry"）, "cam", lambda t: kin.spin(k, t), np.arange(0, 361, 1.0))
+    """
+    a, b = _spin(k)
+    return float(np.interp(t, a, b)) - (_ARM[k](float(t)) - _ARM[k](0.0))
+
+
+def slip(k, h=0.02):
+    """純滾動檢查：接觸點上凸輪面與滾子面在 h 度內的位移差 ÷ h（吋／度，取最大）。"""
+    worst = 0.0
+    for t in np.arange(1.0, 359.0, 1.7):
+        if free(k, t) or free(k, t + h):
+            continue
+        u, c, q = _roll_rate(k, float(t))
+        c1 = np.array(CAMS[k][0](float(t + h)))
+        if CAMS[k][2] == "axial":
+            y = (DL if k == 10 else TR).ROLL_Y
+            cam = np.array([q[0], rot((y, q[1]), h, AX)[1]])
+            wheel = c1 + np.array(roty(tuple(q - c), u * h, (0.0, 0.0)))
+        else:
+            cam = np.array(rot(tuple(q), h, AX))
+            wheel = c1 + np.array(rot(tuple(q - c), u * h, (0.0, 0.0)))
+        worst = max(worst, float(np.linalg.norm(cam - wheel)) / h)
+    return worst
+
+
 def _poly_dist(px, py, c):
     """點到折線的最短距離。"""
     ax, ay, bx, by = px[:-1], py[:-1], px[1:], py[1:]

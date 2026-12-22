@@ -1,6 +1,7 @@
 # 機構模組共用約定（module contract）
 
 給每一個機構建模者（人或 Agent）。`spec.md` 是最高依據；本文件規定「怎麼做、接在哪裡、怎麼算做完」。
+字模與間隔楔已定案的時刻、位置、淨空，以及從原廠圖讀出的重點，另見 `docs/module_facts.md`（先讀共用段與自己那一段）。
 數字與程式衝突時，以 `linotype/params.py`、`linotype/kin.py`、`linotype/path.py`、`linotype/demo.py`、`timing.csv` 為準，並在回報中指出衝突。
 
 ## 1. 目標與不可違反的規則
@@ -9,9 +10,9 @@
 2. 尺寸與外形先查 `research/`（第 9 節列出每個機構的圖頁）。查得到就照做；查不到就取合理值，並在 BOM 標 C 級、寫搜尋紀錄編號（`research/search_log.md` 已有的 Sxxx／Txx）。**不可捏造來源**。
 3. 名稱、數量一律照 `parts.csv`（由 `bom/*.csv` 產生）。發現清單有錯（數量、尺寸、父零件、漏件、多件），改**自己的** `bom/<nn>_*.csv` 那一列並在回報中說明理由；不可為了通過檢查而刪掉該做的零件。
 4. 只能編輯：自己的 `linotype/mNN_*.py`、自己的 `bom/NN_*.csv`、`docs/modules/NN.md`。中央檔案（params、kin、path、demo、asm、geom、lines、build、tools、checks、timing.csv）、別人的模組、`spec.md` 都不要改；需要改就寫在回報「需要主控處理」一節，附上建議的數值與理由。
-5. 不要 git commit、不要切換分支、不要刪除別人的檔案、不要停止不是自己啟動的程式（這台機器上還有使用者其他專案的 Blender 在跑）。不要下載、安裝任何東西，不要連外部網站。
-6. 建立或修改檔案一律用 Edit／Write 工具，不要用 shell 重導向、sed -i、heredoc、python 寫檔。暫存輸出只能寫到 `build/<tag>/` 或 `/private/tmp/` 之下。文件與註解用繁體中文（台灣用語），物件名稱用英文。
-7. 沒有實際執行過的檢查，不可宣稱通過。做不到的事直接寫明，留給主控決定。
+5. 七個人在同一個工作目錄同時寫：不要 git commit／stash／checkout／reset／切換分支、不要 `rm -rf`、不要動別人的檔案、不要停止不是自己啟動的程式（這台機器上還有使用者其他專案的 Blender 在跑）。不要下載、安裝任何東西，不要連外部網站。不要再開其他 agent。
+6. 建立或修改檔案一律用 Edit／Write 工具，不要用 sed -i、heredoc、tee、python 寫檔。指令輸出要存檔時，重導向目標必須直接寫出 `/private/tmp/…` 的完整路徑（不可用變數，否則會被擋下）；build.py 的產出會自動放在 `build/<tag>/`。文件與註解用繁體中文（台灣用語），物件名稱用英文。
+7. 沒有實際執行過的檢查，不可宣稱通過。做不到的事直接寫明，留給主控決定。寧可少做幾件並列出來，也不要用空方塊充數。
 
 ## 2. 環境與指令
 
@@ -30,7 +31,8 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 ```
 
 - `--only` 省略時會載入所有已存在的模組；`--own` 之外的模組建立失敗會自動略過（同時有好幾個人在寫）。開發時用 `--only` 只載入相鄰機構比較快；**交件前一定要用全部模組再跑一次**。
-- 幾何有磁碟快取（輸入相同就不重算），多個行程可同時使用。
+- 幾何有磁碟快取（輸入相同就不重算），多個行程可同時使用。**每個人同一時間只跑一個 Blender**（記憶體共 32 GB，七個人加上使用者自己的算圖）。機器同時有很多行程，指令可能比平常慢好幾倍：被 `timeout` 中斷不等於檢查失敗，縮小取樣或只載入相鄰機構再跑。
+- 自己寫的小程式若用 `os._exit()` 結束，先 `sys.stdout.flush()`，否則看不到輸出。
 - 看圖用 Read 開 jpg。原廠圖頁在 `research/raw/pages/`、照片在 `research/refimg/`（只供本機參考，不可複製到會提交的資料夾）。PDF 其他頁用 `osascript -l JavaScript tools/pdfpages.js <pdf> <輸出資料夾> <起頁> <訖頁> [寬度px]` 轉圖。
 
 ## 3. 座標、單位、主控變數
@@ -46,7 +48,10 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 | `cam` | 度，0–360 | 鑄造循環的一切：凸輪軸、驅動軸、離合器、各從動臂、齊行、鑄造、推出、移轉、第二升降、推桿、傳送滑座回位 |
 | `kbd` | 秒，0–`schedule()["kbd_end"]`（8.54） | 按鍵到傳送：鍵、鍵盤凸輪、擒縱、組字升降架、傳送滑座送出 |
 | `dist` | 秒，0–12 | 分類：抬升、推桿逐一補位、字模回庫 |
-| `drive` | 秒＝影片時間 | 連續運轉：馬達、驅動輪、中間軸、皮帶、滾筒、星輪、分類螺桿 |
+| `drive` | 秒＝影片時間 | 連續運轉：馬達、驅動輪、中間軸、皮帶、滾筒、組字器皮帶輪與齒輪、星輪、分類螺桿與其離合器 |
+
+  會推動字模的連續運轉件，零相位固定如下（字模的動作已經照這個相位算好）：
+  星輪 `ry = −2880·drive`，drive＝0 時第 0 臂指向 +X；三支分類螺桿 ∓1440·drive（度），drive＝0 時面向字模那一側的推面在 X = 7.77 + .5n。
 
 - 動作曲線一律由 `timing.csv`（經 `kin.T(變數)`）、`path.py`、`demo.py` 的函數算出，**不可自己另外寫角度數字或時間關鍵影格**。取樣點要包含所有轉折：主凸輪用 `kin.knots("變數", …, step=1.0)`；kbd 用 `demo.schedule()` 的時刻與 `path.*_knots`。
 - 示範流程的時刻表：`demo.schedule()`；掃描單一主控時其他主控的值：`demo.state(ms, v)`。
@@ -66,8 +71,8 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 - 宣告（驗收程式靠它們量測，漏了會 FAIL）：
   - `A.turn(item, 軸向[, 軸上一點])`：每個有轉動驅動的零件。
   - `A.joint(a, b, 點, "名稱")`：每個銷接（`aim` 會自動宣告自己那一端；連桿原點那一端若掛在會動的父零件上不必宣告）。
-  - `A.gear(a, b, 齒數a, 齒數b, 節圓半徑a, 節圓半徑b, 軸向a, 軸向b, sense=-1, master=, when=, carrier=)`。
-  - `A.cam(k, 凸輪零件, 滾子零件, 滾子半徑)`：由從動件（滾子）的模組宣告。
+  - `A.gear(a, b, 齒數a, 齒數b, 節圓半徑a, 節圓半徑b, 軸向a, 軸向b, sense=-1, master=, when=, carrier=, na=, nb=)`：程式會由網格數齒；扇形齒輪用 na、nb 寫實際齒數；傘齒輪的半徑取齒面中段。
+  - `A.cam(k, 凸輪零件, 滾子零件, 滾子半徑)`：由從動件（滾子）的模組宣告。滾子的原點要在它的軸心上；自轉用 `kin.spin(k, t)`。
   - `A.touch(零件a, 零件b, "理由", depth)`：只給**真的會接觸**的零件對；剛性件上限 .10 mm、橡膠皮革類 .60 mm。單純貼合（重疊 ≤ .02 mm）不必宣告。**不可用來掩蓋設計錯誤**。
   - `A.out(零件, 拆出方向, step)`：每一件的真實拆出方向（見第 8 節）。
   - 軸承、軸套加屬性 `bearing=1`；操作桿、手柄、旋鈕加 `handle=1`（`A.add(..., handle=1)`）。
@@ -132,16 +137,17 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 | 3 | 凸輪 3 模盤轉動齒段、鎖定 shoe × 傘齒輪、方塊 | **B 全包**：DR_SegmentShort／Long、DR_SquareShoe、CA_Bevel*；A 的 DR_Cam03 只提供環板（X −12.25…−11.82，半徑 7.0–8.9，前後無凸出物）讓 B 鎖上 | B |
 | 4 | 凸輪 4、5 × 夾口閉合、齊行滾子 | A | C，`kin.JU.roll("vc"／"ju")` |
 | 5 | 凸輪 6 × 第二升降凸輪桿滾子 | A | D，`kin.SE.roll` |
-| 6 | 凸輪 7、8 × 泵、鍋滾子；大齒輪上的 DR_PotReturnCam × CA_PotReturnShoe | A | B，`kin.PUMP.roll`、`kin.POT.roll` |
+| 6 | 凸輪 7、8 × 泵、鍋滾子 | A | B，`kin.PUMP.roll`、`kin.POT.roll` |
+| 6b | DR_PotReturnCam（小鉤片，C52 p.98、140 的 C-1562）× CA_PotReturnShoe（B-64，帶圓柱凸起的小板，鎖在鍋桿右側）：只在鍋沒有自己退回時才拉它，正常循環保持間隙 | **B 全包兩件**；A 的大齒輪左面 X −3.35 留平面，X −3.50…−3.35 淨空 | B |
 | 7 | 凸輪 9 右面的溝槽（DR_MoldShoeLarge／Small）× CA_MoldCamRoll | A（槽寬 1.504+.012，半徑 `radial_profile`，X −1.75…−.90） | B，`kin.MS.roll` |
 | 8 | 凸輪 10 外帶、內帶端面 × 傳送滾子、移轉滾子 | A（`axial_profile`，k＝10、11；半徑差見 `kin.DL.ROLL_Y`、`kin.TR.ROLL_Y`） | D，滾子軸沿 Y |
 | 9 | DR_EjectorCam（徑向面，方位 `kin.EJ.lug()`、尖端半徑 `tip()`）× TR_EjectorPawl 圓頭；DR_EjectorLug（`lug_back()`、`tip_back()`）× TR_EjectorShoe | A，X 道 LANE_EJ／LANE_SHOE | C |
 | 10 | 停機、安全 pawl（凸輪 10）× DR_StopLever*、DR_VerticalLever | A 全包 | — |
-| 11 | DR_SafetyPawlCam × RE_SESafetyPawl | A | D（支座用 A.fuse 加在立柱上） |
+| 11 | DR_SafetyPawlCam（在凸輪 10 上）× RE_SESafetyPawl，動作 `kin.T("safety_pawl_se")` | **D 全包兩件**（支座用 A.fuse 加在立柱或右支架上）；A 的凸輪 10 右面留平面 | D |
 | 12 | 啟動手柄：座在立柱**前面**（EP31 #13–14），直立啟動桿在立柱**後面**（#12），中間以 DR_StartRod 相連 | A 全包（把 BOM 父零件由 JU_ViseFrame 改為 FR_Column） | C 的 JU_VABar 後端鉤在 DR_StartLever 的柱上：A 在模組內提供常數 `VA_STUD=(x,y,z)`，C 讀取；A 未完成前 C 先用 (2.0, −15.9, 24.0) |
 | 13 | 夾口架上的定位座 CA_StudBlock*、抵擋塊 CA_BankingBlock* | C 的 JU_ViseFrame | B 用 A.pad／A.fuse／A.screw 自己加座 |
 | 14 | 鍋腳 × JU_ViseShaft（直徑 1.25，`P.VISE_SHAFT`） | C | B |
-| 15 | 鍋、泵的支軸：CA_PotLeverShaft（`POT.LEV_PIVOT`，裝在**鍋身**上，隨鍋擺動）；泵托架上軸 `MS.PIVOT` (5.60, 41.00)、下軸 `PUMP.PIVOT` (6.66, 37.96) 由立柱後上方伸出的托架支撐 | B 全包（托架用 A.fuse 加在 FR_Column，或加 BOM 零件） | — |
+| 15 | 鍋、泵的支軸：CA_PotLeverShaft（`kin.POT.LEV_PIVOT`，裝在**鍋身**上，隨鍋擺動）；泵托架上軸 `kin.MS.PIVOT` (5.60, 41.00)、下軸 `kin.PUMP.PIVOT` (6.66, 37.96) 由立柱後上方伸出的托架支撐 | B 全包（托架用 A.fuse 加在 FR_Column，或加 BOM 零件） | — |
 | 16 | 泵安全停止桿 JU_PumpStop* × CA_PumpLever：齊行未完成時擋住泵桿下降 | C 全包（要在泵桿上加凸耳就用 A.fuse("CA_PumpLever", …)） | B 只需留出泵桿右側 X −3.9…−3.4 的空間 |
 | 17 | 模滑座上的背刀 TR_KnifeBack、擦拭片、JU_VADog | B 的 CA_MoldSlide（在模盤背面 Y −14.9 附近、X .3–2.2 留安裝面） | C 用 A.pad 加座 |
 | 18 | 第一升降滑座上的 JU_VAScrew、TR_SlugCam | D 的 DL_FESlide | C 用 A.pad／A.screw 加 |
@@ -149,9 +155,10 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 | 20 | 第一升降軸 DL_FELeverShaft（`P.FE_SHAFT`，直徑 1.25，X `FE_SHAFT_X`） | D | C 的 TR_EjectorLever 套在上面（X 道 LANE_EJ） |
 | 21 | 齊行軸 JU_LeverShaft（`P.JUST_SHAFT`、X `JUST_SHAFT_X`）；第二升降軸 RE_SEShaft（`P.SE_PIVOT`、X `SE_SHAFT_X`） | 機架支架的軸承孔（m11 已開） | C／D |
 | 22 | 間隔楔下端 × 齊行橫桿頂面 `path.jbar_z(c, x)`；夾口開度 `path.jaw_open(c)` | C（JU_Bar、JU_Jaw*） | 字模與間隔楔（lines.py）已定 |
-| 23 | 字模行 × 各滑座、手指 | `path.py` 的 `elev_z`、`del_x`、`cam_pose`、`pusher` | D、E、G：手指、軌面照這些函數放，與字模間隙 .002–.010 |
+| 23 | 字模行 × 各滑座、手指 | `path.py`：字模的高度 `elev_z`；升降架本體 `elev_slide`（含落回）；組字滑座手指 `asm_slide`；傳送短指 `del_x`；取樣點 `kbd_marks()`；`cam_pose`、`pusher` | D、E、G：手指、軌面照這些函數放，與字模間隙 .002–.010 |
 | 24 | 傳送通道、組字升降架、移轉通道、第一升降夾板相接的端面 | 分界 X：升降架 5.20｜傳送通道；傳送通道左端與夾板右端 −1.80；移轉通道 −1.75…7.5；間隔楔盒 7.66 起 | 各自留 .03–.06 間隙，端口倒角 |
-| 25 | DL_ReleasingBar／DL_Pawl × AS_ReleasePin（升降架升到頂時觸發傳送） | D | G |
+| 25 | 升降架與傳送滑座的連鎖（LMP Fig. 3-9、4-9；C51 p.248、254）：升降架到頂，AS_ReleasePin 頂開 DL_Pawl，滑座放出；同時 AS_ElevLatch 勾住 AS_ElevStopBar；滑座帶著 DL_ReleasingBar 左移，整行離開後才推開鎖扣，升降架落下 | G：AS_ElevBack 背面在 Y −16.25 之前，左端 X 5.2–6.2 背面與右端 X 10.65–11.1（Y −16.54…−16.24、Z 36–41.4）留空給 D 加凸座與零件 | **D 全包五件**（DL_Pawl、DL_ReleasingBar、AS_ReleasePin、AS_ElevLatch、AS_ElevStopBar）；AS_ElevBack 還沒出現時先用 `path.elev_slide` 自己驅動。鎖扣在 `path.elev_free()` 被推開。銷頂開掣子後，滑座左移時不可撞到仍在上面的銷 |
+| 25b | 升降架手柄組（C51 p.250–251）：軸 BB-434 沿鍵盤前緣，軸心 (Y −26.35, Z 24.55)、X 9.3–29.3；套管 BB-713 就是正面照鍵盤前緣的亮圓桿；左端槓桿走 X 9.15–9.65 的窄道往後上方到升降架下方，經連桿推升降架；右端手柄朝前下方，往下壓＝升起；平衡彈簧在鍵盤右側 X 27.2–28.6 | F：KB_Body 前緣左右兩端（X 9.75–10.5、26.1–26.85，Y −25.9，Z 23.9–25.2）留實體；鍵盤零件不可進入 X < 9.7 | G 全包，軸承座用 A.fuse 加在 KB_Body 上 |
 | 26 | 移轉手指 × RE_SpacebandPawl；RE_SpacebandPawl 把間隔楔送到間隔楔盒軌（X ≥ 7.66） | D | G 的 AS_SBRail*，高度照 `path.sb_slot`、`cam_pose` |
 | 27 | 第二升降齒條（RE_SEBar）到達分類箱：RE_SEUpperGuide 裝在 E 的 DI_BracketL | E（在 DI_BracketL 左面 X ≈3.9–4.3 留面） | D 用 A.fuse／A.pad 加 |
 | 28 | 推桿長桿：DI_ShifterShaft 在 `kin.SH.HUB` (X −16.40, Z 34.60)，Y 11–13；支座用 A.fuse 加在 FR_CamBracketL 頂部（EP31 #53 說裝在鑄模齒輪臂上，位置相近，列為偏離） | — | E |
@@ -159,14 +166,14 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 | 30 | 組字器圓皮帶：DR_AssemblerPulley ↔ AS_LoosePulley／TightPulley | A | G（皮帶由 G 做） |
 | 31 | 分類器皮帶：DR_DistPulley ↔ DI_ClutchPulley | A | E（皮帶由 E 做） |
 | 32 | 長鍵桿上端 → 操作桿 → 擒縱桿 → 推桿 → verge | F 全包 | 鍵 n → 槽道 `P.KEY_CHANNEL[n]`；鍵 0（e）的擒縱桿輪流推 0、1 號槽 |
-| 33 | 間隔楔鍵的直立連桿 KB_SpacebandRod 上端 → AS_SBKeyLever 右端 | F：桿在 (X 11.75, Y −15.2)，上端 Z 40.6，正常位置；行程 +.25（`kbd` 由按下起算 `KEY_DROP`→`KEY_REL` 上升） | G：AS_SBKeyLever 由此點帶動盒 pawl，讓第一支間隔楔在 `KEY_REL` 時越過擋軌（`path.sb_queue_pose`） |
+| 33 | 間隔楔鍵的直立連桿 KB_SpacebandRod 上端 → AS_SBKeyLever 右端 | F：桿在 (X 11.75, Y −15.2)，上端 Z 40.6，正常位置；行程 +.25：按鍵後 `path.SB_T0` .030 → `path.SB_FREE` .090 上升（用 `kin.cyc` 緩動），`path.SB_BACK` .150 前回到原位 | G：AS_SBKeyLever 由此點帶動盒 pawl，抬起量與 `path.kbd_pose(6, t)` 的上升一致 |
 | 34 | 字模庫下端口 ↔ 組字入口上端：間隙 .035（EP31 p.28） | F（MG 下端照 `P.MAG_LO`、`path.channel_walls`） | G（入口板內壁照 `path.entrance_walls`） |
 | 35 | 槽道入口隔片下端 ↔ 字模庫上端：間隙 .02–.05 | F（`P.MAG_UP`） | E |
 | 36 | 傳送桿、移轉桿、間隔楔桿的軸：DL_LeverShaft (5.60, 25.60) d1.0、RE_TransferShaft (4.50, 33.40) d1.0、RE_SpacebandLeverShaft (4.00, 21.30) d.875，沿 Y；軸承套 FR_ShaftBearing 已在 m11 | m11 | D |
 | 37 | 驅動軸承座 DR_DriveBearing、中間軸座 DR_InterBracket ×2（右側一個靠近拱架右腿、X 32.2–34.8） | A 用 A.fuse／A.pad 加在 FR_Column | — |
 
 - 別人負責的件還沒出現時，照本表的座標先做；出現後再一起檢查。兩個機構互撞時，**表中乙方先讓**；若乙方確實無法讓，寫進回報。
-- 不要替別的模組畫零件（表中指明「全包」者除外）。
+- 不要替別的模組畫零件（表中指明「全包」者除外）。「全包」的 DR_* 由 B、D 在自己的模組裡建立；`bom/10_Drive.csv` 的那幾列要改時寫在回報裡，由主控統一修改（A 看到這幾件列在 TODO 是正常的）。
 
 ### 模組要提供的測試函式（驗收程式會呼叫；沒有對應功能的不用做）
 
@@ -180,30 +187,37 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 
 ## 9. 分工與資料
 
-共同必讀：本文件、`spec.md`、`research/notes/07`–`09`、自己那幾個 `bom/*.csv`、`linotype/kin.py` 與 `path.py` 中相關的類別與函式。LMP＝*Linotype Machine Principles*，頁圖在 `research/raw/pages/LMP-chapterN_pMMM.jpg`；C51／C52 為零件目錄（`research/raw/archive/`，C52 印刷頁 +18＝PDF 頁，C51 印刷頁 +10）；EP31 為 Model 31 安裝手冊，圖在 `research/refimg/ep31/fig_p*.jpg`。
+共同必讀：本文件、`spec.md`、`research/notes/07`–`09`、自己那幾個 `bom/*.csv`、`linotype/kin.py` 與 `path.py` 中相關的類別與函式。LMP＝*Linotype Machine Principles*，頁圖在 `research/raw/pages/LMP-chapterN_pMMM.jpg`；C51／C52 為零件目錄，全部頁面已轉成圖：`research/raw/pages/c51a/…_pNNN.jpg`（第一冊，NNN＝印刷頁 +10）、`c51b/…_pNNN.jpg`（第二冊，NNN＝印刷頁 −233）、`c52/…_pNNN.jpg`（NNN＝印刷頁 +18），左頁是零件照片、右頁是名稱與機型欄；EP31 為 Model 31 安裝手冊，圖在 `research/refimg/ep31/fig_p*.jpg`。
 
 | 代號 | 模組檔 | 內容 | 主要圖頁 |
 |---|---|---|---|
 | A | `m10_drive.py`（10） | 凸輪軸與十個凸輪、驅動軸、離合器、停機連桿、馬達、中間軸、皮帶輪 | LMP ch21、22；C52 p.126–147（已轉圖 `pages/c52/`）；notes 05 A–C、09；EP31 Fig. 1、6、11、13 |
-| B | `m06_casting.py`（06，外加 DR_Segment*、DR_SquareShoe） | 模盤與四個鑄模、模滑座、模盤轉動齒輪、熔鉛鍋、泵、鍋腳與鎖緊桿 | LMP ch12、13；C52 p.24–65；notes 04 C–D、08 §1–2、09 §7；EP31 Fig. 2、3 |
+| B | `m06_casting.py`（06，外加 DR_Segment*、DR_SquareShoe、DR_PotReturnCam） | 模盤與四個鑄模、模滑座、模盤轉動齒輪、熔鉛鍋、泵、鍋腳與鎖緊桿 | LMP ch12、13；C52 p.24–65；notes 04 C–D、08 §1–2、09 §7；EP31 Fig. 2、3 |
 | C | `m05_justify.py`（05）、`m07_eject.py`（07） | 夾口架、夾口、齊行、安全停機、推出、修刀、鉛條與收集盤 | LMP ch10、11、14、15、16；C52 p.8–23、76–109；notes 04 B、E、F；EP31 Fig. 2、5 |
-| D | `m04_delivery.py`（04）、`m08_recovery.py`（08） | 傳送滑座與通道、第一升降臂、移轉滑座、間隔楔桿、第二升降臂 | LMP ch9、10、17；C51 p.242–281；C52 p.1–8；notes 03 F、05 D–E；EP31 Fig. 2、5、10 |
+| D | `m04_delivery.py`（04，外加 AS_ReleasePin、AS_ElevLatch、AS_ElevStopBar）、`m08_recovery.py`（08，外加 DR_SafetyPawlCam） | 傳送滑座與通道、第一升降臂、移轉滑座、間隔楔桿、第二升降臂 | LMP ch9、10、17；C51 p.242–281；C52 p.1–8；notes 03 F、05 D–E；EP31 Fig. 2、5、10 |
 | E | `m09_distributor.py`（09） | 分類箱、抬升、七層分類軌、三螺桿、離合器、推桿、槽道入口 | LMP ch18、19、20；C51 p.282–339；notes 05 F–G；EP31 Fig. 6、11 |
 | F | `m02_magazine.py`（02）、`m01_keyboard.py`（01） | 四個字模庫、庫框與升降、擒縱整條鏈、鍵盤 | LMP ch3、4、27；C51 p.2–53、72–133；notes 02；EP31 Fig. 6–10 |
 | G | `m03_assembling.py`（03） | 組字入口與導片、輸送帶、星輪、組字滑座、組字升降架、間隔楔盒 | LMP ch5–8；C51 p.196–261；notes 03 A–E；EP31 Fig. 5、9；LINE49 正面照 |
 
 LN（`lines.py`，1,820 個字模與 12 支間隔楔的全程動作）、機架 m11、檢查程式、整合由主控負責。字模與間隔楔的路徑已驗證彼此不互穿，**不要改**；機構要讓路給它們。
 
-## 10. 完成標準
+## 10. 完成標準：分兩次交件
 
-1. `tools/selfcheck.py --own <自己>`：沒有 FAIL（WAIT 可以，因為別的機構還沒好）。
-2. `tools/collide.py --own <自己> --focus <自己>`：相關主控全程掃描（cam 0:360:2、kbd 0:8.5:0.03、dist 0:12:0.07、drive 0:1:0.02，只掃會影響自己的），未宣告互穿 0 對；宣告的接觸都有理由。與別人的未完成件互穿時要寫明。
-3. 動作與功能：自己機構的每個功能動作真的由機構造成（例如夾口由楔撐開、pawl 真的擋住），不是分別做動畫。列出「timing.csv 變數 → 用哪個物件的哪個方向可以量到」。
-4. 外觀：至少 6 張不同角度的算圖（含特寫）自己看過，並與參考圖並排比較 3 輪，每輪列出 ≥ 10 個差異、修正主要差異。紀錄寫在 `docs/modules/<nn>.md`（表格：輪次、差異、嚴重度 major／minor、處理 fixed／open／accepted 與理由、參考圖頁、自己的算圖檔名）。
-   外形要像真的鑄造、車削、銑削零件：有加強肋、凸台、加工座面、圓角、倒角、螺絲槽、油孔；不可只是方塊加圓柱。
-5. 每件有 `A.out`；每個軸承有油孔或油杯的合理位置；螺絲都真的鎖到東西（有過孔與螺孔）。
-6. `docs/modules/<nn>.md` 另外記錄：主要尺寸與依據（A／B／C）、簡化之處、已知問題。
+### 第一次交件：機構骨架會動、不互穿
 
-## 11. 回報格式（最後一則訊息，600 字以內）
+1. 所有軸、支點、滾子、桿、連桿、滑座、齒輪、凸輪、彈簧、夾具、軌道都在介面座標上，動作由 `kin`／`path`／`demo` 算出並宣告（turn、joint、gear、cam、spring、touch）。功能動作真的由機構造成（例如夾口由楔塊壓緊、pawl 的擋面真的在字模前面），不是各自做動畫。
+   外形先抓對輪廓與主要特徵（輪轂、耳座、彎折、窗口、肋），細節下一次再加；但不可用一個方塊代表一個零件。大量重複件（鍵、verge、pawl、導片、隔片）這次就要全數到位。
+2. `tools/selfcheck.py --own <自己>`：沒有 FAIL。TODO（還沒做的零件）可以留到第二次交件，但要逐項列在回報裡。WAIT 可以。
+3. `tools/collide.py --own <自己> --focus <自己>`：掃會影響自己的主控（cam 0:360:2、kbd 0:8.5:0.03、dist 0:12:0.07、drive 0:1:0.02），未宣告互穿 0 對。與別人的件互穿、而且照介面表是對方要讓時，寫明零件對與位置。
+4. 看過至少 4 張不同角度的算圖（含運動到一半的狀態），確認沒有懸空、倒裝、比例怪異。
+5. 不做照片比對、不做拆解方向、小螺絲可以先不放。
 
-1. 完成的零件數／清單數、尚缺的件與原因。2. selfcheck、collide 的實際輸出摘要（含指令）。3. 與介面表不同的地方。4. 需要主控處理的事（中央檔案的修改建議、和別人衝突的零件對）。5. timing 變數對照表。6. 最不確定的 3 點。
+### 第二次交件（主控整合七個模組、排除衝突後再通知）：細節、照片比對、小零件、拆解
+
+1. 清單上的零件全部到位，selfcheck 沒有 FAIL 也沒有 TODO；collide 用全部模組重跑 0 對。
+2. 外形像真的鑄造、車削、銑削零件：加強肋、凸台、加工座面、圓角、倒角、螺絲槽、油孔。每個軸承有油孔或油杯；螺絲都真的鎖到東西（有過孔與螺孔）；每件有 `A.out`。
+3. 與參考圖並排比較至少 3 輪，每輪列出 ≥ 10 個差異並修正主要差異。紀錄寫在 `docs/modules/<nn>.md`（表格：輪次、差異、嚴重度 major／minor、處理 fixed／open／accepted 與理由、參考圖頁、自己的算圖檔名），另外記錄主要尺寸與依據（A／B／C）、簡化之處、已知問題。
+
+## 11. 回報格式（最後一則訊息，700 字以內）
+
+1. 完成的零件種數／清單種數、尚缺的件與原因。2. selfcheck、collide 的實際輸出摘要（含指令）。3. 與介面表不同的地方。4. 需要主控處理的事（中央檔案的修改建議、和別人衝突的零件對）。5. 「timing.csv 變數 → 用哪個物件的哪個方向可以量到」對照表。6. 最不確定的 3 點。沒做完就照實說做到哪裡。

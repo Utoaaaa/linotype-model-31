@@ -13,7 +13,7 @@ DL_LongFingerLower,長手指（下）,D-3260,1,約 1.5 吋,DL_LongFingerUpper,�
 DL_LongFingerPin,長手指鉸銷,D-3264,1,1/8×7/16 吋,DL_LongFingerBlock,隨滑座,鋼,C51-2 p.255,A,,
 DL_SlideHead,滑座頭,D-3624,1,寬 13/16 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255,A,,
 DL_SlideRod,滑座導桿,D-1638,1,直徑約 3/8 吋；長約 19 吋,DL_ChannelFront,固定,鋼,C51-2 p.255,B,,
-DL_ReleasingBar,滑座釋放桿,D-1886,1,約 2 吋,DL_ChannelFront,擺動,鋼,C51-2 p.255,B,,
+DL_ReleasingBar,升降架鎖扣釋放條（trail）,D-1886,1,長約 8 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP Fig. 3-9,B,,滑座左移時推開升降架鎖扣並擋住它再扣上
 DL_Pawl,傳送 pawl,D-214,1,約 1.4 吋,DL_ChannelFront,擺動,鋼,C51-2 p.255；LMP p.102,B,,在右端扣住滑座
 DL_PawlSpring,傳送 pawl 彈簧,D-216,1,尺寸推定,DL_ChannelFront,伸縮,鋼,C51-2 p.255,C,S022,
 DL_SlideStop,滑座止擋,D-1548,1,約 1.2 吋,DL_ChannelFront,固定,鋼,C51-2 p.255,B,,

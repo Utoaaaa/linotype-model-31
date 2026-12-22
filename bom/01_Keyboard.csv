@@ -4,7 +4,6 @@ KB_SidePlateL,鍵盤左側板,H-1,1,高約 6 吋,KB_Body,固定,鑄鐵,C51-1 p.5
 KB_SidePlateR,鍵盤右側板,H-2270,1,高約 6 吋,KB_Body,固定,鑄鐵,C51-1 p.5,B,,
 KB_TopPlate,鍵盤面板,H-2281,1,鍵列前後 6 列、左右 15 行,KB_Body,固定,鋼,C51-1 p.5；LMP p.47,B,,每鍵一個長槽
 KB_Post,鍵盤支柱,H-2481,2,直徑約 0.75 吋,KB_Body,固定,鋼,C51-1 p.5,B,,左件料號 H-2482
-KB_FrontBar,鍵盤前緣圓桿,,1,直徑約 0.6 吋；長約 16.5 吋,KB_Body,固定,鋼,LINE49 照片,B,,料號查不到
 KB_KeyButton,鍵帽,H-74,90,鍵距約 0.93 吋；約 0.5 吋方,KB_KeyLever,隨鍵桿擺動,塑料,C51-1 p.10；EP31 p.3 平面圖,B,,左 30 黑、中 30 藍、右 30 白
 KB_KeyLever,鍵桿,H-2256,90,六種長度；厚約 0.05 吋,KB_FulcrumRod,繞支桿擺動,鋼,C51-1 p.10–11；LMP p.47,B,,六列料號 H-2256 至 H-2261
 KB_FulcrumRod,鍵桿支桿,H-489,6,每列一支,KB_Body,固定,鋼,C51-1 p.10–11；LMP p.47,B,,直徑推定
@@ -16,7 +15,7 @@ KB_Trigger,凸輪架 trigger,H-15,90,厚約 0.05 吋,KB_TriggerRod,繞鋼線擺�
 KB_TriggerRod,trigger 鉸鏈鋼線,H-145,2,直徑 1/16 吋,KB_YokeFrame,固定,鋼,C51-1 p.14–17；LMP p.54,B,,前後各一
 KB_CamYoke,凸輪架（yoke）,H-875,90,長約 2.6 吋,KB_YokeRod,繞鉸桿擺動,鋼,C51-1 p.16–17；LMP p.49–51,B,,前唇壓在 trigger 上
 KB_YokeRod,凸輪架鉸桿,,2,直徑約 3/16 吋,KB_YokeFrame,固定,鋼,LMP p.49,C,S014,
-KB_Cam,鍵盤凸輪,H-2253,90,外徑約 0.93 吋；厚約 0.10 吋,KB_CamYoke,隨 yoke；放開後轉一圈,鋼,C51-1 p.16–17；LMP p.49–53,C,S014,偏心且部分有齒
+KB_Cam,鍵盤凸輪,H-2253,90,平均直徑約 1.12 吋（滾筒直徑 1、280 rpm、一圈 .24 秒推得）；厚約 0.10 吋,KB_CamYoke,隨 yoke；放開後轉一圈,鋼,C51-1 p.16–17；LMP p.49–53,C,S014,偏心且部分有齒
 KB_YokeFrame,凸輪架框（前、後）,H-887,2,長約 16 吋,KB_Body,固定,鑄鐵,C51-1 p.14–15,B,,後件料號 H-888
 KB_CamStopStrip,凸輪停止片,H-2376,4,前後各分左右,KB_YokeFrame,固定,鋼,C51-1 p.14–15；LMP p.55,B,,其餘料號 H-2377 至 H-2379
 KB_RubberRoll,橡膠滾筒,H-2601,2,直徑 1 吋,KB_RollShaft,隨軸連續旋轉,橡膠,C51-1 p.12–13；HL p.5,B,,目錄列 Model 31；直徑出自通用維修書

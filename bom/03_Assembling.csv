@@ -1,5 +1,5 @@
 物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
-AS_EntrancePlateUpper,組字入口上板（傾斜段）,D-2987,1,寬約 17.5 吋；斜 37 度,FR_FacePlate,固定,鑄鐵,C51-1 p.203；LMP p.79,B,,料號為整塊總成
+AS_EntrancePlateUpper,組字入口上板（傾斜段）,D-2987,1,寬約 17.5 吋；斜面約 32.5 度（由字模庫下端與導片位置推得）,FR_FacePlate,固定,鑄鐵,C51-1 p.203；LMP p.79,B,,料號為整塊總成
 AS_EntrancePlateLower,組字入口下板（垂直段）,,1,下緣沿輸送帶傾斜,FR_FacePlate,固定,鑄鐵,LMP p.79；C51-1 p.202 圖,B,,
 AS_Guide,組字導片,J-2508,28,28 片；相鄰間距小於 3/4 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.207；LMP p.79,B,,料號為第一片；其餘 J-5513 至 J-2533
 AS_GuideRodUpper,導片上鎖桿,J-4821,1,長 15 7/8 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.203,A,,
@@ -9,17 +9,17 @@ AS_CoverHinge,入口蓋鉸鏈條,D-5023,1,長約 16 吋,FR_FacePlate,固定,鋼,
 AS_CoverBuffer,入口蓋彈性緩衝片,D-4488,2,約 14×1 吋,AS_EntranceCover,固定,橡膠,C51-1 p.209,B,,
 AS_CoverLatch,入口蓋鎖扣,D-1483,1,約 1.5 吋,AS_EntranceCover,固定,鋼,C51-1 p.205,B,,
 AS_Belt,字模輸送帶,D-4059,1,長 43 3/4 吋；寬推定 0.5 吋,AS_BeltPulley,隨輪循環,皮革,C51-1 p.231–233,C,S018,長度為 A 級；寬度查不到
-AS_BeltPlate,輸送帶支撐板,D-829,1,長約 12 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205,B,,
+AS_BeltPlate,輸送帶支撐板,D-829,1,長 14 15/64 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205,B,,
 AS_BeltPulley,輸送帶驅動輪,D-3245,1,三輻；直徑推定 3.2 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.230–231；LMP Fig. 1-5,C,S018,
-AS_IdlerPulley,輸送帶惰輪,D-5410,1,直徑推定 2 吋,AS_IdlerStud,連續旋轉,黃銅,C51-1 p.205；LMP Fig. 3-5,C,S018,
+AS_IdlerPulley,輸送帶惰輪,D-5410,1,直徑推定 3.2 吋（與驅動輪相同，皮帶長 43 3/4 吋才吻合）,AS_IdlerStud,連續旋轉,黃銅,C51-1 p.205；LMP Fig. 3-5,C,S018,
 AS_IdlerStud,惰輪軸柱,D-5411,1,3/8-16,AS_BeltPlate,固定（可調張力）,鋼,C51-1 p.205,B,,
 AS_Block,組字座,D-6435,1,約 6×5 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.231；LMP Fig. 1-5,B,,
 AS_PulleyShaft,組字驅動軸,D-6650,1,直徑約 1/2 吋,AS_Block,連續旋轉,鋼,C51-1 p.231,B,,
 AS_TightPulley,固定驅動輪,D-1896,1,直徑約 3 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,
 AS_LoosePulley,空轉輪,D-6653,1,直徑約 3 吋,AS_PulleyShaft,停在軸上,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,皮帶移到此輪時組字器停止
-AS_PulleyGear,組字驅動齒輪,D-3043,1,齒數推定,AS_PulleyShaft,連續旋轉,鋼,C51-1 p.230–231,C,S019,
-AS_IntermediateGear,組字中間齒輪,D-5657,1,齒數推定,AS_Block,連續旋轉,鋼,C51-1 p.230–231,C,S019,
-AS_StarPinion,星輪小齒輪,D-5761,1,齒數推定,AS_StarShaft,經摩擦片帶動星輪軸,鋼,C51-1 p.232–233；LMP p.80,C,S019,
+AS_PulleyGear,組字驅動齒輪,D-3043,1,24 齒（推定）,AS_PulleyShaft,連續旋轉,鋼,C51-1 p.230–231,C,S019,
+AS_IntermediateGear,組字中間齒輪,D-5657,1,28 齒（推定）,AS_Block,連續旋轉,鋼,C51-1 p.230–231,C,S019,
+AS_StarPinion,星輪小齒輪,D-5761,1,28 齒（推定）,AS_StarShaft,經摩擦片帶動星輪軸,鋼,C51-1 p.232–233；LMP p.80,C,S019,
 AS_StarShaft,星輪軸,D-6491,1,長 2.440 吋,AS_Block,連續旋轉,鋼,C51-1 p.232–233,A,,90 字元用
 AS_StarWheel,星輪,D-5221,1,外徑 1 吋；四臂；方孔,AS_StarShaft,連續旋轉,鋼,C51-1 p.232–233,A,,材質查不到（S019）
 AS_FrictionDisk,星輪摩擦片,D-5762,1,直徑約 0.8 吋,AS_StarShaft,連續旋轉,黃銅,C51-1 p.232–233；LMP p.83,B,,
@@ -59,9 +59,10 @@ AS_GibR,升降架右導條,D-5964,1,長 5 3/4 吋,FR_FacePlate,固定,鋼,C51-2 
 AS_BufferFront,字模緩衝塊（前）,D-646,1,約 0.9×0.1 吋,AS_ElevFront,隨升降架,纖維,C51-2 p.249；LMP p.95,B,,尺寸依通道
 AS_BufferBack,字模緩衝塊（後）,D-3345,1,約 0.9×0.1 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249；LMP p.95,B,,尺寸依通道
 AS_ReleasePin,傳送滑座觸發銷,D-87,1,直徑約 1/8 吋,AS_ElevBack,隨升降架,鋼,C51-2 p.249,B,,
-AS_ElevLever,升降架槓桿,BB-478,1,臂長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.251,C,S021,
-AS_ElevLeverShaft,升降架槓桿軸,BB-434,1,長約 20 吋,FR_FacePlate,擺動,鋼,C51-2 p.251,B,,
-AS_ElevHandle,升降架手柄,BB-423,1,長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.251；LINE49,B,,在鍵盤右側
+AS_ElevLever,升降架槓桿,BB-478,1,臂長約 10.7 吋（由軸位與升降行程推得）,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251,C,S021,在軸左端；由鍵盤左側往後上方伸到升降架下方
+AS_ElevLeverShaft,升降架槓桿軸,BB-434,1,長約 20 吋,KB_Body,擺動,鋼,C51-2 p.250–251；LINE49,B,,沿鍵盤前緣
+AS_ElevShaftSleeve,升降架槓桿軸套管,BB-713,1,直徑約 0.6 吋；長約 15 吋,AS_ElevLeverShaft,套在軸上,鋼,C51-2 p.250–251；LINE49,B,,正面照中鍵盤前緣的亮圓桿
+AS_ElevHandle,升降架手柄,BB-423,1,長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251；LINE49,B,,在鍵盤右側；往下壓使升降架上升
 AS_ElevLink,升降架連桿,D-5392,1,孔距約 6 吋,AS_ElevLever,平面運動,鋼,C51-2 p.251,C,S021,
 AS_ElevSpring,升降架平衡彈簧,H-3959,1,外徑 1/2 吋；長 4 3/4；線徑 .074,AS_ElevLeverShaft,伸縮,鋼,C51-2 p.251、411,A,,
 AS_SBBoxFront,間隔楔盒前板,D-782,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6；LINE49,B,,

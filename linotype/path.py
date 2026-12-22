@@ -350,11 +350,54 @@ def line_push(i, t):
 
 
 def elev_z(t):
-    """組字升降架的高度。"""
+    """整行字模被組字升降架抬起的高度（字模留在上面，由傳送滑座帶走）。升降架本體用 elev_slide。"""
     from . import demo
     s = demo.schedule()
     u = min(max((t - s["up0"]) / demo.ELEV_DT, 0.0), 1.0)
     return (P.Z_DEL - P.Z_ASM) * K.cyc(u)
+
+
+ELEV_BACK = 0.45            # 鎖扣推開後升降架落回的時間（自重減去平衡彈簧；最大加速度 .34 g） C
+ELEV_CLEAR = 0.15           # 整行右端離開升降架左端多遠，滑座上的長條才推開鎖扣 C
+ASM_BACK = (0.42, 0.40)     # 組字滑座：升降架開始上升後多久煞車放開（長楔已高過手指）、發條拉回右端的時間 C
+
+
+@lru_cache(None)
+def elev_free():
+    """升降架鎖扣被推開的時刻（kbd 秒）。"""
+    from . import demo
+    s = demo.schedule()
+    a, b = s["del0"], s["del1"]
+    for _ in range(60):
+        m = (a + b) / 2
+        a, b = (m, b) if del_x(m) > P.ELEV_X[0] - ELEV_CLEAR else (a, m)
+    return b
+
+
+def elev_slide(t):
+    """升降架本體的高度：手柄抬起 → 鎖扣扣住 → 滑座推開鎖扣 → 落回最低位置。"""
+    return elev_z(t) - (P.Z_DEL - P.Z_ASM) * K.cyc(min(max((t - elev_free()) / ELEV_BACK, 0.0), 1.0))
+
+
+def asm_slide(t):
+    """組字滑座手指右面的 X：組字中貼著行的左端，整行抬走後由發條拉回起點。"""
+    from . import demo
+    s = demo.schedule()
+    x = line_left(min(t, s["up0"]))
+    return x + (P.X_LINE_ASM - x) * K.cyc(min(max((t - s["up0"] - ASM_BACK[0]) / ASM_BACK[1], 0.0), 1.0))
+
+
+def kbd_marks():
+    """kbd 主控中升降架、組字滑座、傳送滑座動作的取樣時刻（含所有轉折）。"""
+    from . import demo
+    s = demo.schedule()
+    ts = {0.0, s["kbd_end"]}
+    for a, b in ((s["up0"], s["up1"]), (s["del0"], s["del1"]), (elev_free(), elev_free() + ELEV_BACK),
+                 (s["up0"] + ASM_BACK[0], s["up0"] + sum(ASM_BACK))):
+        ts.update(np.linspace(a, b, 49).tolist())
+    for j, a in enumerate(s["arrive"]):
+        ts.update(np.linspace(a, a + 0.14, 15).tolist())
+    return sorted(ts)
 
 
 def del_x(t):
@@ -724,7 +767,7 @@ def lane_walls(lane, poses, s0, s1, n=60):
 
 
 def entrance_walls(ch=None, clear=0.012):
-    """組字入口的導板內面（Y, Z）：(前方蓋板側, 後方底板側)，已含間隙。"""
+    """組字入口的導板內面（Y, Z）：(下方／後方底板側, 上方／前方蓋板側)，已含間隙。"""
     ch = P.DEMO_CHANNELS[0] if ch is None else ch
     mo = _fall(ch)[0]
     ps = [_ent_pose(ch, s) for s in np.linspace(mo.k[0][1] + 0.3, mo.x, 160)]
@@ -734,7 +777,7 @@ def entrance_walls(ch=None, clear=0.012):
 
 
 def channel_walls(ch=None, clear=0.012):
-    """槽道入口的導板內面（Y, Z）：(前側, 後側)，由失去支撐到字模庫上端。"""
+    """槽道入口的導板內面（Y, Z）：(後側, 前側)，由失去支撐到字模庫上端。"""
     i = ORDER[0] if ch is None else P.DEMO_CHANNELS.index(ch)
     e = _dist(i)
     ps = []
