@@ -129,8 +129,8 @@ def _beam(A):
     it = A.add("DI_Beam", s, at=(20.0, Y0, Z_BEAM), minus=holes, cast=dict(fillet=.16, round_=.06, voxel=.10))
     A.cut(it, g.box(3, 34.50, 10, 15, 74.2, Z_BEAM), g.box(34.45, 41, 10, 15, 74.2, 75.00), g.box(3, 40, 10.7, BEAM_Y[0], 74.4, 75.72),
           g.box(3, 40.5, Y0 - .182, Y0 + .182, 74.2, Z_SLOT), g.box(3, 3.95, 10, 15, 74, 78), g.box(3, 40, ya - .5, ya, 75, 79))
-    for x in FR.BEAM_BOLT_X:                            # EP5 步驟 40：兩支 5/8 吋六角螺栓；由拱架前面的凸台（面 Y 1.90）鎖進梁
-        A.raw.screw("DI_Screw", .625, P.ARCH_BACK - 1.90 + 1.06, (x, 1.90, FR.BEAM_BOLT_Z), (0, 1, 0), "hex", through=["FR_Arch"], into=it, parent=it)
+    for x in FR.BEAM_BOLT_X:                            # EP5 步驟 40：兩支 5/8 吋六角螺栓；由拱架前面的凸台鎖進梁
+        A.raw.screw("DI_Screw", .625, P.ARCH_BACK - FR.BEAM_BOSS_Y + 1.06, (x, FR.BEAM_BOSS_Y, FR.BEAM_BOLT_Z), (0, 1, 0), "hex", through=["FR_Arch"], into=it, parent=it)
     return it
 
 

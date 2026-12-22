@@ -31,7 +31,7 @@ BLK = (.93, 1.18)                       # 凸輪架前唇底、頂（正常位�
 CROWN = .25
 LIP_GAP = .020              # 正常位置：前唇頂到短鍵桿底
 FALL = .050                 # trigger 放開後前唇落下的距離
-SB_GAP, SB_FALL = .010, .025        # 間隔楔：同上兩個量（SB_T0 只留 .030 s，行程要短）
+SB_GAP, SB_FALL = .010, .025        # 間隔楔：同上兩個量（凸輪落到滾筒後 .015 s 就要開始抬桿，行程要短）
 OVER = .008                 # 凸輪轉完前，前唇高過 trigger 的量
 TRG = np.array([-.36, .48])             # trigger 鉸鏈
 TRG_ARM = .26
@@ -118,7 +118,7 @@ def _fallen(kind):
 
 
 SB_LIFT = .25               # 約定表 33
-SB_LAND = .0150             # 間隔楔凸輪落到滾筒的時刻
+SB_LAND = demo.KEY_DROP     # 間隔楔凸輪落到滾筒的時刻：和字模鍵相同
 SB_DOWN = W.SB_BACK - .001   # 與 path.sb_lift 的落回同步
 
 

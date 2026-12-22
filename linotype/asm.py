@@ -44,8 +44,14 @@ class Curve:
         self.extend = extend
 
     @staticmethod
-    def sample(fn, xs, eps=1e-4, extend=False):
+    def sample(fn, xs, eps=1e-4, extend=False, gap=2e-6):
+        """gap：節點的最小間距。Blender 會把太近的關鍵點併掉（見 scene.XK），所以在這裡先去掉後面那一個；頭尾保留。"""
         xs = np.unique(np.round(np.asarray(xs, float), 9))
+        keep = [xs[0]]
+        for x in xs[1:-1]:
+            if x - keep[-1] >= gap and xs[-1] - x >= gap:
+                keep.append(x)
+        xs = np.array(keep + [xs[-1]]) if len(xs) > 1 else xs
         y = np.array([fn(x) for x in xs])
         sl = np.zeros_like(y)
         sr = np.zeros_like(y)
@@ -489,7 +495,7 @@ class Asm:
         it = self.find(item)
         if master not in MASTERS:
             raise KeyError(f"沒有主控 {master}")
-        c = fn if isinstance(fn, Curve) else Curve.sample(fn, xs, extend=extend)
+        c = fn if isinstance(fn, Curve) else Curve.sample(fn, xs, extend=extend, gap=2e-5 if master == "cam" else 2e-6)
         if c.const and abs(c.y[0]) <= 1e-12:
             return c
         if ch in it.drv and it.drv[ch][0] != master and ch in MOVE:

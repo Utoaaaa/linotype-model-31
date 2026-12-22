@@ -1,5 +1,5 @@
 {
- "stage": 3,
+ "stage": 5,
  "round": 3,
  "mechanism": "06",
  "date": "2026-12-23",
@@ -32,7 +32,7 @@
     "CA_PotLegCap",
     "CA_PotLegBushing"
    ],
-   "render": "verification/compare/img/s3_r3_06_01.jpg"
+   "render": "verification/compare/img/s5_r3_06_01.jpg"
   },
   {
    "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p120.jpg",
@@ -56,7 +56,7 @@
     "CA_PotJacket",
     "CA_Crucible"
    ],
-   "render": "verification/compare/img/s3_r3_06_02.jpg"
+   "render": "verification/compare/img/s5_r3_06_02.jpg"
   },
   {
    "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p046.jpg",
@@ -82,7 +82,7 @@
     "CA_DiskGuideUpper",
     "CA_DiskGuideLower"
    ],
-   "render": "verification/compare/img/s3_r3_06_03.jpg"
+   "render": "verification/compare/img/s5_r3_06_03.jpg"
   },
   {
    "photo": "research/refimg/ep31/fig_p014.jpg",
@@ -96,7 +96,7 @@
    "view": "v:-10,-75,31:-11.2,-14,27.5:110:06.11",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s3_r3_06_04.jpg"
+   "render": "verification/compare/img/s5_r3_06_04.jpg"
   },
   {
    "photo": "research/refimg/commons/Linotype_mold_and_pot.png",
@@ -120,7 +120,7 @@
     "CA_PumpBracket",
     "CA_MouthThermostat"
    ],
-   "render": "verification/compare/img/s3_r3_06_05.jpg"
+   "render": "verification/compare/img/s5_r3_06_05.jpg"
   },
   {
    "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p098.jpg",
@@ -136,82 +136,82 @@
    "hide": [
     "CA_PotLeg"
    ],
-   "render": "verification/compare/img/s3_r3_06_06.jpg"
+   "render": "verification/compare/img/s5_r3_06_06.jpg"
   }
  ],
  "diffs": [
   {
-   "id": "s3r3-06-01",
+   "id": "s5r3-06-01",
    "severity": "major",
    "text": "噴口溫控盒正面只有一顆小圓鈕，C52 p.80 是佔滿正面的面板與大刻度盤",
    "status": "fixed",
    "resolution": "改為整片面板，刻度盤直徑約 1.7 吋"
   },
   {
-   "id": "s3r3-06-02",
+   "id": "s5r3-06-02",
    "severity": "minor",
    "text": "刻度盤的指針是圓鈕上一條凸線，圖上是水滴形指針",
    "status": "fixed",
    "resolution": "改水滴形指針，中央有軸頭"
   },
   {
-   "id": "s3r3-06-03",
+   "id": "s5r3-06-03",
    "severity": "minor",
    "text": "噴口溫控盒面板沒有四角螺絲",
    "status": "fixed",
    "resolution": "加四支 8-32 螺絲鎖進盒身"
   },
   {
-   "id": "s3r3-06-04",
+   "id": "s5r3-06-04",
    "severity": "minor",
    "text": "刻度盤沒有數字；圖上 0 在上方，左右各 1–5",
    "status": "fixed",
    "resolution": "加凸字 0 與左右 1–5"
   },
   {
-   "id": "s3r3-06-05",
+   "id": "s5r3-06-05",
    "severity": "minor",
    "text": "刻度盤缺 HOT、COLD 字樣與下方收窄的外形",
    "status": "open",
    "resolution": "模型用整圓盤，字樣未做"
   },
   {
-   "id": "s3r3-06-06",
+   "id": "s5r3-06-06",
    "severity": "minor",
    "text": "模盤小齒輪的環溝偏後，目錄上在齒寬中間",
    "status": "fixed",
    "resolution": "環溝移到齒寬中央"
   },
   {
-   "id": "s3r3-06-07",
+   "id": "s5r3-06-07",
    "severity": "minor",
    "text": "小齒輪前端的齒沒有倒斜角",
    "status": "fixed",
    "resolution": "齒前端車出斜角"
   },
   {
-   "id": "s3r3-06-08",
+   "id": "s5r3-06-08",
    "severity": "minor",
    "text": "EP31 Fig. 5 小齒輪下方是有三個孔的方板，模型的下導件是斜塊加六角螺栓",
    "status": "open",
    "resolution": "那塊板的名稱與用途查不到"
   },
   {
-   "id": "s3r3-06-09",
+   "id": "s5r3-06-09",
    "severity": "minor",
    "text": "C52 p.80 兩條軟管之間有夾片固定，模型沒有",
    "status": "open",
    "resolution": "夾片尺寸與固定位置查不到"
   },
   {
-   "id": "s3r3-06-10",
+   "id": "s5r3-06-10",
    "severity": "minor",
    "text": "泵托架右側面沒有目錄上的兩個凸台孔",
    "status": "open",
    "resolution": "孔的用途查不到，不推測"
   },
   {
-   "id": "s3r3-06-11",
+   "id": "s5r3-06-11",
    "severity": "minor",
    "text": "插圖的鍋是煤氣鍋（圓頂排氣口、瓦斯管與閥），模型是電鍋",
    "status": "accepted",

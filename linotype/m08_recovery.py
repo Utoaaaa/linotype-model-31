@@ -709,7 +709,12 @@ SP_NOSE = tuple(AX + _n * ((7.875 + SP_NR + .012) / float(np.linalg.norm(_n)))) 
 SP_OPEN = 8.6                                         # 推開角：凸輪片外半徑留在驅動軸表面（8.33）以內
 SP_X = (2.05, 2.45)
 SN_X = (1.35, 1.72)                                   # 圓鼻的 X：在凸輪 10 外帶左邊、輻板外緣上方
-f_sp = K.T("safety_pawl_se")
+_f_sp = K.T("safety_pawl_se")
+
+
+def f_sp(t):
+    """凸輪片推開的比例。長臂回程（約 301–320 度）把 pawl 頂開的那一段不是凸輪推的，由 safety_pawl() 的接觸幾何決定。"""
+    return _f_sp(t) if t < 260.0 else 0.0
 
 
 def _tooth(t, a=None):

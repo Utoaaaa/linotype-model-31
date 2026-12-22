@@ -148,7 +148,7 @@ def _dedupe(pts):
 FONTS = ["/System/Library/Fonts/Supplemental/Georgia.ttf",
          "/System/Library/Fonts/Supplemental/Times New Roman.ttf"]
 CAP_PT = 6.8                    # 10 點字的大寫高（點） C
-GLYPH = {"lq": "‘", "rq": "’", "rule": "_", "emdash": "—", "oe": "Œ", "ae": "Æ", "emldr": "··", "enldr": "·",
+GLYPH = {"lq": "‘", "rq": "’", "rule": "_", "emdash": "—", "oe": "œ", "ae": "æ", "emldr": "··", "enldr": "·",
          "emsp": "", "figsp": "", "thin": ""}
 _GLY = {}
 

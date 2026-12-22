@@ -120,6 +120,23 @@ def weighted_normals(me):
     return out
 
 
+def same_keys(a, b):
+    """兩件的形狀鍵與驅動曲線都相同（1e-6 吋）才可以共用網格：形狀鍵的值存在網格上，不在物件上。"""
+    if list(a.keys) != list(b.keys):
+        return False
+    for k in a.keys:
+        da, db = a.drv.get("key:" + k), b.drv.get("key:" + k)
+        if not np.allclose(a.keys[k], b.keys[k], atol=1e-6, rtol=0) or (da is None) != (db is None):
+            return False
+        if da is None:
+            continue
+        x = np.union1d(da[1].x, db[1].x)
+        x = np.union1d(x, (x[1:] + x[:-1]) / 2)
+        if da[0] != db[0] or max(abs(da[1](q) - db[1](q)) for q in x) > 1e-6:
+            return False
+    return True
+
+
 def export(A, materials):
     """建立全部物件。materials(name) 回傳 bpy 材質。"""
     A.link()
@@ -135,17 +152,23 @@ def export(A, materials):
         cols[n] = c
     hc = bpy.data.collections.new("99_Tracks")
     s.collection.children.link(hc)
-    cache = {}
+    cache, keyed = {}, {}
     made = {}
     for it in A.items.values():
+        new = False
         if it.empty:
             ob = bpy.data.objects.new(it.name, None)
             ob.empty_display_size = 5
             hc.objects.link(ob)
         else:
-            key = (g.mesh_hash(it.final), tuple(it.mats), it.smooth, bool(it.keys) and it.name)
+            key = (g.mesh_hash(it.final), tuple(it.mats), it.smooth, bool(it.keys))
+            if it.keys:
+                twin = next((q for q in keyed.get(key, ()) if same_keys(A.items[q], it)), None)
+                key += (twin or it.name,)
+                keyed.setdefault(key[:4], []).append(it.name)
             me = cache.get(key)
-            if me is None:
+            new = me is None
+            if new:
                 me = g.to_bmesh_data(it.final, it.name, MM)
                 for m in it.mats:
                     me.materials.append(materials(m))
@@ -163,7 +186,7 @@ def export(A, materials):
                 ob["grade"] = row["可信度"]
             for k, v in it.props.items():
                 ob[k] = v
-            if it.keys:
+            if it.keys and new:
                 ob.shape_key_add(name="Basis")
                 for k, co in it.keys.items():
                     kb = ob.shape_key_add(name=k)
@@ -190,7 +213,7 @@ def export(A, materials):
             elif ch == "hide":
                 add_driver(ob, "hide_render", None, pr, c)
                 add_driver(ob, "hide_viewport", None, pr, c)
-            elif ch.startswith("key:"):
+            elif ch.startswith("key:") and new:
                 kb = ob.data.shape_keys.key_blocks[ch[4:]]
                 add_driver(ob.data.shape_keys, f'key_blocks["{kb.name}"].value', None, pr, c)
     bpy.context.view_layer.update()

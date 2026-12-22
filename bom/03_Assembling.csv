@@ -18,12 +18,14 @@ AS_TensionStud,張力輪軸,D-5456,1,直徑約 3/8 吋,AS_TensionBracket,固定,
 AS_TensionBracket,張力輪托座,D-5454,1,約 1.6×1.8 吋,FR_FacePlate,固定（可調張力）,鑄鐵,C51-1 p.204–205；EP31 Fig. 12 #2、步驟 152,B,,原件是擺臂 D-5453 加扭簧 D-5455；這裡把擺臂併入托座，外形為推定
 AS_Block,組字座,D-6435,1,約 6×5 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.231；LMP Fig. 1-5,B,,
 AS_PulleyShaft,組字驅動軸,D-6650,1,直徑約 1/2 吋,AS_Block,連續旋轉,鋼,C51-1 p.231,B,,
-AS_TightPulley,固定驅動輪,D-1896,1,直徑約 3 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,
-AS_LoosePulley,空轉輪,D-6653,1,直徑約 3 吋,AS_Block,停在軸上,鑄鐵,C51-1 p.231；LMP Fig. 1-5,C,S018,皮帶移到此輪時組字器停止；空轉不隨軸轉，父零件改為組字座
-AS_PulleyGear,組字驅動齒輪,D-3043,1,24 齒（推定）,AS_PulleyShaft,連續旋轉,鋼,C51-1 p.230–231,C,S019,
-AS_IntermediateGear,組字中間齒輪,D-5657,1,28 齒（推定）,AS_Block,連續旋轉,鋼,C51-1 p.230–231,C,S019,
-AS_StarPinion,星輪小齒輪,D-5761,1,28 齒（推定）,AS_StarShaft,經摩擦片帶動星輪軸,鋼,C51-1 p.232–233；LMP p.80,C,S019,
-AS_StarShaft,星輪軸,D-6491,1,長 2.440 吋,AS_Block,連續旋轉,鋼,C51-1 p.232–233,A,,90 字元用
+AS_TightPulley,固定驅動輪,D-1896,1,直徑約 3 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.229–231；LMP Fig. 1-5,C,S018,在空轉輪前方
+AS_LoosePulley,空轉輪,D-6653,1,直徑約 3 吋,AS_Block,停在軸上,鑄鐵,C51-1 p.229–231；LMP Fig. 1-5,C,S018,軸的最後端；皮帶移到此輪時組字器停止；空轉不隨軸轉，父零件改為組字座
+AS_PulleyWasher,空轉輪墊圈,D-1857,1,直徑約 .8 吋,AS_PulleyShaft,隨軸旋轉,鋼,C51-1 p.229–231,B,,以 B-99（8-32×3/8）鎖在軸端
+AS_PulleyGear,組字驅動齒輪,D-3043,1,32 齒、徑節 24（由軸距反推）,AS_PulleyShaft,連續旋轉,鋼,C51-1 p.229–231,C,S019,見 research/notes/14
+AS_IntermediateGear,組字複合齒輪,D-5657,1,大 52 齒、小 26 齒、徑節 24,AS_Block,連續旋轉,鋼,C51-1 p.229–231,C,S019,同軸兩齒輪一體；軸柱 D-3019 併入組字座
+AS_IdlePinion,組字惰小齒輪,D-5654,2,26 齒、徑節 24（照片數齒）,AS_Block,連續旋轉,鋼,C51-1 p.229–231,B,,軸柱 D-3024 併入組字座
+AS_StarPinion,星輪小齒輪,D-5761,1,26 齒、徑節 24（照片數齒）,AS_StarShaft,經摩擦片帶動星輪軸,鋼,C51-1 p.232–233；LMP p.80,B,,
+AS_StarShaft,星輪軸,D-6596,1,長 2.215 吋,AS_Block,連續旋轉,鋼,C51-1 p.229、232–233,A,,標準速度；fast speed 用 D-6597（2.315）
 AS_StarWheel,星輪,D-5221,1,外徑 1 吋；四臂；方孔,AS_StarShaft,連續旋轉,鋼,C51-1 p.232–233,A,,材質查不到（S019）
 AS_FrictionDisk,星輪摩擦片,D-5762,1,直徑約 0.8 吋,AS_StarShaft,連續旋轉,黃銅,C51-1 p.232–233；LMP p.83,B,,
 AS_FrictionSpring,星輪摩擦彈簧,D-316,1,外徑 .600 吋；長 1/2；線徑 .100；3 圈,AS_StarShaft,隨軸旋轉,鋼,C51-2 p.410,A,,

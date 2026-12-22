@@ -466,7 +466,9 @@ def inter(A):
                                   g.cyl(P3(xm - 2, ax), P3(xe + .01, ax), rp - .2, 64),
                                   g.hole(P3(13, ax), P3(17, ax), bore, 40)), P3(xm, ax), bevel=0)
     A.add("DR_KeyboardPulley", vee(P3(P.BELT_KB_X, ax), X, P.KB_PULLEY_D[0] / 2, P.KB_PULLEY_D[0] / 2 + .14, (0,), (-.36, .36), bore), P3(P.BELT_KB_X, ax), bevel=0)
-    A.add("DR_DistPulley", vee(P3(P.BELT_DIST_X, ax), X, P.DIST_PULLEY_D[1] / 2, P.DIST_PULLEY_D[0] / 2, (0, -.47), (-.76, .40), bore), P3(P.BELT_DIST_X, ax), bevel=0)
+    # 雙槽輪 C-1402：內槽走交叉皮帶、外槽走疊字器皮帶；左側有轂（照片：軸承與輪之間）
+    A.add("DR_DistPulley", g.union(vee(P3(P.BELT_DIST_X, ax), X, P.DIST_PULLEY_D[1] / 2, P.DIST_PULLEY_D[0] / 2, (0, P.BELT_PI_X - P.BELT_DIST_X), (-.35, .81), bore),
+                                   tube(BRG12[1] + .06, P.BELT_DIST_X - .30, ax, .66, bore, 48)), P3(P.BELT_DIST_X, ax), bevel=0)
     # 組字器傳動：主動輪在 +X 側、從動輪在中間軸前方
     za = IZ                                                 # 傘齒輪兩軸必須相交：短軸與中間軸同高（P.ASM_SHAFT 的 Z 應等於 INTER_AXIS 的 Z）
     Ta, Tb, dp = P.AS_BEVEL

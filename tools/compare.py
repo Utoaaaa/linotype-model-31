@@ -3,7 +3,7 @@
 用法：python3 tools/compare.py verification/compare/s3_r1_09.json --blend build/e/work.blend [--style clay|material]
 
 做的事：
-1. 對每一組 pairs 算一張圖，存成 verification/compare/img/<紀錄名>_<序號>.jpg（會提交；只有模型，沒有照片）。
+1. 對每一組 pairs 算一張圖，存成 verification/compare/img/<紀錄名>_<序號>.jpg（只有模型；不提交，可由紀錄檔重產）。
 2. 產生並排圖 build/compare/<紀錄名>_<序號>.jpg（不提交，因為含掃描照片）：左＝照片、右＝模型；視角是 photo_* 時再加一欄疊合（照片灰階＋模型邊線紅色）。
 3. 把模型圖的檔名與該機構的幾何指紋寫回紀錄檔，驗收用它判斷圖有沒有過期。
 

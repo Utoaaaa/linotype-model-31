@@ -262,18 +262,14 @@ def spring_mesh(ch, th=0.0):
 
 
 # ── 字模庫 ───────────────────────────────────────────────────────
-EDGE = .42                  # 最外側槽道中心到板邊
-
-
 def _plate(n0, n1, floor, up):
-    """一片板：四角梯形加 91 條沿扇形方向的槽（兩端截面放樣，槽寬固定）。"""
+    """一片板：四角梯形（左右不對稱，P.MAG_EDGE_*）加 91 條沿扇形方向的槽（兩端截面放樣，槽寬固定）。"""
     rings = []
-    for s, xf in ((0.0, P.ch_x_lo), (P.MAG_L, P.ch_x_up)):
+    for s, xf, (a, b) in ((0.0, P.ch_x_lo, P.MAG_EDGE_LO), (P.MAG_L, P.ch_x_up, P.MAG_EDGE_UP)):
         pts = []
         for ch in range(P.CH_N):
             c, w = xf(ch), P.CHANNELS[ch][1] / 2
             pts += [(c - w, n1), (c - w, floor), (c + w, floor), (c + w, n1)]
-        a, b = xf(0) - EDGE, xf(P.CH_N - 1) + EDGE
         poly = [(a, n1)] + pts + [(b, n1), (b, n0), (a, n0)]
         rings.append([(x, s, n) for x, n in poly])
     m = g.loft(rings)
@@ -309,7 +305,8 @@ RAIL_W = .27                # 側條寬
 
 def edge(s, side):
     """字模庫板邊在 s 處的 X；side −1 左、+1 右。"""
-    return chx(0, s) - EDGE if side < 0 else chx(P.CH_N - 1, s) + EDGE
+    i = 0 if side < 0 else 1
+    return P.MAG_EDGE_LO[i] + (P.MAG_EDGE_UP[i] - P.MAG_EDGE_LO[i]) * s / P.MAG_L
 
 
 def screw_at():
@@ -441,7 +438,7 @@ def _magazine(A, k):
 
 # ── 換庫：升降滑柱、齒條與齒輪、彈簧鼓、蝸桿蝸輪、萬向接頭、曲柄 ────────────────
 # 滑柱與庫面垂直，最下面的庫框固定在它的頂端（EP31 Fig. 8）。這一節用 (s, m)：m＝離最上層庫面的深度＝−n。
-XS, SS, HS = P.ch_x_lo((P.CH_N - 1) / 2), F_BEAM[1], 1.2         # 滑柱中心 X、s、半寬（約 2.4 吋方）
+XS, SS, HS = 20.5, F_BEAM[1], 1.2       # 滑柱中心 X（＝字模庫上端的中線，下端的扇形是歪的）、s、半寬（約 2.4 吋方）
 M_TOP = 3 * P.MAG_GAP - F_N[1] - .05 + .0015        # 滑柱頂（最下面庫框橫樑的底）
 PIN_T, PIN_DP = 15, 2 * math.pi         # 升降齒輪：周節 .5，一圈＝7.5 吋＝三個庫距
 PIN_R = PIN_T / PIN_DP / 2

@@ -9,7 +9,7 @@ import math
 
 import numpy as np
 
-from . import demo, geom as g, m01_keyboard as KB, m11_frame as FR, params as P, path as W
+from . import demo, geom as g, m01_keyboard as KB, m11_frame as FR, params as P, path as W, sbfall as SF
 
 D = math.pi / 180
 YL = P.Y_L
@@ -86,8 +86,9 @@ def spans():
 
 def guide_dx(x, p):
     """導片在 p＝(Y, Z) 處的側移：靠字模庫的一段順著槽道的斜度，字模才能直直滑出槽口（path.EXIT_LO）。"""
-    c = (P.CH_N - 1) / 2
-    c += (x - W.fall_x(c)) / (W.fall_x(c + 1) - W.fall_x(c))        # 導片所在的槽道號（小數）
+    fx = [W.fall_x(c) for c in range(P.CH_N)]
+    i = min(max(int(np.searchsorted(fx, x)) - 1, 0), P.CH_N - 2)
+    c = i + (x - fx[i]) / (fx[i + 1] - fx[i])                       # 導片所在的槽道號（小數；槽距不相等）
     return W.ch_x(c, float((np.asarray(p) - W.C0) @ W.ES)) - W.fall_x(c)
 
 
@@ -209,7 +210,7 @@ def entrance(A):
         tabs.append([p - n * .05 - t * .09, p - n * .05 + t * .09, c + n * (r + .018) + t * .09, c + n * (r + .018) - t * .09])
     slot = []
     for x in xs:
-        z = W.belt_z(min(x, W.BELT_END[0])) + 1.31
+        z = W.belt_top(x)[0] + 1.31
         if x > C2[0] - 2.9:
             z = max(z, C2[1] + R1 + P.BELT_T + .35)
         a, b = cut_wall(lo[1:], z, True), cut_wall(hi[1:], z, True)            # 上端：字模庫下緣之後 .25
@@ -337,27 +338,20 @@ def belt(A, lowr):
 
 
 # ── 3 組字座、傳動齒輪、星輪 ─────────────────────────────────────
-TG = P.AS_GEARS
+TG = P.AS_GEARS                             # 皮帶輪齒輪、複合齒輪大／小、惰輪一、惰輪二、星輪小齒輪
 RG = [t / P.AS_GEAR_DP / 2 for t in TG]
+CI, CJ, CK = P.AS_AXES[1:4]                 # 複合齒輪、惰輪一、惰輪二的軸
 YD = P.BELT_ASM_Y                           # 圓皮帶、固定輪的平面
-YE = YD - .32                               # 空轉輪的平面（在固定輪前方）
-YG = (YD - .67, YD - .51)                   # 齒輪平面：緊接面板背面，在兩輪前方
-BS = at(C1, 2.10, 1.57)                     # 撥叉桿軸：LINE49 照片白色圓鈕（MOP 照片換算相同）
+YE = YD + .32                               # 空轉輪的平面：軸的最後端（C51-1 p.229 背面照）
+YG = (YD - .67, YD - .51)                   # 前排齒輪（複合小齒、兩惰輪、星輪小齒輪）：緊接面板背面
+YH = (YD - .49, YD - .33)                   # 後排齒輪（皮帶輪齒輪、複合大齒）：在固定輪前方
+BS = at(C1, 2.03, .97)                      # 撥叉桿軸：開關鈕 (16.08, 37.29)，四張照片交會（notes/14）
 
 
-def idler_c():
-    """中間齒輪中心：與皮帶輪齒輪、星輪小齒輪同時嚙合的上方交點。"""
-    a, b = np.array(STAR), np.array(C1)
-    ra, rb = RG[1] + RG[2], RG[0] + RG[1]
-    d = np.linalg.norm(b - a)
-    x = (ra ** 2 - rb ** 2 + d ** 2) / (2 * d)
-    if ra <= abs(x):
-        raise ValueError(f"星輪與皮帶輪軸相距 {d:.3f}，超過三個齒輪能連接的 {ra + rb:.3f} 吋")
-    e = (b - a) / d
-    return tuple(map(float, a + e * x + np.array([-e[1], e[0]]) * math.sqrt(ra ** 2 - x ** 2)))
-
-
-CI = idler_c()
+def mesh_rot(ca, ra, ta, cb, tb):
+    """齒輪 a（第 0 齒在 ra 度）與 b 在連心線上嚙合時，b 第 0 齒的角度。"""
+    f = ang(ca, cb)
+    return f + 180 + ((f - ra) % (360 / ta)) * ta / tb + 180 / tb
 
 
 def spur(c, T, rot, y, bore, hub=None):
@@ -371,7 +365,7 @@ def star_mesh():
     """四臂星輪。臂尖在第 k·90 度、半徑 .499；臂往前彎成勺形：字模站定時，前一支臂（207 度）要從右下角下方繞過。"""
     pts = []
     for k in range(P.STAR_ARMS):
-        for r, a in ((.20, -28), (.29, -8), (.36, 0), (.398, 4.6), (P.STAR[2] - .001, 0), (.42, 10), (.33, 20), (.22, 38)):
+        for r, a in SF.ARM:                 # 間隔楔尾端的路徑由同一個外形解出
             pts.append(pol(r, 90 * k + a, STAR))
     m = g.union(g.ex("y", pts, YL - .27, YL + .27), ycyl(STAR, YL + .2, YL + .58, .20))
     s = .102
@@ -396,50 +390,61 @@ def drive_train(A):
          (xr, bline(xr, -.60)), (STAR[0] + .58, bline(STAR[0] + .58, -.60)), at(STAR, .28, .38), at(STAR, -.30, .38)]
     s = [g.ex("y", g.fillet(o, [.15, .3, .3, .2, .3, .2, .3, .1, .1, .05]), YB, FY[0]),
          ycyl(STAR, FY[0] - .05, YG[0] - .14, .275),        # 星輪軸承筒，穿過面板
-         ycyl(CI, FY[0] - .05, YG[1] + .02, .1875),        # 中間齒輪的軸柱（D-3024，壓入組字座，視為一體）
+         ycyl(CI, FY[0] - .05, YH[1] + .06, .1875),        # 複合齒輪與兩惰輪的軸柱（D-3019、D-3024，壓入組字座，視為一體）
+         *[ycyl(c, FY[0] - .05, YG[1] - .002, .1875) for c in (CJ, CK)],
          ycyl(BS, FY[0] - .05, FY[0] + .25, .30)]
     blk = A.add("AS_Block", s[0], at=(STAR[0], FY[0], STAR[1]), bevel=.015)
     A.fuse(blk, *s[1:])
     A.cut(blk, yhole(STAR, YL, YG[0], .172), yhole(STAR, YL, YL + .60, .215), yhole(C1, YL, FY[1], .252), yhole(BS, YL, FY[1], .190))
     a, b = FY[0] - .4, FY[1] + .3
-    A.cut("FR_FacePlate", yhole(STAR, a, b, .29), yhole(STAR, YG[0] - .13, b, .44),yhole(CI, a, b, .20), yhole(C1, a, b, .27), yhole(BS, a, FY[0] + .3, .32), yhole(BS, a, b, .20))
+    A.cut("FR_FacePlate", yhole(STAR, a, b, .29), yhole(STAR, YG[0] - .13, b, .44), *[yhole(c, a, b, .20) for c in (CI, CJ, CK)],
+          yhole(C1, a, b, .27), yhole(BS, a, FY[0] + .3, .32), yhole(BS, a, b, .20))
 
-    # 皮帶輪軸：前端皮帶輪，後端固定輪、空轉輪；齒輪在固定輪前方（LMP Fig. 1-5）
-    sh = A.add("AS_PulleyShaft", ycyl(C1, YL - .32, YD + .22, .25, ch=.02), at=(C1[0], YL, C1[1]), bevel=0)
+    # 皮帶輪軸：前端皮帶輪，後端由前往後是齒輪、固定輪、空轉輪、墊圈（C51-1 p.229 背面照）
+    sh = A.add("AS_PulleyShaft", ycyl(C1, YL - .32, YE + .155, .25, ch=.02), at=(C1[0], YL, C1[1]), bevel=0)
     A.drive(sh, "ry", "drive", lambda t: -6 * P.BELT_RPM * t, ONE, extend=True)
     A.turn(sh, AY)
     A.add("AS_BeltPulley", spoke_wheel(C1, R1, *BY, .42, .252, (BY[0] - .05, YB - .012)), at=(C1[0], YL, C1[1]), bevel=.008)
-    f1 = ang(C1, CI)
-    A.add("AS_PulleyGear", spur(C1, TG[0], f1, YG, .252, (YG[1] - .02, YG[1] + .025, .42)), at=(C1[0], YG[0], C1[1]), bevel=0)
+    A.add("AS_PulleyGear", spur(C1, TG[0], 0, YH, .252, (YH[1] - .02, YD - .151, .42)), at=(C1[0], YH[0], C1[1]), bevel=0)
     A.add("AS_TightPulley", grooved(YD, .252, .42), at=(C1[0], YD, C1[1]), bevel=0)
     A.add("AS_LoosePulley", grooved(YE, .255, .42), at=(C1[0], YE, C1[1]), parent=blk, bevel=0)
+    wa = A.add("AS_PulleyWasher", ycyl(C1, YE + .156, YE + .206, .40, ch=.008), at=(C1[0], YE + .18, C1[1]), parent=sh, bevel=0)
+    A.screw("AS_Screw", .164, .375, (C1[0], YE + .206, C1[1]), (0, -1, 0), "flat", through=[wa], into=sh)
 
-    T = TG[1]
-    ri = f1 + 180 + 180 / T
-    it = A.add("AS_IntermediateGear", spur(CI, T, ri, YG, .190), at=(CI[0], YG[0], CI[1]), bevel=0)
-    A.drive(it, "ry", "drive", lambda t: 6 * P.STAR_RPM * t, ONE, extend=True)
+    # 齒輪系：皮帶輪齒輪 → 複合齒輪大齒‖小齒 → 惰輪一 → 惰輪二 → 星輪小齒輪；四次外嚙合，星輪與皮帶輪同向
+    w = 6 * P.STAR_RPM
+    ri = mesh_rot(C1, 0, TG[0], CI, TG[1])
+    m = g.union(spur(CI, TG[2], 0, YG, .190), spur(CI, TG[1], ri, YH, .190, (YG[1] - .01, YH[0] + .01, .42)))
+    it = A.add("AS_IntermediateGear", m, at=(CI[0], YG[0], CI[1]), bevel=0)
+    A.drive(it, "ry", "drive", lambda t: 6 * P.BELT_RPM * TG[0] / TG[1] * t, ONE, extend=True)
     A.turn(it, AY)
-    f2 = ang(CI, STAR)
-    dl = (f2 - ri) % (360 / T)
+    rj = mesh_rot(CI, 0, TG[2], CJ, TG[3])
+    rk = mesh_rot(CJ, rj, TG[3], CK, TG[4])
+    for i, (c, r, s) in enumerate(((CJ, rj, -1), (CK, rk, 1))):
+        q = A.add("AS_IdlePinion", spur(c, TG[3 + i], r, YG, .190), at=(c[0], YG[0], c[1]), parent=blk, bevel=0, idx=i + 1)
+        A.drive(q, "ry", "drive", lambda t, s=s: s * w * t, ONE, extend=True)
+        A.turn(q, AY)
     # 星輪軸總成：小齒輪由彈簧壓在摩擦片上，摩擦片鎖在軸上（LMP Fig. 1-5 的 3、5、6、7）
-    # 小齒輪永遠隨齒輪轉；間隔楔落下擋住星輪臂時，摩擦片打滑，星輪軸落後一格（path.star_slip）
+    # 小齒輪永遠隨齒輪轉；間隔楔落下擋住星輪臂時，摩擦片打滑，星輪軸落後（path.star_slip）
     x, z = STAR
     y0 = YL + .42
-    y1 = y0 + 2.440
+    y1 = y0 + 2.215                         # D-6596 全長 A
     c0 = YG[1] + .50
     sm = [ycyl(STAR, YL + .59, y1, .170), g.box(x - .10, x + .10, y0, YL + .62, z - .10, z + .10), ycyl(STAR, c0, c0 + .09, .30)]
     ss = A.add("AS_StarShaft", g.union(*sm), at=(x, YL, z), bevel=0)
-    A.drive(ss, "ry", "drive", lambda t: -6 * P.STAR_RPM * t, ONE, extend=True)
+    A.drive(ss, "ry", "drive", lambda t: -w * t, ONE, extend=True)
     A.drive(ss, "ry", "kbd", lambda t: -W.star_slip(t), W.star_knots())
     A.turn(ss, AY)
     A.add("AS_StarWheel", star_mesh(), at=(x, YL, z), bevel=0)
-    pn = A.add("AS_StarPinion", spur(STAR, TG[2], f2 + 180 + dl + 180 / TG[2], (YG[0], YG[1] - .003), .173), at=(x, YG[0], z), parent=blk, bevel=0)
-    A.drive(pn, "ry", "drive", lambda t: -6 * P.STAR_RPM * t, ONE, extend=True)
+    pn = A.add("AS_StarPinion", spur(STAR, TG[5], mesh_rot(CK, rk, TG[4], STAR, TG[5]), (YG[0], YG[1] - .003), .173), at=(x, YG[0], z), parent=blk, bevel=0)
+    A.drive(pn, "ry", "drive", lambda t: -w * t, ONE, extend=True)
     A.turn(pn, AY)
     A.add("AS_FrictionDisk", g.cut(ycyl(STAR, YG[0] - .11, YG[0] - .003, .40, ch=.01), yhole(STAR, YG[0] - 1, y1, .1705)), at=(x, YG[0], z), bevel=0)
     A.spring("AS_FrictionSpring", ss, (x, c0 - .002, z), "AS_StarPinion", (x, YG[1] + .002, z), .50, .10, 1, {}, ends="closed")
     A.gear("AS_PulleyGear", "AS_IntermediateGear", TG[0], TG[1], RG[0], RG[1], AY, AY)
-    A.gear("AS_IntermediateGear", "AS_StarPinion", TG[1], TG[2], RG[1], RG[2], AY, AY)
+    A.gear("AS_IntermediateGear", "AS_IdlePinion_001", TG[2], TG[3], RG[2], RG[3], AY, AY)
+    A.gear("AS_IdlePinion_001", "AS_IdlePinion_002", TG[3], TG[4], RG[3], RG[4], AY, AY)
+    A.gear("AS_IdlePinion_002", "AS_StarPinion", TG[4], TG[5], RG[4], RG[5], AY, AY)
     A.touch("AS_StarWheel", "MG_Matrix", "星輪臂把字模推入升降架", .05)
     A.touch("AS_StarWheel", "AS_SBSleeve", "星輪臂把間隔楔推入升降架", .05)
     A.touch("AS_StarWheel", "AS_SBWedge", "星輪臂把間隔楔推入升降架", .05)
@@ -466,7 +471,7 @@ def drive_belt(A, blk):
     x, z = BS
     p, q = pol(r1, a0, C1), pol(r2, a0, c2)
     zb = float(np.interp(x, [p[0], q[0]], [p[1], q[1]]))
-    s = [ycyl(BS, YL - .75, YD - .16, .1875), ycyl(BS, YL - .95, YL - .70, .50, ch=.05), g.box(x - .15, x + .15, YD - .26, YD - .16, z - .1, zb),
+    s = [ycyl(BS, YL - 1.10, YD - .16, .1875), ycyl(BS, YL - 1.28, YL - 1.04, .42, ch=.05), g.box(x - .15, x + .15, YD - .26, YD - .16, z - .1, zb),
          g.box(x - .22, x + .22, YD - .26, YD + .26, zb - .48, zb - .15),
          g.box(x - .22, x + .22, YD - .26, YD - .15, zb - .48, zb + .22), g.box(x - .22, x + .22, YD + .15, YD + .26, zb - .48, zb + .22)]
     A.add("AS_BeltShifter", g.union(*s), at=(x, FY[0], z), parent=blk, bevel=.01, handle=1)
@@ -826,7 +831,7 @@ def handle(A, bk):
 
 
 # ── 9 間隔楔盒 ───────────────────────────────────────────────────
-SBX = (7.70, 11.40)                         # 盒的左右端（左端之外是移轉通道）
+SBX = (7.50, 11.30)                         # 盒的左右端（左端之外是移轉通道） B：照片（notes/14）
 BXY = (.475, .565)                          # 前、後板的 |y|
 HOOK = 0.055                                # 擋板 6 高過第一支長楔下端的量：3/64–1/16（Harding p.87）
 EARZ = P.BAND_SLEEVE - P.BAND_EAR_H         # 耳底離參考點的高度

@@ -19,6 +19,7 @@ KEY_DT = P.TIMING["key_press"][0][1]        # 兩次按鍵的間隔 .42 s
 KEY0 = 0.30                                 # 第一次按鍵（kbd）
 N_KEYS = len(P.DEMO_CHANNELS)
 CAM_TURN = P.TIMING["keyboard_cam"][0][1]   # 鍵盤凸輪轉一圈 .24 s
+SB_TURN = P.TIMING["spaceband_cam"][0][1]   # 間隔楔凸輪轉一圈 .28 s：比字模鍵的大
 KEY_DROP = 0.030                            # 按下 → 凸輪落到滾筒上開始轉
 KEY_REL = 0.100                             # 按下 → 前擋低於字模下耳，字模開始滑
 KEY_HOLD = 0.215                            # 按下 → 後擋放開，整疊開始下滑一格
@@ -61,7 +62,7 @@ def schedule():
     for i, ch in enumerate(P.DEMO_CHANNELS):
         k = KEY0 + KEY_DT * i
         a = k + KEY_REL + path.transit(ch)
-        if arr:                                 # 間隔楔比字模早到得多：操作員要等前一個字模入行才按空格桿
+        if arr:                                 # 前一個還沒入行就等：兩件太近時操作員慢一點按
             k += max(0.0, arr[-1] + GAP_MIN - a)
             a = k + KEY_REL + path.transit(ch)
         d = lock_star(a)

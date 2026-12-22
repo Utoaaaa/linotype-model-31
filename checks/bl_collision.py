@@ -29,7 +29,8 @@ def spread(frames, extra=()):
     for i, ps in enumerate(j for j in jobs if j):
         out = os.path.join(tmp, f"{i}.json")
         log = open(os.path.join(tmp, f"{i}.log"), "w", encoding="utf-8")
-        cmd = [bpy.app.binary_path, "-b", bpy.data.filepath, "--python-exit-code", "1", "--python", os.path.join(ROOT, "checks", "scan_worker.py"),
+        # 每個程序只給一條執行緒：場景求值的多執行緒會彼此搶核心，反而變慢
+        cmd = [bpy.app.binary_path, "-t", "1", "-b", bpy.data.filepath, "--python-exit-code", "1", "--python", os.path.join(ROOT, "checks", "scan_worker.py"),
                "--", "--frames", ",".join(f"{x}:{y}" for x, y in ps), "--out", out, *extra]
         run_.append((subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT), out, log))
     tot = {"frames": set(), "samples": 0, "objects": 0, "pairs": {}, "failed": []}

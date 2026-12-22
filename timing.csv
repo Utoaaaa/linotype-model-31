@@ -75,11 +75,11 @@ transfer,移轉滑座在正常位置,10,cam_deg,0,249,0,0,in,停留,hold,LMP Fig
 transfer,第一行程：整行推上第二升降臂,10,cam_deg,249,270,0,5.66,in,動作,cyc,LMP pp.238–239；INT Fig. 174,C,S025;T17,兩個升降臂都到位後才可動；行程＝手指右面推過移轉通道左端（5 5/8 吋）；終點 270 度與 C52 p.136 兩個掣子相差 90 度相符
 transfer,到底停留,10,cam_deg,270,272,5.66,5.66,in,停留,hold,LMP p.239、241；C52 p.136,C,S025;T17,滾輪在這裡壓下安全掣子的緩衝柱塞
 transfer,部分退回讓字模提起,10,cam_deg,272,288,5.66,3.2,in,動作,cyc,LMP p.239,C,S025;T17,第二升降臂 284 度開始上升時已退回 91 %
-transfer,等字模被提走,10,cam_deg,288,290,3.2,3.2,in,停留,hold,LMP p.239,C,S025;T17,
-transfer,第二行程：兩桿靠到最近,10,cam_deg,290,308,3.2,8.4,in,動作,cyc,LMP pp.239–241：螺絲 49 只限制第一行程；第二行程走到螺絲 54 碰到緩衝塊 55,C,S025;T17,字模已被提高到手指上方；手指把留在通道裡的間隔楔往右推；兩桿靠攏後 pawl 的推面落到間隔楔左側
-transfer,pawl 勾住間隔楔,10,cam_deg,308,311,8.4,8.4,in,停留,hold,LMP p.241；Fig. 7-17（圖上 1/8 吋）,C,S025;T17,
-transfer,退回並把間隔楔拉回盒內,10,cam_deg,311,356,8.4,0,in,動作,cyc,LMP p.241,C,S025;T17,分 45 度退回：凸輪內帶的壓力角才不超過 45 度；之後間隔楔用 3 度滑進盒內
-transfer,移轉滑座在正常位置,10,cam_deg,356,360,0,0,in,停留,hold,LMP Fig. 4-17,B,,
+transfer,等字模被提走、第一升降開始下降,10,cam_deg,288,297,3.2,3.2,in,停留,hold,LMP p.239,C,S025;T17,第一升降帶著行擋塊離開之後，手指才可以越過行擋塊的位置（夾口行擋塊停在右端）
+transfer,第二行程：兩桿靠到最近,10,cam_deg,297,314,3.2,8.4,in,動作,cyc,LMP pp.239–241：螺絲 49 只限制第一行程；第二行程走到螺絲 54 碰到緩衝塊 55,C,S025;T17,305 度走到行擋塊的位置，這時第一升降已下降 1.2 吋；字模已被提高到手指上方；手指把留在通道裡的間隔楔往右推；兩桿靠攏後 pawl 的推面落到間隔楔左側
+transfer,pawl 勾住間隔楔,10,cam_deg,314,315.5,8.4,8.4,in,停留,hold,LMP p.241；Fig. 7-17（圖上 1/8 吋）,C,S025;T17,
+transfer,退回並把間隔楔拉回盒內,10,cam_deg,315.5,357,8.4,0,in,動作,cyc,LMP p.241,C,S025;T17,分 41.5 度退回：凸輪內帶的壓力角約 47 度；之後間隔楔用 3 度滑進盒內
+transfer,移轉滑座在正常位置,10,cam_deg,357,360,0,0,in,停留,hold,LMP Fig. 4-17,B,,
 delivery_return,凸輪低段：滑座可停在左端,10,cam_deg,0,30,0,0,frac,停留,hold,LMP p.103,C,S022,凸輪推桿位移；0＝左端；1＝右端
 delivery_return,凸輪把傳送滑座送回右端,10,cam_deg,30,78,0,1,frac,動作,cyc,LMP p.103；LG p.428（齊行期間退回）,C,S022,
 delivery_return,保持在右端讓 pawl 扣住,10,cam_deg,78,96,1,1,frac,停留,hold,LMP p.103,C,S022,
@@ -99,12 +99,19 @@ safety_pawl_se,第二升降臂安全 pawl 就位,10,cam_deg,0,196,0,0,frac,停�
 safety_pawl_se,推開 pawl,10,cam_deg,196,204,0,1,frac,動作,cyc,LMP p.244：開始下降的前一刻,C,S024;T17,
 safety_pawl_se,保持推開讓 hub 凸起通過,10,cam_deg,204,222,1,1,frac,停留,hold,LMP p.244,C,S024;T17,
 safety_pawl_se,放回,10,cam_deg,222,230,1,0,frac,動作,cyc,LMP p.244,C,S024;T17,
-safety_pawl_se,就位,10,cam_deg,230,360,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
+safety_pawl_se,就位,10,cam_deg,230,301.05,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
+safety_pawl_se,長臂回程：hub 凸起從背面把 pawl 頂開,10,cam_deg,301.05,306.65,0,0.667,frac,動作,contact,LMP p.244；角度由凸起與鉤的接觸幾何求得（m08 safety_pawl）,C,S024;T17,不是凸輪推的，凸輪片在這一段不碰 pawl
+safety_pawl_se,凸起通過後 pawl 落回,10,cam_deg,306.65,320.1,0.667,0,frac,動作,contact,同上,C,S024;T17,
+safety_pawl_se,就位,10,cam_deg,320.1,360,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
 clutch_release,離合器接合,10,cam_deg,0,358.4,0,0,frac,停留,hold,LMP pp.276–279,B,,0＝接合；1＝脫開。主凸輪在 0 度靜止時的脫開狀態由 clutch_engage 接回
 clutch_release,停機掣子壓下上停止桿而脫開,10,cam_deg,358.4,360,0,1,frac,動作,cyc,LMP p.279：壓桿量 1/4 吋；角度由掣子半徑 8.3 吋換算,C,T17,一圈後停在 0 度
 clutch_engage,傳送滾輪把停機掣子推離停止桿、離合器接合,,kbd_s,0,0.06,1,0,frac,動作,cyc,LMP p.102–104 Fig. 7-9、8-9；時間無資料,C,T17,起點＝掣子離開停止桿的時刻（kin.ST.clear_left，滑座到底前約 .1 秒）
 key_press,按下一個鍵到下一個鍵,,kbd_s,0,0.42,0,1,s,動作,linear,LMP p.9：平均每分鐘約 150 個字模（0.4 秒一個）,B,,示範行共 13 次按鍵
 keyboard_cam,鍵盤凸輪轉一圈,,kbd_s,0,0.24,0,360,deg,動作,linear,滾筒 280 rpm、直徑 1 吋（HL p.17）；凸輪直徑推定,C,S014,由滾筒線速與凸輪周長決定
+spaceband_cam,間隔楔凸輪轉一圈,,kbd_s,0,0.28,0,360,deg,動作,linear,LMP p.87：比字模鍵的凸輪大、間隔楔在凸輪動作的末段送出；直徑無資料,C,S045,同一滾筒帶動，周長是字模鍵凸輪的 1.17 倍
+spaceband_pawl,凸輪抬起立桿：pawl 靠自重落到耳下,,kbd_s,0.045,0.115,0,-0.175,in,動作,cyc,LMP pp.86–88：尖端至少低於耳底 1/32 吋；時間無資料,C,S045,由按鍵起算；0＝平時（最高）
+spaceband_pawl,片簧把 pawl 推進耳底,,kbd_s,0.115,0.135,-0.175,-0.175,in,停留,hold,LMP pp.86–88,C,S045,
+spaceband_pawl,凸輪回程：pawl 上升，把間隔楔抬過擋肩後放開,,kbd_s,0.135,0.265,-0.175,0,in,動作,cyc,LMP pp.86–88,C,S045,放開在凸輪轉完前 .045 秒
 assembling_elevator,抬升整行到傳送高度,,kbd_s,0,0.7,0,4.27,in,動作,cyc,行程由 LINE49 與 EP31 Fig. 5 照片（LMP p.93 寫約 5 吋）；時間無資料,C,S022,人工操作手柄；見 sources.md 矛盾 19
 delivery,彈簧把整行送到第一升降夾口,,kbd_s,0,1.1,0,12.87,in,動作,cyc,距離由 LINE49 照片（約 12.8）；時間無資料,C,S022,氣缸緩衝；取 12.87 讓等候在右端的短指離開間隔楔的落道（長楔下端厚 .100 吋）
 distributor_screw,分類螺桿連續旋轉,,dist_s,0,1,0,240,rpm,動作,linear,轉速無資料；導程 1/2 吋 LMP p.292,C,S027,每分鐘 240 轉＝每秒送 2.0 吋；再快則最寬的字模落下時會撞到下一片隔板
