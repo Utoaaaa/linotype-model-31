@@ -32,8 +32,11 @@ def main():
     t = {g: sum(r["可信度"] == g for r in timing) for g in "ABC"}
     out += ["## 五、時序資料等級", "",
             f"`timing.csv` 共 {len(timing)} 列：A 級 {t['A']}、B 級 {t['B']}、C 級 {t['C']}。沒有找到任何原廠角度表（搜尋紀錄 T01–T17）。", ""]
-    with open(os.path.join(ROOT, "known_issues.md"), "w", encoding="utf-8") as f:
+    path = os.path.join(ROOT, "known_issues.md")
+    tmp = f"{path}.{os.getpid()}.tmp"           # 與 bom.py 相同：先寫暫存檔再換名
+    with open(tmp, "w", encoding="utf-8") as f:
         f.write("\n".join(out))
+    os.replace(tmp, path)
     print("known_issues.md：", n, t)
 
 

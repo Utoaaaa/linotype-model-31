@@ -77,4 +77,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    code = main()
+    if code == 0:
+        import known_issues                     # known_issues.md 列出全部 B、C 級零件：零件表一改就跟著重產，兩邊才不會脫節
+
+        known_issues.main()
+    sys.exit(code)

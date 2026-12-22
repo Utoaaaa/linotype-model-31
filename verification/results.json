@@ -1,12 +1,12 @@
 {
- "time": "2026-12-23T02:04:56",
- "commit": "d6976f9",
+ "time": "2026-12-23T02:12:18",
+ "commit": "8457035",
  "args": [
   "--all",
   "--blend",
   "build/all/work.blend"
  ],
- "passed": 18,
+ "passed": 19,
  "total": 89,
  "failed_ids": [
   "R08",
@@ -68,7 +68,6 @@
   "O03",
   "O04",
   "O05",
-  "O06",
   "O07",
   "O08",
   "P01",
@@ -125,10 +124,10 @@
    "pass": true
   },
   "O06": {
-   "value": 70,
-   "detail": "01-028；03-022；03-023；03-031…等 70 項",
+   "value": 0,
+   "detail": "",
    "seconds": 0.0,
-   "pass": false
+   "pass": true
   },
   "O07": {
    "value": null,
@@ -145,313 +144,313 @@
   "R08": {
    "value": 115,
    "detail": "AS_Screw 場景 12／表 46；DL_Screw 場景 25／表 30；JU_ViseLockScrew 場景 0／表 2；JU_ViseLockStud 場景 0／表 2；JU_ViseBalanceSpring 場景 0／表 1；JU_PumpStopLong 場景 0／表 1…等 115 項",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": false
   },
   "M01": {
    "value": 90,
    "detail": "鍵帽 90、不同位置 90、各自的鍵桿 90",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "M02": {
    "value": 0,
    "detail": "",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "M04": {
    "value": 91,
    "detail": "8 片板、每片兩個截面，槽數與槽寬都逐槽量測",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "M07": {
    "value": 0,
    "detail": "",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "M14": {
    "value": 0,
    "detail": "分類軌 7 層；螺桿導程 0.502 吋、0.502 吋、0.502 吋",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "M15": {
    "value": 16,
    "detail": "DR_StopPawl 缺 1；DR_SafetyPawl 缺 1；DR_SafetyBuffer 缺 1；DR_StopLeverUpper 缺 1；DR_StopLeverLower 缺 1；DR_VerticalLever 缺 1…等 16 項",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": false
   },
   "M17": {
    "value": 2,
    "detail": "不足：pin 42／60；oil_hole 2／40；screw 414、bearing 42、pin 42、oil_hole 2、handle 11",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": false
   },
   "M18": {
    "value": 110,
    "detail": "JU_ViseLockScrew；JU_ViseLockStud；JU_ViseBalanceSpring；JU_PumpStopLong；JU_PumpStopShort；JU_PumpStopRod…等 110 項",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": false
   },
   "G01": {
    "value": 0,
    "detail": "字模高量得 31.750 mm（1.25 吋）",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "G03": {
    "value": 0,
    "detail": "",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "G04": {
    "value": 3,
    "detail": "DL_FEDuplexSpring_001＝DL_FEDuplexSpring_002；TR_BladeLink_004＝TR_BladeLink_012；TR_BladeLink_005＝TR_BladeLink_009",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": false
   },
   "G05": {
    "value": 0,
    "detail": "1262 份網格都封閉、法向朝外",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "G06": {
    "value": 0,
    "detail": "1820 個字模、91 種齒形，逐一由網格量測並對照所在的槽",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "G07": {
    "value": 1,
    "detail": "CA_MoldDisk 用 Steel，零件表寫鑄鐵",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": false
   },
   "G08": {
    "value": 0,
    "detail": "五類都有零件使用",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "P05": {
    "value": 0,
    "detail": "5850 個物件都在檔內、驅動全部有效",
-   "seconds": 3.4,
+   "seconds": 3.8,
    "pass": true
   },
   "M03": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.0,
    "pass": false
   },
   "M05": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.0,
    "pass": false
   },
   "M06": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.0,
    "pass": false
   },
   "M08": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "M09": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "M10": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "M11": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "M12": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "M13": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "M19": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "M20": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "K14": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "V06": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "V07": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "M16": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "K01": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.1,
    "pass": false
   },
   "K02": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.1,
    "pass": false
   },
   "K03": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.1,
    "pass": false
   },
   "K04": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.1,
    "pass": false
   },
   "K05": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.1,
    "pass": false
   },
   "K13": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.1,
    "pass": false
   },
   "K16": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.1,
    "pass": false
   },
   "G02": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
+   "seconds": 1.1,
    "pass": false
   },
   "K06": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.3,
    "pass": false
   },
   "K07": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.3,
    "pass": false
   },
   "K08": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.3,
    "pass": false
   },
   "K09": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.3,
    "pass": false
   },
   "K10": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.0,
    "pass": false
   },
   "K11": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.0,
    "pass": false
   },
   "K12": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.0,
    "pass": false
   },
   "V04": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.0,
    "pass": false
   },
   "V05": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 1.0,
    "pass": false
   },
   "K15": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "K17": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "K18": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "pass": false
   },
   "D01": {
@@ -493,19 +492,19 @@
   "V01": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.3,
+   "seconds": 1.1,
    "pass": false
   },
   "V02": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.3,
+   "seconds": 1.1,
    "pass": false
   },
   "V03": {
    "value": null,
    "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.3,
+   "seconds": 1.1,
    "pass": false
   },
   "V08": {

@@ -70,6 +70,23 @@ def fmt(v):
     return str(v)
 
 
+def compare_last(results):
+    """與 history.jsonl 中最近一次完整驗收逐項比對，列出新通過與退步的編號。"""
+    path = os.path.join(OUT, "history.jsonl")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        full = [r for r in map(json.loads, filter(str.strip, f)) if "--all" in r["args"]]
+    if not full:
+        return
+    last = full[-1]
+    was = set(last["failed_ids"])
+    now = {i for i, r in results.items() if not r["pass"]}
+    gained, lost = sorted((was & set(results)) - now), sorted(now - was)
+    print(f"與上一次（{last['time']}、{last['commit'] or '未提交'}、{last['passed']}／{last['total']}）相比："
+          f"新通過 {len(gained)} 項 {'、'.join(gained)}；退步 {len(lost)} 項 {'、'.join(lost)}")
+
+
 def git_head():
     try:
         return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True,
@@ -133,6 +150,7 @@ def main(argv=None):
             print(f"{'':<14}↳ {r['detail']}")
     n = len(checks)
     print(f"\n通過 {n_pass}／{n}　失敗 {n - n_pass}")
+    compare_last(results)
 
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     record = {"time": stamp, "commit": git_head(), "args": sys.argv[1:], "passed": n_pass, "total": n,
