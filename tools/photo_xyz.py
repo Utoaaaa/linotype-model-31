@@ -6,6 +6,7 @@ $BP tools/photo_xyz.py f9 to 27.15,-14.9,42.5 11.7,-16.3,42.8   模型座標 →
 $BP tools/photo_xyz.py f9 crop 25,-16,42 4 build/crop/a.jpg  以該點為中心、半徑 4 吋裁切並放大到長邊 1400；印出原點與倍率
 $BP tools/photo_xyz.py f9 at 412,300,3.2 y=-16.2 500,620     在裁切圖上讀：前面加「x0,y0,倍率」（crop 印出的值）
 $BP tools/photo_xyz.py meet front:933,1410 l49:707,889 f9:…  同一點在兩張以上照片的像素 → 交會出三維座標與殘差
+$BP tools/photo_xyz.py trace 45:58:14 "f11@143,565,4.6:1110,10;960,150;…" "l49:…"   管線、軟管的中心線在兩張照片上的折線（由上往下）→ 各高度的座標
 
 視角：front、left、right（華盛頓郵報展示機）、l49（1949 年型錄整機正面）、f6、f9、f11、f12（EP31 圖）。相機在 verification/photo3d.json。
 誤差：單張照片加平面約 ±.1–.2 吋，取決於平面給得準不準；能在兩張以上看到的點用 meet。
@@ -49,7 +50,42 @@ def nums(s):
     return [float(v) for v in s.split(",")]
 
 
+def trace(lines, zs):
+    """管線、皮帶、軟管：同一條中心線在兩張照片上的折線（像素，由上往下）→ 每個高度 z 的 (x, y, z)；超出折線範圍的略過。"""
+    (ka, A), (kb, B) = ((k, np.asarray(p, float)) for k, p in lines.items())
+
+    def off(k, P_, p):
+        u, v = pixel(k, p)[0]
+        return u - np.interp(v, P_[:, 1], P_[:, 0]) if P_[0, 1] <= v <= P_[-1, 1] else np.nan
+    out = []
+    for z in zs:
+        p = np.array([33.0, -8.0])
+        for _ in range(80):
+            q = np.array([off(ka, A, (*p, z)), off(kb, B, (*p, z))])
+            J = np.array([[off(k, P_, (p[0] + dx, p[1] + dy, z)) - r for dx, dy in ((1e-3, 0), (0, 1e-3))] for (k, P_), r in zip(((ka, A), (kb, B)), q)]) / 1e-3
+            if not np.isfinite(J).all() or not np.isfinite(q).all():
+                break
+            d = np.linalg.solve(J, -q)
+            p = p + np.clip(d, -1, 1) * .7
+            if np.abs(d).max() < 1e-4:
+                out.append((*p, z))
+                break
+    return np.array(out)
+
+
 def main(a):
+    if a[0] == "trace":
+        # trace 45:58:14 f11@143,565,4.6:1110,10;960,150;… l49@…：…
+        z = a[1].split(":")
+        lines = {}
+        for q in a[2:]:
+            k, pts = q.split(":", 1)
+            k, _, o = k.partition("@")
+            x0, y0, m = nums(o) if o else (0.0, 0.0, 1.0)
+            lines[k] = np.array([(x0 + u / m, y0 + v / m) for u, v in (nums(t) for t in pts.split(";"))])
+        for p in trace(lines, np.linspace(float(z[0]), float(z[1]), int(z[2]))):
+            print("X %.2f Y %.2f Z %.2f" % tuple(p))
+        return
     if a[0] == "meet":
         A, b, obs = np.zeros((3, 3)), np.zeros(3), []
         for q in a[1:]:
@@ -98,4 +134,5 @@ def main(a):
         raise SystemExit(__doc__)
 
 
-main(sys.argv[1:] or ["?", "?"])
+if __name__ == "__main__":
+    main(sys.argv[1:] or ["?", "?"])

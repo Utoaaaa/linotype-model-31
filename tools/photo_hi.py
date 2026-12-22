@@ -1,0 +1,226 @@
+"""高解析原掃描的照片相機：EP31 各圖與 LINE49 正面照改用典藏頁面上的原始掃描（JP2），逐張解相機。
+
+BP=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13
+$BP tools/photo_hi.py                      解全部視角，印出每點誤差
+$BP tools/photo_hi.py --write              寫進 verification/photo3d.json（鍵名 h1、h2…h12、h49；舊鍵不動）
+$BP tools/photo_hi.py sheet h9 out.jpg [點名,…]     每個點裁一小格（中央十字＝目前相機算出的位置），一張看完 16 點；印出各格的原點與倍率
+$BP tools/photo_hi.py images               由 research/raw/scan 的 JP2 產生 research/refimg/ep31_hi、line49_hi（Fig. 7、10 另存轉正的版本）
+
+為什麼另做一套：先前用的是文字版 PDF（前景、背景分層的重度壓縮，照片變成色塊）。原掃描是同一張紙、同一個框，
+像素多 1.63 倍而且沒有壓縮色塊，螺絲、孔、接縫都看得到。舊視角（f6、f9、f11、f12、l49）留給先前的比對紀錄使用。
+
+點的座標是模型座標（吋）。PT 的來源：photo3d 聯合解（五張照片）、廠方圖面的 A 級尺寸、或 params 的中央常數；
+每個視角只用該照片看得到、而且位置在模型裡已經定案的點，所以殘差同時反映「模型哪裡和照片不合」。
+"""
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+import photo3d as Q  # noqa: E402
+from linotype import params as P  # noqa: E402
+
+OUT = Q.OUT
+W, H = 2007, 2599
+F0, F_SIG = 2650.0, 0.025           # EP31 各圖的焦距幾乎相同（已解的四張 2588–2741 px，標準差 2.4 %），當作先驗
+
+E, L = "research/refimg/ep31_hi/", "research/refimg/line49_hi/"
+# 名稱：影像、尺寸、舊視角（由它換算初始值）或 (位置, (方位角, 俯角))、圖框中心與主點標準差
+VIEW = {
+    "h6": dict(img=E + "p016.jpg", size=(W, H), base="f6", pp=((1010, 1195), 130)),
+    "h9": dict(img=E + "p022.jpg", size=(W, H), base="f9", pp=((1021, 1249), 160)),
+    "h11": dict(img=E + "p026.jpg", size=(W, H), base="f11", pp=((1043, 1189), 130)),
+    "h12": dict(img=E + "p028.jpg", size=(W, H), base="f12", pp=((1042, 1163), 200)),
+    "h49": dict(img=L + "p004.jpg", size=(1988, 2764), base="l49", pp=((1000, 1150), 250), f=2820.0),
+    # 以下是新解的視角；初始位置由照片的消失點與已知尺寸估出
+    "h1": dict(img=E + "p008.jpg", size=(W, H), init=((-4.9, 78.0, 30.0), (180.0, 0.0)), pp=((1048, 1223), 60)),
+    # h2、h7 沒有足夠的獨立定位點，維持估計的概略相機，只供並排對照，不可用來量尺寸
+    "h2": dict(img=E + "p010.jpg", size=(W, H), init=((-38.5, -42.5, 42.2), (47.3, 15.1)), pp=((1060, 1232), 150)),
+    "h5": dict(img=E + "p014.jpg", size=(W, H), init=((-2.45, -69.8, 28.25), (0.0, 0.0)), pp=((1024, 1215), 150)),
+    "h7": dict(img=E + "p018r.jpg", size=(H, W), init=((16.9, 40.0, 48.0), (180.0, 0.0)), pp=((1215, 984), 150)),
+    "h10": dict(img=E + "p024r.jpg", size=(H, W), init=((-35.7, -10.8, 64.0), (80.8, 2.2)), pp=((1247, 1027), 50)),     # 點少，主點收緊
+}
+PT = {          # 點名：模型座標（由其他照片與圖面定案的位置；Fig. 1、2、7 用）
+    "se_R": (9.45, 21.01, 34.46), "se_L": (-16.0, 21.01, 34.46), "ju_R": (9.90, 18.8, 21.0), "ju_L": (-16.30, 18.8, 21.0), "fe_R": (11.20, 16.86, 9.66),
+    "sp_R": (-0.25, 10.85, 3.0), "sp_L": (-9.25, 10.85, 3.0),              # 底座後方兩支彈簧座的中心（佔地圖 A3）
+    "rim_r": (35.68, -11.32, 37.25), "rim_t": (35.68, -9.0, 39.41), "rim_b": (35.68, -9.25, 34.91),    # 中間軸外側皮帶輪外緣的最右、最上、最下點
+}
+FREE = {        # 位置未知、但在已解視角看得到的點：{點名: {視角: (u, v)}}，與新相機一起解
+    "drum_face": {"front": (959, 1084), "left": (1108, 1034)},              # 字模庫升降平衡彈簧筒端面中心
+    "side_screw": {"left": (1226.8, 1020.4)},                               # 升降側板右側大螺絲
+}
+# 視角：{點名: (u, v)}；值寫成 ((u1, v1), (u2, v2)) 時表示「這個點落在這條線上」（只知道輪廓線、不知道對應高度時用）
+OBS = {
+    "h9": dict(face_bolt_RH=(1186.4, 1817.5), asm_pulley=(1348.1, 1538), rv0_1=(389.1, 539.4), rv0_2=(552.4, 528), rv0_4=(881, 499.7), rv0_5=(1071.7, 485.4), rv0_6=(1350.3, 461.6),
+               rv1_2=(660.5, 393.3), rv1_3=(832.7, 375.5), rv1_4=(1001.5, 358.8), rv1_5=(1202.9, 336.8), rv1_6=(1469.8, 310.9), rv2_4=(1110.8, 232.2), rv2_5=(1314.5, 207.7),
+               rv2_6=(1576.1, 178.6)),
+    "h11": dict(dist_knob=(556.2, 386), kb_pulley=(475.6, 2021.2), pad_rear_top=(708.7, 1028.4), pad_rear_bot=(708.4, 1154.3), pad2_front_top=(580, 1464.2), pad2_front_bot=(578.4, 1581.6),
+                pad2_rear_top=(634.6, 1476.4), arm_front_top=(446.6, 2248.6), inter_pulley_face=(386, 1780.8)),
+    "h12": dict(key_TL=(834, 1641), key_TR=(1484, 1610), key_BL=(965, 1843.5), key_BR=(1652, 1788), box_hub=(691.2, 771.3), chan_BR=(567.5, 850.5), chan_BM=(347.5, 840.5),
+                chan_TR=(405.5, 598), crank_hub=(1706.5, 1288), rim_r=((1642.8, 1000), (1642.8, 1200)), rim_t=((1500, 1020), (1700, 1020)), rim_b=((1500, 1192), (1700, 1192))),
+    "h49": dict(nameplate_L=(1073, 177.5), nameplate_R=(1326, 182.5), arch_bolt_L=(1001.3, 168.8), arch_bolt_R=(1401, 175.8), dist_knob=(1581, 292), crank_hub=(1509, 1117),
+                crank_knob=(1506, 1271), kbar_L=(1064, 1387), kbar_R=(1467, 1381), key_TR=(1402, 1276.5), key_BR=(1446, 1361.5), belt_knob=(1383, 1082), plate_TL=(491.6, 823),
+                plate_BL=(491.6, 921), plate_TR=(721, 821), plate_BR=(721, 920.5), vise_lock_L=(420, 1140.5), box_hub=(997, 874), foot_FR=(1418.5, 1885.5), foot_RR=(1292, 1637),
+                rim_r=((1580, 900), (1580, 1100)), rim_b=((1500, 1056.8), (1600, 1056.8))),
+    # Fig. 1：三支橫軸只當「軸線」用，不用軸端。照片上兩支架比模型開 1–2 吋，與第二升降臂軸 B-223 的目錄長度 23⅛ 吋衝突（矛盾 23）
+    "h1": dict(**{k: ((348, 1015), (1528, 1053)) for k in ("se_R", "se_L")}, **{k: ((318, 1545), (1550, 1588)) for k in ("ju_R", "ju_L")},
+               fe_R=((285, 1963), (1706, 2018)), foot_RL=(1410, 2250), sp_R=((898, 1820), (885, 2200)), sp_L=((1270, 1790), (1245, 2185))),
+    # 第一升降滑座的凹槽（slide_pocket_*）高度會變、第二升降護蓋（stopcover_*）與館藏機不同件，都不拿來定相機
+    "h5": dict(plate_TL=(616, 350.6), plate_TR=(1072.6, 350.6), plate_BL=(617.1, 542.6), plate_BR=(1073.1, 542.6), vise_lock_L=(414.5, 868.5), cap_block_screw=(752, 880.3),
+               se_guide_screw=(1205.4, 227.1), box_hub=(1637.4, 414), chan_BR=(1519.1, 488.3), chan_BM=(1307.1, 488.3), chan_BL=(1098.6, 490), chan_TL=(1095.7, 254.6),
+               chan_TR=(1354, 255.7)),
+    # Fig. 10 的銘板左端被拱架腿遮住，不用
+    "h10": dict(nameplate_R=(1182, 434.7), arch_bolt_R=(1210, 446.7), drum_face=(1655.3, 1518.7), side_screw=(1978, 1514),
+                **{f"leg_r{z}": ((853.3, 456.7), (826.7, 856.7)) for z in (62, 68, 73)}, **{f"leg_f{z}": ((1038, 456.7), (1056.7, 856.7)) for z in (62, 68, 73)}),
+}
+
+
+def model_points():
+    """photo3d 聯合解的點（底座圖座標）換成模型座標，再加上 PT。"""
+    with open(OUT, encoding="utf-8") as f:
+        d = json.load(f)
+    p = {k: np.array(P.plan(*v["xyz"])) for k, v in d["points"].items()}
+    p.update({k: np.array(P.plan(*v)) for k, v in Q.KNOWN.items()})
+    p.update({k: np.array(v, float) for k, v in PT.items()})
+    from linotype import m11_frame as FR
+    for z in (50, 56, 62, 68, 73):                      # 拱架左腿外側面的前、後緣
+        for k, y in zip("fr", FR.arch_y(z)):
+            p[f"leg_{k}{z}"] = np.array((FR.LEG_XO[0], y, z), float)
+    return d, p
+
+
+def known_cam(v, d):
+    """已解視角的相機（模型座標）。"""
+    c = d["cameras"][v]
+    return dict(c=np.array(P.plan(*c["loc"])), R=np.array(c["axes"]), f=c["f"], pp=np.array(c["pp"]), size=c["size"])
+
+
+def miss(c, x, uv):
+    """點 x 在相機 c 的誤差向量；uv 是兩點時為到該線的垂直距離。"""
+    q = Q.project(c, x)
+    if isinstance(uv[0], (tuple, list)):
+        a, b = np.array(uv[0], float), np.array(uv[1], float)
+        n = np.array([-(b - a)[1], (b - a)[0]]) / np.linalg.norm(b - a)
+        return n * float((q - a) @ n)
+    return q - np.array(uv, float)
+
+
+def start(v, d):
+    """初始相機（模型座標）。"""
+    o = VIEW[v]
+    if "base" in o:
+        c = d["cameras"][o["base"]]
+        s = np.array(o["size"], float) / np.array(c["size"], float)
+        return dict(c=np.array(P.plan(*c["loc"])), R=np.array(c["axes"]), f=c["f"] * float(s.mean()), pp=np.array(c["pp"]) * s, size=o["size"])
+    loc, (az, el) = o["init"]
+    return dict(c=np.array(loc, float), R=Q.base_axes(az, el), f=o.get("f", F0), pp=np.array(o["pp"][0], float), size=o["size"])
+
+
+def solve(v, d, pts):
+    """後方交會：三維點固定，解位置、姿態、焦距、主點；焦距與主點帶先驗。回傳 (相機, {點名: 誤差向量})。"""
+    c0, o, obs = start(v, d), VIEW[v], OBS.get(v, {})
+    if len(obs) < 6:                            # 沒有新讀點：直接沿用換算過來的（或估計的）相機
+        return c0, {}
+    f0 = o.get("f", F0)
+    free = [k for k in obs if k in FREE]
+    other = {k: {w: known_cam(w, d) for w in FREE[k]} for k in free}
+    guess = {}
+    for k in free:                              # 自由點的初值：舊視角的視線上、離新相機視線最近處（至少有一個舊視角）
+        w = next(iter(FREE[k]))
+        a, uv = other[k][w], FREE[k][w]
+        r = a["R"].T @ np.array([(uv[0] - a["pp"][0]) / a["f"], (uv[1] - a["pp"][1]) / a["f"], 1.0])
+        guess[k] = a["c"] + r * float(np.median([a["R"][2] @ (pts[j] - a["c"]) for j in obs if j in pts]))
+
+    def cam(p):
+        return dict(c=c0["c"] + p[:3] * 10.0, R=Q.rot(p[3:6]) @ c0["R"], f=c0["f"] * np.exp(p[6]), pp=c0["pp"] + p[7:9] * 100.0, size=c0["size"])
+
+    def where(p):
+        return {**pts, **{k: guess[k] + p[9 + 3 * i:12 + 3 * i] * 10.0 for i, k in enumerate(free)}}
+
+    def res(p, loss=6.0):
+        c, x = cam(p), where(p)
+        r = [p * 1e-3, (c["pp"] - o["pp"][0]) / o["pp"][1], [np.log(c["f"] / f0) / F_SIG]]
+        pair = [(c, x[k], uv) for k, uv in obs.items()] + [(other[k][w], x[k], uv) for k in free for w, uv in FREE[k].items()]
+        for a, q, uv in pair:
+            e = miss(a, q, uv)
+            m = np.linalg.norm(e)
+            r.append(e if m <= loss else e * np.sqrt(2 * loss * m - loss ** 2) / m)
+        return np.concatenate(r)
+
+    p = Q.lm(res, np.zeros(9 + 3 * len(free)), 400)
+    c, x = cam(p), where(p)
+    pts.update({k: x[k] for k in free})
+    return c, {k: miss(c, x[k], uv) for k, uv in obs.items()}
+
+
+def report(v, c, e, pts):
+    az, el, ro = Q.angles(c["R"])
+    print(f"{v:4s} 位置 {np.round(c['c'], 1)} 方位 {az:.1f} 俯角 {el:.1f} 側滾 {ro:.1f} f {c['f']:.0f} 主點 {np.round(c['pp'])}")
+    if e:
+        s = {k: c["f"] / float((c["R"] @ (pts[k] - c["c"]))[2]) for k in e}
+        print("     誤差（吋）" + " ".join("%s:%.2f" % (k, np.linalg.norm(q) / s[k]) for k, q in e.items()))
+        print("     均方根 %.1f px，%d 點" % (np.sqrt(np.mean([q @ q for q in e.values()])), len(e)))
+
+
+def sheet(v, out, names, d, pts, half=60, cell=330, cols=5):
+    """每個點裁 2·half 像素見方，放大後排成一張；中央十字是相機算出的位置。"""
+    c = d["cameras"].get(v)
+    c = dict(c=np.array(P.plan(*c["loc"])), R=np.array(c["axes"]), f=c["f"], pp=np.array(c["pp"]), size=c["size"]) if c else start(v, d)
+    img, ok = os.path.join(ROOT, VIEW[v]["img"]), []
+    for k in names or pts:
+        q = c["R"] @ (pts[k] - c["c"])
+        u, w = Q.project(c, pts[k])
+        if q[2] > 0 and half < u < c["size"][0] - half and half < w < c["size"][1] - half:
+            ok.append((k, int(round(u)), int(round(w))))
+    z = cell / (2 * half)
+    f, tags = [], []
+    for i, (k, u, w) in enumerate(ok):
+        f.append(f"[0:v]crop={2 * half}:{2 * half}:{u - half}:{w - half},scale={cell}:{cell}:flags=lanczos,setsar=1,"
+                 f"drawbox=x={cell // 2 - 14}:y={cell // 2}:w=28:h=1:color=red:t=fill,drawbox=x={cell // 2}:y={cell // 2 - 14}:w=1:h=28:color=red:t=fill,"
+                 f"drawbox=x=0:y=0:w={cell}:h={cell}:color=yellow:t=1[t{i}]")
+        tags.append(f"[t{i}]")
+        print(f"第 {i // cols + 1} 列第 {i % cols + 1} 格 {k}：格心 {u},{w}，每原圖像素 {z:.2f}")
+    lay = "|".join(f"{(i % cols) * cell}_{(i // cols) * cell}" for i in range(len(ok)))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", img, "-filter_complex", ";".join(f) + ";" + "".join(tags) +
+                    f"xstack=inputs={len(ok)}:layout={lay}:fill=black[o]", "-map", "[o]", "-q:v", "2", "-frames:v", "1", out], check=True)
+
+
+def images():
+    """JP2 → JPEG（sips）；Fig. 7、10 的照片在書上是橫放的，另存逆時針轉正的版本。"""
+    for src, dst, n in (("ep31", E, 34), ("line49", L, 16)):
+        os.makedirs(os.path.join(ROOT, dst), exist_ok=True)
+        base = os.path.join(ROOT, "research/raw/scan", src)
+        folder = [os.path.join(base, x) for x in sorted(os.listdir(base)) if x.endswith("_jp2")][0]
+        for i, fn in enumerate(sorted(x for x in os.listdir(folder) if x.endswith(".jp2"))):
+            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "96", os.path.join(folder, fn), "--out",
+                            os.path.join(ROOT, dst, f"p{i + 1:03d}.jpg")], check=True, stdout=subprocess.DEVNULL)
+    for p in ("p018", "p024"):
+        subprocess.run(["sips", "-r", "270", os.path.join(ROOT, E, p + ".jpg"), "--out", os.path.join(ROOT, E, p + "r.jpg")], check=True, stdout=subprocess.DEVNULL)
+
+
+def main(a):
+    if a[:1] == ["images"]:
+        return images()
+    d, pts = model_points()
+    if a[:1] == ["sheet"]:
+        return sheet(a[1], a[2], a[3].split(",") if len(a) > 3 else None, d, pts)
+    for v in VIEW:
+        c, e = solve(v, d, pts)
+        report(v, c, e, pts)
+        loc = c["c"] - np.array(P.PLAN0)
+        d["cameras"][v] = {"img": VIEW[v]["img"], "size": list(c["size"]), "f": round(float(c["f"]), 3), "pp": [round(float(x), 3) for x in c["pp"]],
+                           "loc": [round(float(x), 4) for x in loc], "axes": [[round(float(x), 7) for x in row] for row in c["R"]]}
+    if "--write" in a:
+        with open(OUT, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+        print("已寫入", os.path.relpath(OUT, ROOT))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

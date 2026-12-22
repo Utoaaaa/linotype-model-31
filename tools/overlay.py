@@ -1,8 +1,9 @@
 """照片比對圖：左＝參考照片、中＝同相機算圖、右＝疊合（照片灰階＋模型邊線紅色）。
 
 用法：python3 tools/overlay.py photo_front build/shots/photo_front.jpg out.jpg [x0,y0,x1,y1]
-名稱：photo_front、photo_left、photo_right（博物館三張）、photo_l49（LINE49 正面）、photo_f6、photo_f12（EP31 圖 6、12）。
-裁切座標為照片像素。相機由 tools/photo3d.py 解算（verification/photo3d.json）。只用 ffmpeg。
+名稱：photo_front、photo_left、photo_right（博物館三張）；原掃描 photo_h5、h6、h9、h10、h11、h12（EP31 圖號）、photo_h49（LINE49 正面）、photo_h1（圖 1，誤差約 9 px）；
+      photo_h2、photo_h7 只有估計視角，並排看可以，不能量。舊的壓縮版 photo_l49、f6、f9、f11、f12 還留著給先前的比對紀錄用。
+裁切座標為照片像素。相機由 tools/photo3d.py、tools/photo_hi.py 解算（verification/photo3d.json）。只用 ffmpeg。
 """
 import json
 import os

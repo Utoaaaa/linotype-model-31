@@ -13,7 +13,7 @@ MM = 25.4
 
 
 def _photos():
-    """照片相機（tools/photo3d.py 解算）：photo_front／left／right＝博物館三張、photo_l49＝LINE49 正面、photo_f6／f11／f12＝EP31 圖 6、11、12。"""
+    """照片相機（tools/photo3d.py、photo_hi.py 解算）：photo_front／left／right＝博物館三張、photo_h49＝LINE49 正面、photo_h<n>＝EP31 圖 n（原掃描）；l49、f6、f9、f11、f12 是舊的壓縮版。"""
     with open(os.path.join(P.ROOT, "verification", "photo3d.json"), encoding="utf-8") as fh:
         d = json.load(fh)["cameras"]
     out = {}

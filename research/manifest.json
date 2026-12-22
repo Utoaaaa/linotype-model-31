@@ -840,6 +840,48 @@
   "sha256": "2c106bcf7d093259cff0c6e4483f8c6def61405276177d49dcdaf2e6aed99789"
  },
  {
+  "file": "raw/scan/c51a/a.zip",
+  "url": "https://archive.org/download/LinotypePartsCatalogNo51AssemblingDistributingPt1/linotype-catalog-51-741-51-F-QQ-7-5X-1952-assembling-distributing-5-29-30-31-32-part1of2-600dpijpg_jp2.zip",
+  "bytes": 105824160,
+  "sha256": "0960f16a4f77588d96a38a9308d500834e86445a6c4559bba514afe44207fe68"
+ },
+ {
+  "file": "raw/scan/c51b/a.zip",
+  "url": "https://archive.org/download/LinotypePartsCatalogNo51AssemblingDistributingPt2/linotype-catalog-51-741-51-F-QQ-7-5X-1952-assembling-distributing-5-29-30-31-32-part2of2-600dpijpg_jp2.zip",
+  "bytes": 86922360,
+  "sha256": "3e3657be4e67b56ccbff8c180c06f99c6dc6ccd1599e20303210e522b8d59d48"
+ },
+ {
+  "file": "raw/scan/c52/a.zip",
+  "url": "https://archive.org/download/LinotypePartsCatalogNo52CastingAndDrivingMechanisms/linotype-catalog-52-300dpi-jpgs_jp2.zip",
+  "bytes": 98225942,
+  "sha256": "a835cf2027dbb680f0de61090b3da2b78a37e92da2d61691564d3744cf0b2cf2"
+ },
+ {
+  "file": "raw/scan/ep31/ep31_jp2.zip",
+  "url": "https://archive.org/download/ErectionProcedureForTheModel31BlueStreakLinotype/erection-procedure-for-the-model-31-blue-streak-linotype_jp2.zip",
+  "bytes": 19246442,
+  "sha256": "c5000df2db441d4f68cea149cfd483d924fcdb3f206e1af4ce0e51f82c3fb895"
+ },
+ {
+  "file": "raw/scan/ep32/a.zip",
+  "url": "https://archive.org/download/ErectionProcedureForTheModel32BlueStreakLinotype/erection-procedure-for-the-model-32-blue-streak-linotype_jp2.zip",
+  "bytes": 19612443,
+  "sha256": "dac4dfd6f5416f1feb29499e13f304ea6deafefaefe3b96f52cec78b0abc3d2e"
+ },
+ {
+  "file": "raw/scan/ep5/a.zip",
+  "url": "https://archive.org/download/InstructionsForErectingBlueStreakModel5Linotype/instructions-for-erecting-blue-streak-model-5-linotype_jp2.zip",
+  "bytes": 6309794,
+  "sha256": "ba2123cf2cfdd89424d3ed410bf644e97f8760f7fe2dd7a664d4f71ce6105ffd"
+ },
+ {
+  "file": "raw/scan/line49/line49_jp2.zip",
+  "url": "https://archive.org/download/MLCTheLinotypeLine1949/mlc-the-linotype-line-190-08-1-G-NN-7X-0600rgbjpg_jp2.zip",
+  "bytes": 10934504,
+  "sha256": "d8466598f006edbe2e43927c414d0eee433d65dcec4fa64d9791482c708b8f6e"
+ },
+ {
   "file": "raw/web/timing-ia/InstructionsForErectingBlueStreakModel8Linotype/text_djvu.txt",
   "url": "https://archive.org/details/InstructionsForErectingBlueStreakModel8Linotype",
   "bytes": 42286,

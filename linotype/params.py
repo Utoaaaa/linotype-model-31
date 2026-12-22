@@ -151,9 +151,15 @@ RPM = dict(motor=MOTOR_RPM, pulley=-MOTOR_RPM * MOTOR_T / PULLEY_T, inter=-240.0
 INTER_PULLEY_D = (PULLEY_FACE_D + BELT_MAIN[1]) * RPM["pulley"] / RPM["inter"] - BELT_MAIN[1]    # 中間軸驅動輪直徑 4.09 C
 INTER_X = (13.25, 35.625)       # 中間軸兩端：長 22⅜ A；右端與皮帶輪外面齊平（照片外面 X 35.67）
 # 分類器皮帶：交叉 V 帶（EP31 Fig. 11），1：1，分類器離合器輪 +240 rpm
-# 中間軸右端是雙槽輪：交叉皮帶走內（左）槽，疊字器的短皮帶走外（右）槽（EP31 Fig. 11；LINE49 照片交叉皮帶緊貼拱架右腿）
-BELT_DIST_X = 34.87             # 交叉皮帶中心面 X（拱架右腿外側面 34.4 之外） B：照片
-BELT_PI_X = 35.34               # 疊字器皮帶中心面 X B：同上
+# 中間軸右端是雙槽輪 C-1402：交叉皮帶走外（右）槽，內槽空著；疊字器的短皮帶另由左邊的小環輪 D-1282 帶動。
+# EP31 Figs. 11、12 原掃描的皮帶線聯合求解：外槽面 35.42 ±.1、環輪面 34.15 ±.1、環輪節圓半徑 1.28 ±.1（search_log S047）
+BELT_IDLE_X = 34.87             # 內槽中心面 X（拱架右腿外側面 34.4 之外） B：照片
+BELT_GROOVE = .47               # 兩溝中心距 C
+BELT_RUN_X = BELT_IDLE_X + BELT_GROOVE      # 外槽中心面 35.34：分類器的交叉皮帶 B：照片
+PI_RING_X = (33.95, 34.49)      # D-1282 左右端面（軸承端 33.90 與雙槽輪左面 34.52 之間） C
+PI_BELT_X = 34.20               # 疊字器皮帶中心面 C
+PI_RING_D = (2.72, 2.56, 1.62)  # D-1282 外徑、節圓徑、內徑（套在雙槽輪左伸的輪轂上） C：內外徑比 .63 由 C51-2 p.362 圖
+BELT_DIST_X, BELT_PI_X = BELT_IDLE_X, BELT_RUN_X        # 舊名：m09、m10 換用新名後刪除
 DIST_PULLEY_D = (4.50, 4.05)    # 外徑 A、節圓徑 C；中間軸端與分類器端相同
 RPM["dist_clutch"] = -RPM["inter"]
 # 鍵盤皮帶：中間軸 → 後滾筒軸，同向
