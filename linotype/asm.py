@@ -306,6 +306,11 @@ class Asm:
             return v.item() if isinstance(v, np.generic) else v
         out = {n: plain(getattr(self, n)) for n in self.LISTS if n != "aims"}
         out["parents"] = {n: it.parent for n, it in self.items.items()}
+        out["aimed"] = sorted({a["item"] for a in self.aims})
+        # 宣告裡的座標都是「正常位置」；主控全為 0 時不在正常位置的物件，把正常位置的姿態（R 九個數、t 三個數）一併寫出
+        z = self.fk({})
+        out["home"] = {n: [*it.R.ravel().tolist(), *it.t.tolist()] for n, it in self.items.items()
+                       if max(np.abs(z[n][0] - it.R).max(), np.abs(z[n][1] - it.t).max()) > 1e-9}
         return out
 
     def fuse(self, item, *solids):

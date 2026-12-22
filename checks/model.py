@@ -1,0 +1,249 @@
+"""讀取器：把開啟中的 .blend 包成唯讀模型，介面與 linotype.asm.Asm 相同的部分可以直接交給 linotype.measure、linotype.collide 使用。
+
+驗收量的必須是交付檔本身，所以：
+- 網格直接取檔案裡物件的網格（含形狀鍵），單位由 mm 換回吋。
+- 姿態先改 MASTER 的主控屬性，再由 Blender 的相依圖求值，讀 matrix_world；不呼叫建模程式，也不呼叫 linotype.kin。
+- 接觸、銷接、齒輪、轉軸等宣告取自文字區塊 asm_meta.json；名稱解析規則與 Asm.find 相同。
+"""
+import json
+import math
+from collections import OrderedDict
+
+import bpy
+import numpy as np
+
+MM = 25.4
+MASTER = "MASTER"
+PROP = {"cam": "cam_deg", "kbd": "kbd_s", "dist": "dist_s", "drive": "drive_s", "disasm": "disasm"}
+STAGE = "90_Stage"
+OTHER = ("00_Master", STAGE)
+
+
+class Mesh:
+    __slots__ = ("v", "f")
+
+    def __init__(self, v, f):
+        self.v, self.f = v, f
+
+
+class Part:
+    __slots__ = ("name", "part", "group", "props", "parent", "empty", "keys", "drv", "R", "t", "final", "ob", "loc", "mats")
+
+
+def _array(me, co=None):
+    v = np.empty(3 * len(me.vertices))
+    (co or me.vertices).foreach_get("co", v)
+    return v.reshape(-1, 3) / MM
+
+
+def _faces(me):
+    li = np.empty(len(me.loops), np.int64)
+    me.loops.foreach_get("vertex_index", li)
+    st = np.empty(len(me.polygons), np.int64)
+    me.polygons.foreach_get("loop_start", st)
+    n = np.empty(len(me.polygons), np.int64)
+    me.polygons.foreach_get("loop_total", n)
+    li = li.tolist()
+    return [tuple(li[s:s + k]) for s, k in zip(st.tolist(), n.tolist())]
+
+
+def _channel(fc):
+    p, i = fc.data_path, fc.array_index
+    if p == "location":
+        return "xyz"[i]
+    if p == "rotation_euler":
+        return "r" + "xyz"[i]
+    if p == "hide_render":
+        return "hide"
+    if p.startswith("key_blocks["):
+        return "key:" + p.split('"')[1]
+    return None if p == "hide_viewport" else "?" + p
+
+
+class Model:
+    def __init__(self):
+        self.master = bpy.data.objects[MASTER]
+        for k in PROP.values():
+            self.master[k] = 0.0
+        self.master.update_tag()
+        bpy.context.view_layer.update()
+        txt = bpy.data.texts.get("asm_meta.json")
+        self.meta = json.loads(txt.as_string()) if txt else {}
+        self.items, self.by_part, self.count = OrderedDict(), {}, {}
+        self.strange = []           # 認不得的驅動通道（例如縮放），由 K01、K13 判定
+        self._load()
+        self.contacts = [tuple(c) for c in self.meta.get("contacts", ())]
+        for n in ("joints", "turns", "gears", "cams", "springs", "oils", "frees"):
+            setattr(self, n, [self._arrays(d) for d in self.meta.get(n, ())])
+        self.aims = [{"item": n} for n in self.meta.get("aimed", ())]
+        self._at = None
+        self._over = {}
+
+    # ── 載入 ─────────────────────────────────────────────
+    @staticmethod
+    def _arrays(d):
+        out = dict(d)
+        for k in ("p", "pa", "pb", "axis", "axis_a", "axis_b", "n"):
+            if isinstance(out.get(k), list):
+                out[k] = np.asarray(out[k], float)
+        return out
+
+    def _load(self):
+        skip = {o.name for c in OTHER for o in getattr(bpy.data.collections.get(c), "all_objects", ())}
+        mesh = {}
+        obs = [o for o in bpy.data.objects if o.name not in skip and o.type in ("MESH", "EMPTY")]
+        for ob in self._order(obs):
+            it = Part()
+            it.ob, it.name, it.part = ob, ob.name, ob.get("part", "")
+            it.group = next((c.name for c in ob.users_collection), "")
+            it.props = {k: ob[k] for k in ob.keys() if not k.startswith("_")}
+            it.parent = ob.parent.name if ob.parent and ob.parent.name not in skip else None
+            it.empty = ob.type == "EMPTY"
+            it.keys, it.drv, it.final, it.mats = {}, {}, None, []
+            M = np.array(ob.matrix_world)
+            it.R, it.t = M[:3, :3].copy(), M[:3, 3] / MM
+            it.loc = np.array(ob.location)
+            for fc in (ob.animation_data.drivers if ob.animation_data else ()):
+                self._add(it, fc)
+            if not it.empty:
+                me = ob.data
+                m = mesh.get(me.name)
+                if m is None:
+                    m = mesh[me.name] = Mesh(_array(me), _faces(me))
+                it.final = m
+                it.mats = [s.name if s else "" for s in me.materials]
+                sk = me.shape_keys
+                if sk:
+                    for kb in sk.key_blocks[1:]:
+                        it.keys[kb.name] = _array(me, kb.data)
+                    for fc in (sk.animation_data.drivers if sk.animation_data else ()):
+                        self._add(it, fc)
+            self.items[it.name] = it
+            if it.part:
+                self.by_part.setdefault(it.part, []).append(it.name)
+                self.count[it.part] = self.count.get(it.part, 0) + 1
+
+    @staticmethod
+    def _order(obs):
+        """父先子後。"""
+        def deep(o):
+            n = 0
+            while o.parent:
+                o, n = o.parent, n + 1
+            return n
+        return sorted(obs, key=deep)
+
+    def _add(self, it, fc):
+        ch = _channel(fc)
+        if ch is None:
+            return
+        if ch[0] == "?" or it.drv.get(ch) is not None:
+            self.strange.append((it.name, fc.data_path))
+            return
+        tg = [(v.type, t.id and t.id.name, t.data_path) for v in fc.driver.variables for t in v.targets]
+        ms = {f'["{p}"]': k for k, p in PROP.items()}.get(tg[0][2]) if len(tg) == 1 and tg[0][:2] == ("SINGLE_PROP", MASTER) else None
+        if ms is None or fc.driver.type != "AVERAGE":
+            self.strange.append((it.name, f"{fc.data_path}：驅動來源不是 MASTER 的主控屬性"))
+        it.drv[ch] = (ms, fc)
+
+    # ── 名稱 ─────────────────────────────────────────────
+    def find(self, ref, child=""):
+        if ref in self.items:
+            return self.items[ref]
+        c = self.by_part.get(ref)
+        if not c:
+            return None
+        if len(c) == 1:
+            return self.items[c[0]]
+        tail = (child or "").rsplit("_", 1)[-1]
+        q = f"{ref}_{tail}"
+        if tail.isdigit() and q in self.items:
+            return self.items[q]
+        raise KeyError(f"{child or '?'} 指定的 {ref} 有 {len(c)} 件，請寫明編號")
+
+    # ── 姿態 ─────────────────────────────────────────────
+    def value(self, name, ch, state, over=None):
+        """驅動通道的位移（吋）、轉角（度）或形狀鍵值，由檔案裡的函數曲線求出。"""
+        if over and ch in over.get(name, {}):
+            return over[name][ch]
+        d = self.items[name].drv.get(ch)
+        if d is None or d[0] is None:
+            return 0.0
+        v = d[1].evaluate(float(state.get(d[0], 0.0)))
+        if ch in "xyz":
+            return (v - self.items[name].loc["xyz".index(ch)]) / MM
+        return math.degrees(v) if ch[0] == "r" else v
+
+    def _set(self, state, over):
+        """over 的值與 Asm.fk 相同：父座標位移（吋）、繞自身軸（度）。先停用該通道的驅動，再直接寫值。"""
+        key = tuple(float(state.get(k, 0.0)) for k in PROP)
+        if self._over and self._over is not over:
+            for n in self._over:
+                it = self.items[n]
+                for ch, (_, fc) in it.drv.items():
+                    fc.mute = False
+                it.ob.location, it.ob.rotation_euler = it.loc, (0, 0, 0)
+            self._over, self._at = {}, None
+        if over and self._over is not over:
+            for n, chs in over.items():
+                it = self.items[n]
+                for ch, v in chs.items():
+                    if ch in it.drv:
+                        it.drv[ch][1].mute = True
+                    if ch in ("x", "y", "z"):
+                        k = "xyz".index(ch)
+                        it.ob.location[k] = it.loc[k] + v * MM
+                    elif ch in ("rx", "ry", "rz"):
+                        it.ob.rotation_euler["xyz".index(ch[1])] = math.radians(v)
+                    else:
+                        raise KeyError(f"{n}.{ch}：情境測試只能覆寫位移與轉角")
+                it.ob.update_tag()
+            self._over, self._at = over, None
+        if key != self._at:
+            for k, v in zip(PROP.values(), key):
+                self.master[k] = v
+            self.master.update_tag()
+            bpy.context.view_layer.update()
+            self._at = key
+
+    def fk(self, state, names=None, over=None):
+        """{物件: (R, t)} 世界姿態（吋），由 Blender 求值。"""
+        self._set(state, over or {})
+        out = {}
+        if names is None:
+            n = len(bpy.data.objects)
+            a = np.empty(16 * n, np.float32)
+            bpy.data.objects.foreach_get("matrix_world", a)
+            a = a.reshape(n, 4, 4).astype(float)
+            for o, m in zip(bpy.data.objects, a):
+                if o.name in self.items:
+                    out[o.name] = (m[:3, :3].T, m[3, :3] / MM)
+            return out
+        for q in names:
+            m = np.array(self.items[q].ob.matrix_world)
+            out[q] = (m[:3, :3], m[:3, 3] / MM)
+        return out
+
+    def _own(self, it):
+        return any(c in it.drv for c in ("x", "y", "z", "rx", "ry", "rz")) or bool(it.keys)
+
+    def bodies(self):
+        out = {}
+        for n, it in self.items.items():
+            out[n] = n if self._own(it) else (out[it.parent] if it.parent else "GROUND")
+        return out
+
+    def moving(self):
+        return {n for n, b in self.bodies().items() if b != "GROUND"}
+
+    def verts(self, name, state):
+        it = self.items[name]
+        if not it.keys:
+            return it.final.v
+        v = it.final.v.copy()
+        for k, co in it.keys.items():
+            v += self.value(name, "key:" + k, state) * (co - it.final.v)
+        return v
+
+    def hidden(self, name, state):
+        return self.value(name, "hide", state) > .5
