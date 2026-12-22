@@ -607,11 +607,11 @@ def dist_end():
 
 def queue_x(i, t):
     """在分類箱內等候時的右面 X：前面的離開後由推桿往右補。"""
-    j = ORDER.index(i)
     lim = P.X_SHOULDER
-    for q in ORDER[:j]:
+    for q in ORDER[:ORDER.index(i)]:
         e = _dist(q)
-        lim = min(lim, P.X_SHOULDER + max(0.0, t - e["pick"]) * SCREW_V) - P.mat_w(e["ch"])
+        x = lim if t < e["pick"] else P.X_SHOULDER + (t - e["pick"]) * SCREW_V      # 前件的右面
+        lim = min(P.X_SHOULDER, x - P.mat_w(e["ch"]))                               # 貼著前件左面，最多到軌肩
     return lim
 
 
@@ -799,6 +799,36 @@ def _outset(left, right, clear):
 
 
 # ── 自我檢查 ─────────────────────────────────────────────────────
+def jumps(tol=0.002, dt=1 / 240):
+    """找位置瞬跳：相鄰取樣間的位移，二分到極短時間後仍大於 tol 吋者。回傳 [(序號, 主控, 時刻, 吋)]。"""
+    from . import demo
+    s = demo.schedule()
+    w = np.array([1, 1, 1, .7 * D, .7 * D, .7 * D])             # 轉角換算成離參考點 .7 吋處的位移
+    out = []
+    for i in range(len(P.DEMO_CHANNELS)):
+        runs = [("kbd", kbd_pose, np.arange(0, s["kbd_end"] + dt, dt)), ("cam", cam_pose, np.arange(0, 360.01, .25))]
+        if i in ORDER:
+            runs.append(("dist", dist_pose, np.arange(0, dist_end() + dt, dt)))
+        for m, fn, ts in runs:
+            def at(t):
+                return np.array(fn(i, float(t))) * w
+            q = [at(t) for t in ts]
+            for a, b, pa, pb in zip(ts, ts[1:], q, q[1:]):
+                d = np.linalg.norm(pb - pa)
+                n = 0
+                while d > tol and n < 24:
+                    c = (a + b) / 2
+                    pc = at(c)
+                    d1, d2 = np.linalg.norm(pc - pa), np.linalg.norm(pb - pc)
+                    if max(d1, d2) < .75 * d and n > 2:         # 隨時間縮短而縮小：連續
+                        break
+                    a, b, pa, pb, d = (a, c, pa, pc, d1) if d1 > d2 else (c, b, pc, pb, d2)
+                    n += 1
+                if d > tol and n >= 20:
+                    out.append((i, m, round(float(a), 5), round(float(d), 4)))
+    return out
+
+
 def report():
     from . import demo
     s = demo.schedule()
@@ -827,6 +857,10 @@ def report():
             q = np.array(cam_pose(i, 360.0))[:3] - np.array([x, P.Y_L, z])
             worst = max(worst, np.abs(q).max())
     out.append("段落端點最大差 %.2e" % worst)
+    j = jumps()
+    out.append("位置瞬跳 %d 處 %s" % (len(j), [(P.DEMO_TEXT[a], *b) for a, *b in j][:12]))
+    late = [P.DEMO_TEXT[i] for i in ORDER if queue_x(i, _dist(i)["t0"] + LIFT_T[0]) < P.X_SHOULDER - 1e-9]
+    out.append("抬升開始時尚未到軌肩的字模 %s" % (late or "無"))
     return "\n".join(out)
 
 
