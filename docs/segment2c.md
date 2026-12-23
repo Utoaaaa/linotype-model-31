@@ -128,7 +128,7 @@
 
 **整機拆解的死結（2026-12-24 在 `build/w1` 量到）**，全部要能在第 4 組拆下（`plan_whole.py -- --rank 4`）：
 - 組字入口一組互相扣住：`AS_FacePlateCover` ← `AS_EntrancePlateLower` ← 蓋板與導片 `AS_Guide`（28 片）← `AS_EntrancePlateUpper` ← 導片。真機的入口是整組拆下來再分解，用 `A.unit` 宣告整組與它的取出路徑；它又擋住鍵盤的長鍵桿架與間隔楔桿（`KB_KeyrodFrame`、`KB_SpacebandRod`）。
-- `AS_ElevFront` 被 `TR_KnifeKnob`、`TR_KnifeKnobEdge` 擋，`AS_ElevBack` 被 `DL_ReleasingWireBushing` 擋：找出組字升降架真正的取出方向（說明書或目錄），宣告路徑。`AS_RailBack`、`AS_ElevPawl` 的「DL_ReleasingWireScrew 鬆不開」也要解。
+- `AS_ElevFront` 被 `TR_KnifeKnob`、`TR_KnifeKnobEdge` 擋，`AS_ElevBack` 被 `DL_ReleasingWireBushing` 擋：找出組字升降架真正的取出方向（說明書或目錄），宣告路徑。**已查到順序**（Harding & Loomis 1958，`research/raw/archive/HardingLoomis*/*djvu.txt` 第 4470–4481 行）：鬆開下面的升降桿連桿 → 拆滑座滾輪托架 `AS_RollBracket`（右下方，緩衝指裝在上面）→ 拆滑座手指，滑座才能擺開 → 拆導片座下方導引滑座的小壓條（有的話）→ 拆滑座煞車操作桿 → 升降架整組往下落出導槽。也就是先往下離開導槽、再往前拿走；照這個順序用 `A.unit` 宣告。`AS_RailBack`、`AS_ElevPawl` 的「DL_ReleasingWireScrew 鬆不開」也要解。
 - `AS_SlideBracket` 一組：`AS_Screw_032`、`_044`、`_046`、`_047` 抽不出來。
 - `AS_DriveBelt`：撐開後往前滑出軸端，整機裡走不走得掉要驗；不行就分兩段。
 
