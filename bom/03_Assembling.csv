@@ -76,7 +76,7 @@ AS_Brake,滑座煞車,D-4390,1,約 1.5 吋,AS_SlideBracket,小幅擺動,鋼,C51-
 AS_BrakeBlock,煞車塊,D-5422,2,纖維,AS_Brake,夾住滑座,纖維,C51-2 p.237；LMP p.92,B,,
 AS_BrakeLever,煞車操作長桿,D-5727,1,長約 6 吋,AS_SlideBracket,擺動,鋼,C51-2 p.235；LMP p.91,B,,
 AS_SlideStop,滑座右端止擋,D-54,1,30 em；約 1.6×.56 吋；帶斜凸塊,AS_SlideBracket,固定,鋼,C51-2 p.234–235；EP31 Fig. 12 #5,B,,
-AS_RollBracket,緩衝指托架,D-4351,1,約 1.1×1.1 吋的座加樞軸臂,FR_FacePlate,固定,鋼,C51-2 p.236–237；EP31 Fig. 5,C,待編號,原件另有帶滾輪的上端與長直腳；只建座與樞軸臂，安裝位置為推定
+AS_RollBracket,緩衝指托架,D-4351,1,約 1.1×1.1 吋的座加樞軸臂,FR_FacePlate,固定,鋼,C51-2 p.236–237；EP31 Fig. 5,C,S060,原件另有帶滾輪的上端與長直腳；只建座與樞軸臂；在升降架右下方，確切的鎖點為推定
 AS_BandBuffer,間隔楔緩衝指,D-6389,1,30 em；長約 5.5 吋；頂面在長楔下端下方 .012 吋,AS_RollBracket,繞肩螺絲擺動（升降架上升時被推開）,鋼,C51-2 p.236–237；EP31 Fig. 5 #1；Harding & Loomis,B,,磨穿時要換；寬度為推定
 AS_ReturnDrum,滑座回位發條鼓,D-4430,1,直徑約 2 吋,AS_FacePlateCover,旋轉,鋼,C51-2 p.237–239；LMP p.91；LINE49,B,,裝在右段護板的短柱上（C51-2 p.238 D-4426）
 AS_ElevFront,組字升降架前板,D-5139,1,30 em；前後板間距 .569 吋,AS_ElevBack,升降約 5 吋,鋼,C51-2 p.242–243；FP -25-；LINE49；EP31 Fig. 5,B,,鏤空框：橫樑、左直腳、右彎臂與底部連接塊；寬高由照片量

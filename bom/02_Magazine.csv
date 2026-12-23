@@ -37,7 +37,7 @@ MG_ElevatingShaft,字模庫升降滑柱,I-5887,1,約 1.7×2 吋方；頂端平�
 MG_FrameBolt,下架六角螺栓,,4,3/8×1,MG_ElevatingShaft,固定,鋼,EP31 Figs. 7、8；拆機表,C,S039,由滑柱頂板往上鎖住最下層庫框；拆下這 4 支，下架就能往上抬離
 MG_ElevatingBracket,升降軸殼,I-4910,1,約 3.5×5 吋、長約 15.4 吋,FR_ElevBracketSupport,固定,鑄鐵,C51-1 p.119、129；EP31 Figs. 6–8、11,B,,滑柱在殼內上下；舌片夾在 18 號承座兩頰之間，一螺栓一定位銷
 MG_BracketCover,升降軸殼護罩,I-8068,1,與軸殼下段同寬,MG_ElevatingBracket,固定,鋼,C51-1 p.126–127；EP31 Fig. 11,B,,罩住滑柱下端；長度依行程
-MG_BracketEndCap,護罩端蓋,I-8072,1,,MG_BracketCover,固定,鋼,C51-1 p.126–127,B,,
+MG_BracketEndCap,護罩端蓋,I-8072,1,約 3.4×4.8 吋；厚 .12，內緣高 .45,MG_BracketCover,固定,鋼,C51-1 p.126–127,B,,外形配合軸殼護罩的斷面；厚度為推定
 MG_CoverSideScrew,護罩螺絲,I-8070,2,1/4-20×3/8,MG_ElevatingBracket,固定,鋼,C51-1 p.127,C,S039,
 MG_Sector,升降扇形齒輪,I-4935,1,周節 1/4 吋；面寬 .84 吋,MG_DrumShaft,旋轉,鋼,C51-1 p.119、132、133；LMP p.344,B,,p.132 圖版數得約 35 齒佔 210 度，換算整圈 60 齒；三個庫距轉 180 度
 MG_DrumShaft,齒輪與彈簧筒軸,I-5867,1,長約 15 吋,MG_ElevatingBracket,旋轉,鋼,C51-1 p.119、132、133,B,,Models 31-32 用；軸心由 EP31 Figs. 6、11 交會
@@ -115,7 +115,7 @@ MG_IndicatorLever,字體指示桿與托架,,1,約 5×4 吋,DI_EntranceBracket,�
 MG_IndicatorScrew,指示托架、指示桿與刻度盤螺絲,,8,1/4-24、10-32,MG_IndicatorBracket,固定,鋼,EP31 步驟 149,C,S039,托架 2、指示桿 2、刻度盤 4
 MG_CamLeverKnob,抬升凸輪操作鈕,,1,直徑約 1.75 吋,MG_FrontGuideBracketL,轉動,鋼,EP31 Fig. 10；C51-1 p.102–103,C,S055,名稱由位置推定；料號無法對應
 MG_CamLever,抬升凸輪操作桿,I-5922,1,中心距約 1.7 吋,MG_CamLeverKnob,擺動,鋼,EP31 Fig. 10；C51-1 p.102–103,C,S055,弧形窗裡看得到的桿；文字頁 I-5922 是左操作桿、I-5919 是軸，p.102 圖版的兩個號碼對調；形狀依 Fig. 10
-MG_CamLeverWasher,操作鈕墊圈,,1,,MG_CamLeverKnob,固定,鋼,EP31 Fig. 10,C,S039,
+MG_CamLeverWasher,操作鈕墊圈,,1,外徑 .84 吋；厚 .06,MG_CamLeverKnob,固定,鋼,EP31 Fig. 10,C,S039,尺寸依旋鈕的比例推定
 MG_CamLeverScrew,操作鈕螺絲,,1,3/16×1/2,MG_CamLeverKnob,固定,鋼,EP31 Fig. 10,C,S039,
 MG_SupportArm,取庫承接臂,I-5903,2,中心距約 9.3、9.9 吋,MG_FrontGuideBracketR,擺動,鑄鐵,C51-1 p.102–103；EP31 Figs. 6、10、12；CM-B DSC05526,B,,Magazine supporting arm；左件 I-5904 支在 MG_FrontGuideBracketL；左件的連桿 I-5914 與安全閂 I-6010 未做
 MG_ArmStud,承接臂支軸,I-5905,2,肩徑 .686、肩長右 1.765、左 1.609、頭徑 27/32,MG_FrontGuideBracketR,固定,鋼,C51-1 p.102–103；C51-2 p.403；EP31 Figs. 6、10,B,,左件 I-5910；左件空間不夠，肩長只做 1.02；右件螺紋目錄印 1/4 疑為誤印，照左件做 1/2

@@ -71,6 +71,7 @@
 | S057 | 滾筒齒輪齒數、皮帶寬、間隔楔立桿彈簧 | C51-1 pp.2–19；LMP ch.3、p.86；EP31 Fig. 9 | 沒有數字；依照片推定（C） |
 | S058 | 底座與支架鑄件照片看不到的部分：井的左右唇、左支架內肋、右台面底面、前面小孔的用途、#12 第三支腳螺栓的位置、踏板支桿的套座、立柱窗的上緣與展寬部分的外緣、鑄模齒輪臂直立螺絲與錐銷的 X／Y | EP31 p.3 平面圖、Figs. 1、2、5、6、7、9、10、11、13；實機 No. 62558 三張照片；The Linotype Line 1949 p.4；EP5 步驟 1–5、13、14、23、40；C52 pp.2–12、134–143；LMP ch.1、ch.2 插圖；WT（出口重量表，只有重量） | 都沒有底座或支架的尺寸圖。看得到的輪廓由標定照片量得（B），看不到的部分依相鄰零件的淨空推定（C）；EP5 有扣件的大小與支數，沒有位置 |
 | S059 | 金屬盤（Metal Pan）的料號、板厚、圓角、鎖在底座上的方法 | C51-1、C51-2、C52、WT、配件目錄 56 的 OCR 全文搜尋「metal pan」「slug pan」「metal tray」；EP31、EP31 的 32 型版、EP5 的步驟文字；EP31 Fig. 5、LINE49 p.4 | 三本裝機說明只有一句「裝上底座左側」；目錄沒有列；照片看得到外形，看不到螺絲或掛勾 |
+| S060 | 緩衝指托架（Assembler Slide Roll Bracket，D-4351）鎖在哪裡、幾支螺絲 | C51-2 pp.236–237 零件表與圖；EP31、EP32、EP5 步驟 31「Assemble Spaceband Buffer」；LinotypeFinishingProcedure；WT 拆解步驟 32、33；Harding & Loomis 1958 全文搜尋「slide roll(er) bracket」「spaceband buffer」 | 裝機說明只寫緩衝指裝在托架上；Harding & Loomis 寫托架在升降架的右下方，拆升降架前要先拿掉，另一段講 Intertype 的同一件是兩支螺絲。沒有位置尺寸，鎖點為推定（C） |
 
 ## 三、時序（timing.csv）搜尋
 
