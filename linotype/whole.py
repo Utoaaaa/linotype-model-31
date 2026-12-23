@@ -32,6 +32,9 @@ FR_CamBracketCap FR_CapTieRod FR_ShaftBearing FR_BoltLarge FR_BoltWasher FR_Dowe
 FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley)$")
 # 疊字器軟管的上節：型錄（C51-2 pp.360–375）整節列在「分類機構」；它一端套在雜字滑槽上、又穿在分類器皮帶裡側，要皮帶褪下才拿得出來
 PIPE = re.compile(r"FR_PiTube(Upper|Entrance|Clip(Upper|Plate|Mid))$")
+# 齊行桿、夾口閉合桿與它們的軸、滾子、彈簧組：主凸輪的從動臂（spec 第二節第 10 項列在主凸輪那一組）。
+# LMP p.390 的拆機步驟也是第 61 步先把凸輪整組吊起，第 64 步才拆這兩支桿與彈簧
+LEVERS = re.compile(r"JU_((ViseClosing|Justification)(Lever|Roll|RollPin|Spring)|LeverShaft|Spring(Rod|RodNut|WasherUpper|WasherLower))$")
 BASE = "FR_Base"
 MATRIX = "MG_Matrix"
 THREAD = ("screw", "bolt")              # 有螺紋的：一定要先鬆開
@@ -70,7 +73,7 @@ def pack(l, h, cell=5.0):
 
 def group_rank(it):
     """零件所屬的拆解組別 1–8。"""
-    return 8 if it.part in FRAME else 3 if PIPE.match(it.part) else RANK[it.group[:2]]
+    return 8 if it.part in FRAME else 3 if PIPE.match(it.part) else 7 if LEVERS.match(it.part) else RANK[it.group[:2]]
 
 
 class Step(X.Op):
@@ -129,8 +132,8 @@ class Whole:
             if all(r[n] == v for n, v in new.items()):
                 break
             r.update(new)
-        self.rank = r
-        mv = Counter((self.part[n], home[n], r[n]) for n in self.fast if r[n] != home[n])
+        self.rank, self.home = r, home
+        mv =Counter((self.part[n], home[n], r[n]) for n in self.fast if r[n] != home[n])
         self.say("換組的緊固件：" + "、".join(f"{p} {a}→{b}×{c}" for (p, a, b), c in sorted(mv.items())))
 
     # ── 整塊能不能走 ───────────────────────────────────────

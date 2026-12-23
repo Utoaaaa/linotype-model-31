@@ -36,6 +36,9 @@ FAST = re.compile(r"Screw|Bolt|Nut|Pin|Dowel|Cotter|Washer|Stud|Key$|Woodruff|Cl
 FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley)$")
 # 疊字器軟管上節與上口：零件檔放在機架與外殼，但型錄（C51-2 pp.360–375）列在「分類機構」，實物也穿在分類器皮帶裡側
 PIPE = re.compile(r"FR_PiTube(Upper|Entrance)$")
+# 齊行、夾口閉合兩支長桿（含軸、滾子、彈簧組）是主凸輪的從動臂：spec 第二節第 10 項把從動臂列在主凸輪那一組；
+# 拆機順序見 LMP p.390：第 61 步吊起全部凸輪，第 64 步才拆這兩支桿與彈簧
+FOLLOW = re.compile(r"JU_(LeverShaft|SpringRod|SpringRodNut|SpringWasher(Upper|Lower)|(Justification|ViseClosing)(Lever|Spring|Roll|RollPin))$")
 APART = 1.0 / MM
 
 
@@ -45,7 +48,7 @@ def tear():
 
 
 def rank(it):
-    return 8 if RACK.match(it.part) else 3 if PIPE.match(it.part) else GROUP[it.group[:2]]
+    return 8 if RACK.match(it.part) else 3 if PIPE.match(it.part) else 7 if FOLLOW.match(it.part) else GROUP[it.group[:2]]
 
 
 def first():

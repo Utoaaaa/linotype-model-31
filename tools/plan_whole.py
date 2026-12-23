@@ -61,8 +61,9 @@ def main():
         r = int(opt["--rank"])
         W = whole.Whole(Model(), lambda s: print(s, flush=True), range(1, r) or (0,), r)
         W.run()
-        print(f"[plan] 第 {r} 組 {whole.TITLES[r - 1]}：拿不下來 {len(W.late)} 件", flush=True)
-        os._exit(3 if W.late else 0)
+        mine = [n for n, *_ in W.late if W.home[n] <= r]        # 後面組別的緊固件只是碰得到這一組，留到自己那一組再拆不算延後
+        print(f"[plan] 第 {r} 組 {whole.TITLES[r - 1]}：拿不下來 {len(mine)} 件（另有後面組別的緊固件 {len(W.late) - len(mine)} 件留到自己那一組）", flush=True)
+        os._exit(3 if mine else 0)
     if "--plan" in opt:
         plan = whole.load(opt["--plan"])
     else:
