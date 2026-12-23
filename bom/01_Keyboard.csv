@@ -29,15 +29,23 @@ KB_SpacebandKeyRod,間隔楔鍵鉸桿,H-2609,1,長 16 1/4 吋,KB_Body,擺動,鋼
 KB_SpacebandKeyBar,間隔楔立桿,H-705,1,同鍵桿立桿,KB_KeyBarGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
 KB_SpacebandTrigger,間隔楔 trigger,,1,同一般 trigger,KB_TriggerRod,繞鋼線擺動,鋼,LMP p.53,C,S014,
 KB_SpacebandYoke,間隔楔凸輪架,H-1000,1,長約 2.6 吋,KB_YokeRod,繞鉸桿擺動,鋼,C51-1 p.16–17,B,,
-KB_SpacebandCam,間隔楔凸輪,H-999,1,比一般凸輪略大,KB_SpacebandYoke,放開後轉一圈,鋼,C51-1 p.16–17；LMP p.53,C,S014,
-KB_SpacebandRod,間隔楔直立連桿,H-2502,1,長約 13 吋,,上下平移,鋼,C51-1 p.52–53；LMP p.86,B,,由間隔楔凸輪架頂起、只做平移，故不設父零件
+KB_SpacebandCam,間隔楔凸輪,H-999,1,平均直徑約 1.3 吋；比一般凸輪大,KB_SpacebandYoke,放開後轉一圈（.28 秒）,鋼,C51-1 p.16–17；LMP p.53,C,S014,在後排最右端；輪廓由 path.sb_levers 的立桿升程反求
+KB_SpacebandRod,間隔楔直立連桿,H-2502,1,長約 13 吋,,上下平移,鋼,C51-1 p.52–53；LMP p.86；EP31 Fig. 9,B,,由間隔楔凸輪架頂起、只做平移，故不設父零件；上端 X 27.15，橫銷拉住橫桿 H-874 的鉤；由組字器皮帶輪後面通過的折法 C 級
+KB_SpacebandRodSpring,間隔楔立桿回復彈簧,,1,外徑約 .22、長 1.1 吋,KB_KeyrodFrame,隨立桿壓縮,鋼,EP31 Fig. 9；LMP p.86,C,S017,立桿下端的彈簧把它拉回；圈數、線徑推定
 KB_ShortKeyrod,短鍵桿,H-2483,90,鉤段 .250 吋,KB_KeyrodGuideLower,上下平移,鋼,C51-1 p.18–19,B,,
 KB_LongKeyrod,長鍵桿,H-4475,90,長約 17 吋,KB_KeyrodGuideUpper,上下平移,鋼,C51-1 p.50–53,C,S014,各桿料號不同；長度依空間配置
-KB_KeyrodFrame,鍵桿框架,H-2521,1,寬約 17.5 吋,FR_DistSupport,固定,鋼,C51-1 p.50–51；EP31 Fig. 9,B,,鎖點：右下腳板兩支螺絲鎖 FR_DistSupport 前臂左側面、左臂兩支螺絲鎖中間軸左軸承座 DR_InterBracket；鎖點位置 C 級
+KB_KeyrodFrame,鍵桿框架,H-2521,1,寬約 17.5 吋,FR_DistSupport,固定,鋼,C51-1 p.50–51；EP31 Fig. 9,B,,鎖點：右下腳板兩支螺絲鎖 FR_DistSupport 前臂左側面、左臂兩支螺絲鎖中間軸左軸承座 DR_InterBracket，左上、右上經托架接左右前導片座托架（EP5 步驟 28）；鎖點位置 C 級
+KB_KeyrodBracketL,鍵桿框左上托架,,1,約 1.9×.7×1.3 吋,MG_FrontGuideBracketL,固定,鋼,EP5 步驟 28d、28e,C,S038,Keyboard Rod Frame Bracket (Upper) (L.H.)；2 支 1/4×15/16、2 支 1/4×5/8；形狀推定；料號查不到
+KB_KeyrodBracketR,鍵桿框右上托架,,1,約 1.1×6.2 吋,KB_KeyrodFrame,固定,鋼,EP5 步驟 28a、28f；EP31 Fig. 9,B,,Keyboard Rod Frame Bracket (R.H.) (Upper)；左緣弧形與 X、Z 範圍取自 Fig. 9；1 支 5/16×3/4；料號查不到
+KB_BracketPin,鍵桿框托架定位銷,,3,直徑 1/8 吋,KB_KeyrodFrame,固定,鋼,EP5 步驟 28a、28d,C,S039,左上托架 2、右上托架 1
 KB_KeyrodGuideUpper,鍵桿上導板,H-4450,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
 KB_KeyrodGuideLower,鍵桿下導板,H-2518,1,每桿一槽,KB_KeyrodFrame,固定,鋼,C51-1 p.52–53,B,,
 KB_CopyTray,稿架托盤,,1,約 9.2×4.5 吋,KB_CopyTrayArm,固定,鋼,LINE49 照片,B,,料號查不到；X 形壓筋
 KB_CopyTrayArm,稿架支臂,,2,直徑約 0.4 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
 KB_CopyTrayKnob,稿架固定旋鈕,,1,直徑約 1.1 吋,KB_CopyTray,固定,鋼,LINE49 照片,B,,
 KB_DriveBelt,鍵盤傳動皮帶,,1,寬約 3/8 吋,,隨輪速循環,皮革,C51-1 p.3 後視圖,C,S014,中間軸到滾筒軸
-KB_Screw,鍵盤固定螺絲,,38,8-32 至 1/4-20,KB_Body,固定,鋼,C51-1 p.2–19 圖,C,S039,各螺絲的父零件為所鎖的件（側板、導板、鎖板、凸輪架框）；其中 4 支鎖鍵桿框架
+KB_Hinge,鍵盤轉軸托架,,1,約 2.2×4.7×2.5 吋,FR_Base,固定,鑄鐵,EP31 Fig. 6 的 14 號、步驟 87,C,S038,Y、Z 由 Fig. 6 讀得；X、外形與鎖法推定；料號查不到
+KB_PivotScrew,鍵盤樞軸螺絲,,1,直徑約 3/4 吋,KB_Hinge,固定；鍵盤繞它旋開,鋼,EP31 Fig. 6 的 14 號、步驟 87,C,S038,X 位置推定；料號查不到
+KB_PivotSpring,鍵盤樞軸彈簧,,1,外徑約 1.4、長 2.4 吋,KB_Hinge,固定（托住鍵盤）,鋼,EP31 Fig. 6,B,,圈數、線徑由照片估計
+KB_CopyHook,稿鉤,,2,鋼線直徑 1/8 吋,KB_Body,固定,鋼,EP31 Fig. 6 的 15 號、步驟 90,B,,Copy Hooks ×2；X 位置推定；料號查不到
+KB_Screw,鍵盤固定螺絲,,46,8-32 至 3/8-16,KB_Body,固定,鋼,C51-1 p.2–19 圖；EP5 步驟 28,C,S039,各螺絲的父零件為所鎖的件（側板、導板、鎖板、凸輪架框）；其中 10 支鎖鍵桿框架與它的左上、右上托架，2 支鎖鍵盤轉軸托架

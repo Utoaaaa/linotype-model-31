@@ -14,11 +14,22 @@ DL_LongFingerPin,長手指鉸銷,D-3264,1,1/8×7/16 吋,DL_LongFingerBlock,隨�
 DL_SlideHead,滑座頭,D-3624,1,寬 13/16 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255,A,,
 DL_SlideRod,滑座導桿,D-1638,1,直徑約 .16 吋；長約 5.9 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP p.100,B,,長指座在上面調整位置，所以隨滑座移動
 DL_SlideClamp,滑座行寬夾扣,D-1436,1,約 .35 吋寬（圖版比例）,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255；EP31 Fig. 5,B,,擋住長指座左邊；扳機 D-1657 合為一件
-DL_ReleasingBar,升降架鎖扣釋放條（trail）,D-1886,1,長約 8 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP Fig. 3-9,B,,滑座左移時推開升降架鎖扣並擋住它再扣上
+DL_ReleasingBar,升降架鎖扣釋放條（trail）,D-1886,1,長約 7.9 吋；右端塊 1.1 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.255；LMP Fig. 3-9；EP31 Fig. 9,B,,滑座左移時推開升降架鎖扣並擋住它再扣上；角形斷面的橫緣位置推定
+DL_ReleasingBarScrew,釋放條螺絲,D-2299,2,8-32（推定）；長約 .64 吋,DL_ReleasingBar,隨滑座,鋼,C51-2 p.255,C,S039,目錄沒有尺寸；螺紋依螺帽 D-802
+DL_ReleasingBarNut,釋放條螺絲螺帽,D-802,2,8-32×1/8 吋；對邊 5/16,DL_ReleasingBar,隨滑座,鋼,C51-2 p.253；C52 p.163,A,,沉在滑座橫桿背面
+DL_ReleasingBarWasher,釋放條螺絲鎖緊墊圈,E-3816,2,8 號,DL_ReleasingBar,隨滑座,鋼,C51-2 p.253,B,,
+DL_ReleasingWireBushing,傳送滑座釋放線襯套,D-88,1,外徑約 .17；長約 1/2 吋,AS_ReleasePin,隨升降架,黃銅,C51-2 p.249,C,S039,釋放線 D-87 即 AS_ReleasePin；裝法推定
+DL_ReleasingWireScrew,傳送滑座釋放線調整螺絲,D-4381,1,8-32×3/8 吋,AS_ReleasePin,隨升降架,鋼,C51-2 p.249,B,,頂住釋放線下端調高低；位置推定
 DL_Pawl,傳送 pawl,D-214,1,約 1.4 吋,DL_ChannelFront,擺動,鋼,C51-2 p.255；LMP p.102,B,,在右端扣住滑座
 DL_PawlSpring,傳送 pawl 彈簧,D-216,1,尺寸推定,DL_ChannelFront,伸縮,鋼,C51-2 p.255,C,S022,
 DL_SlideStop,滑座止擋,D-1548,1,約 1.2 吋,DL_ChannelFront,固定,鋼,C51-2 p.255,B,,
 DL_SlideStopScrew,滑座止擋螺絲,E-194,1,3/8-16×1 3/16 吋,DL_SlideStop,固定,鋼,C51-2 p.255,A,,
+DL_SlideStopNut,滑座止擋螺絲鎖緊螺帽,C-93,1,3/8-16,DL_SlideStop,固定,鋼,C51-2 p.253；C52 p.143,A,,
+DL_SlideStopBolt,滑座止擋固定螺絲,E-90,1,3/8-16×1 1/4 吋,DL_SlideStop,固定,鋼,C51-2 p.253,A,,
+DL_SlideStopDowel,滑座止擋定位銷,J-511,1,3/16×1/2 吋,DL_SlideStop,固定,鋼,C51-2 p.253,A,,
+DL_LeverPlate,傳送桿夾板,B-328,1,約 1.3 吋,DL_Lever,隨長桿,鋼,C51-2 p.258–259；EP5 步驟 32f,B,,夾住連桿的柱端
+DL_LeverPlateScrew,傳送桿夾板螺絲,D-1402,2,8-32×3/8 吋,DL_LeverPlate,隨長桿,鋼,C51-2 p.259,A,,
+DL_OilCover,傳送桿軸油孔蓋,A-901,2,孔徑約 1/8 吋,FR_Column,固定,鋼,C51-2 p.258–259；LUB 49 號,B,,立柱前後軸承各一；斜孔方向推定
 DL_Link,傳送連桿,D-4074,1,孔距推定,DL_SlideHead,平面運動,鋼,C51-2 p.259,C,S022,
 DL_LinkScrew,傳送連桿螺絲,D-1404,2,1/4 吋級,DL_Link,隨連桿,鋼,C51-2 p.259,B,,
 DL_Lever,傳送長桿,B-919,1,軸到桿端 15.1 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259；LMP Fig. 3-9,C,S022,長度依行程推定
@@ -30,6 +41,7 @@ DL_CamRollPin,傳送凸輪滾子銷,B-322,1,直徑約 1/2 吋,DL_CamRollArm,隨�
 DL_SpringArm,傳送彈簧臂,B-364,1,約 4 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259,B,,
 DL_Spring,傳送彈簧,B-827,1,外徑 1 3/8 吋；長 11 15/16；線徑 .146,DL_SpringArm,伸縮,鋼,C51-2 p.259、411,A,,
 DL_SpringHook,傳送彈簧鉤,B-35,1,約 2 吋,FR_Column,固定,鋼,C51-2 p.259,B,,
+DL_SpringHookNut,傳送彈簧鉤螺帽,,1,1/4 吋；尺寸推定,DL_SpringHook,固定,鋼,C51-2 p.258,C,S034,鉤桿穿過立柱頂，由上面的螺帽吊住；料號未查到
 DL_AirCylinder,傳送氣缸,D-1888,1,缸徑推定 1.25 吋,FR_Column,固定,鑄鐵,C51-2 p.261；LMP p.106,C,S022,
 DL_AirPiston,傳送氣缸活塞,D-691,1,配合缸徑,DL_AirLink,左右平移,鋼,C51-2 p.261,C,S022,
 DL_AirPacking,活塞皮墊圈,D-692,1,配合缸徑,DL_AirPiston,隨活塞,皮革,C51-2 p.261；LMP p.106,C,S022,
@@ -42,7 +54,7 @@ DL_FESeparatingBlock,夾板隔塊,E-2754,1,字模體寬 .562 吋,DL_FESlide,隨�
 DL_FEDuplexRail,第一升降臂 duplex rail,E-1219,1,30 em,DL_FEJawFront,前後平移,鋼,C52 p.3；LMP p.108,B,,移轉高度時退開
 DL_FEDuplexLever,duplex rail 桿,E-379,2,約 1 吋,DL_FEJawFront,擺動,鋼,C52 p.3；LMP p.108,B,,
 DL_FEDuplexSpring,duplex rail 彈簧,E-381,2,尺寸推定,DL_FEJawFront,伸縮,鋼,C52 p.3；LMP p.108,C,S034,
-DL_FELineStop,行擋塊,E-5882,1,約 0.8 吋,DL_FEJawFront,左右平移,黃銅,C52 p.3；LMP p.108,B,,
+DL_FELineStop,行擋塊,E-5882,1,長約 6.9 吋（推定）,DL_FEJawFront,左右平移,黃銅,C52 p.2–3；LMP p.108,B,,長條尾端伸出夾板左端，由移轉桿 E-3839 推回；只做前半（後半會碰到鑄模蓋）
 DL_FEJawScrew,前夾板螺絲,G-716,2,3/8-16×1 吋,DL_FEJawFront,隨滑座,鋼,C52 p.3；LMP p.108,A,,
 DL_FEGibUpperR,滑座右上導條,E-4761,1,間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.5；LMP p.108,B,,
 DL_FEGibLowerR,滑座右下導條,E-2043,1,間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.5；LMP p.108,B,,
@@ -59,4 +71,4 @@ DL_FEAuxLever,第一升降臂輔助桿,BB-117,1,約 20 吋,DL_FELeverShaft,繞�
 DL_FECamRoll,第一升降臂凸輪滾子,B-8,1,直徑推定 1.88 吋,DL_FECamRollStud,滾動,鋼,C52 p.5,C,S023,
 DL_FECamRollStud,凸輪滾子軸柱,BB-118,1,直徑約 5/8 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5,B,,
 DL_FELeverShaft,第一升降臂與推出桿共用軸,BB-150,1,長約 32 吋,FR_Base,擺動,鋼,C52 p.51；EP31 Figs. 1、6,B,,左端伸出左支架外
-DL_Screw,傳送與第一升降臂螺絲,,25,10-24 至 3/8-16,FR_FacePlate,固定,鋼,C51-2 p.253–261；C52 p.2–7 圖,C,S039,
+DL_Screw,傳送與第一升降臂螺絲,,23,10-24 至 3/8-16,FR_FacePlate,固定,鋼,C51-2 p.253–261；C52 p.2–7 圖,C,S039,

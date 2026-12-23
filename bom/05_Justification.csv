@@ -37,9 +37,9 @@ JU_SpringAdjuster,齊行彈簧調整座,F-35,2,7/8-9×1 7/16 吋,FR_Base,固定,
 JU_VAStopRod,安全停機桿,E-1094,1,被滑座壓低約 1/32 吋,JU_ViseFrame,上下平移,鋼,C52 p.22–23；LMP p.113,B,,
 JU_VAPawl,安全停機 pawl,E-59,1,間隙約 .010 吋,JU_VAStopRod,隨桿,鋼,C52 p.22–23；LMP p.113,B,,
 JU_VASpring,安全停機桿彈簧,E-62,1,尺寸推定,JU_VAStopRod,伸縮,鋼,C52 p.22–23,C,S034,
-JU_VAPawlSpring,安全停機 pawl 彈簧,,1,外徑約 .15 吋；尺寸推定,JU_VAStopRod,固定（pawl 只在拆裝時擺動）,鋼,C52 p.22–23,C,S034,C52 p.23 印為 E-60，尚未列入料號核對表
+JU_VAPawlSpring,安全停機 pawl 彈簧,E-60,1,外徑約 .15 吋；尺寸推定,JU_VAStopRod,固定（pawl 只在拆裝時擺動）,鋼,C52 p.22–23,C,S034,
 JU_VARodPin,安全停機桿銷,E-184,1,3/16×1 吋,JU_VAStopRod,隨桿,鋼,C52 p.22–23,A,,鐘形臂的橫臂壓在它的右端
-JU_VADog,模盤安全 dog,E-350,1,約 2.4 吋,JU_ViseFrame,被模盤推前,鋼,C52 p.22–23；LMP p.113,B,,LMP p.113：裝在夾口架內、由模盤推前；E-350 為總成，dog 單件 C52 p.23 印為 E-348
+JU_VADog,模盤安全 dog,E-348,1,約 2.4 吋,JU_ViseFrame,被模盤推前,鋼,C52 p.22–23；LMP p.113,B,,LMP p.113：裝在夾口架內、由模盤推前；料號 E-348 是 dog 單件，總成為 E-350
 JU_VADogBuffer,模盤安全 dog 緩衝螺絲,E-349,1,7/16-16×1/4 吋,JU_VADog,隨 dog,鋼,C52 p.22–23,A,,鎖在 dog 尾端，被鑄模體頂到；內端是彈簧座
 JU_VADogPin,模盤安全 dog 銷,E-61,1,1/8×3/4 吋,JU_ViseFrame,固定,鋼,C52 p.22–23,A,,
 JU_VALeverPin,安全停機搖桿樞軸銷,B-222,1,1/4×1 3/16 吋,JU_ViseFrame,固定,鋼,C52 p.22–23,A,,
@@ -50,11 +50,39 @@ JU_VABracket,安全停機壓桿鐘形臂支架,E-2091,1,約 1.5 吋,JU_ViseFrame
 JU_VARodLever,安全停機壓桿鐘形臂,E-2090,1,臂長約 .6 與 .9 吋,JU_VABracket,擺動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 62,B,,推出時壓低停機桿；料號 A、尺寸依圖比例
 JU_VARodRoll,安全停機鐘形臂滾子,D-5738,1,外徑約 1/2 吋,JU_VARodLever,滾動,鋼,C52 p.22–23；LMP p.114–115 Fig. 4-10 編號 63,B,,滾在第一升降滑座背面；料號 A（D-5738 為滾珠軸承式，另有實心 D-6397）、尺寸依圖比例
 JU_VADogSpring,模盤安全 dog 彈簧,E-64,1,外徑 11/32 吋；長 1 15/16；線徑 .048；15 圈,JU_VADog,壓縮,鋼,C52 p.23、162 Table 24,A,,
-JU_PumpStopBracket,泵安全停止托架,,1,約 2×3.5 吋,FR_Column,固定,鑄鐵,C52 p.106–107；EP31 Fig. 2 編號 19、22,B,,套在右鎖柱上；含長桿的直立柱。C52 p.107 印為 BB-559、BB-560，尚未列入料號核對表
+JU_PumpStopBracket,泵安全停止托架,BB-559,1,約 2×3.5 吋,FR_Column,固定,鑄鐵,C52 p.106–107；EP31 Fig. 2 編號 19、22,B,,套在右鎖柱上
 JU_PumpStopLong,泵安全停止長桿,BB-561,1,約 17 吋；停止塊移開後間隙 1/32 吋,JU_PumpStopBracket,擺動,鋼,C52 p.106–107；LMP p.156–158 Fig. 4-13 編號 36,B,,
 JU_PumpStopShort,泵安全停止短桿,BB-564,1,約 5 1/2 吋,FR_Column,擺動,鋼,C52 p.106–107；LMP p.156–158 Fig. 4-13 編號 39、40,B,,
-JU_PumpStopStud,泵安全停止短桿柱銷,,1,直徑約 1/4 吋,FR_Column,固定,鋼,C52 p.106–107,B,,C52 p.107 印為 BB-565，尚未列入料號核對表
-JU_PumpStopPin,泵安全停止短桿止銷,,1,1/8×5/16 吋,FR_Column,固定,鋼,C52 p.106–107；LMP p.157 編號 43,B,,C52 p.107 印為 D-330，尚未列入料號核對表
-JU_PumpStopSpring,泵安全停止桿彈簧,,1,外徑約 5/16 吋；尺寸推定,FR_Column,伸縮,鋼,C52 p.107；LMP p.157 編號 41,C,S034,C52 p.107 印為 G-346，尚未列入料號核對表
+JU_PumpStopStud,泵安全停止短桿柱銷,BB-565,1,直徑約 1/4 吋,FR_Column,固定,鋼,C52 p.106–107,B,,
+JU_PumpStopPin,泵安全停止短桿止銷,D-330,1,1/8×15/16 吋,FR_Column,固定,鋼,C52 p.106–107、161；LMP p.157 編號 43,A,,目錄自相矛盾：p.107–109 文字印 1/8×5/16，p.106 圖與 p.161 表是 1/8×15/16，依圖用 15/16
+JU_PumpStopSpring,泵安全停止桿彈簧,G-346,1,外徑約 5/16 吋；尺寸推定,FR_Column,伸縮,鋼,C52 p.107；LMP p.157 編號 41,C,S034,
 JU_PumpStopRod,泵安全停止桿,BB-567,1,5/16 吋方；長約 8 吋,CA_PotCover,隨鍋,鋼,C52 p.106–107；EP31 Fig. 2 編號 8,B,,EP31 裝配步驟寫「to front top of Pot」；用途沒有文字說明
-JU_Screw,夾口與齊行螺絲,,34,1/4-20 至 1/2-12,JU_ViseFrame,固定,鋼,C52 p.8–23 圖,C,S039,
+JU_RodCap,推桿圓頭,E-78,2,直徑 .80 吋；長約 2 1/4 吋,JU_RodFirst,隨推桿,鋼,C52 p.18–19,B,,帶著穿進橫桿的橫銷；與推桿分成兩件，用 E-84 固定
+JU_RodCapPin,推桿圓頭銷,E-84,2,3/16×1 3/16 吋,JU_RodFirst,隨推桿,鋼,C52 p.19,A,,
+JU_RodCollar,推桿下環,E-74,2,約 1 1/8×1 1/2 吋,JU_RodFirst,隨推桿,鋼,C52 p.18–19,B,,目錄列為第二推桿用；第一推桿 30 em 用的環沒有單獨列號，本作兩支共用同一外形
+JU_RodCollarPin,推桿下環銷,E-75,2,1/4×1 5/8 吋,JU_RodFirst,隨推桿,鋼,C52 p.19,A,,
+JU_ViseClosingRollPin,夾口閉合凸輪滾子銷,BB-632,1,直徑 1/2 吋；長 1 45/64 吋,JU_ViseClosingLever,隨桿,鋼,C52 p.19–20,B,,直徑推定；舌板用一支沉頭螺絲鎖在桿側
+JU_JustificationRollPin,齊行凸輪滾子銷,BB-622,1,直徑 1/2 吋；長約 1 5/16 吋,JU_JustificationLever,隨桿,鋼,C52 p.20–21,B,,目錄長 1 39/64 吋；本作夾板外側到隔壁滾子只有 1 5/16 吋，因此縮短
+JU_RollPinScrew,滾子銷螺絲,BB-625,2,8-32×5/16 吋（沉頭）,JU_ViseClosingLever,隨桿,鋼,C52 p.19–21,A,,
+JU_ViseClosingLeverSetScrew,夾口閉合桿止付螺絲,A-110,1,3/8-16×1 吋,JU_ViseClosingLever,隨桿,鋼,C52 p.18–19,A,,
+JU_WedgeRod,左夾口楔下段,,1,約 20 吋,JU_Wedge,隨楔,鋼,C52 p.14 照片（E-1881 總成的長桿）,B,,單件料號查不到；上端以 BB-68 與楔相接
+JU_WedgeHingePin,左夾口楔鉸銷,BB-68,1,1/4×1 1/4 吋,JU_Wedge,隨楔,鋼,C52 p.14–15,A,,
+JU_WedgeSpringScrew,左夾口楔彈簧螺絲,E-703,1,3/8 吋；長約 1 吋,JU_ViseFrame,固定,鋼,C52 p.14–15,B,,彈簧上鉤掛在前端圓柱上；螺距目錄未列，圓柱端與環肩形狀為推定
+JU_WedgeBracketScrew,楔支架螺絲,G-152,3,3/8-16×1 吋,JU_WedgeBracket,固定,鋼,C52 p.15,A,,
+JU_WedgeBracketWasher,楔支架鎖緊墊圈,G-3999,3,3/8 吋；外徑 11/16、厚 .035,JU_WedgeBracket,固定,鋼,C52 p.15、162,A,,
+JU_EmScaleScrew,行長刻度尺螺絲,E-1898,2,4-48×5/32 吋,JU_ViseCap,固定,鋼,C52 p.15,A,,
+JU_JawLeftScrew,左夾口螺絲,G-777,2,1/4-24×1 1/4 吋,JU_JawLeftBlock,隨夾口,鋼,C52 p.17,A,,目錄圖是由上往下鎖；本作由前往後鎖
+JU_JawRightScrew,右夾口螺絲,E-9,2,1/4-24×7/8 吋,JU_JawRight,隨夾口,鋼,C52 p.17,A,,
+JU_ViseLockStudPin,夾口鎖緊柱銷,E-231,2,1/8×3/8 吋,JU_ViseLockStud,固定,鋼,C52 p.10–11,A,,偏心橫穿柱孔，扣住鎖緊螺絲前端的圓頭（位置依 E-1875 照片推定）
+JU_VAGuideStud,安全停機桿導柱,E-185,1,直徑約 1/4 吋；長約 4 吋,JU_VAStopRod,隨桿,鋼,C52 p.22–23,B,,p.22 照片量得約 1 1/2 吋；本作要從上橫梁下方伸到夾口蓋上面，因此較長
+JU_VAScrewNut,安全停機調整螺絲螺帽,C-93,1,3/8-16；厚 1/8、對邊 1/2 吋,JU_VAScrew,隨滑座,鋼,C52 p.23、143,A,,
+JU_VABracketScrew,鐘形臂支架螺絲,D-326,2,8-32×3/4 吋,JU_VABracket,固定,鋼,C52 p.23,A,,
+JU_VARodLeverScrew,鐘形臂樞軸螺絲,E-1857,1,軸肩 1/4 吋；螺紋 8-32,JU_VABracket,固定,鋼,C52 p.22–23,B,,尺寸依照片比例
+JU_VARodLeverNut,鐘形臂樞軸螺帽,D-802,1,8-32；厚 1/8、對邊 5/16 吋,JU_VARodLeverScrew,固定,鋼,C52 p.23、163,A,,
+JU_PumpStopLongStud,泵安全停止長桿柱,BB-560,1,直徑約 3/8 吋；長約 3 1/4 吋,JU_PumpStopBracket,固定,鋼,C52 p.106–107,B,,
+JU_PumpStopLongNut,泵安全停止長桿柱螺帽,E-165,1,3/8-16；厚 3/8、對邊 5/8 吋,JU_PumpStopLongStud,固定,鋼,C52 p.107、163,A,,
+JU_PumpStopWasher,泵安全停止長桿柱墊圈,D-107,1,孔 13/32、外徑 3/4、厚 1/8 吋,JU_PumpStopLongStud,固定,鋼,C52 p.107、163,A,,
+JU_PumpStopAdjust,泵安全停止長桿調整螺絲,E-3120,1,10-32×11/16 吋,JU_PumpStopLong,隨長桿,鋼,C52 p.107,A,,
+JU_PumpStopAdjustNut,長桿調整螺絲螺帽,J-1228,1,10-32；對邊 5/16 吋,JU_PumpStopAdjust,隨長桿,鋼,C52 p.107,A,,
+JU_PumpStopStudScrew,短桿柱止付螺絲,BB-566,1,8-32×5/16 吋,FR_Column,固定,鋼,C52 p.107,A,,
+JU_PumpStopRodScrew,泵安全停止桿螺絲,D-326,2,8-32×3/4 吋,JU_PumpStopRod,隨鍋,鋼,C52 p.107,A,,

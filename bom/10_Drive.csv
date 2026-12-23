@@ -79,7 +79,7 @@ DR_SafetyPawl,安全掣子,C-1268,1,約 4.25×1.55×.5 吋,DR_Cam10Delivery,隨�
 DR_SafetyBuffer,安全掣子緩衝柱塞,C-1270,1,約 1.5 吋,DR_Cam10Delivery,隨凸輪軸並軸向平移,鋼,C52 p.142–143；LMP p.241 編號 48,B,S043,30 em 用；裝在凸輪內帶凹面的孔裡，移轉滾子第一行程到底時壓下
 DR_SafetyBufferCotter,緩衝柱塞開口銷,C-123,1,直徑約 1/8 吋,DR_SafetyBuffer,隨柱塞,鋼,C52 p.143,B,,
 DR_SafetyBufferScrew,安全掣子緩衝調整螺絲,E-194,1,3/8-16×1 3/16 吋,DR_SafetyPawl,隨掣子,鋼,C52 p.143；LMP p.241 編號 49,A,,螺帽 C-93、鎖緊墊圈 G-3999
-DR_PawlStopScrew,安全掣子止擋螺絲,G-113,1,3/8-16×1 3/16 吋,DR_SafetyPawl,隨掣子,鋼,C52 p.143,A,,螺帽 C-93、鎖緊墊圈 G-3999
+DR_PawlStopScrew,安全掣子止擋螺絲,G-113,1,3/8-16×13/16 吋,DR_SafetyPawl,隨掣子,鋼,C52 p.137、142–143,B,,目錄長度自相矛盾：p.143 印 1 3/16、p.137 印 13/16；p.142 圖上明顯短於 E-194（1 3/16），取 13/16。螺帽 C-93、鎖緊墊圈 G-3999
 DR_PawlAdjustScrew,掣子調整螺絲,C-47,2,3/8-16×1 1/2 吋,DR_StopPawl,隨掣子,鋼,C52 p.143；LMP p.283 Figs. 2-21、3-21 編號 67、70,A,,停機、安全掣子各一支；鎖在掣子上，尖端頂住凸輪鑄件的凸耳 68、71；螺帽 C-93
 DR_PawlNut,掣子螺絲螺帽,C-93,4,3/8-16；對邊 1/2 吋；厚 1/8,DR_SafetyPawl,隨掣子,鋼,C52 p.143、163 Table 27,A,,C-47 兩支、E-194、G-113 各一個
 DR_PawlSpring,掣子彈簧,C-52,2,外徑 19/32 吋；長 1 1/2；線徑 .045；10 圈,DR_Cam10Delivery,壓縮,鋼,C52 p.162,A,,
@@ -98,4 +98,28 @@ DR_BevelDriven,組字器螺旋傘齒輪（從動）,D-2629,1,齒數推定,DR_Ass
 DR_KeyboardPulley,鍵盤驅動輪,H-2075,1,直徑由 280 rpm 推算,DR_InterShaft,連續旋轉,鑄鐵,C52 p.132–133；HL p.17,C,S027,
 DR_InterBelt,中間軸平皮帶,C-1661,1,寬約 1.2 吋,,循環,皮革,C52 p.132–133,B,,長度依軸位
 DR_Idler,皮帶惰輪,C-1623,1,直徑約 3 吋,FR_Column,連續旋轉,鑄鐵,C52 p.134–135,B,,
-DR_Screw,傳動機構螺絲,,40,1/4-20 至 1/2-12,FR_Column,固定,鋼,C52 p.126–153 圖,C,S039,
+DR_Screw,傳動機構螺絲,,34,10-32 至 3/4-10,FR_Column,固定,鋼,C52 p.126–153 圖,C,S039,有料號的已拆成獨立列；其餘：左托架 3、惰輪 1、馬達 8、護罩 2、驅動軸承 2（A-17）、連桿環 1（D-141）、推出凸輪 1（C-42）、鑄模凸輪片 6（C-455）、泵凸輪片 2（C-1139）、回位凸耳 2、中間軸各輪 6（C-74、A-132×2、A-56、F-202×2）；括號內料號見 C52 p.131–137，待主控核對
+DR_ClutchFlangeScrew,離合器凸緣螺絲,C-1444,1,直徑約 1/4 吋,DR_ClutchFlange,隨凸緣,鋼,C52 p.128–129,B,,穿過驅動軸的長槽與離合器桿；直徑由圖比例
+DR_FlangeScrewCotter,離合器凸緣螺絲開口銷,E-42,1,直徑約 1/8 吋,DR_ClutchFlangeScrew,隨凸緣,鋼,C52 p.129,B,,
+DR_ClutchSpringBushing,離合器彈簧調整襯套,C-1299,1,長約 .8 吋,DR_DriveShaft,離合器接合時旋轉,鋼,C52 p.128–129,B,,旋入驅動軸右端，擋住彈簧；尺寸由軸孔推得
+DR_ClutchRodPin,離合器桿擋圈銷,,1,直徑約 1/8 吋,DR_ClutchRod,軸向平移,鋼,C52 p.129,B,,料號 C-118（C52 p.129，待主控核對）
+DR_ClutchArmScrew,離合器臂螺絲,G-152,1,3/8-16×1 吋,DR_ClutchArm,離合器接合時旋轉,鋼,C52 p.131,A,,壓住臂鍵 C-1475
+DR_ClutchArmWasher,離合器臂螺絲墊圈,H-352,1,內徑 13/32、外徑 3/4、厚 1/16 吋,DR_ClutchArm,離合器接合時旋轉,鋼,C52 p.131、163 Table 28,A,,
+DR_BearingDowel,驅動軸承定位銷,,2,1/4×3/4 吋,FR_Base,固定,鋼,C52 p.131,B,,料號 A-732（C52 p.131，待主控核對）；位置由圖推得
+DR_LinkScrew,啟動手柄連桿銷接螺絲,E-151,1,直徑約 1/4 吋,DR_StartRod,隨連接桿,鋼,C52 p.127,B,,尺寸由圖比例
+DR_LinkShoulderScrew,啟動手柄連桿肩螺絲,E-154,1,直徑約 1/4 吋,DR_StartLever,隨手柄,鋼,C52 p.127,B,,尺寸由圖比例
+DR_StartPinScrew,啟動手柄支銷螺絲,BB-148,1,8-32×5/16 吋,DR_StartBracket,固定,鋼,C52 p.127,A,,
+DR_ForkedPinScrew,停機叉桿銷止付螺絲,B-290,1,3/8-16×1/2 吋,FR_CamBracketR,固定,鋼,C52 p.127,A,,
+DR_StopLeverSpringScrew,停機桿彈簧螺絲,G-119,1,尺寸推定,DR_StopLeverUpper,隨桿,鋼,C52 p.127,C,S043,彈簧下鉤掛在這支螺絲上
+DR_StudNut,連接桿端柱螺帽,I-186,1,3/8-16；對邊 5/8 吋,DR_ForkedStud,隨叉桿,鋼,C52 p.127,B,,目錄印 3/8-16×5/8；厚度推定
+DR_LockWasher,起停機構鎖緊墊圈,G-3999,7,3/8 吋；外徑 11/16、厚 .035 吋,FR_Column,固定,鋼,C52 p.127、143、162 Table 25,A,,E-250、BB-240、G-152×2、G-113、E-194、安全掣子 C-47 各一
+DR_VerticalBracketWasher,直立啟動桿托架鎖緊墊圈,BB-674,1,1/2 吋用,DR_VerticalBracket,固定,鋼,C52 p.127,B,,外徑與厚度推定
+DR_Nut,起停機構螺帽,E-165,3,3/8-16；對邊 5/8、厚 3/8 吋,FR_Column,固定,鋼,C52 p.127、163 Table 27,A,,E-204、BB-175、E-250 各一
+DR_SpringScrewNut,直立啟動桿彈簧調整螺絲螺帽,BB-247,1,5/8-11；對邊 1 1/16、厚 3/8 吋,DR_VerticalBracket,固定,鋼,C52 p.127、163 Table 27,A,,
+DR_CamSetScrew,凸輪止付螺絲,C-87,2,1/2-12×1 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.143,A,,凸輪 1、10 各一；位置由推定
+DR_PotCamSetScrew,泵鍋凸輪止付螺絲,C-89,1,5/8-11×1 1/4 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.143,A,,
+DR_CamKey,凸輪鍵,,3,約 1/2×3/8 吋,DR_CamShaft,隨凸輪軸,鋼,C52 p.137,B,,料號 C-94、C-95、C-96（C52 p.137，待主控核對）；斷面推定
+DR_PumpLatchCam,泵桿扣件凸輪,C-807,1,約 2.4×1.35×.28 吋,DR_Cam07Pump,隨凸輪軸,鋼,C52 p.100–101、136；General Maintenance III p.26,B,,快速落下裝置，與扣件 BB-210 成對；尺寸由圖比例；固定在泵凸輪片正下方
+DR_PumpLatchCamScrew,泵桿扣件凸輪螺絲,E-100,2,3/8-16×3/4 吋,DR_Cam07Pump,隨凸輪軸,鋼,C52 p.101、136,A,,
+DR_PumpLatchCamDowel,泵桿扣件凸輪定位銷,F-463,2,3/16×5/8 吋,DR_Cam07Pump,隨凸輪軸,鋼,C52 p.101、136,A,,
+DR_ShifterCamScrew,分類推桿凸輪螺絲,D-31,3,3/8-16×3/4 吋,DR_Cam03MoldTurning,隨凸輪軸,鋼,C52 p.137,A,,

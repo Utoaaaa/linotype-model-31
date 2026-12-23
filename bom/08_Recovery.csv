@@ -7,6 +7,20 @@ RE_HingedRail,鉸接導軌,,1,約 7.8 吋,RE_ChannelBack,擺動,鋼,LMP Fig. 7-1
 RE_SlideGuide,移轉滑座導軌,,1,長約 14 吋,FR_FacePlate,固定,鋼,LMP Fig. 4-17；LINE49 照片,B,,料號查不到
 RE_TransferSlide,移轉滑座,D-463,1,長約 6 吋,RE_SlideGuide,左右平移,鋼,C51-2 p.264–265；LMP p.236,B,,
 RE_TransferFinger,移轉手指,D-3154,1,定位 5 5/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；LMP Fig. 4-17,B,,由夾板上方開口伸入
+RE_LineStopRod,第一升降行擋塊移轉桿,E-3839,1,長約 5.1 吋（圖版比例 14:1）,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；EP5 步驟 32d,B,,兩孔距 1.0 吋與滑座左端兩孔相同；左端的爪推行擋塊的彎頭
+RE_LineStopRodScrew,行擋塊移轉桿螺絲,B-264,2,8-32×5/16 吋,RE_LineStopRod,隨滑座,鋼,C51-2 p.265,A,,平頭（p.264 圖）；另列 BB-148 圓頭
+RE_LineStopGuard,行擋塊移轉桿護板,E-4454,1,約 7.3×3.5 吋,FR_FacePlate,固定,鑄鐵,C51-2 p.264–265；EP31 Fig. 5,B,,鎖在面板架背面；螺絲位置推定
+RE_LineStopGuardScrew,行擋塊移轉桿護板螺絲,J-1233,2,10-32×1/2 吋,RE_LineStopGuard,固定,鋼,C51-2 p.265；EP5 步驟 32e,A,,
+RE_LineStopGuardWasher,行擋塊移轉桿護板墊圈,F-2445,2,10 號；厚 .056 吋,RE_LineStopGuard,固定,鋼,C51-2 p.265；C52 p.162,A,,
+RE_QuadBox,雜字盒,,1,約 6.3×1.9×1.1 吋,RE_ChannelFront,固定,鋼,EP31 Fig. 5（32 號）,B,,尺寸由圖換算；料號查不到
+RE_QuadBoxScrew,雜字盒螺絲,,2,1/4×1 3/16 吋,RE_QuadBox,固定,鋼,EP5 步驟 31h,A,,
+RE_SpacebandPlate,間隔楔說明牌,,1,約 3.1×0.9 吋,RE_ChannelFront,固定,黃銅,EP31 Fig. 5（33 號）,B,,料號查不到；牌面文字未做
+RE_SpacebandPlateScrew,間隔楔說明牌螺絲,,4,4-48×3/16 吋（推定）,RE_SpacebandPlate,固定,鋼,EP31 Fig. 5,C,S039,
+RE_LightHolder,燈座與絕緣座,,1,約 1.1×1.2 吋,RE_ChannelFront,固定,塑料,EP31 Fig. 5（36 號）；EP5 步驟 31i,B,,實物應為電木；只做座與夾簧，不含燈泡與電線
+RE_LightHolderScrew,燈座螺絲,,2,8-32×1/2 吋,RE_LightHolder,固定,鋼,EP5 步驟 31i,A,,
+RE_LightHolderWasher,燈座纖維墊圈,,2,8 號,RE_LightHolder,固定,纖維,EP5 步驟 31i,B,,
+RE_OilCover,移轉軸與間隔楔桿軸油孔蓋,F-6195,4,孔徑約 1/8 吋,FR_Column,固定,鋼,C51-2 p.265、267；LUB 48、50 號,B,,每軸前後各一；斜孔方向推定
+RE_SELowerGuideScrew,第二升降臂下導件螺絲,D-5247,1,1/4×5/8 吋,RE_SEAdjustPlate,固定,鋼,C51-1 p.221；EP5 步驟 31j,A,,
 RE_TransferLink,移轉連桿,D-222,1,孔距約 9.5 吋,RE_TransferSlide,平面運動,鋼,C51-2 p.264–265；CM-B 照片,C,S025,孔距由 kin.TR.LINK
 RE_TransferLever,移轉長桿,B-358,1,軸心到叉頭銷約 15.4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17；CM-B 照片,B,,長度由 p.264 圖版比例，與實機照片反算相符
 RE_TransferShaft,移轉軸,B-113,1,長約 18.2 吋,FR_Column,擺動,鋼,C51-2 p.264–265,B,,前後向；長度由圖版比例
@@ -54,4 +68,5 @@ RE_PawlLatch,間隔楔 pawl 鎖片,,1,約 1.7 吋,RE_ChannelFront,擺動（重�
 RE_SEPawlStud,止擋掣子柱,G-79,1,約 0.7 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275；LMP p.249（編號 108）,B,,
 RE_SEPawlPin,止擋掣子柱銷,E-175,1,1/16×7/16 吋,RE_SEPawlStud,隨齒條板,鋼,C51-2 p.275；LMP p.249（編號 109）,A,,
 RE_SEPawlPlunger,止擋掣子柱塞,G-132,1,直徑約 0.1 吋；長約 0.65 吋,RE_SEBarPlate,前後平移,鋼,C51-2 p.275；LMP p.242（編號 113）,B,,齒條坐進分類箱時由上導座頂進
-RE_Screw,移轉機構螺絲,,42,8-32 至 3/8-16,RE_ChannelFront,固定,鋼,C51-2 p.262–277 圖,C,S039,含桿端銷、滾子軸與彈簧銷；數量依模組實際固定點計
+RE_TransferFingerScrew,移轉手指螺絲,D-168,2,4-48×1/4 吋,RE_TransferFinger,隨滑座,鋼,C51-2 p.265,A,,頭沉到深孔底是推定
+RE_Screw,移轉機構螺絲,,36,8-32 至 3/8-16,RE_ChannelFront,固定,鋼,C51-2 p.262–277 圖,C,S039,含桿端銷、滾子軸與彈簧銷；數量依模組實際固定點計

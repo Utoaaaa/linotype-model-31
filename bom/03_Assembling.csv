@@ -13,9 +13,11 @@ AS_BeltPlate,輸送帶支撐板,D-829,1,長 14 15/64 吋,AS_EntrancePlateLower,�
 AS_BeltPulley,輸送帶驅動輪,D-3245,1,三輻；直徑推定 3.2 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.230–231；LMP Fig. 1-5,C,S018,
 AS_IdlerPulley,輸送帶惰輪,D-5410,1,直徑推定 3.2 吋（與驅動輪相同，皮帶長 43 3/4 吋才吻合）,AS_IdlerStud,連續旋轉,黃銅,C51-1 p.205；LMP Fig. 3-5,C,S018,
 AS_IdlerStud,惰輪軸柱,D-5411,1,3/8-16,AS_BeltPlate,固定（可調張力）,鋼,C51-1 p.205,B,,
+AS_IdlerWasher,惰輪軸柱墊圈,D-107,1,直徑約 .72 吋,AS_IdlerStud,固定,鋼,C51-1 p.205,B,,
+AS_IdlerNut,惰輪軸柱螺帽,E-165,1,3/8-16,AS_IdlerStud,固定,鋼,C51-1 p.205,B,,
 AS_TensionPulley,輸送帶張力輪,D-5452,1,直徑 1.72 吋（照片換算）,AS_TensionStud,連續旋轉,鋼,C51-1 p.204–205；EP31 Fig. 12 #2、步驟 152,B,,壓在下行帶外側，調整皮帶張力
 AS_TensionStud,張力輪軸,D-5456,1,直徑約 3/8 吋,AS_TensionBracket,固定,鋼,C51-1 p.204–205；EP31 Fig. 12 #2、步驟 152,B,,直徑比照惰輪軸柱
-AS_TensionBracket,張力輪托座,D-5454,1,約 1.6×1.8 吋,FR_FacePlate,固定（可調張力）,鑄鐵,C51-1 p.204–205；EP31 Fig. 12 #2、步驟 152,B,,原件是擺臂 D-5453 加扭簧 D-5455；這裡把擺臂併入托座，外形為推定
+AS_TensionBracket,張力輪托座,D-5454,1,約 1.1×2.7 吋,AS_EntrancePlateLower,固定（可調張力）,鑄鐵,C51-1 p.204–205；EP31 Fig. 12 #2、步驟 152,B,,原件是擺臂 D-5453 加扭簧 D-5455；這裡把擺臂併入托座，外形為推定
 AS_Block,組字座,D-6435,1,約 6×5 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.231；LMP Fig. 1-5,B,,
 AS_PulleyShaft,組字驅動軸,D-6650,1,直徑約 1/2 吋,AS_Block,連續旋轉,鋼,C51-1 p.231,B,,
 AS_TightPulley,固定驅動輪,D-1896,1,直徑約 3 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.229–231；LMP Fig. 1-5,C,S018,在空轉輪前方
@@ -26,18 +28,36 @@ AS_IntermediateGear,組字複合齒輪,D-5657,1,大 52 齒、小 26 齒、徑節
 AS_IdlePinion,組字惰小齒輪,D-5654,2,26 齒、徑節 24（照片數齒）,AS_Block,連續旋轉,鋼,C51-1 p.229–231,B,,軸柱 D-3024 併入組字座
 AS_StarPinion,星輪小齒輪,D-5761,1,26 齒、徑節 24（照片數齒）,AS_StarShaft,經摩擦片帶動星輪軸,鋼,C51-1 p.232–233；LMP p.80,B,,
 AS_StarShaft,星輪軸,D-6596,1,長 2.215 吋,AS_Block,連續旋轉,鋼,C51-1 p.229、232–233,A,,標準速度；fast speed 用 D-6597（2.315）
+AS_StarBushing,星輪軸襯套,D-3013,1,外徑約 .45 吋,AS_Block,固定,黃銅,C51-1 p.232–233,B,,外徑與壁厚由軸徑推得；含油青銅（p.230 D-5662 註 oilite bushing）
 AS_StarWheel,星輪,D-5221,1,外徑 1 吋；四臂；方孔,AS_StarShaft,連續旋轉,鋼,C51-1 p.232–233,A,,材質查不到（S019）
 AS_FrictionDisk,星輪摩擦片,D-5762,1,直徑約 0.8 吋,AS_StarShaft,連續旋轉,黃銅,C51-1 p.232–233；LMP p.83,B,,
 AS_FrictionSpring,星輪摩擦彈簧,D-316,1,外徑 .600 吋；長 1/2；線徑 .100；3 圈,AS_StarShaft,隨軸旋轉,鋼,C51-2 p.410,A,,
 AS_DriveBelt,組字圓皮帶,D-2626,1,圓斷面約 1/4 吋,,循環,皮革,C51-1 p.231；LMP p.80,B,,
-AS_BeltShifter,圓皮帶撥叉與旋鈕,D-3243,1,旋鈕直徑約 1 吋,AS_Block,前後平移,鋼,C51-1 p.231；LMP Fig. 1-5；LINE49,B,,停在工作位置
+AS_ShifterRod,圓皮帶撥叉桿與開關鈕,D-3242,1,旋鈕直徑約 .85 吋,AS_Block,前後平移,鋼,C51-1 p.230–231；LMP Fig. 1-5；LINE49,B,,停在工作位置；撥叉總成 D-3243
+AS_BeltShifter,圓皮帶撥叉,D-1973,1,約 1×1.2 吋,AS_ShifterRod,隨撥叉桿,鋼,C51-1 p.230–231,B,,停在工作位置
+AS_ShifterPin,圓皮帶撥叉銷,D-181,1,1/8×5/8 吋,AS_BeltShifter,隨撥叉,鋼,C51-1 p.231,B,,
+AS_ShifterGuidePin,圓皮帶撥叉定位銷,B-338,1,5/32×7/8 吋,AS_BeltShifter,隨撥叉,鋼,C51-1 p.231,B,,位置 C 級
+AS_ShifterBall,圓皮帶撥叉鋼珠,C-471,1,直徑約 5/32 吋,AS_Block,固定,鋼,C51-1 p.230–231,B,,位置 C 級
+AS_ShifterSpring,圓皮帶撥叉彈簧,D-194,1,長約 .35 吋,AS_Block,壓縮,鋼,C51-1 p.230–231；C51-2 p.410,B,,位置 C 級
+AS_BlockDowel,組字座定位銷,D-218,2,1/8×1/2 吋,AS_Block,固定,鋼,C51-1 p.231,B,,位置 C 級
+AS_EntranceDowel,組字入口板定位銷,,2,直徑 1/8 吋（推定）,AS_EntrancePlateLower,固定,鋼,EP31 步驟 143,C,S039,位置依約定表 41
+AS_CoverPost,面板護板柱,D-4505,2,長約 .33 吋,FR_FacePlate,固定,鋼,C51-1 p.221,B,,支數與位置 C 級
+AS_CoverHandle,組字器護板把手,D-1582,1,直徑約 .34 吋,AS_AssemblerCover,固定,鋼,C51-1 p.233；notes/14 照片交會,B,,
+AS_CoverLever,組字器護板扣桿,D-5687,1,長約 1.1 吋,AS_AssemblerCover,固定（可轉）,鋼,C51-1 p.230–231；notes/14 照片,B,,
+AS_LeverStud,護板扣桿柱,D-5009,1,直徑約 .16 吋,AS_Block,固定,鋼,C51-1 p.230–231；notes/14 照片,B,,
+AS_LeverRoll,護板扣桿滾柱,D-5010,1,直徑約 .26 吋,AS_LeverStud,固定,鋼,C51-1 p.230–231；notes/14 照片,B,,
+AS_CoverSpring,護板扣桿拉簧,D-5015,1,外徑約 .1 吋；長約 1.1 吋,AS_CoverLever,固定,鋼,C51-1 p.230–231,B,,形狀依 p.230 圖；掛點位置 C 級
+AS_CoverSpringEye,扣桿拉簧的簧眼,G-2790,1,直徑約 .04 吋；簡化為 L 形掛腳,AS_AssemblerCover,固定,鋼,C51-1 p.230–231,C,S039,
+AS_SlidePointer,組字滑座指針,D-2605,1,約 .19×.68 吋,AS_AssemblerCover,固定,鋼,C51-1 p.230–231,C,S039,兩孔尖片依 p.230 圖；鎖處為推定
+AS_CoverStop,護板止擋方塊,D-5011,1,約 .28×.26×.8 吋,AS_Block,固定,鋼,C51-1 p.230–231,B,,位置 C 級
+AS_GibDowel,升降架導條定位銷,D-601,4,1/8×13/32 吋,AS_GibL,固定,鋼,C51-1 p.221,B,,位置 C 級
 AS_ChuteRailFront,滑槽前軌,D-4169,1,高於後軌約 1/32 吋,AS_Block,固定,鋼,C51-1 p.231–233；LMP Fig. 1-5,B,,
 AS_ChuteRailBack,滑槽後軌,D-3324,1,長約 3 吋,AS_Block,固定,鋼,C51-1 p.231–233；LMP Fig. 1-5,B,,形狀依 LMP Fig. 1-5
 AS_ChuteRailSpring,滑槽軌彈簧片,D-3497,2,厚約 0.02 吋,AS_ChuteRailFront,固定,鋼,C51-1 p.231–233；LMP p.83,B,,後軌件料號 D-559
 AS_ChuteFinger,滑槽彈片,D-3318,1,距滑槽軌約 3/32 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205；FP -22-,A,,
 AS_CatchSpring,字模擋止彈片,D-18,1,凸出 1/32 吋,AS_Block,彈性,鋼,C51-1 p.233；FP -21-,A,,
 AS_AssemblerCover,組字器護板,D-5963,1,約 5×4 吋；右上角大圓角,AS_Block,固定,鋼,C51-1 p.230–231；LINE49 照片,B,,遮住輸送帶驅動輪；右段大護板另列 AS_FacePlateCover
-AS_FacePlateCover,面板右段護板,D-4425,1,約 11.5×11.6 吋；左上沿輸送帶斜切,FR_FacePlate,固定,鋼,C51-2 p.238–239；C51-1 p.220；LINE49 照片,B,,30 em 用；料號為連同回位發條鼓的總成；L 形凸肋依 p.220 與 LINE49
+AS_FacePlateCover,面板護板（與滑座回復彈簧成組）,D-4425,1,約 11.5×11.6 吋；左上沿輸送帶斜切,FR_FacePlate,固定,鋼,C51-2 p.238–239；C51-1 p.220；LINE49 照片,B,,「Face plate frame cover and assembler slide return spring，assembled」（5·31·32）：料號含 AS_ReturnDrum；L 形凸肋依 p.220 與 LINE49
 AS_Slide,組字滑座,D-5678,1,30 em；C 形斷面；全行程約 5 吋,AS_SlideBracket,左右平移,鋼,C51-2 p.234–235；LMP p.90–92,B,,
 AS_SlideFinger,組字滑座手指,D-3856,1,距星輪約 .015 吋,AS_Slide,隨滑座,鋼,C51-2 p.235；FP -16-,B,,
 AS_SlideScale,滑座刻度齒條,D-882,1,每格 6 點,AS_Slide,隨滑座,鋼,C51-2 p.235；LMP p.91,A,,
@@ -71,21 +91,41 @@ AS_ElevLeverShaft,升降架槓桿軸,BB-434,1,長約 20 吋,KB_Body,擺動,鋼,C
 AS_ElevShaftSleeve,升降架槓桿軸套管,BB-713,1,直徑約 0.6 吋；長約 15 吋,AS_ElevLeverShaft,套在軸上,鋼,C51-2 p.250–251；LINE49,B,,正面照中鍵盤前緣的亮圓桿
 AS_ElevHandle,升降架手柄,BB-423,1,長約 7 吋,AS_ElevLeverShaft,擺動,鋼,C51-2 p.250–251；LINE49,B,,在鍵盤右側；往下壓使升降架上升
 AS_ElevLink,升降架連桿,D-5392,1,孔距約 6 吋,AS_ElevLever,平面運動,鋼,C51-2 p.251,C,S021,
+AS_ElevLinkSpring,升降架連桿扣簧,BB-479,1,約 1.4 吋長；厚 .025,AS_ElevFront,隨升降架,鋼,C51-2 p.250–251,B,,鎖處 C 級（圖上只有散件）
+AS_ElevLinkScrew,升降架連桿下端螺絲,H-139,1,階級直徑約 1/4 吋,AS_ElevLever,隨槓桿,鋼,C51-2 p.250–251,B,,
+AS_ElevLeverPin,升降架槓桿與手柄的銷,BB-47,2,1/4×1 3/8 吋,AS_ElevLeverShaft,隨軸,鋼,C51-2 p.251,A,,
+AS_ElevBushing,升降架槓桿軸襯套,BB-433,2,外徑約 .57 吋；長 .74 吋,KB_Body,固定,鋼,C51-2 p.250–251,B,,槓桿端與手柄端各一
+AS_ElevSpringHook,升降架平衡彈簧鉤,H-375,1,10-28,KB_Body,固定（可調）,鋼,C51-2 p.250–251,B,,
+AS_ElevSpringNut,升降架平衡彈簧鉤螺帽,BB-221,1,10-28×5/16 吋,AS_ElevSpringHook,固定,鋼,C51-2 p.251,A,,
 AS_ElevSpring,升降架平衡彈簧,H-3959,1,外徑 1/2 吋；長 4 3/4；線徑 .074,AS_ElevLeverShaft,伸縮,鋼,C51-2 p.251、411,A,,
 AS_SBBoxFront,間隔楔盒前板,D-782,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6；LINE49,B,,
 AS_SBBoxBack,間隔楔盒後板,D-783,1,約 3.7×6 吋,FR_FacePlate,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
 AS_SBRailFront,盒上軌（前）,D-431,1,傾斜向右下,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
 AS_SBRailBack,盒上軌（後）,D-167,1,傾斜向右下,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
 AS_SBPawl,間隔楔盒 pawl,D-186,2,尖端薄,AS_SBBoxFront,上下平移,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-AS_SBPawlSpring,盒 pawl 彈簧,D-182,2,片簧,AS_SBPawl,隨 pawl,鋼,C51-1 p.225,B,,後件料號 D-183
-AS_SBPawlLever,盒 pawl 桿,D-462,1,長約 3.3 吋,AS_SBBoxFront,擺動,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-AS_SBAdjustScrew,橫桿調整螺絲,D-875,1,8-32,AS_SBPawlLever,隨 pawl 桿,鋼,C51-1 p.225；LMP Fig. 1-6 #4、p.89,B,,裝在 pawl 桿後端，由橫桿頂起；螺紋依鎖緊螺帽 D-802
+AS_SBPawlSpring,盒 pawl 彈簧,D-182,2,片簧,AS_SBPawlLever,隨 pawl 桿,鋼,C51-1 p.225；LMP Fig. 1-6 #2、p.87,B,,後件料號 D-183；鎖在 pawl 桿端，舌片伸進 pawl 的直槽往左推
+AS_SBPawlLever,盒 pawl 桿（前桿）,D-462,1,軸距約 3.0 吋,AS_SBPawlShaft,擺動,鋼,C51-1 p.225；LMP Fig. 1-6 #1,B,,料號為總成；靠自重落下
+AS_SBPawlLeverBack,盒 pawl 桿（後桿）,,1,軸距約 3.0 吋,AS_SBPawlShaft,擺動,鋼,C51-1 p.225；LMP Fig. 1-6 #1,B,,D-462 總成的一部分；右端裝調整螺絲
+AS_SBPawlShaft,盒 pawl 桿軸,,1,直徑 1/4 吋（推定）,AS_SBBoxBack,擺動,鋼,LMP Fig. 1-6 #8,B,,D-462 總成的一部分
+AS_SBLeverPin,盒 pawl 桿固定銷,,2,直徑 1/16 吋（推定）,AS_SBPawlShaft,隨軸,鋼,LMP Fig. 1-6,C,S039,前、後桿鎖在軸上
+AS_SBAdjustScrew,橫桿調整螺絲,D-875,1,8-32,AS_SBPawlLeverBack,隨 pawl 桿,鋼,C51-1 p.225；LMP Fig. 1-6 #4、p.87、89,B,,裝在 pawl 後桿右端，靠自重壓在橫桿左端；螺紋依鎖緊螺帽 D-802
+AS_SBAdjustNut,橫桿調整螺絲螺帽,D-802,1,8-32,AS_SBAdjustScrew,隨 pawl 桿,鋼,C51-1 p.225,B,,
+AS_SBDowel,間隔楔盒定位銷,D-401,6,1/8 吋與 .066 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225,B,,盒 D-401 ×2、上軌 BB-134 ×2、滑槽 D-396 ×2；位置 C 級
 AS_SBDetainPlate,間隔楔擋板（滑槽短板）,D-677,1,高過第一支長楔下端 3/64–1/16 吋,AS_SBBoxBack,固定,鋼,LMP Fig. 1-6 #6、p.88；Harding p.87；C51-1 p.225,B,,Harding 稱短板唇部勾住楔下端；料號對應為判讀
-AS_SBCenterBar,盒中央板,D-487,1,只容一支間隔楔,AS_SBBoxBack,固定,鋼,C51-1 p.225,B,,
-AS_SBChuteFront,間隔楔滑槽（前）,D-2414,1,長約 6 吋,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-AS_SBChuteBack,間隔楔滑槽（後）,D-2415,1,長約 6 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
-AS_SBKeyLever,間隔楔橫桿,H-874,1,模型長 4.2 吋（目錄圖換算約 9 吋）,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86,B,,左側是移轉通道，放不下 9 吋；長度與支點為偏離，待查
-AS_SBKeyBracket,橫桿支架,H-3795,1,約 1.5 吋,FR_FacePlate,固定,鋼,C51-1 p.227,B,,
+AS_SBCenterBracket,盒中央桿托架,D-170,1,約 .9×.8 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6 #11,B,,外形由圖判讀，位置 C 級
+AS_SBCenterBar,盒中央桿,D-487,1,掛三支銷,AS_SBCenterBracket,固定,鋼,C51-1 p.225；LMP Fig. 1-6 #11,B,,位置 C 級
+AS_SBCenterPin,盒中央桿銷,D-402,3,.095×37/64 吋,AS_SBCenterBar,固定,鋼,C51-1 p.225,B,,擋住第二支以後的間隔楔不被帶起；作用為判讀
+AS_SBChuteFront,間隔楔滑槽前桿,D-2414,1,長約 4.9 吋,AS_SBBoxFront,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+AS_SBChuteBack,間隔楔滑槽後桿,D-2415,1,長約 4.9 吋,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+AS_SBChutePlate,間隔楔滑槽長板,D-2416,1,長約 9 吋；有窗,AS_SBBoxBack,固定,鋼,C51-1 p.225；LMP Fig. 1-6,B,,
+AS_SBHingePlate,間隔楔滑槽鉸鏈板,D-547,1,約 3.3×2.5 吋,AS_SBBoxFront,固定（可掀開）,鋼,C51-1 p.225；LMP Fig. 1-6 #9,B,,外形由圖判讀
+AS_SBHandle,間隔楔滑槽鉸鏈板把手,D-549,1,直徑約 .22 吋,AS_SBHingePlate,固定,鋼,C51-1 p.225,B,,
+AS_SBLock,間隔楔盒鎖定柱板,D-3634,1,約 .34 吋,AS_SBBoxFront,固定（可轉）,鋼,C51-1 p.225,B,,位置 C 級
+AS_SBLockWasher,間隔楔盒鎖摩擦墊圈,D-3635,1,約 .30 吋,AS_SBBoxFront,固定,鋼,C51-1 p.225,B,,
+AS_SBKeyLever,間隔楔橫桿,H-874,1,長約 15.6 吋（目錄圖換算）,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86；EP31 Fig. 9,B,,左臂在組字入口下板背面，右臂在面板後面
+AS_SBKeyBracket,橫桿支架,H-3795,1,約 2×.9 吋,MG_LeverSupport,固定,鋼,C51-1 p.227；EP31 Fig. 9,B,,以 A-38 ×2 由下往上鎖
+AS_SBKeyPin,橫桿彎鉸銷,H-1240,1,直徑約 1/8 吋,AS_SBKeyBracket,固定,鋼,C51-1 p.227,B,,
+AS_SBKeyGuide,橫桿導座,H-3221,1,約 1.8 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.227,B,,31、32 型；位置 C 級
 AS_SBWedge,間隔楔長楔,J-3556,12,長 3.775 吋、寬 .560 吋；連套片厚 .0375–.1035 吋,,自由件；長楔相對套片滑動,鋼,LMP p.85；C56 p.23–24；INT p.3、41；CM-C,B,,料號為整支；盒內 12 支；斜度 1:41 為推得（S020）
 AS_SBSleeve,間隔楔短套片,J-3554,12,高 1.351 吋（底到耳頂）；耳高 .091 吋；耳寬約 .90 吋,,自由件,鋼,C56 p.24；HL p.91；LMP p.238、Figs. 1-10、6-17；CM-C,B,,停止銷 J-180 做在套片上
-AS_Screw,組字機構螺絲,,46,6-32 至 1/4-32,AS_Block,固定,鋼,C51-1 p.202–233 圖,C,S039,
+AS_Screw,組字機構螺絲,,79,4-48 至 3/8-16,AS_Block,固定,鋼,C51-1 p.202–233；C51-2 p.234–251,C,S039,A-38、H-2290、D-31、I-3207、D-164、D-235、D-177、D-34、D-1386、D-5013、BB-148、B-99、B-217 等；多數位置 C 級，料號見 docs/modules/03.md

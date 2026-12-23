@@ -1,8 +1,11 @@
 物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
-MG_PlateUpper,字模庫上板,I-3882,4,91 槽；上緣槽距 1/4 吋；槽深 1/16 吋,MG_Frame,固定（可整庫抽出）,黃銅,C51-1 p.81；LMP p.57–58,B,,料號為整庫總成；長寬由 EP31 Fig. 8 量
-MG_PlateLower,字模庫下板,,4,91 槽；上緣槽距 1/4 吋；槽深 1/16 吋,MG_Frame,固定（可整庫抽出）,黃銅,LMP p.57–58,B,,
+MG_PlateUpper,字模庫上板,I-3882,4,91 槽；上緣槽距 1/4 吋；槽深 1/16 吋,MG_Frame,固定（可整庫抽出）,黃銅,C51-1 p.81；LMP p.57–58,B,,料號為整庫總成；扇形由正面照量（notes/13）；上口槽做成喇叭（Sincrich《Intertype》，數值 C 級）
+MG_PlateLower,字模庫下板,,4,91 槽；上緣槽距 1/4 吋；槽深 1/16 吋,MG_Frame,固定（可整庫抽出）,黃銅,LMP p.57–58,B,,上口槽做成喇叭：每側放寬 .020、槽底讓 .010、長 .35 吋（Sincrich《Intertype》，數值 C 級）
 MG_SideRail,字模庫側條,I-399,8,長 25.30 吋（與上下板同長）,MG_PlateLower,固定,鋼,C51-1 p.82–83,B,,
-MG_CrossBar,字模庫橫條,I-401,16,每庫四條,MG_PlateLower,固定,鋼,C51-1 p.82–83；EP31 Fig. 8,B,,端條料號 I-402
+MG_CrossBar,字模庫中間橫條,I-401,12,每庫三條；91 條斜槽,MG_PlateLower,固定,鋼,C51-1 p.82–83；EP31 Fig. 8,B,,右端有一段沒有槽；槽的朝向與深度 C 級
+MG_EndBar,字模庫端條,I-402,4,每庫一條；91 條斜槽,MG_PlateLower,固定,鋼,C51-1 p.82–83；EP31 Fig. 8,B,,裝在上端；槽的朝向與深度 C 級
+MG_PartitionLong,字模庫隔板（長）,I-237,16,長 5 7/8 吋,MG_PlateLower,固定,鋼,C51-1 p.82–83,C,S039,在 18|19、36|37、54|55、72|73 槽之間；每條線一長三短與厚度為推定
+MG_PartitionShort,字模庫隔板（短）,I-236,48,長 4 29/32 吋,MG_PlateLower,固定,鋼,C51-1 p.82–83,C,S039,同上
 MG_BindingScrew,字模庫夾合螺絲,I-242,64,長 1 3/16 吋,MG_PlateUpper,固定,鋼,C51-1 p.82–83,C,S039,每庫 16 顆為推定
 MG_LockingBar,字模鎖條,I-2293,4,長約 17 吋,MG_PlateUpper,左右滑動,鋼,C51-1 p.84–85；LMP p.75–76,B,,工作中在開放位置
 MG_GuardStrip,槽道護條,I-336,4,長約 23 吋,MG_PlateUpper,固定,鋼,C51-1 p.84–85,B,,上端一排細針
@@ -20,7 +23,13 @@ MG_OperatingLever,擒縱操作桿,J-3321,90,力臂 1：1,MG_OperatingRod,繞支�
 MG_OperatingRod,操作桿支桿,J-3322,1,長約 17.5 吋,MG_LeverSupport,固定,鋼,C51-1 p.72–73,B,,
 MG_EscapementLever,擒縱桿,J-4684,90,力臂 1：1,MG_EscapementRod,繞支桿擺動,鋼,C51-1 p.72–73；LMP p.70–71,B,,
 MG_EscapementRod,擒縱桿支桿,J-4810,1,長約 17.5 吋,MG_LeverSupport,固定,鋼,C51-1 p.72–73,B,,
-MG_LeverSupport,擒縱桿支架,J-4807,2,約 6×4 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.72–73,B,,
+MG_LeverSupport,擒縱桿導引托架,J-4807,1,約 16×5 吋,FR_FacePlate,固定,鑄鐵,C51-1 p.72–73；EP31 Fig. 9 的 10 號、步驟 96,B,,一件鑄件；外形由 Fig. 9 校正相機量得；往後的兩臂 C 級
+MG_SupportScrew,導引托架螺絲,J-6316,2,3/8×1,FR_FacePlate,固定,鋼,C51-1 p.73；EP31,C,S039,內六角，頭部先用開槽頭；X 位置推定
+MG_SupportPin,導引托架拉拔銷,,2,1/4×1 1/16,FR_FacePlate,固定,鋼,EP31 步驟 96,C,S039,
+MG_LeverBracketL,導引托架角板（左）,J-4820,1,約 1.8×2.2 吋,MG_LeverSupport,固定,鋼,C51-1 p.72–73；EP31 步驟 96,C,S039,接左前導片座托架；形狀依圖版
+MG_LeverBracketR,導引托架接板（右）,J-5499,1,2.7×.93 吋,MG_LeverSupport,固定,鋼,C51-1 p.72–73；EP31 Fig. 9,B,,接右前導片座托架
+MG_LeverBracketScrew,導引托架接板螺絲,G-304,6,1/4-24×1/2 與 7/16,MG_LeverSupport,固定,鋼,C51-1 p.73,C,S039,右件 G-304 4 支、左件用 G-308（1/4-24×7/16）2 支（EP31 步驟 96）
+MG_FrontGuideBracketL,前導片座托架（左）,,1,約 8×7 吋,FR_Column,固定,鑄鐵,EP31 Fig. 10 的 5 號、步驟 72,C,S038,鎖立柱頂；Fig. 10 沒有解出相機，外形與 X 位置 C 級；料號查不到
 MG_LeverComb,擒縱桿梳板,J-4806,2,每桿一槽,MG_LeverSupport,固定,鋼,C51-1 p.72–73,B,,短桿導板料號 J-4814
 MG_Frame,字模庫框,,4,框距 2.5 吋,MG_ElevatingShaft,隨升降滑柱沿庫面垂直方向移動,鑄鐵,EP31 p.20、Fig. 8；LMP p.344–346,B,,本體料號查不到（S038）
 MG_FrameGuide,字模庫框導軌,I-5892,2,左右各一；三個開口槽,MG_Frame,隨最下層庫框升降,鋼,C51-1 p.96–97；EP31 Fig. 8、步驟 103,B,,左件料號 I-5893；鎖在最下層庫框，三個槽卡住上面三框的調整銷
@@ -40,11 +49,23 @@ MG_StopShoe,定位停止片,I-5848,1,四個缺口；間距 2 1/2 吋,MG_Elevatin
 MG_StopPawl,定位 pawl,I-7991,1,約 3.5 吋,MG_ElevatingBracket,擺動,鋼,C51-1 p.131；LMP p.345,B,,
 MG_LiftBar,字模庫抬升條,I-3299,4,長約 18 吋,MG_Frame,固定,鋼,C51-1 p.96–97,B,,下框料號 I-3296
 MG_LiftCamShaft,抬升凸輪軸,I-5894,4,直徑約 0.5 吋,MG_Frame,旋轉,鋼,C51-1 p.96–97,B,,
-MG_MatrixGuard,換庫字模擋板,I-5852,1,長約 17 吋,FR_FacePlate,上下平移,鋼,C51-1 p.92–93；LMP ch.27,B,,工作中在開放位置
+MG_MatrixGuard,自動字模護板,I-5852,1,長約 17 吋,MG_GuardSupport,隨支座沿庫面法向升降,鋼,C51-1 p.92–93；LMP ch.27；EP31 Fig. 9 的 11 號、步驟 141,B,,工作中在開放位置（最低）；4 支螺絲鎖左右支座
+MG_GuardSupport,字模護板支座,,2,約 1×3.5 吋；右件往前有 1.8×1.8 吋白板,MG_LeverSupport,沿庫面法向升降,鑄鐵,EP31 Fig. 9 的 1、7 號、步驟 140；EP5 步驟 34b、34c,B,,Automatic Matrix Guard Support (L.H.)(R.H.)；白板範圍由 Fig. 9 量得；槽與外形 C 級；料號查不到
+MG_GuardScrew,護板支座與連桿螺絲,,10,8-32 肩螺絲（肩徑 .200–.245）、6-32,MG_LeverSupport,固定,鋼,EP5 步驟 34a–34c；EP31 步驟 141,C,S039,支座肩螺絲 4、連桿上端 2、護板 4；肩徑先都用 .245
+MG_LockLink,擒縱桿鎖軸操作連桿,J-4817,2,約 2.4 吋,MG_GuardSupport,擺動,鋼,C51-1 p.73；EP31 步驟 140,B,,只用於 31；長度依空間推定
+MG_LockLinkStud,操作連桿下柱,J-4818,2,直徑 3/16 吋,MG_GuardLever,隨桿擺動,鋼,C51-1 p.73；EP5 步驟 34d,B,,長度依空間推定
+MG_GuardLever,護板桿（左、右）,,2,中心距約 6 吋,MG_GuardShaft,隨軸擺動,鋼,EP31 Fig. 7 的 8、3 號、步驟 73,C,S038,Automatic Matrix Guard Lever；長度依空間推定；料號查不到
+MG_GuardShaft,護板軸,,1,直徑約 1/2、長約 23 吋,MG_FrontGuideBracketL,擺動,鋼,EP31 Fig. 7 的 13 號、Fig. 6、步驟 73,C,S038,軸心由 Fig. 6 的圓凸台量得；直徑推定；料號查不到
+MG_GuardTaperPin,護板桿錐銷,,2,3/16 吋,MG_GuardLever,固定,鋼,EP31 步驟 73,C,S039,
+MG_LeverCover,擒縱桿蓋,J-6263,1,約 12.4×3.2 吋,MG_LeverSupport,固定,鋼,C51-1 p.73；EP31 Fig. 9、步驟 142,B,,貼在導引托架背面
+MG_LeverCoverBar,擒縱桿蓋條,J-6216,1,長約 12.4 吋,MG_LeverCover,固定,鋼,C51-1 p.73,B,,
+MG_LeverCoverClip,擒縱桿蓋夾,J-6218,4,約 .22×.6 吋,MG_LeverCover,固定,鋼,C51-1 p.73；EP31 Fig. 9 的 9 號、步驟 142,B,,X 位置由 Fig. 9 量得
+MG_CoverScrew,擒縱桿蓋螺絲,,7,8-32、4-40,MG_LeverCover,固定,鋼,C51-1 p.73 圖,C,S039,
+MG_PlateRivet,字模庫上板鉚釘,,64,頭徑約 .18 吋,MG_PlateUpper,固定,鋼,EP31 Fig. 9,C,S039,Fig. 9 看得到兩排鉚頭；這裡放在隔板線上、每片隔板一支，位置推定
 MG_Latch,字模庫鎖扣,I-3621,8,約 2 吋,MG_Frame,固定,鋼,C51-1 p.92–93,B,,左件料號 I-3622
 MG_ElevatingHandle,框架分離手柄,I-5825,1,長約 7 吋,MG_FrameGuide,擺動,鋼,C51-1 p.102–103；EP31 Fig. 10,B,,
 MG_SupportArm,取庫承接臂,I-5903,2,長約 12 吋,FR_Arch,擺動,鋼,C51-1 p.102–103,B,,左件料號 I-5904
 MG_Screw,字模庫與框架螺絲,,40,1/4-20 至 3/8-16,MG_Frame,固定,鋼,C51-1 p.92–103 圖,C,S039,
 MG_FrontGuideBracketR,前導片座托架（右）,,1,約 13×14 吋；厚推定,FR_Arch,固定,鑄鐵,EP31 Fig. 6 的 24 號、步驟 74,B,,Front Guide Holder Bracket（R.H.）；兩支六角螺栓鎖拱架右腿、兩支圓柱頭螺絲與兩支定位銷鎖 FR_DistSupport；側形由 Fig. 6 校正相機量得；X 位置與厚度 C 級；料號查不到
-MG_BracketScrew,托架、曲柄座與導板螺絲,,10,1/2-13、3/8-16、5/16-18,FR_DistSupport,固定,鋼,EP31 步驟 74、98；EP31 Fig. 8,C,S039,升降托架 1（鎖 FR_ElevBracketSupport）、曲柄座 1、前導托架六角 2（鎖 FR_Arch）與圓柱頭 2、庫框導板左右各 2（鎖最下層 MG_Frame）
-MG_BracketPin,托架、曲柄座與導板定位銷,,9,直徑 1/4 與 3/8 吋,FR_DistSupport,固定,鋼,EP31 步驟 74；EP31 Fig. 8；C51-1 p.96–97（A-118）,C,S039,升降托架 1、曲柄座 2、前導托架 2、庫框導板左右各 2
+MG_BracketScrew,托架、曲柄座與導板螺絲,,14,1/2-13、3/8-16、5/16-18,FR_DistSupport,固定,鋼,EP31 步驟 74、98；EP31 Fig. 8,C,S039,升降托架 1（鎖 FR_ElevBracketSupport）、曲柄座 1、前導托架六角 2（鎖 FR_Arch）與圓柱頭 2、庫框導板左右各 2（鎖最下層 MG_Frame）、左前導托架 4（鎖 FR_Column；3/8×1 3/8 三支、3/8×1 1/8 一支）
+MG_BracketPin,托架、曲柄座與導板定位銷,,11,直徑 1/4、5/16 與 3/8 吋,FR_DistSupport,固定,鋼,EP31 步驟 74；EP31 Fig. 8；C51-1 p.96–97（A-118）,C,S039,升降托架 1、曲柄座 2、前導托架 2、庫框導板左右各 2、左前導托架 2（5/16×7/8、5/16×1 3/4）

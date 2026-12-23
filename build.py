@@ -20,7 +20,7 @@ sys.path.insert(0, ROOT)
 ORDER = [("11", "m11_frame"), ("10", "m10_drive"), ("06", "m06_casting"), ("05", "m05_justify"),
          ("07", "m07_eject"), ("04", "m04_delivery"), ("08", "m08_recovery"), ("09", "m09_distributor"),
          ("02", "m02_magazine"), ("01", "m01_keyboard"), ("03", "m03_assembling"),
-         ("LN", "lines")]
+         ("12", "m12_fittings"), ("LN", "lines")]       # 12：機架與護蓋的第二個模組，零件仍屬 11_FrameCovers
 
 
 def options(argv):

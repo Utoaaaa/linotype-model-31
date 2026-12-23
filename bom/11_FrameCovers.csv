@@ -34,16 +34,16 @@ FR_PiGuidePin,字模導片銷,I-299,1,1/16 × 1 吋,FR_PiBracket,固定,鋼,C51-
 FR_PiFriction,疊字器摩擦塊,D-1273,1,約 .95×1.07×.75 吋,FR_PiRail,沿軌條滑動（示範中不動）,鋼,C51-2 pp.360、362–363,B,,擋住排在軌條上的字模
 FR_PiFrictionSpring,摩擦塊彈簧,D-1274,1,約 .52 吋寬,FR_PiFriction,固定,鋼,C51-2 pp.360、362–363,B,,由下方勾住軌條前緣
 FR_PiFrictionScrew,摩擦塊彈簧螺絲,D-177,1,4-48 × 3/16 吋,FR_PiFriction,固定,鋼,C51-2 pp.360、363,A,,
-FR_PiBushing,疊字器星輪軸襯套,D-1271,1,外徑約 1 吋,FR_PiBracket,固定,黃銅,C51-2 pp.362–363,B,,
+FR_PiBushing,疊字器星輪軸襯套,D-1271,1,外徑約 .48、長約 .2 吋,FR_PiCover,固定,鋼,C51-2 pp.360、362–363,B,,嵌在滑槽蓋板的孔裡；組立圖上軸端周圍的環外徑與單件圖相同
 FR_PiStarShaft,疊字器星輪軸,D-2504,1,全長約 1.4 吋,FR_PiBracket,旋轉（萬向接頭帶動）,鋼,C51-2 pp.362–363,B,,叉頭、方身、圓端一體
 FR_PiStar,疊字器星輪,D-3301,1,約 1.65×.95×.30 吋,FR_PiStarShaft,旋轉,鋼,C51-2 pp.360、362–363,B,,把落下的字模往右推上軌條
 FR_PiJoint,疊字器萬向接頭十字塊,D-2503,1,約 .37 吋,FR_PiStarShaft,旋轉（擺動）,鋼,C51-2 pp.362–363,B,,四支銷落在兩個叉頭的開口槽
-FR_PiDriveShaft,疊字器星輪驅動軸,D-2512,1,直徑約 5/16、長約 3.7 吋,FR_PiBracket,旋轉,鋼,C51-2 pp.362–363,B,,
+FR_PiDriveShaft,疊字器星輪驅動軸,D-2512,1,直徑約 1/4、連叉頭長約 3.5 吋,FR_PiBracket,旋轉,鋼,C51-2 pp.362–363,B,,
 FR_PiDriveHead,疊字器驅動軸叉頭,D-2505,1,外徑 1/2 吋,FR_PiDriveShaft,旋轉,鋼,C51-2 pp.362–363,B,,外徑由銷長 15/32 吋推得
 FR_PiHeadPin,驅動軸叉頭銷,D-2182,1,3/32 × 15/32 吋,FR_PiDriveHead,旋轉,鋼,C51-2 p.363,A,,
-FR_PiPulley,疊字器星輪皮帶輪,D-1280,1,外徑約 1 1/2 吋,FR_PiDriveShaft,旋轉,鋼,C51-2 pp.360、362–363；EP31 Figs. 9、12,B,,
+FR_PiPulley,疊字器星輪皮帶輪,D-1280,1,外徑約 1 1/4 吋,FR_PiDriveShaft,旋轉,鋼,C51-2 pp.360、362–363；EP31 Figs. 9、12,B,,
 FR_PiPulleyScrew,疊字器皮帶輪止付螺絲,D-1535,2,8-32 × 3/16 吋,FR_PiPulley,旋轉,鋼,C51-2 p.363,A,,星輪皮帶輪與驅動輪各一
-FR_PiDrivePulley,疊字器驅動輪,D-1282,1,外徑約 2.1 吋,DR_DistPulley,旋轉,鋼,C51-2 pp.362–363；EP31 Figs. 9、11,B,,套在中間軸分類器皮帶輪的輪轂上
+FR_PiDrivePulley,疊字器驅動輪,D-1282,1,外徑約 1.70、寬約 .37 吋,DR_DistPulley,旋轉,鋼,C51-2 pp.362–363；EP31 Figs. 9、11,B,,套在中間軸分類器皮帶輪的輪轂上
 FR_PiBelt,疊字器皮帶,D-4480,2,圓斷面約 1/4 吋,FR_PiBracket,循環,皮革,C51-2 pp.362–363；EP31 Figs. 9、11、12,B,,交叉皮帶，只用於 Model 31；實機是一條，為了拆解動畫分成兩段
 FR_PiTubeUpper,疊字器軟管（上節）,D-2965,1,長 16 3/8、外徑約 .94 吋,FR_Arch,固定,黃銅,C51-2 pp.374–375；EP31 Figs. 9、11,A,,螺旋金屬軟管；上下節合成 D-4584（29 7/8 吋，只用於 Model 31）；走向由四張照片解出
 FR_PiTubeLower,疊字器軟管（下節）,D-2743,1,長 13 1/2、外徑約 .94 吋,FR_Arch,固定,黃銅,C51-2 pp.374–375；EP31 Figs. 9、11、12,A,,
@@ -66,8 +66,8 @@ FR_SortsPin,雜字盒固定銷,H-557,2,7/32 × 1/2 吋,FR_SortsBracket,固定,�
 FR_Step,操作踏板,,1,約 44×5 吋,FR_Base,固定,鋼,EP31 p.3 平面圖,B,,
 FR_Lamp,工作燈,,1,約 6 吋,FR_FacePlate,固定,鋼,LINE49 照片,B,,
 FR_AirPipe,模盤冷卻水管,,2,直徑約 1/2 吋,FR_Column,固定,黃銅,LMP p.134；C52 p.27,B,,進出水各一
-FR_BoltLarge,機架螺栓,,35,3/8-16 至 3/4-10,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 1、6、11；C51-1 p.221,B,,數量與長度依 Model 5 安裝說明，位置由 Model 31 照片；15、18 號件的螺栓 C 級
+FR_BoltLarge,機架螺栓,,34,3/8-16 至 3/4-10,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 1、6、11；C51-1 p.221,B,,數量與長度依 Model 5 安裝說明，位置由 Model 31 照片；15、18 號件的螺栓 C 級
 FR_BoltWasher,立柱左前螺栓墊圈,,1,外徑約 1 1/2 吋,FR_Column,固定,鋼,EP5 步驟 1（Model 5）,B,,厚度未給，取 .10 吋
-FR_Dowel,機架定位銷,,14,直徑 1/4–1/2 吋,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；C51-1 p.221,B,,數量與尺寸依 Model 5 安裝說明；15 號件的銷 C 級
+FR_Dowel,機架定位銷,,14,直徑 1/4–1/2 吋,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 7、11；C51-1 p.221,B,,數量與尺寸依 Model 5 安裝說明；15 號件的銷 C 級；拱架左腳那支的位置由 EP31 Figs. 7、11 交會
 FR_OilCup,油杯,,14,直徑約 3/8 吋,FR_Column,固定,黃銅,LUB；LMP Fig. 1-21,B,,位置依潤滑手冊類別配置
 FR_Screw,護蓋與面板螺絲,,40,8-32 至 3/8-16,FR_FacePlate,固定,鋼,LINE49 照片,C,S039,

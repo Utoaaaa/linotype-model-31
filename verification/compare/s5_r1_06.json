@@ -134,7 +134,7 @@
   {"id": "s5r1-06-07", "severity": "minor", "text": "鍋蓋圓頂太高；電鍋的蓋較平", "status": "fixed", "resolution": "圓頂高由 1.15 降為 .77 吋，加鉛口方座一起降低"},
   {"id": "s5r1-06-08", "severity": "minor", "text": "泵彈簧桿的臂有折角，B-905 是平滑的 S 形、軸轂端較高", "status": "fixed", "resolution": "彎角半徑加大，根部加高"},
   {"id": "s5r1-06-09", "severity": "minor", "text": "每個鑄模只有 4 支固定螺絲，插圖有 6 支", "status": "accepted", "resolution": "清單依 C52 p.43 為 16 支（每模 4 支），插圖的鑄模型號不同"},
-  {"id": "s5r1-06-10", "severity": "minor", "text": "噴口下緣沒有滴漏護板（F-3105）", "status": "open", "resolution": "只看得到邊緣，尺寸與固定方式查不到"},
+  {"id": "s5r1-06-10", "severity": "minor", "text": "噴口下緣沒有滴漏護板（F-3105）", "status": "fixed", "resolution": "收尾時補 CA_DripGuard，兩支 G-119 螺絲（C52 p.83）；尺寸依圖上比例"},
   {"id": "s5r1-06-11", "severity": "minor", "text": "C52 p.80 的繼電器盒裝在鍋旁，模型的控制盒在模盤齒輪臂上", "status": "accepted", "resolution": "EP31 Fig. 1 #9 說明 Model 31 裝在齒輪臂上，採 EP31"}
  ],
  "digest": {

@@ -200,8 +200,8 @@
    "id": "s5r3-06-09",
    "severity": "minor",
    "text": "C52 p.80 兩條軟管之間有夾片固定，模型沒有",
-   "status": "open",
-   "resolution": "夾片尺寸與固定位置查不到"
+   "status": "fixed",
+   "resolution": "補第二條細軟管與兩半式夾片 CA_ConduitClip，一支螺絲；尺寸依圖上比例，料號查不到"
   },
   {
    "id": "s5r3-06-10",
@@ -219,7 +219,7 @@
   }
  ],
  "digest": {
-  "06": "e3ceed40217299c67fa2"
+  "06": "026f9ae0a519dd533d64"
  },
  "style": "clay"
 }
