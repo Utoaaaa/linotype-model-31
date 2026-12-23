@@ -2,29 +2,31 @@
 JU_ViseFrame,夾口架,E-2047,1,寬約 18 吋；高約 19 吋,JU_ViseShaft,固定（可前傾）,鑄鐵,C52 p.11；LMP p.123；LINE49 照片,B,,
 JU_ViseCap,夾口蓋,E-4729,1,約 15×2.4 吋,JU_ViseFrame,固定,鑄鐵,C52 p.11；LMP p.123；LINE49 照片,B,,
 JU_ViseCapScrew,夾口蓋螺絲,E-3,4,3/8-16×2 1/8 吋,JU_ViseCap,固定,鋼,C52 p.11；LMP p.123,A,,
-JU_ViseShaft,夾口架軸（兼鍋腳軸）,E-131,1,長約 16 1/2 吋,FR_Base,固定,鋼,C52 p.11；LMP p.123；EP31 Fig. 6,B,,長度由鍋腳與夾口架轂的位置算出
-JU_ViseLockScrew,夾口鎖緊螺絲,E-1875,2,左右各一；全長約 6 吋,JU_ViseCap,旋轉（停在鎖緊位置）,鋼,C52 p.10–11；LMP p.123、Fig. 1-11；LINE49 照片,B,,E-1875 是含手柄的總成料號
+JU_ViseShaft,夾口架軸（兼鍋腳軸）,E-131,1,長約 16 吋,FR_Base,固定,鋼,C52 p.10–11；LMP p.123；EP31 Fig. 6,B,,長度由 C52 p.10 圖上比例；右端上面銑一段長 .75 吋的平面給 G-113 壓住（同圖）
+JU_ViseLockScrew,夾口鎖緊螺絲,E-1875,2,左右各一；全長約 7.4 吋,JU_ViseCap,旋轉（停在鎖緊位置）,鋼,C52 p.10–11；LMP p.123、Fig. 1-11；LINE49 照片,B,,E-1875 是含手柄的總成料號；長度依照片裡手柄轂的位置（夾口蓋凸耳往前伸 1.35 吋）算出
 JU_ViseLockHandle,夾口鎖緊螺絲手柄,E-138,2,直徑約 1/4 吋；長約 3.4–4 吋,JU_ViseLockScrew,隨螺絲旋轉,鋼,C52 p.10–11；EP31 Fig. 5 編號 25,B,,可在螺絲頭的橫孔內滑動；長度由照片量得
 JU_ViseLockKnob,夾口鎖緊螺絲手柄頭,E-236,4,直徑約 .40 吋,JU_ViseLockHandle,隨手柄,鋼,C52 p.10–11,B,,每支手柄兩端各一；尺寸依圖比例
 JU_ViseLockBushing,夾口鎖緊螺絲調整襯套,E-4733,2,凸緣約 .91 吋；長 1 吋,JU_ViseCap,固定,鋼,C52 p.10–11,B,,夾口蓋 E-4729 注明搭配本襯套；尺寸依圖比例
-JU_ViseShaftScrew,夾口架軸止付螺絲,G-113,1,3/8-16×13/16 吋,JU_ViseFrame,固定,鋼,C52 p.11,A,,位置（右轂上方）為推定
+JU_ViseShaftScrew,夾口架軸止付螺絲,G-113,1,3/8-16×13/16 吋,FR_Base,固定,鋼,C52 p.10–11,A,,由底座右軸承塊的頂面往下旋入，尖端落進軸平面上的淺窩（正面照看得到螺孔；淺窩為推定）
 JU_RodSleeveFirst,第一齊行推桿襯套,E-4464,1,長 2 1/8 吋；外徑約 .92 吋,JU_ViseFrame,固定,鋼,C52 p.18–19,B,,外徑依圖比例
 JU_RodSleeveSecond,第二齊行推桿襯套,E-4465,1,長 2 17/32 吋；外徑約 .92 吋,JU_ViseFrame,固定,鋼,C52 p.18–19,B,,外徑依圖比例
 JU_ViseLockStud,夾口鎖緊柱,E-133,2,露出約 2 吋,FR_Column,固定,鋼,C52 p.10–11；LMP p.123；EP31 Fig. 2 編號 23,B,,左件料號 E-135，座在模盤齒輪臂上（CA_MoldGearArm）
-JU_ViseBalanceSpring,夾口平衡彈簧,E-1260,1,外徑 1 1/2 吋；線徑 .250；長 13 1/4；53 圈,JU_ViseFrame,固定（夾口架放倒時才拉長）,鋼,C52 p.163；EP31 Fig. 2 編號 38,A,,
+JU_ViseBalanceSpring,夾口平衡彈簧,E-1260,1,外徑 1 1/2 吋；線徑 .250；長 13 1/4；53 圈,JU_ViseFrame,固定（夾口架放倒時才拉長）；兩端鉤彈性，拆裝時撥開,鋼,C52 p.163；EP31 Fig. 2 編號 38,A,,後端掛點與原機不同：見 docs/modules/05.md
+JU_BalanceHook,夾口平衡彈簧鉤,E-1261,1,桿徑約 3/8 吋；夾環外徑約 1.2 吋,JU_ViseFrame,固定,鋼,C52 p.10–11；EP31 Fig. 2 編號 35,B,S048,C 形夾環套在夾口架左腿的凸台上；尺寸依圖比例與左側照
+JU_BalanceHookScrew,夾口平衡彈簧鉤螺絲,E-4427,2,5/16-18×13/16 吋,JU_BalanceHook,固定,鋼,C52 p.11；EP31 Fig. 2,A,,EP31 正文寫兩支 1/4×1/2 方頭止付螺絲；尺寸採用零件目錄
 JU_JawLeft,左夾口,E-1883,1,長約 5.2 吋,JU_JawLeftBlock,左右平移約 .02 吋,鋼,C52 p.17；LMP p.125,B,,端面決定行長
 JU_JawLeftBlock,左夾口座,E-1882,1,約 1.5 吋,JU_ViseFrame,左右平移,鋼,C52 p.17；LMP p.125,B,,
 JU_JawRight,右夾口,E-631,1,長約 1.8 吋,JU_JawRightBlock,左右微動,鋼,C52 p.17；LMP p.125,B,,微動量用來解除泵鎖定
 JU_JawRightBlock,右夾口座,E-1885,1,約 1.2 吋,JU_ViseFrame,固定,鋼,C52 p.17,B,,
 JU_JawRightRoll,右夾口滾輪,E-1894,1,約 0.4 吋,JU_JawRight,隨夾口,鋼,C52 p.17,B,,
-JU_Wedge,左夾口楔,E-578,1,長約 16.8 吋；兩個長孔與下端彈簧爪,JU_ViseFrame,上下平移,鋼,C52 p.14–15；LMP p.126；EP31 Fig. 5,B,,長度由 Fig. 5 下端 Z 16.8 量得；目錄圖是直桿，模型中段往左偏一段讓開模盤小齒輪手把
+JU_Wedge,左夾口楔,E-578,1,長約 16.8 吋；兩個長孔與下端彈簧爪,JU_ViseFrame,上下平移,鋼,C52 p.14–15；LMP p.126；EP31 Fig. 5,B,,長度由 Fig. 5 下端 Z 16.8 量得；桿身由支架往左後方直直斜到下端，長孔段順著鉸銷的路徑，近乎垂直
 JU_WedgeBlock,楔塊座,E-1877,1,約 1.3 吋,JU_AdjustRod,固定於設定行長,鋼,C52 p.15,B,,
-JU_WedgeSpring,左夾口楔彈簧,E-692,1,外徑約 .69 吋；長約 12.7 吋,JU_ViseFrame,伸縮,鋼,C52 p.15；LMP p.126–127 Fig. 5-11；EP31 Fig. 5 編號 13 旁,B,S036,外徑與長度由 Fig. 5 照片量得；線徑、圈數推定
+JU_WedgeSpring,左夾口楔彈簧,E-692,1,外徑約 .69 吋；長約 12.7 吋,JU_ViseFrame,伸縮,鋼,C52 p.15；LMP p.126–127 Fig. 5-11；EP31 Fig. 5 編號 13 旁,B,S048,外徑與長度由 Fig. 5 照片量得；線徑、圈數推定
 JU_WedgeBracket,楔支架,E-1880,1,約 2.4×2.9×1.2 吋,JU_ViseFrame,固定,鑄鐵,C52 p.14–15；LMP Fig. 5-11 編號 14；EP31 Fig. 5,B,,總成為 E-1962（30 em）
 JU_AdjustRod,行長調整桿,E-1876,1,每 1/2 em 一槽,JU_ViseFrame,固定（調行長時平移）,鋼,C52 p.15；LMP p.125,A,,
 JU_AdjustBar,行長副桿,E-1965,1,直徑 3/16 吋,JU_ViseFrame,固定,鋼,C52 p.15,A,,
 JU_LockPin,行長定位銷,E-1879,1,直徑 1/8 吋,JU_ViseFrame,固定,鋼,C52 p.15；LMP p.125,A,,
-JU_AdjustBushing,楔微調套,E-582,1,外徑 5/8、長約 1.4 吋,JU_ViseFrame,固定,鋼,C52 p.15；LMP p.132,B,,
+JU_AdjustBushing,楔微調套,E-582,1,外徑 5/8、長約 1.4 吋,JU_WedgeBracket,固定,鋼,C52 p.15；LMP p.132,B,,
 JU_AdjustKnob,行長調整旋鈕,,1,直徑約 1 吋,JU_WedgeBracket,固定,鋼,LMP Fig. 2-11；LINE49 照片,B,,料號查不到；軸裝在支架的微調套內（LMP Fig. 5-11 編號 19）
 JU_EmScale,行長刻度尺,E-1897,1,30 em,JU_ViseFrame,固定,黃銅,C52 p.15,B,,
 JU_RodFirst,第一齊行推桿（左）,E-71,1,長約 21 吋,JU_ViseFrame,上下平移,鋼,C52 p.19；LMP p.125,B,,長度由橫桿與長桿托墊的高度算出
@@ -37,9 +39,12 @@ JU_JustificationLever,齊行桿,BB-619,1,約 33 吋,JU_LeverShaft,繞軸擺動,�
 JU_ViseClosingRoll,夾口閉合凸輪滾子,B-8,1,直徑推定 2 吋,JU_ViseClosingLever,滾動,鋼,C52 p.5、19,C,S023,
 JU_JustificationRoll,齊行凸輪滾子,B-8,1,直徑推定 2 吋,JU_JustificationLever,滾動,鋼,C52 p.5、21,C,S023,
 JU_LeverShaft,齊行與夾口閉合桿軸,BB-80,1,長約 26 吋,FR_CamBracketR,固定,鋼,C52 p.21；EP31 Fig. 1、#17,B,,裝在兩支架的下後軸承
-JU_ViseClosingSpring,夾口閉合彈簧,F-32,1,線徑 5/16、外徑約 2.17 吋；約 18 圈；長度推定,JU_ViseClosingLever,伸縮,鋼,C52 p.18–19；LMP p.127,B,S036,線徑印在 C52 p.18；外徑與圈數由同圖照片以線徑為比例尺量得
+JU_ViseClosingSpring,夾口閉合彈簧,F-32,1,線徑 5/16、外徑約 2.17 吋；約 18 圈；長度推定,JU_ViseClosingLever,伸縮,鋼,C52 p.18–19；LMP p.127,B,S048,線徑印在 C52 p.18；外徑與圈數由同圖照片以線徑為比例尺量得
 JU_JustificationSpring,齊行彈簧,BB-1,1,外徑 2 7/8 吋；長 14；線徑 11/32；19 圈,JU_JustificationLever,伸縮,鋼,C52 p.162,A,,
-JU_SpringAdjuster,齊行彈簧調整座,F-35,2,7/8-9×1 7/16 吋,FR_Base,固定,鋼,C52 p.21,A,,
+JU_SpringRod,長桿彈簧桿,BB-280,2,直徑約 .92 吋；螺紋 7/8-9；細端約 5/8 吋；全長約 19.4 吋,JU_JustificationLever,隨長桿、略擺動,鋼,C52 p.18–21,B,S048,閉合、齊行兩組同一料號；尺寸由 p.18 照片以螺紋徑為比例尺；細端因滾子銷在正上方而縮短；下端兩個橫孔是裝配時穿釘子壓住彈簧用
+JU_SpringRodNut,長桿彈簧調整螺帽,F-35,2,7/8-9×1 7/16 吋；厚 7/8,JU_SpringRod,隨彈簧桿,鋼,C52 p.19、21、163,A,,螺帽頂到桿肩：閉合 3/4、齊行 11/16 吋（EP5 的最後調整）
+JU_SpringWasherUpper,長桿彈簧上墊圈,BB-238,2,外徑約 2.7 吋,JU_SpringRod,隨彈簧桿,鋼,C52 p.18–21,B,S048,兩組同一料號；尺寸依圖比例
+JU_SpringWasherLower,長桿彈簧下墊圈,BB-5,2,外徑約 2.7 吋,FR_Base,固定,鋼,C52 p.18–21,B,S048,兩組同一料號；尺寸依圖比例
 JU_VAStopRod,安全停機桿,E-1094,1,被滑座壓低約 1/32 吋,JU_ViseFrame,上下平移,鋼,C52 p.22–23；LMP p.113,B,,
 JU_VAPawl,安全停機 pawl,E-59,1,間隙約 .010 吋,JU_VAStopRod,隨桿,鋼,C52 p.22–23；LMP p.113,B,,
 JU_VASpring,安全停機桿彈簧,E-62,1,尺寸推定,JU_VAStopRod,伸縮,鋼,C52 p.22–23,C,S034,
@@ -62,7 +67,7 @@ JU_PumpStopShort,泵安全停止短桿,BB-564,1,約 5 1/2 吋,FR_Column,擺動,�
 JU_PumpStopStud,泵安全停止短桿柱銷,BB-565,1,直徑約 1/4 吋,FR_Column,固定,鋼,C52 p.106–107,B,,
 JU_PumpStopPin,泵安全停止短桿止銷,D-330,1,1/8×15/16 吋,FR_Column,固定,鋼,C52 p.106–107、161；LMP p.157 編號 43,A,,目錄自相矛盾：p.107–109 文字印 1/8×5/16，p.106 圖與 p.161 表是 1/8×15/16，依圖用 15/16
 JU_PumpStopSpring,泵安全停止桿彈簧,G-346,1,外徑約 5/16 吋；尺寸推定,FR_Column,伸縮,鋼,C52 p.107；LMP p.157 編號 41,C,S034,
-JU_PumpStopRod,泵安全停止桿,BB-567,1,5/16 吋方；長約 8 吋,CA_PotCover,隨鍋,鋼,C52 p.106–107；EP31 Fig. 2 編號 8,B,,EP31 裝配步驟寫「to front top of Pot」；用途沒有文字說明
+JU_PumpStopRod,泵安全停止桿,BB-567,1,5/16 吋方；長約 8 吋,CA_PotCover,隨鍋,鋼,C52 p.106–107；EP31 Fig. 2 編號 8,B,,EP31 裝配步驟寫「to front top of Pot」；C52 p.80 畫在鍋蓋前段頂上、端子蓋的前面；用途沒有文字說明
 JU_RodCap,推桿圓頭,E-78,2,直徑 .80 吋；長約 2 1/4 吋,JU_RodFirst,隨推桿,鋼,C52 p.18–19,B,,帶著穿進橫桿的橫銷；與推桿分成兩件，用 E-84 固定
 JU_RodCapPin,推桿圓頭銷,E-84,2,3/16×1 3/16 吋,JU_RodFirst,隨推桿,鋼,C52 p.19,A,,
 JU_RodCollar,推桿下環,E-74,2,約 1 1/8×1 1/2 吋,JU_RodFirst,隨推桿,鋼,C52 p.18–19,B,,目錄列為第二推桿用；第一推桿 30 em 用的環沒有單獨列號，本作兩支共用同一外形
@@ -71,7 +76,7 @@ JU_ViseClosingRollPin,夾口閉合凸輪滾子銷,BB-632,1,直徑 1/2 吋；長 
 JU_JustificationRollPin,齊行凸輪滾子銷,BB-622,1,直徑 1/2 吋；長約 1 5/16 吋,JU_JustificationLever,隨桿,鋼,C52 p.20–21,B,,目錄長 1 39/64 吋；本作夾板外側到隔壁滾子只有 1 5/16 吋，因此縮短
 JU_RollPinScrew,滾子銷螺絲,BB-625,2,8-32×5/16 吋（沉頭）,JU_ViseClosingLever,隨桿,鋼,C52 p.19–21,A,,
 JU_ViseClosingLeverSetScrew,夾口閉合桿止付螺絲,A-110,1,3/8-16×1 吋,JU_ViseClosingLever,隨桿,鋼,C52 p.18–19,A,,
-JU_WedgeAdjustScrew,左夾口楔調整螺絲,E-4352,1,螺絲直徑 .164 吋（螺帽 D-802 為 8-32）；長 7/8 吋為推定,JU_Wedge,隨楔,鋼,C52 p.14–15,B,S036,長度目錄未列；頂面承住閉合桿的鉸銷
+JU_WedgeAdjustScrew,左夾口楔調整螺絲,E-4352,1,螺絲直徑 .164 吋（螺帽 D-802 為 8-32）；長 7/8 吋為推定,JU_Wedge,隨楔,鋼,C52 p.14–15,B,S048,長度目錄未列；頂面承住閉合桿的鉸銷
 JU_WedgeAdjustNut,左夾口楔調整螺絲螺帽,D-802,1,8-32×5/16 吋,JU_Wedge,隨楔,鋼,C52 p.14–15,A,,厚 1/8 吋為推定
 JU_WedgeBushingScrew,楔微調套夾緊螺絲,G-304,1,1/4-24×1/2 吋,JU_WedgeBracket,固定,鋼,C52 p.14–15,A,,
 JU_WedgeBracketPin,楔支架銷,C-141,1,1/4×15/16 吋,JU_WedgeBracket,固定,鋼,C52 p.14–15,A,,穿過楔上段長孔的位置為推定

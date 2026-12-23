@@ -111,10 +111,67 @@
    "state": "cam=0",
    "hide": [
     "FR_Step",
-    "FR_StepBar",
+    "FR_StepArm",
+    "FR_StepJack",
+    "FR_StepJackNut",
     "FR_StepBolt"
    ],
    "render": "verification/compare/img/s5_r3_04_07.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1（氣缸 #29）",
+   "crop": [
+    350,
+    620,
+    900,
+    1300
+   ],
+   "view": "photo_h1:04.11",
+   "state": "cam=0",
+   "hide": [
+    "DR_Motor",
+    "DR_MotorBracket",
+    "DR_MotorGuard",
+    "DR_MotorCover",
+    "DR_MotorNameplate",
+    "DR_MotorRotor",
+    "DR_MotorPinion"
+   ],
+   "render": "verification/compare/img/s5_r3_04_08.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p014.jpg",
+   "source": "C52 p.4（BB-276、BB-117 總成 BB-171）",
+   "crop": [
+    820,
+    160,
+    2240,
+    780
+   ],
+   "view": "v:-70,30,40:-11,3,17:50:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FESlide",
+    "DL_FEJawFront",
+    "DL_ChannelFront",
+    "DL_ChannelBack"
+   ],
+   "render": "verification/compare/img/s5_r3_04_09.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機左側照（輔助桿、臂頂、起動彈簧）",
+   "crop": [
+    230,
+    1450,
+    640,
+    2080
+   ],
+   "view": "photo_left",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_10.jpg"
   }
  ],
  "diffs": [
@@ -227,19 +284,26 @@
    "id": "s5r3-04-16",
    "severity": "major",
    "text": "長桿 BB-276 左端往上的臂：C52 p.4 圖版的輔助桿 BB-117 銷在臂頂，中段有調整螺絲；模型沒有這支臂，BB-117 直接固定在軸上（X −20.25…−19.25）",
-   "status": "open",
-   "resolution": "要連同 kin.FE.ROLL0、LANE_FEAUX 與左軸承 FE_BRG 一起改；等主控改完軸承位置後在 2c 做"
+   "status": "fixed",
+   "resolution": "2c：BB-276 套管左端加往上的臂，臂頂中心 (Y 16.15, Z 18.03)、離軸 8.4；BB-117 改套在同一根軸的左端、桿身移到凸輪 1 右邊（X −17.22…−16.38），中段凸耳以 BB-122、BB-123 鎖在臂頂，BB-28＋BB-247 調整。ROLL0 沒有動"
+  },
+  {
+   "id": "s5r3-04-17",
+   "severity": "minor",
+   "text": "氣缸 #29：Fig. 1 在後壁圓角窗的右邊，中心 X 13.2–13.9；模型 11.6，擋在窗前",
+   "status": "accepted",
+   "resolution": "移到 X 12.70、改鎖在展寬後壁的背面；再往右會碰到平皮帶（左緣 X 14.15），連桿也會碰缸口（13.2）"
   }
  ],
  "digest": {
-  "04": "3e3d53bca5f8e435bfb7"
+  "04": "ffd007f996d9fc63b92e"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "04": "3e3d53bca5f8e435bfb7"
+   "04": "ffd007f996d9fc63b92e"
   },
   "by": "D",
-  "date": "2026-12-23"
+  "date": "2026-12-24"
  }
 }

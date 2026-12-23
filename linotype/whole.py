@@ -26,15 +26,33 @@ from . import explode as X
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explode.json")
 TITLES = ("外殼與固定件", "字模庫", "分類機構", "組字機構", "升降與傳送", "鑄造機構", "主凸輪軸", "機架")
 RANK = {"11": 1, "02": 2, "09": 3, "01": 4, "03": 4, "04": 5, "08": 5, "05": 6, "06": 6, "07": 6, "10": 7}
-FRAME = frozenset("""FR_Base FR_Column FR_ElevSupport FR_ElevBracketSupport FR_DistSupport FR_FacePlate FR_Arch FR_CamBracketL FR_CamBracketR
-FR_CamBracketCap FR_CapTieRod FR_ShaftBearing FR_BoltLarge FR_BoltWasher FR_Dowel FR_TieRodScrew""".split())
+FRAME = frozenset("""FR_Base FR_Column FR_ElevSupport FR_ElevBracketSupport FR_DistSupport FR_Arch
+FR_BoltLarge FR_BoltWasher FR_Dowel""".split())
+SLEEVE = "FR_ShaftBearing"              # 軸承襯套：跟著它所在的支架
+# 零件檔依「裝在哪個機構」分，拆機手冊有幾處不同，照手冊改組別（LMP＝Linotype Machine Principles pp.386–390 的步驟；WT＝Weights for Export 的 Model 31 拆機表）
+MOVED = [(re.compile(f"(?:{p})$"), r) for p, r in (
+    # 疊字器軟管的上節：型錄（C51-2 pp.360–375）整節列在「分類機構」；它一端套在雜字滑槽上、又穿在分類器皮帶裡側，要皮帶褪下才拿得出來
+    (r"FR_PiTube(Upper|Entrance|Clip(Upper|Plate|Mid))", 3),
+    # 刀擦片與刀擦桿在夾口架背面，夾口打開才拿得到（WT 原廠拆機表第三部分 12、13 步），跟著夾口架
+    (r"TR_Wiper(Bar|Flag\w*)", 6),
+    # 面板：左下角在夾口蓋與修刀座後面。WT 原廠拆機表第三部分是先打開夾口（12 步）再拿面板（31 步）；這裡夾口架整組拿走，面板接著往前拿。
+    # 傳送連桿、移轉連桿的螺絲頭在面板背後，要等面板離開才退得出來
+    (r"FR_FacePlate|DL_Link(Screw)?|RE_TransferLink(Pin)?", 6),
+    # 收鉛條盤、推鉛條桿、刀擦滑桿：LMP 40–41 步，拆完才輪得到 42 步的第一升降滑座
+    (r"TR_(Galley\w*|Wiper\w*|Adjuster\w*|Slug|SlugFin|Slug(Lever|Arm|Crank|Cam|Link|Spring|Screw|OneWay)\w*)", 5),
+    # 行安全桿橫在傳送通道前面的螺絲前方，先拿（WT 同表 20 步）
+    (r"JU_AuxRod\w*", 5),
+    # 主凸輪的兩支軸承架、右軸承蓋、拉桿：C52 pp.142–143 列在「驅動機構／Cams」；LMP 55（拉桿）、59（蓋）、61（凸輪整組）、65（右架）、70（左架），都在 72（立柱）之前
+    (r"FR_(CamBracket(L|R|Cap)|CapTieRod|TieRodScrew)", 7),
+    # 主凸輪的從動臂（spec 第二節第 10 項與凸輪同一組）：齊行桿、夾口閉合桿與彈簧，LMP 61 吊起凸輪、64 才拆這兩支
+    (r"JU_((ViseClosing|Justification)(Lever|Roll|RollPin|Spring)|LeverShaft|Spring(Rod|RodNut|WasherUpper|WasherLower))", 7),
+    # 凸輪 10、11 的從動臂：傳送、移轉、間隔楔三支長桿連同各自的軸與軸承油蓋（WT 整機拆解表 77、85、86 步，在鍋與刀座之後）；傳送氣缸在凸輪與右架之後（WT 三人拆機表 65 步）
+    (r"DL_(CamRoll\w*|Lever(Shaft|Plate)?|OilCover|Air\w*)|RE_(Transfer(Shaft|Lever|OilCover|Cam\w*)|OilCover|Spaceband(Lever(Shaft)?|ShaftCollar|Pawl\w*)|Buffer)", 7),
+    # 立柱裡面的三組回位彈簧、鉤與臂：WT 整機拆解表 82、85、86 步，是立柱吊離前最後才拿的；鍋平衡彈簧的座留在底座上（同表 69 步只拿彈簧和蓋）
+    (r"DL_Spring(Arm\w*|Hook\w*)?|RE_(Transfer(Hook|Spring\w*)|ShortArm\w*|Turnbuckle\w*)|CA_PumpSpring(Lever|Hook)?|CA_PotSpringBase", 8),
+)]
 # 旋在機件上的油杯、油管，與夾在分類器驅動輪上的疊字器驅動輪：屬於它所在的機件，最晚可以跟那一組一起拆，不算延後
 FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley)$")
-# 疊字器軟管的上節：型錄（C51-2 pp.360–375）整節列在「分類機構」；它一端套在雜字滑槽上、又穿在分類器皮帶裡側，要皮帶褪下才拿得出來
-PIPE = re.compile(r"FR_PiTube(Upper|Entrance|Clip(Upper|Plate|Mid))$")
-# 齊行桿、夾口閉合桿與它們的軸、滾子、彈簧組：主凸輪的從動臂（spec 第二節第 10 項列在主凸輪那一組）。
-# LMP p.390 的拆機步驟也是第 61 步先把凸輪整組吊起，第 64 步才拆這兩支桿與彈簧
-LEVERS = re.compile(r"JU_((ViseClosing|Justification)(Lever|Roll|RollPin|Spring)|LeverShaft|Spring(Rod|RodNut|WasherUpper|WasherLower))$")
 BASE = "FR_Base"
 MATRIX = "MG_Matrix"
 THREAD = ("screw", "bolt")              # 有螺紋的：一定要先鬆開
@@ -47,10 +65,10 @@ DIRS = [(k, X.unit(d)) for k, d in DIRS]
 # 各組優先的抽出方向（research/notes/01_overall_erection.md D4：手冊與拆機程序寫明或由圖看出的）
 PREF = {1: ("前", "右", "左"), 2: ("斜面往前", "上"), 3: ("後", "上"), 4: ("前", "右"), 5: ("上", "左", "右"), 6: ("前", "右"), 7: ("上", "右"), 8: ("上",)}
 # 有記載拆法的大件：依序試，連同掛在它上面的零件一起走（同一份 D1、D4；機架的先後照 WT p.34–41）
-SEEDS = {3: [("DI_Beam", "後")], 4: [("KB_Body", "前")], 5: [("DL_FESlide", "上")], 6: [("CA_MoldSlide", "前")],
-         7: [("DR_CamShaft", "上"), ("DR_InterShaft", "右"), ("DR_DriveShaft", "右")],
-         8: [("FR_FacePlate", "前"), ("FR_CamBracketCap", "上"), ("FR_Arch", "上"), ("FR_CamBracketR", "上"), ("FR_CamBracketL", "上"),
-             ("FR_DistSupport", "上"), ("FR_ElevSupport", "上"), ("FR_Column", "上")]}
+SEEDS = {3: [("DI_Beam", "後")], 4: [("KB_Body", "前")], 5: [("DL_FESlide", "上")], 6: [("CA_MoldSlide", "前"), ("FR_FacePlate", "前")],
+         7: [("FR_CapTieRod", "後"), ("FR_CamBracketCap", "上"), ("FR_CamBracketL", "左"), ("DR_CamShaft", "上"), ("DR_InterShaft", "右"),
+             ("DR_DriveShaft", "右"), ("FR_CamBracketR", "上")],
+         8: [("FR_Arch", "上"), ("FR_DistSupport", "上"), ("FR_ElevSupport", "上"), ("FR_Column", "上")]}
 FLOOR = -1.3 - .6                      # 停放位置不可低於地面（params.FLOOR_Z，腳底約高 .6 吋）
 
 
@@ -73,7 +91,8 @@ def pack(l, h, cell=5.0):
 
 def group_rank(it):
     """零件所屬的拆解組別 1–8。"""
-    return 8 if it.part in FRAME else 3 if PIPE.match(it.part) else 7 if LEVERS.match(it.part) else RANK[it.group[:2]]
+    part = re.sub(r"_\d{3}$", "", it.parent) if it.part == SLEEVE and it.parent else it.part
+    return 8 if part in FRAME else next((r for p, r in MOVED if p.match(part)), RANK[it.group[:2]])
 
 
 class Step(X.Op):
@@ -483,7 +502,8 @@ class Whole:
             lo, hi = g.box(w, I)
             full = round(float((hi[I, 2] - lo[I, 2]).max()) + .20, 3)
             side = [np.array(a, float) for a in X.AXES if abs(w @ a) < .5 and a[2] > -.5]
-            for L in (full, self.grip(f, w, stay, full)):
+            for how in (lambda: full, lambda: self.grip(f, w, stay, full), lambda: self.far(f, w, stay, rest, full)):
+                L = how()
                 if L is None or g.blockers(F, w, rest, limit=L):
                     continue
                 o = w * L
@@ -510,6 +530,14 @@ class Whole:
             if not any(self.g.blockers(set(f), s * B[:, k], hold, limit=LAT, off=w * L) for k in (0, 1) for s in (1, -1)):
                 return round(float(L) + .06, 3)
         return None
+
+    def far(self, f, w, stay, rest, full):
+        """退不出全長時，沿 w 最多能退多少（例如拉桿後面有軸座：退到底，前端才離開旁邊的柱腳）；比剛好脫開還短就回傳 None。"""
+        need = self.grip(f, w, stay, full)
+        if need is None:
+            return None
+        ok = [L for L in np.arange(need + .25, full, .25) if not self.g.blockers(set(f), w, rest, limit=float(L))]
+        return round(float(max(ok)), 3) if ok else None
 
     def single(self, S, O, r):
         ok, rest = [], S | O

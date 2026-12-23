@@ -615,6 +615,25 @@ def helix_spring(L, D, d, n, ends="closed", seg=14, wseg=WSEG):
     return sweep(pts, circle(0, 0, d / 2, wseg), ref=(0, 0, 1) if ends != "closed" else None)
 
 
+def spring_unhook(a, b, D, k=1.0, deg=60.0):
+    """拉伸彈簧拆裝時的形狀（給 asm.snap）：兩端的鉤撥開 deg 度，各繞著接第一圈的那一點往外轉（a、b 為兩端鉤心，D 平均直徑）。
+
+    k：脫鉤後彈簧縮回的長度比（往中點縮；自由長比裝上時短）。
+    """
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    B, R, Ls = basis(b - a), D / 2, float(np.linalg.norm(b - a))
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+
+    def fn(v):
+        q = (np.asarray(v, float) - a) @ B
+        for z0, n, m in ((R, s, slice(None, 8 * WSEG)), (Ls - R, -s, slice(-8 * WSEG, None))):      # 兩端各 8 個截面是鉤（helix_spring）
+            x, z = q[m, 0] - R, q[m, 2] - z0
+            q[m, 0], q[m, 2] = R + x * c - z * n, z0 + x * n + z * c
+        q[:, 2] = Ls / 2 + (q[:, 2] - Ls / 2) * k
+        return q @ B.T + a
+    return fn
+
+
 # ── 齒輪 ─────────────────────────────────────────────────────
 def inv(a):
     return math.tan(a) - a

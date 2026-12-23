@@ -284,8 +284,10 @@ class Model:
             for n, chs in over.items():
                 it = self.items[n]
                 for ch, v in chs.items():
+                    if ch.startswith("key:") and ch[4:] in it.keys:
+                        continue                                # 形狀鍵不影響姿態，由 verts() 依 over 計算
                     if ch not in MOVE:
-                        raise KeyError(f"{n}.{ch}：情境測試只能覆寫位移與轉角")
+                        raise KeyError(f"{n}.{ch}：情境測試只能覆寫位移、轉角與已有的形狀鍵")
                     if ch in it.drv:
                         it.drv[ch][1].mute = True
                     if len(ch) == 1:
@@ -352,13 +354,13 @@ class Model:
         a, b = self.segments["cycle"]
         return [(f, self.frames[f]) for f in range(a, b + 1)]
 
-    def verts(self, name, state):
+    def verts(self, name, state, over=None):
         it = self.items[name]
         if not it.keys:
             return it.final.v
         v = it.final.v.copy()
         for k, co in it.keys.items():
-            v += self.value(name, "key:" + k, state) * (co - it.final.v)
+            v += self.value(name, "key:" + k, state, over) * (co - it.final.v)
         return v
 
     def hidden(self, name, state):

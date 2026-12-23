@@ -22,7 +22,7 @@ SHR = .055 / MM         # 內縮量（吋）：兩件合計 .11 mm，大於剛�
 SOFT = .33 / MM         # 皮帶、橡膠、皮革件的內縮量：彈性件宣告接觸的上限是 .60 mm
 GAP = .45               # 停放時與鄰件的間距（吋）
 CELL = .045             # 射線在側向平面上的格距（吋）
-FAST = re.compile(r"Screw|Bolt|Nut|Pin|Dowel|Cotter|Washer|Stud|Key$|Woodruff|Clip|Rivet|Ring$")
+FAST = re.compile(r"Screw|Bolt|Nut|Pin(?!ion)|Dowel|Cotter|Washer|Stud|Key$|Woodruff|Clip|Rivet|Ring$")
 AXES = [(0, -1, 0), (0, 0, 1), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 0, -1)]
 
 
@@ -384,11 +384,11 @@ class Planner:
             kids.setdefault(("part", it.part), []).append(n)
         self.units = []         # [(名稱, 成員集合, 各段位移)]：asm.unit 宣告的組合件，成員含所有子零件
         for u in getattr(geo.M, "units", ()):
-            todo = [n for r in u["roots"] for n in ([r] if r in geo.no else kids.get(("part", r), ()))]
-            S = set()
+            stay, todo = (set(n for r in u.get(k, ()) for n in ([r] if r in geo.no else kids.get(("part", r), ()))) for k in ("keep", "roots"))
+            S, todo = set(), sorted(todo)
             while todo:
                 n = todo.pop()
-                if n not in S:
+                if n not in S and n not in stay:
                     S.add(n)
                     todo += kids.get(n, ())
             if S:

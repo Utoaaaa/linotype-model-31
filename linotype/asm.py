@@ -455,12 +455,14 @@ class Asm:
         最後一段只看方向，距離由規劃器決定。每一段會不會被擋仍由 explode.py 檢查。"""
         self.find(item).props["route"] = [float(c) for q in legs for c in q]
 
-    def unit(self, name, roots, legs):
+    def unit(self, name, roots, legs, keep=()):
         """拆解時整組拿下來的組合件：roots（零件或物件名稱）與它們的子零件一起沿 legs 移開，移開之後再拆散。
 
-        已經先拆掉的成員（螺絲、壓板）自動略過；每一段會不會被擋仍由 explode.py 檢查。legs 的寫法同 route()。"""
+        已經先拆掉的成員（螺絲、壓板）自動略過；每一段會不會被擋仍由 explode.py 檢查。legs 的寫法同 route()。
+        keep：掛在組合件上、但是留在機器裡的子零件（連同它的子零件），例如刀擦桿先走、刀擦片留在刀座後面。"""
         roots = [roots] if isinstance(roots, (str, Item)) else roots
-        self.units.append(dict(name=name, roots=[self._ref(q) for q in roots], legs=[[float(c) for c in q] for q in legs]))
+        self.units.append(dict(name=name, roots=[self._ref(q) for q in roots], legs=[[float(c) for c in q] for q in legs],
+                               keep=[self._ref(q) for q in keep]))
 
     def after(self, item, *others):
         """拆解順序：others（零件或物件名稱）全部拆走之後，才輪到 item（例如管夾的螺絲等軟管拿下來才鬆）。"""
@@ -693,14 +695,14 @@ class Asm:
             out[n] = n if self._driven(it) else (out[it.parent] if it.parent else "GROUND")
         return out
 
-    def verts(self, name, state):
+    def verts(self, name, state, over=None):
         """局部座標頂點（含形狀鍵）。"""
         it = self.items[name]
         if not it.keys:
             return it.final.v
         v = it.final.v.copy()
         for k, co in it.keys.items():
-            v += self.value(name, "key:" + k, state) * (co - it.final.v)
+            v += self.value(name, "key:" + k, state, over) * (co - it.final.v)
         return v
 
     def hidden(self, name, state):

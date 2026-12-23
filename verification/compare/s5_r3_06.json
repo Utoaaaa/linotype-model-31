@@ -124,14 +124,14 @@
   },
   {
    "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p098.jpg",
-   "source": "C52 p.80（噴口溫控盒、控制盒）",
+   "source": "C52 p.80（噴口溫控盒、夾座、兩個接頭）",
    "crop": [
     470,
     620,
     650,
     790
    ],
-   "view": "v:-30,-40,26:-17.0,-7.6,16.2:190:06",
+   "view": "v:14,-44,42:30.2,-13.6,19.0:150:06",
    "state": "cam=14",
    "hide": [
     "CA_PotLeg"
@@ -262,6 +262,62 @@
     "CA_PumpBracketBolt"
    ],
    "render": "verification/compare/img/s5_r3_06_09.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p010.jpg",
+   "source": "EP31 Fig. 2（齒輪臂、支座、平衡彈簧、保持桿彈簧；視角是估計的，只看有無與相對關係）",
+   "crop": [
+    200,
+    850,
+    1300,
+    1950
+   ],
+   "view": "photo_h2",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_06_10.jpg"
+  },
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p116.jpg",
+   "source": "C52 p.98（F-1820 彈簧座、F-361 彈簧、F-362 蓋）",
+   "crop": [
+    260,
+    420,
+    600,
+    620
+   ],
+   "view": "v:6,26,31:-3.8,2.2,18.2:75:06",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_06_11.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6 #13（噴口溫控盒，右側面）",
+   "crop": [
+    300,
+    1500,
+    1300,
+    2200
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_06_12.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（噴口溫控盒與軟管，鍵盤右下方）",
+   "crop": [
+    900,
+    1500,
+    1850,
+    2200
+   ],
+   "view": "photo_h12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_06_13.jpg"
   }
  ],
  "diffs": [
@@ -298,7 +354,7 @@
    "severity": "minor",
    "text": "刻度盤缺 HOT、COLD 字樣與下方收窄的外形",
    "status": "open",
-   "resolution": "模型用整圓盤，字樣未做"
+   "resolution": "2c 已加 COLD、HOT 字樣；模型仍用整圓盤，下方收窄未做"
   },
   {
    "id": "s5r3-06-06",
@@ -361,21 +417,35 @@
    "severity": "major",
    "text": "缺泵桿保持桿（EP31 Fig. 4 的 1–5 號、步驟 55；C52 p.102 B-915、B-914）與它的彈簧（Fig. 2 的 6 號，G-183）",
    "status": "fixed",
-   "resolution": "新增桿、指、托板、襯套、支撐螺絲與鎖緊螺帽、彈簧、柱、眼共 11 種；C-807 前緣推指，最大擺角 3.65°，泵桿抬回後彈簧拉回。整支比 Fig. 4 往後 .35 吋，讓開鍋桿軸"
+   "resolution": "新增桿、指、托板、襯套、支撐螺絲與鎖緊螺帽、彈簧、柱、眼共 11 種；B-898 前緣推指，最大擺角 3.65°，泵桿抬回後彈簧拉回。整支比 Fig. 4 往後 .35 吋，讓開鍋桿軸"
   },
   {
    "id": "s5r3-06-15",
    "severity": "minor",
    "text": "B-896 指的前段較寬、上緣平直，B-904 托板是三角形；模型的指往後上斜、托板是矩形",
    "status": "open",
-   "resolution": "指要在泵桿落下前碰到 C-807 又不碰滾子，所以斜著往上；托板依底座可用的位置取矩形"
+   "resolution": "2c 已把托板改成三個螺絲耳的外形；指要在泵桿落下前碰到 B-898 又不碰滾子，仍斜著往上"
   },
   {
    "id": "s5r3-06-16",
    "severity": "minor",
    "text": "保持桿彈簧在 EP31 接到鍋平衡彈簧座，模型接到底座台面後方的眼",
+   "status": "fixed",
+   "resolution": "2c：平衡彈簧移到鍋桿下端的眼底下，新增彈簧座 F-1820，保持桿彈簧的眼裝在座的後尾"
+  },
+  {
+   "id": "s5r3-06-22",
+   "severity": "major",
+   "text": "EP31 Fig. 2 的齒輪臂由上往下坐在左支架前腿頂、臂頂有立耳；模型的臂由側面鎖在支架上，沒有立耳",
+   "status": "fixed",
+   "resolution": "2c 重做：Z 29.35 座面、兩支 3/4 直立螺絲加錐銷，臂頂立耳承移位桿軸"
+  },
+  {
+   "id": "s5r3-06-23",
+   "severity": "minor",
+   "text": "C52 p.98 的 F-1820 中間扁柱較高、右端是圓頭柱、左端是鉤形腳；模型的扁柱高 1.9、右端是平腳",
    "status": "open",
-   "resolution": "模型的平衡彈簧在鍋下方（桿的前面），接過去方向相反；平衡彈簧的位置要另外查證"
+   "resolution": "彈簧正常長只有 2.26，扁柱再高會頂到蓋；跨距為遷就井寬而放長，圓頭柱（夾口架平衡彈簧的掛點）要等 05 改接"
   },
   {
    "id": "s5r3-06-17",
@@ -411,10 +481,17 @@
    "text": "底座後方兩支彈簧（EP31 Fig. 1）的下端杯座接近底座下緣，模型的座在 Z 4.90",
    "status": "open",
    "resolution": "彈簧屬 05、座屬 11（SPRING_AT、SPRING_SEAT），不是 06 的零件，已回報主控"
+  },
+  {
+   "id": "s5r3-06-24",
+   "severity": "major",
+   "text": "噴口溫控盒在 EP31 Figs. 6、12 與 LINE49 都在鍵盤右下方，夾在底座右臂前下緣；模型裝在底座左梁外側",
+   "status": "fixed",
+   "resolution": "2c 搬到 (31.20, −14.06, 18.88)，斜 45 度；U 形夾座夾住右臂前壁下緣，右端面加 Micro-Therm 標籤，兩條軟管由左端沿底座前面、經立柱左前座下方到井"
   }
  ],
  "digest": {
-  "06": "e0f629b27c082575a959"
+  "06": "fec9c929fac7fbf4d35c"
  },
  "style": "clay",
  "viewed": {

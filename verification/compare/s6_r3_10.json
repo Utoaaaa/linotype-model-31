@@ -398,9 +398,115 @@
     "DR_CamBearing"
    ],
    "render": "verification/compare/img/s6_r3_10_17.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p158.jpg",
+   "source": "C52 p.140（泵桿扣件凸輪 B-898）",
+   "crop": [
+    1660,
+    390,
+    1940,
+    560
+   ],
+   "view": "v:14,16.6,30.9:-4.5,16.6,30.9:150:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_InterBelt",
+    "DR_InterBracket",
+    "DR_InterPulley",
+    "DR_PulleyGear",
+    "DR_PulleyGuard",
+    "DR_ClutchArm",
+    "DR_FrictionShoe",
+    "DR_FrictionBuffer",
+    "DR_Motor",
+    "DR_MotorCover",
+    "DR_MotorBracket",
+    "DR_MotorGuard",
+    "DR_MotorPinion",
+    "DR_MotorRotor",
+    "DR_MotorNameplate",
+    "DR_VerticalBracket",
+    "DR_CamBearing",
+    "DR_CamShaft",
+    "DR_CamCollar",
+    "DR_Cam06SecondElevator",
+    "DR_Cam08Pot",
+    "DR_Cam09MoldGear",
+    "DR_Cam10Delivery",
+    "DR_PotReturnCam"
+   ],
+   "render": "verification/compare/img/s6_r3_10_18.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p150.jpg",
+   "source": "C52 p.132（組字器主動傘齒輪 D-2628）",
+   "crop": [
+    175,
+    1480,
+    425,
+    1760
+   ],
+   "view": "v:21.7,-29,40:30.1,-9.07,37.16:150:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_BevelGuardScrew",
+    "DR_BevelGuardPlateScrew",
+    "DR_KeyboardPulley",
+    "DR_InterShaft",
+    "DR_InterKey",
+    "DR_BevelDriven",
+    "DR_BevelGuard",
+    "DR_BevelGuardPlate",
+    "DR_AssemblerPulley",
+    "DR_AssemblerShaft",
+    "DR_InterBushing",
+    "DR_DistPulley",
+    "DR_InterPulley",
+    "DR_InterBelt",
+    "DR_InterBracket"
+   ],
+   "render": "verification/compare/img/s6_r3_10_19.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p150.jpg",
+   "source": "C52 p.132（鍵盤驅動輪 H-2075）",
+   "crop": [
+    1745,
+    655,
+    2055,
+    965
+   ],
+   "view": "v:49,0,41:31.0,-9.07,37.16:165:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_BevelGuardScrew",
+    "DR_BevelGuardPlateScrew",
+    "DR_BevelDriver",
+    "DR_InterShaft",
+    "DR_InterKey",
+    "DR_BevelDriven",
+    "DR_BevelGuard",
+    "DR_BevelGuardPlate",
+    "DR_AssemblerPulley",
+    "DR_AssemblerShaft",
+    "DR_InterBushing",
+    "DR_DistPulley",
+    "DR_InterPulley",
+    "DR_InterBelt",
+    "DR_InterBracket"
+   ],
+   "render": "verification/compare/img/s6_r3_10_20.jpg"
   }
  ],
  "diffs": [
+  {
+   "id": "s6r3-10-16",
+   "severity": "minor",
+   "text": "泵桿扣件凸輪：30 em 機用 B-898（C52 p.140–141），圖上比 C-807 寬約 1.14 倍，一端上、下角斜切；模型是 C-807 的矩形弧片，弧長 2.40",
+   "status": "fixed",
+   "resolution": "改成 B-898：弧長 2.74、前緣上角斜切、下段由尖端斜到內緣；哪一端是前緣圖上看不出來，標 C。圖上兩螺孔的間距約是弧長的 .47 倍，模型 .37 倍，螺絲沿用原位"
+  },
   {
    "id": "s6r3-10-01",
    "severity": "major",
@@ -434,21 +540,21 @@
    "severity": "major",
    "text": "手柄托架 E-1112（C52 p.126）：照片的直立板高過上臂約 .45 倍臂間距的一段，上螺栓鎖在上臂的上方、下螺栓在下臂的下方，下端右側再往下伸一條窄尾；模型兩支螺栓一支在兩臂之間，板頂和上臂齊平、沒有窄尾",
    "status": "fixed",
-   "resolution": "板頂加高 .77 吋，上螺栓與定位銷移到上臂上方 .39；窄尾做到 Z 19.82（立柱底緣 19.75 擋住，照片比例還要再長約 .5 吋）"
+   "resolution": "上螺栓與定位銷在上臂根部正上方，螺栓頭坐在臂根的低階上（2c）；下螺栓因立柱底緣 Z 19.75 的高度限制留在兩臂之間，和照片不同，列入偏離；窄尾做到 Z 19.82，比照片短約 .5 吋以上"
   },
   {
    "id": "s6r3-10-06",
    "severity": "minor",
    "text": "托架 E-1112 上臂的端部：照片端部厚約 .39、中段約 .23 吋（以臂間距 1.24 換算）；模型一樣厚 .26",
    "status": "fixed",
-   "resolution": "端部在上面加 .13 的圓凸台，支銷跟著加長"
+   "resolution": "2c 依支銷 E-150 的長度重定臂距後，臂厚改 .50、上臂根部 .29；支銷改翼形銷，翼片平貼上臂端"
   },
   {
    "id": "s6r3-10-07",
    "severity": "minor",
    "text": "托架 E-1112 的兩臂間距：以螺栓孔（3/8 吋的間隙孔）換算約 2.3 吋；模型 1.24 吋",
-   "status": "accepted",
-   "resolution": "上臂受連接桿 E-152 的高度（kin.ST.ROD_Z）、下端受立柱底緣限制，空間不夠；列入偏離"
+   "status": "fixed",
+   "resolution": "2c 改成臂中心距 2.20（E-150 長 2 13/16、C52 p.126 比例、實機右側照三者相符）"
   },
   {
    "id": "s6r3-10-08",
@@ -505,17 +611,73 @@
    "text": "中間軸的直徑：C52 p.132 的輪孔換算，C-1402 為 1.17 吋、C-584 約 1.4 吋；模型 1.00",
    "status": "accepted",
    "resolution": "兩張圖讀值差 .2 吋以上，定不出數字；目錄沒有印軸徑，維持 1 吋（C，S039）"
+  },
+  {
+   "id": "s6r3-10-17",
+   "severity": "minor",
+   "text": "馬達前蓋（Fig. 11）：照片外緣是一圈寬的圓弧（亮帶），端面像淺圓頂；模型端面平，外緣只有小圓角",
+   "status": "fixed",
+   "resolution": "外緣改 1/4 橢圓（軸向 .45、徑向 1.35），端面再往中心隆起約 .05"
+  },
+  {
+   "id": "s6r3-10-18",
+   "severity": "minor",
+   "text": "驅動輪護罩 C-1647（Fig. 6）：照片是上漆的深色平板；模型是裸鋼，反光漸層看起來像碗形（幾何本來就是平板）",
+   "status": "fixed",
+   "resolution": "材質改烤漆鋼板，形狀不變；照片的臂斜約 20 度是輪子停的相位，不是外形差異"
+  },
+  {
+   "id": "s6r3-10-19",
+   "severity": "major",
+   "text": "鍵盤驅動輪 H-2075、傘齒輪 D-2628（C52 p.132）：照片的 H-2075 是大孔的環、止付螺絲在槽底，D-2628 右側有長輪轂；模型的皮帶輪是小孔直接套在軸上，傘齒輪輪轂只有 .5 吋長",
+   "status": "fixed",
+   "resolution": "傘齒輪輪轂加長到皮帶輪右面，皮帶輪改成環套在輪轂上，止付螺絲 A-56 由槽底頂住輪轂，鍵槽全長開通"
+  },
+  {
+   "id": "s6r3-10-20",
+   "severity": "minor",
+   "text": "同兩件的比例：照片輪轂＝.58 倍齒輪外徑、長約 1.15 吋，環孔＝.59 倍輪外徑；模型 .67 倍、長 2.5 吋，.51 倍",
+   "status": "accepted",
+   "resolution": "輪徑由轉速、齒徑由齒數推算，都是 C，兩個比例湊不到同一個直徑，取中間 1.92 吋；長度由皮帶位置 BELT_KB_X 與短軸位置決定"
+  },
+  {
+   "id": "s6r3-10-21",
+   "severity": "major",
+   "text": "馬達齒輪護罩（Fig. 11）：照片是上漆的深色件，固定螺絲就在護罩邊上、護罩過了螺絲還往下蓋；模型是裸鋼色，用兩支尖頭長臂伸到端蓋上，照片沒有這種臂",
+   "status": "fixed",
+   "resolution": "拿掉長臂，改成護罩邊上的小耳片與較長的螺絲；兩個螺絲孔改到 C52 p.144 C-1917 照片上的位置（.66 倍半徑，後面那支低 22°），後段延到 42°，材質改 SteelPaint"
+  },
+  {
+   "id": "s6r3-10-22",
+   "severity": "major",
+   "text": "凸輪 10（Fig. 11、C52 p.136）：照片與剖視圖是兩圈窄輪緣，由輻伸出的腳撐著，中間鏤空；模型的兩條滾道是由輻板到滾道面的實心圓筒",
+   "status": "fixed",
+   "resolution": "兩條滾道的側壁與底下輻板開窗，留軸向厚 1.0／.9 吋的輪緣與四支腳；滾道面、軸位、掣子與緩衝柱塞的座都沒動。滾道磨光的亮色留到材質階段"
+  },
+  {
+   "id": "s6r3-10-23",
+   "severity": "major",
+   "text": "傘齒輪 D-2628（C52 p.132）：照片的齒線明顯彎曲，由小端往大端往下彎，小端以內有一圈平端面；模型齒線近乎直、旋向相反，齒根直接切到軸孔",
+   "status": "fixed",
+   "resolution": "齒線改成圓弧，螺旋角由小端 12° 漸增到大端 40°，段數 7 → 15，兩輪旋向對調，主動輪加平端面；齒數與節錐不變"
+  },
+  {
+   "id": "s6r3-10-24",
+   "severity": "minor",
+   "text": "馬達機身（Fig. 11）：照片的機身比模型的 MOTOR_X 長約 .9 吋，連帶護罩螺絲、齒圈在畫面上偏位",
+   "status": "accepted",
+   "resolution": "協調者決定先維持中央常數 P.MOTOR_X"
   }
  ],
  "digest": {
-  "10": "fafaa29ef96292380bf3"
+  "10": "45a861d68df5bc558162"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "10": "fafaa29ef96292380bf3"
+   "10": "45a861d68df5bc558162"
   },
   "by": "A",
-  "date": "2026-12-23"
+  "date": "2026-12-24"
  }
 }

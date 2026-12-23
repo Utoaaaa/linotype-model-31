@@ -1,6 +1,6 @@
 """11 機架與護蓋（三）：後方操作踏板、金屬盤、油脂杯與油管、拱架左腿的插座盒。
 
-踏板：平面尺寸依 EP31 p.3 平面圖（A），踏面高度與花紋依 EP31 Fig. 6 右下角（B）；支桿是圓桿（平面圖的折斷線），與底座的接法照片看不到（C）。
+踏板：平面尺寸依 EP31 p.3 平面圖（A），踏面高度、花紋與兩支彎曲的鑄鐵支臂依 EP31 Fig. 6 右下角（B）；支臂前腳鎖在底座上的螺栓照片看不到（C）。
 油脂杯 A-572、C-555，油杯 C-556，油管 A-599、C-204：外形依 C52 pp.128–142 單件圖。
 位置與方向一律讀 m10_drive.CUP_SEATS（各軸承上攻牙孔的座面），這裡不另抄數字。依據見 docs/modules/12.md。
 """
@@ -11,31 +11,34 @@ import numpy as np
 from . import geom as g
 from . import m10_drive
 from . import params as P
+from .m11_base import STEP_BLOCK
 from .m11_frame import C, LEG_XO
 
 # ── 踏板 ─────────────────────────────────────────────────────────
 STEP_X, STEP_Y = (-18.22, 25.55), (24.40, 29.50)    # EP31 p.3 平面圖 A
-STEP_Z, RIM = 16.80, 1.40           # 踏面高、前緣下折高：EP31 Fig. 6 前緣兩端點，消失點修正後讀值一致 B（±.6）
-BAR_X = (-14.65, 8.55)              # 兩根支桿中心：平面圖 A
-BAR_D = 1.25                        # 支桿直徑：平面圖上畫的是圓桿的折斷線，寬 1.13（線內）–1.40（含線）B
-BAR_Z = 15.40                       # 支桿中心高：踏板底下 C
-BAR_Y = (14.0, 29.10)               # 支桿前、後端 C（平面圖只畫到踏板前方約 2 吋就折斷）
-SOCKET = (13.75, (16.90, 16.38))    # 底座後端兩個套座的前面、後面（左、右）C
-KNURL = .216                        # 菱形花紋半距：Fig. 6 量得節距 .42–.45 B
+# 踏面高、前緣下折高：EP31 Fig. 6 前、後緣與下緣在支臂所在的 X 8.55 處讀得 17.8–18.2、15.9（以同一張照片的第一升降臂軸端就地校正）B（±.6）
+STEP_Z, RIM = 18.00, 2.10
+ARM_X = (-14.65, 8.55)              # 兩支支臂在踏板前緣處的中心：平面圖 A
+ARM_W = 1.25                        # 支臂寬：平面圖寬 1.13（線內）–1.40（含線）B
+ARM_TOP = 17.20                     # 支臂在踏板底下的頂面 C
+# 支臂側面的外形 (Y, Z)：右支臂在 Fig. 6 下緣、上緣的讀值（±.4）B；踏板底下的一段照片看不到 C
+ARM_LOW = [(20.6, 10.9), (21.17, 11.35), (22.30, 12.07), (23.24, 12.60), (24.18, 13.32), (24.92, 14.18), (25.70, 15.15), (26.90, 16.00), (28.70, 16.40)]
+ARM_UP = [(18.75, 11.55), (20.10, 12.62), (21.45, 13.57), (22.25, 14.30), (23.15, 15.10), (24.00, 15.98), (24.70, 16.75), (25.60, 17.15), (28.70, ARM_TOP)]
+FOOT_X = (-16.58, 8.55)             # 支臂前腳的中心：右腳與支臂同一直線；左腳讓開第一升降臂長桿的套管，坐到軸承座後面 C
+BLOCK = STEP_BLOCK                  # 底座軸承座後面的凸塊 Y0, Y1, Z0, Z1
+JACK_Z = 8.87                       # 頂緊螺栓的高度：Fig. 6 B
+KNURL = .216                        # 踏面菱形花紋半距：平面圖畫交叉紋（A），節距由 Fig. 6 量得 .42–.45（B）
+SKIRT = (.25, .09)                  # 側裙顆粒紋的半距（橫、直）：Fig. 6 一排排直向的顆粒，橫向節距約 .5、直向約 .17 B（±.1）
+EDGE = .75                          # 踏面外圈平滑邊條的寬：Fig. 6 讀得 .8–1.0，按踏板全寬 5.1 的比例縮 B（±.2）
 
 
-def _tread():
-    (x0, x1), (y0, y1) = STEP_X, STEP_Y
-    zp, zb = STEP_Z - .06, STEP_Z - RIM
-    plate = g.ex("z", g.rrect(x0, y0, x1, y1, .62), zb, zp)
-    pocket = g.ex("z", g.rrect(x0 + .30, y0 + .30, x1 - .30, y1 - .30, .34), zb - 1, zp - .27)
-    pads = [g.box(x - .86, x + .86, y0 + .25, y1 - .25, BAR_Z + .20, zp - .20) for x in BAR_X]       # 鎖支桿的條座：底面有半圓槽
-    # 花紋：交錯的四角錐，谷線走 45°；整片是一個封閉實體，再與踏板聯集
-    m = .24
-    nx, ny = (2 * round((b - a - 2 * m) / KNURL / 2) for a, b in (STEP_X, STEP_Y))
-    X, Y = np.linspace(x0 + m, x1 - m, nx + 1), np.linspace(y0 + m, y1 - m, ny + 1)
+def _knurl(o, eu, ev, lu, lv, pu, pv, h=.06):
+    """菱形花紋片：由 o 起沿 eu、ev 鋪滿 lu × lv，半距 pu、pv 的交錯四角錐，朝 eu×ev 凸出 h；是一個封閉實體，供聯集。"""
+    o, eu, ev = (np.array(q, float) for q in (o, eu, ev))
+    en, nx, ny = np.cross(eu, ev), 2 * round(lu / pu / 2), 2 * round(lv / pv / 2)
+    P3 = lambda i, j, z: tuple(o + eu * lu * i / nx + ev * lv * j / ny + en * z)
     edge = lambda i, j: i in (0, nx) or j in (0, ny)
-    v = [(X[i], Y[j], STEP_Z if (i + j) % 2 and not edge(i, j) else zp + .008) for j in range(ny + 1) for i in range(nx + 1)]
+    v = [P3(i, j, h if (i + j) % 2 and not edge(i, j) else .008) for j in range(ny + 1) for i in range(nx + 1)]
     f = []
     for j in range(ny):
         for i in range(nx):
@@ -43,28 +46,64 @@ def _tread():
             f += [(a, b, c), (a, c, d)] if (i + j) % 2 == 0 else [(a, b, d), (b, c, d)]
     rim = [(i, 0) for i in range(nx)] + [(nx, j) for j in range(ny)] + [(i, ny) for i in range(nx, 0, -1)] + [(0, j) for j in range(ny, 0, -1)]
     n0, k = len(v), len(rim)
-    v += [(X[i], Y[j], zp - .05) for i, j in rim]
+    v += [P3(i, j, -.05) for i, j in rim]
     top = [j * (nx + 1) + i for i, j in rim]
     f += [(n0 + q, n0 + (q + 1) % k, top[(q + 1) % k], top[q]) for q in range(k)] + [tuple(range(n0 + k - 1, n0 - 1, -1))]
-    s = g.union(g.cut(plate, pocket), *pads, g.Mesh(v, f))
-    r = BAR_D / 2 + .004
-    return g.cut(s, *[m for x in BAR_X for m in (g.cyl((x, y0 - .5, BAR_Z), (x, BAR_Y[1] + .06, BAR_Z), r, 40), g.box(x - r, x + r, y0 - .5, y0 + .5, zb - .5, BAR_Z))])  # 前緣讓支桿通過
+    return g.Mesh(v, f)
+
+
+def _tread():
+    (x0, x1), (y0, y1) = STEP_X, STEP_Y
+    zp, zb, e = STEP_Z - .06, STEP_Z - RIM, EDGE
+    plate = g.ex("z", g.rrect(x0, y0, x1, y1, .62), zb, STEP_Z)
+    pocket = g.ex("z", g.rrect(x0 + .30, y0 + .30, x1 - .30, y1 - .30, .34), zb - 1, zp - .27)
+    panel = g.ex("z", g.rrect(x0 + e, y0 + e, x1 - e, y1 - e, .30), zp, STEP_Z + .5)                    # 踏面中間凹下 .06，外圈留一條平滑的邊條
+    pads = [g.box(x - .80, x + .80, y0 + .25, y1 - .25, ARM_TOP + .002, zp - .20) for x in ARM_X]       # 坐在支臂上的條座
+    m, zs, hs = .66, zb + .16, RIM - .42
+    knurl = [_knurl((x0 + e + .05, y0 + e + .05, zp), (1, 0, 0), (0, 1, 0), x1 - x0 - 2 * e - .1, y1 - y0 - 2 * e - .1, KNURL, KNURL, .055),
+             _knurl((x0 + m, y0, zs), (1, 0, 0), (0, 0, 1), x1 - x0 - 2 * m, hs, *SKIRT, .045),          # 前緣與兩端的側裙
+             _knurl((x1, y0 + m, zs), (0, 1, 0), (0, 0, 1), y1 - y0 - 2 * m, hs, *SKIRT, .045),
+             _knurl((x0, y1 - m, zs), (0, -1, 0), (0, 0, 1), y1 - y0 - 2 * m, hs, *SKIRT, .045)]
+    s = g.union(g.cut(plate, pocket, panel), *pads, *knurl)
+    w = ARM_W / 2 + .06
+    return g.cut(s, *[g.box(x - w, x + w, y0 - .5, y0 + .5, zb - .5, ARM_TOP + .06) for x in ARM_X])           # 前緣開口讓支臂通過
+
+
+def _arm(xf, xa):
+    """支臂（鑄鐵）：前腳搭在底座的凸塊上，後板直立在凸塊後面，臂身往後上彎到踏板底下。xf、xa 是前腳與踏板處的中心 X。"""
+    (_, yk, zk, zt), h = BLOCK, ARM_W / 2
+    k = 22
+    lo, up = (np.array(g.spline(c, 6)) for c in (ARM_LOW, ARM_UP))
+    pick = lambda c: np.array([np.interp(np.linspace(0, 1, k), np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))] / np.hypot(*np.diff(c, axis=0).T).sum(), c[:, i]) for i in (0, 1)]).T
+    rings = []
+    for (ya, za), (yb, zb) in zip(pick(lo), pick(up)):
+        t = np.clip(((ya + yb) / 2 - 19.8) / 3.6, 0, 1)
+        x = xf + (xa - xf) * t * t * (3 - 2 * t)                # 左支臂由前腳往內偏到平面圖的位置
+        rings.append([(x - h, ya, za), (x + h, ya, za), (x + h, yb, zb), (x - h, yb, zb)])
+    s = [g.loft(rings), g.box(xf - h + .004, xf + h - .004, BLOCK[0] + .06, 20.2, zt - .04, 11.52),
+         g.ex("x", [(19.62, 7.72), (21.0, 7.72), (21.14, 11.0), (20.9, 12.1), (19.60, 11.6)], xf - h + .008, xf + h - .008)]
+    m = g.casting(*s, fillet=.34, round_=.10, voxel=.07)
+    return g.cut(m, g.box(xf - 1, xf + 1, BLOCK[0] - .5, yk + .55, zk, zt + .002), g.box(xa - 1, xa + 1, STEP_Y[0] + .2, 29.5, ARM_TOP, ARM_TOP + 1))    # 前腳底面、踏板座面
 
 
 def step(A):
-    (y0, y1), z, r = STEP_Y, BAR_Z, BAR_D / 2
+    y0, y1 = STEP_Y
     st = A.add("FR_Step", _tread(), ((STEP_X[0] + STEP_X[1]) / 2, (y0 + y1) / 2, STEP_Z), bevel=0)
-    for x, yb, e in zip(BAR_X, SOCKET[1], (-1, 1)):
-        # 圓桿：前端插進底座後端的套座，一支螺栓由外側橫穿鎖住；後端以兩支螺栓鎖在踏板底下的半圓槽
-        bar = A.add("FR_StepBar", g.cyl((x, BAR_Y[0], z), (x, BAR_Y[1], z), r, 40, ch=.05), (x, y0, z), parent=st, bevel=0)
-        A.fuse("FR_Base", g.cyl((x, SOCKET[0], z), (x, yb, z), 1.02, 48), g.box(x - .60, x + .60, SOCKET[0], yb, z, 18.1))       # 往上接到支架座板、右台面的底面
-        A.cut("FR_Base", g.cyl((x, SOCKET[0] - .02, z), (x, yb + .4, z), r + .004, 48), g.cyl((x, yb, z), (x, yb + .6, z), 1.35, 40))
-        p, n = np.array((x + e * 1.0, 15.2, z)), (-e, 0, 0)
-        A.screw("FR_StepBolt", .5, 2.0, p, n, "hex", through=[bar], into="FR_Base", hh=.33, hd=.75, spot=.5)
-        A.cut("FR_Base", g.hole(p - np.multiply(n, .1), p + np.multiply(n, .5), .262, 24), g.cyl(p, p - np.multiply(n, .6), .47, 32))     # 外側壁是過孔，螺紋在內側壁
-        for y in (y0 + 1.0, y1 - 1.1):
-            A.screw("FR_StepBolt", .375, 1.5, (x, y, z - r), (0, 0, 1), "hex", through=[bar], into=st, hh=.25, hd=.56, seat=.08)
-    A.unit("操作踏板", [st.name], [(0, 1, 0)])                  # 鬆開兩支鎖底座的螺栓，連支桿往後抽出（EP5 步驟 40）
+    by0, by1, bz0, bz1 = BLOCK
+    h = ARM_W / 2
+    for xa, xf in zip(ARM_X, FOOT_X):
+        arm = A.add("FR_StepArm", _arm(xf, xa), (xa, y0, ARM_TOP), parent=st, bevel=0)
+        # 底座的凸塊：接在第一升降臂軸的軸承座後面；右邊的由軸承座內側往左伸出來
+        A.fuse("FR_Base", g.box(xf - h - .02, xf + h + .02, by0, by1, bz0, bz1), *([g.box(xf, 10.6, by0 - .2, by1 - .03, bz0 + .03, bz1 - .03)] if xf > 0 else []))
+        A.screw("FR_StepBolt", .375, 1.25, (xf, 17.96, 11.40), (0, 0, -1), "hex", through=[arm], into="FR_Base", parent=arm, hh=.25, hd=.56, spot=.6)
+        # 頂緊螺栓：旋在後板上，尖端頂住凸塊的後面，把踏板的重量頂回底座；外側一個鎖緊螺帽
+        jack = A.screw("FR_StepJack", .625, 3.44, (xf, by1 + .002 + 3.44, JACK_Z), (0, -1, 0), "hex", into=arm, parent=arm, hh=.42, hd=.9375)
+        A.add("FR_StepJackNut", g.nut_ring((xf, 21.06, JACK_Z), (0, 1, 0), .3135, .36, .46875), (xf, 21.06, JACK_Z), parent=jack, bevel=0,
+              minus=[g.hole((xf, 20.9, JACK_Z), (xf, 21.6, JACK_Z), .3135, 24)])
+        A.cut(arm, g.cyl((xf, 21.055, JACK_Z), (xf, 21.6, JACK_Z), .62, 40))
+        for y in (y0 + 1.9, y1 - 1.1):
+            A.screw("FR_StepBolt", .375, 1.25, (xa, y, ARM_TOP - .72), (0, 0, 1), "hex", through=[arm], into=st, parent=st, hh=.25, hd=.56, spot=1.2)
+    A.unit("操作踏板", [st.name], [(0, 0, .15), (0, 1, 0)])      # 前腳的螺栓旋出後，連支臂略抬起往後拿開（EP5 步驟 40）
 
 
 # ── 金屬盤 ───────────────────────────────────────────────────────

@@ -22,7 +22,7 @@ class Pose:
     """狀態 state（可加上情境覆寫 over）下，names 這些物件的姿態。"""
 
     def __init__(self, state, names, over=None):
-        self.W, self.s = scan_world(), state
+        self.W, self.s, self.over = scan_world(), state, over
         self.rt = model().fk(state, list(names), over=over)
         self.kept = {}
 
@@ -31,7 +31,7 @@ class Pose:
         k = n, round(d, 9)
         if k not in self.kept:
             R, t = self.rt[n]
-            v = self.W.small(n, self.s, -d) @ R.T + t
+            v = self.W.small(n, self.s, -d, self.over) @ R.T + t
             self.kept[k] = v, collide._tree(v, self.W.solid(n).f)
         return self.kept[k]
 

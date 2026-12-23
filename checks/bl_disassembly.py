@@ -30,15 +30,31 @@ from .teardown import BASE, Teardown
 
 GROUP = {"11": 1, "02": 2, "09": 3, "01": 4, "03": 4, "04": 5, "08": 5, "05": 6, "06": 6, "07": 6, "10": 7}
 ORDER = ("外殼與固定件", "字模庫", "分類機構", "組字機構", "升降與傳送", "鑄造機構", "主凸輪軸", "機架")
-RACK = re.compile(r"FR_(Base|Column|Elev(Bracket)?Support|DistSupport|FacePlate|Arch|CamBracket(L|R|Cap)|CapTieRod|ShaftBearing|BoltLarge|BoltWasher|Dowel|TieRodScrew)$")
-FAST = re.compile(r"Screw|Bolt|Nut|Pin|Dowel|Cotter|Washer|Stud|Key$|Woodruff|Clip|Rivet|Ring$")
+RACK = re.compile(r"FR_(Base|Column|Elev(Bracket)?Support|DistSupport|Arch|BoltLarge|BoltWasher|Dowel)$")
+FAST = re.compile(r"Screw|Bolt|Nut|Pin(?!ion)|Dowel|Cotter|Washer|Stud|Key$|Woodruff|Clip|Rivet|Ring$")
 # 旋在機件上的油杯、油管，與夾在分類器驅動輪上的疊字器驅動輪：是所在機件的附件，不是外殼，組別比照緊固件跟著它所在的機件
-FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley)$")
-# 疊字器軟管上節與上口：零件檔放在機架與外殼，但型錄（C51-2 pp.360–375）列在「分類機構」，實物也穿在分類器皮帶裡側
-PIPE = re.compile(r"FR_PiTube(Upper|Entrance)$")
-# 齊行、夾口閉合兩支長桿（含軸、滾子、彈簧組）是主凸輪的從動臂：spec 第二節第 10 項把從動臂列在主凸輪那一組；
-# 拆機順序見 LMP p.390：第 61 步吊起全部凸輪，第 64 步才拆這兩支桿與彈簧
-FOLLOW = re.compile(r"JU_(LeverShaft|SpringRod|SpringRodNut|SpringWasher(Upper|Lower)|(Justification|ViseClosing)(Lever|Spring|Roll|RollPin))$")
+# 軸承襯套也是附件，跟著它所在的支架
+FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley|ShaftBearing)$")
+# 零件檔的分法和拆機手冊的階段不一致的地方，以手冊為準（逐條出處；與 whole.py 各寫各的）
+STAGE = {
+    # 疊字器軟管上節與上口：型錄 C51-2 pp.360–375 列在「分類機構」，實物也穿在分類器皮帶裡側
+    3: r"FR_PiTube(Upper|Entrance)",
+    # LMP p.388 第 40–42 步：收鉛條盤與托架 → 推鉛條桿 → 第一升降滑座。
+    # WT 原廠拆機表第三部分：20 步拿行安全桿；12–13 步的刀擦片要打開夾口才拿得到，所以不算在這裡
+    5: r"JU_AuxRod[A-Za-z]*|TR_Slug|TR_SlugFin|TR_(Galley|Adjuster|Wiper(?!Bar$|Flag))[A-Za-z]*|TR_Slug(Arm|Cam|Crank|Lever|Link|OneWay|Screw|Spring)[A-Za-z]*",
+    # 同表 12 步先打開夾口、31 步才拿面板（面板左下角在夾口蓋與修刀座後面）；兩支連桿的螺絲在面板背後，跟著面板
+    6: r"FR_FacePlate|DL_Link(Screw)?|RE_TransferLink(Pin)?",
+    # LMP pp.389–390 第 55、59、61、65、70 步：拉桿、軸承蓋、凸輪、右支架、左支架，立柱（72）最後；型錄 C52 pp.142–143 把支架的附件列在「Cams」
+    # 從動臂依 spec 第二節第 10 項和主凸輪同一組：齊行桿、夾口閉合桿（LMP 64），傳送、移轉、間隔楔三支長桿與軸（WT 整機拆解表 77、85、86，都在鍋與刀座之後）、傳送氣缸（WT 三人拆機表 65）
+    7: r"FR_CamBracket(L|R|Cap)|FR_CapTieRod|FR_TieRodScrew"
+       r"|JU_LeverShaft|JU_SpringRod(Nut)?|JU_SpringWasher(Upper|Lower)|JU_(Justification|ViseClosing)(Lever|Spring|Roll|RollPin)"
+       r"|DL_CamRoll(Arm|Pin)?|DL_Lever(Shaft|Plate)?|DL_Air[A-Za-z]+|RE_TransferShaft|RE_TransferLever|RE_TransferCam[A-Za-z]+"
+       r"|RE_SpacebandLever(Shaft)?|RE_SpacebandShaftCollar|RE_SpacebandPawl(Pin|Spring)?|RE_Buffer|(DL_|RE_|RE_Transfer)OilCover",
+    # WT 整機拆解表 82 步：立柱裡的三支彈簧；85、86 步：掛彈簧的臂與鉤；69 步只拿鍋平衡彈簧和蓋，彈簧座留在底座上
+    8: r"DL_Spring|DL_SpringArm(Pin)?|DL_SpringHook(Nut)?|RE_TransferHook|RE_TransferSpring(Hook|HookNut)?|RE_ShortArm(Screw)?|RE_Turnbuckle(Pin)?"
+       r"|CA_PumpSpring(Lever|Hook)?|CA_PotSpringBase",
+}
+STAGE = {k: re.compile(f"({v})$") for k, v in STAGE.items()}
 APART = 1.0 / MM
 
 
@@ -48,7 +64,7 @@ def tear():
 
 
 def rank(it):
-    return 8 if RACK.match(it.part) else 3 if PIPE.match(it.part) else 7 if FOLLOW.match(it.part) else GROUP[it.group[:2]]
+    return 8 if RACK.match(it.part) else next((k for k, p in STAGE.items() if p.match(it.part)), GROUP[it.group[:2]])
 
 
 def first():

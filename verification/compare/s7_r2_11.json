@@ -60,7 +60,9 @@
    "state": "cam=0",
    "hide": [
     "FR_Step",
-    "FR_StepBar",
+    "FR_StepArm",
+    "FR_StepJack",
+    "FR_StepJackNut",
     "FR_StepBolt"
    ],
    "render": "verification/compare/img/s7_r2_11_04.jpg"
@@ -279,7 +281,7 @@
   }
  ],
  "digest": {
-  "11": "8c2f2d146e5579c053d8"
+  "11": "14f87dd91d7b58a15d6d"
  },
  "style": "clay"
 }

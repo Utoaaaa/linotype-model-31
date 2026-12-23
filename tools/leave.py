@@ -2,9 +2,9 @@
 
 blender -b build/<tag>/work.blend --python-exit-code 1 --python tools/leave.py -- "零件[+零件][@N][%零件…]:dx,dy,dz[;dx,dy,dz…]" …
 
-零件    零件名稱（全部份數）或物件名稱（單一件），掛在它下面的零件一起走；前面加 - 表示不要帶走（例如已經先抽掉的螺絲）
+零件    零件名稱（全部份數）或物件名稱（單一件），掛在它下面的零件一起走；前面加 - 表示不要帶走（例如已經先抽掉的螺絲），加 = 表示只有它自己
 @N      第 1–N 組的零件當作已經拿走（組別見 linotype/whole.py），預設 0
-%零件   這個零件也當作已經拿走，可以寫好幾個
+%零件   這個零件也當作已經拿走，可以寫好幾個；只拿走它自己，掛在它下面的零件留在原處
 路徑    單位吋；最後一段視為一直走到離開整機
 例：    "FR_PiTubeUpper+FR_PiTubeClipUpper+-FR_PiTubeScrew@2%DI_Belt:0,-.1,-.5;1,0,0"
 只列前 14 對；真正的判定以 tools/plan_whole.py -- --rank N 與 checks/bl_disassembly.py 為準。
@@ -31,8 +31,10 @@ def main():
     def grow(n):
         return {n} | {m for k in kids.get(n, []) for m in grow(k)}
 
-    def pick(q):
-        S = {m for n in W.names if n == q or W.part[n] == q for m in grow(n)} & set(W.names)
+    def pick(q, alone=False):
+        if q[0] == "=":
+            q, alone = q[1:], True
+        S = {m for n in W.names if n == q or W.part[n] == q for m in ({n} if alone else grow(n))} & set(W.names)
         if not S:
             sys.exit(f"[leave] 找不到零件 {q}")
         return S
@@ -46,8 +48,8 @@ def main():
             U = U - pick(q[1:]) if q[0] == "-" else U | pick(q)
         rest = {n for n in W.names if rank[n] > r} - U
         for q in gone:
-            rest -= pick(q)
-        L = [np.array([float(c) for c in q.split(",")]) for q in legs.split(";")]
+            rest -= pick(q, alone=True)
+        L =[np.array([float(c) for c in q.split(",")]) for q in legs.split(";")]
         off = np.zeros(3)
         print(f"[leave] {arg}：{len(U)} 件要走，其餘 {len(rest)} 件")
         for i, q in enumerate(L):

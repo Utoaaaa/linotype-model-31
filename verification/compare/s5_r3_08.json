@@ -84,6 +84,20 @@
     "RE_QuadBox"
    ],
    "render": "verification/compare/img/s5_r3_08_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p012.jpg",
+   "source": "EP31 Fig. 3（第二升降凸輪桿 #2、起動彈簧 #4）",
+   "crop": [
+    900,
+    130,
+    1880,
+    1110
+   ],
+   "view": "v:-16,56,41:-8.5,21,32.5:62:04.08.10.11",
+   "state": "cam=200",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_06.jpg"
   }
  ],
  "diffs": [
@@ -184,17 +198,59 @@
    "text": "整個移轉部位的高度：照片比模型低 .57",
    "status": "accepted",
    "resolution": "由中央常數 Z_TRF 決定；已回報主控"
+  },
+  {
+   "id": "s5r3-08-15",
+   "severity": "major",
+   "text": "第二升降起動彈簧：Fig. 3 #4 是套在螺栓上的壓縮彈簧，由凸輪桿左端下垂的尾臂斜往左支架；模型是掛在右支架的拉簧",
+   "status": "fixed",
+   "resolution": "2c：B-307 的轂往左延長、加尾臂；B-378 螺栓組以 B-19 鉸接，下端穿過左支架新加的座耳，B-238 改為壓縮；右支架的掛耳刪除"
+  },
+  {
+   "id": "s5r3-08-16",
+   "severity": "minor",
+   "text": "凸輪桿 B-307 的滾子：Fig. 3 與圖版是裝在叉頭裡，模型是單側臂",
+   "status": "accepted",
+   "resolution": "凸輪 5 與 6 之間只有 .25，放不下左側的叉臂（中央常數 CAM_X）"
+  },
+  {
+   "id": "s5r3-08-17",
+   "severity": "minor",
+   "text": "燈座 #36：Fig. 5 中心 X 6.0、夾頂 Z 44.8，模型 5.86、44.6",
+   "status": "fixed",
+   "resolution": "中心改 5.92（凹面右緣的限制），夾簧加高 .2"
+  },
+  {
+   "id": "s5r3-08-18",
+   "severity": "minor",
+   "text": "緩衝螺栓與螺帽：Fig. 3 #3 在長桿左側，螺帽朝後下方露出、貼著耳；模型在長桿正下方，螺帽與耳之間夾著壓簧",
+   "status": "fixed",
+   "resolution": "2c：移到 X .28，頭與壓簧在凸輪桿的耳上面，螺帽 A-116 與鎖緊螺帽 B-205 在長桿的耳下面"
+  },
+  {
+   "id": "s5r3-08-19",
+   "severity": "minor",
+   "text": "凸輪桿 B-307 的滾子臂：Fig. 3 #2 是往後拱的弧形粗臂，模型是直臂",
+   "status": "accepted",
+   "resolution": "滾子與軸的相對位置由 kin 決定、不受影響，只差臂的外形；2c 最後看圖才注意到，留到下一輪改"
+  },
+  {
+   "id": "s5r3-08-20",
+   "severity": "minor",
+   "text": "第二升降長桿 B-488 的轉彎：EP31 Fig. 6 是大圓弧，模型是折線的尖角",
+   "status": "fixed",
+   "resolution": "2c：中心線轉彎半徑 8、16、16、2.4，寬度沿弧長漸變"
   }
  ],
  "digest": {
-  "08": "04ce5a8cf543ba5cc9a7"
+  "08": "623b46f59a3a6709a5f5"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "08": "04ce5a8cf543ba5cc9a7"
+   "08": "623b46f59a3a6709a5f5"
   },
   "by": "D",
-  "date": "2026-12-23"
+  "date": "2026-12-24"
  }
 }

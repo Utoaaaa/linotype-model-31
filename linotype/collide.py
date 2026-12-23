@@ -146,11 +146,11 @@ class World:
             s = self._solid[id(m)] = Solid(m)
         return s
 
-    def small(self, n, state, e=EPS):
-        """內縮 e 後的局部頂點。"""
+    def small(self, n, state, e=EPS, over=None):
+        """內縮 e 後的局部頂點。over：情境覆寫，形狀鍵的值也要跟著換。"""
         it = self.A.items[n]
         if it.keys:
-            return self.solid(n).shrink(self.A.verts(n, state), e)
+            return self.solid(n).shrink(self.A.verts(n, state, over) if over else self.A.verts(n, state), e)
         k = (id(it.final), round(e, 9))
         v = self._small.get(k)
         if v is None:
@@ -187,7 +187,7 @@ class World:
             vis = np.array([not A.hidden(n, st) for n in names])
             for i, n in enumerate(names):
                 R, t = pose[n]
-                v = self.small(n, st) @ R.T + t
+                v = self.small(n, st, over=over) @ R.T + t
                 V[i] = v
                 lo[i], hi[i] = v.min(0), v.max(0)
             trees = {}
@@ -232,7 +232,7 @@ class World:
             t, V = [], []
             for n in (a, b):
                 R, q = pose[n]
-                v = self.small(n, state, e / MM) @ R.T + q
+                v = self.small(n, state, e / MM, over) @ R.T + q
                 V.append(v)
                 t.append(_tree(v, self.solid(n).f))
             ov = t[0].overlap(t[1])

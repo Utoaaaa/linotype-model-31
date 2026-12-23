@@ -36,7 +36,7 @@ DL_StopBarScrew,升降架停止條螺絲,,2,10 號×約 .55 吋,AS_ElevStopBar,�
 DL_Pawl,傳送 pawl,D-214,1,約 1.4 吋,FR_FacePlate,擺動,鋼,C51-2 p.255；LMP p.102,B,,在右端扣住滑座
 DL_PawlScrew,傳送 pawl 樞軸螺絲,,1,直徑約 3/16 吋；長約 .62 吋,FR_FacePlate,固定,鋼,C51-2 p.254 圖,C,S039,
 DL_PawlSpring,傳送 pawl 彈簧,D-216,1,尺寸推定,FR_FacePlate,伸縮,鋼,C51-2 p.255,C,S022,
-DL_SlideStop,滑座止擋,D-1548,1,約 2.4 吋,FR_FacePlate,固定,鋼,C51-2 p.252–253；EP31 Fig. 12 #5,B,,圖版比例約 1 吋；滑座橫桿左端超出面板架，所以做得較長
+DL_SlideStop,滑座止擋,D-1548,1,約 2.4 吋,FR_FacePlate,固定,鋼,C51-2 p.252–253,B,,圖版比例約 1 吋；滑座橫桿左端超出面板架，所以做得較長
 DL_SlideStopScrew,滑座止擋螺絲,E-194,1,3/8-16×1 3/16 吋（有槽無頭）,DL_SlideStop,固定,鋼,C51-2 p.252–253,A,,
 DL_SlideStopNut,滑座止擋螺絲鎖緊螺帽,C-93,1,3/8-16；厚 1/8、對邊 1/2 吋,DL_SlideStop,固定,鋼,C51-2 p.253；C52 p.143、163,A,,
 DL_SlideStopBolt,滑座止擋固定螺絲,E-90,1,3/8-16×1 1/4 吋,DL_SlideStop,固定,鋼,C51-2 p.253,A,,
@@ -44,13 +44,13 @@ DL_SlideStopDowel,滑座止擋定位銷,J-511,1,3/16×1/2 吋,DL_SlideStop,固�
 DL_LeverPlate,傳送桿夾板,B-328,1,約 1.3 吋,DL_Lever,隨長桿,鋼,C51-2 p.258–259；EP5 步驟 32f,B,,夾住連桿的柱端
 DL_LeverPlateScrew,傳送桿夾板螺絲,D-1402,2,8-32×3/8 吋,DL_LeverPlate,隨長桿,鋼,C51-2 p.259,A,,
 DL_OilCover,傳送桿軸油孔蓋,A-901,2,孔徑約 1/8 吋,FR_Column,固定,鋼,C51-2 p.258–259；LUB 49 號,B,,立柱前後軸承各一；斜孔方向推定
-DL_Link,傳送連桿,D-4074,1,孔距推定,DL_SlideHead,平面運動,鋼,C51-2 p.259,C,S022,實物為兩段伸縮、內有緩衝彈簧（D-4070–4073），這裡做成一件
+DL_Link,傳送連桿,D-4074,1,孔距推定,DL_SlideBar,平面運動,鋼,C51-2 p.259,C,S022,實物為兩段伸縮、內有緩衝彈簧（D-4070–4073），這裡做成一件
 DL_LinkScrew,傳送連桿螺絲,D-1404,2,1/4 吋級,DL_Link,隨連桿,鋼,C51-2 p.259,B,,
 DL_Lever,傳送長桿,B-919,1,軸到桿端 15.1 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.258–259；LMP Fig. 3-9,C,S022,長度依行程推定
 DL_LeverPin,傳送長桿銷,B-44,1,.539×2 5/16 吋,DL_LeverShaft,隨軸,鋼,C51-2 p.259,A,,橫穿長桿的轂與軸
 DL_LeverShaft,傳送桿軸,B-111,1,長約 18.3 吋,,擺動,鋼,C51-2 p.259；EP31 Fig. 1,B,,長度由立柱前後軸承與兩端的桿轂算出
 DL_LeverClampScrew,滾子臂夾緊螺絲,B-295,1,1/2-12×1 1/2 吋,DL_CamRollArm,隨臂,鋼,C51-2 p.259；C52 p.160,A,,目錄品名是 cam roll arm clamping screw；長桿與彈簧臂用銷
-DL_CamRollArm,傳送凸輪滾子臂,B-917,1,滾子端 3.9 吋、氣缸端 6.0 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.258–259；EP31 Fig. 1 #24,C,S022,臂長由圖版比例
+DL_CamRollArm,傳送凸輪滾子臂,B-917,1,軸到滾子 2.8 吋、軸到氣缸連桿 6.0 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.258–259；EP31 Fig. 1 #24,C,S022,臂長由圖版比例
 DL_CamRoll,傳送凸輪滾子,B-43,1,直徑推定 1.5 吋,DL_CamRollPin,滾動,鋼,C51-2 p.259,C,S023,
 DL_CamRollPin,傳送凸輪滾子銷,B-322,1,直徑約 1/2 吋,DL_CamRollArm,隨臂,鋼,C51-2 p.259,B,,
 DL_SpringArm,傳送彈簧臂,B-364,1,約 4 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259,B,,
@@ -100,13 +100,19 @@ DL_FEStopScrewNut,上位止擋螺絲螺帽,E-4870,1,3/8-16；厚 1/4、對邊 1/
 DL_FELinkTube,第一升降臂連桿管,B-253,1,孔心距 8 1/2 吋,DL_FEEyeboltLower,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
 DL_FEEyeboltUpper,連桿上眼螺栓,B-91,1,端距 3/4 吋；左牙,DL_FELinkTube,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
 DL_FEEyeboltLower,連桿下眼螺栓,B-92,1,端距 13/16 吋；右牙,DL_FELever,平面運動,鋼,C52 p.5；LMP Fig. 4-10,A,,
-DL_FELinkSpring,連桿緩衝彈簧,B-94,1,外徑 3/4 吋；長 5 3/8 吋；21 圈,DL_FELinkTube,壓縮,鋼,C52 p.5、162,C,S034,線徑印刷值不可能成立，改用 .187 吋
+DL_FELinkSpring,連桿緩衝彈簧,B-94,1,外徑 3/4 吋；長 5 3/8 吋；21 圈,DL_FEEyeboltLower,壓縮,鋼,C52 p.5、162,C,S034,線徑印刷值不可能成立，改用 .187 吋
 DL_FELinkPin,連桿上端銷,E-88,1,3/8×1 5/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5,A,,
 DL_FELinkPinScrew,連桿上端銷止付螺絲,G-156,1,8-32×5/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5,A,,
 DL_FELinkPinLower,連桿下端銷,BB-24,1,直徑 3/8 吋；一端帶固定片,DL_FELever,平面運動,鋼,C52 p.4–5,B,,
 DL_FELinkPinLowerScrew,連桿下端銷螺絲,BB-148,1,8-32×5/16 吋,DL_FELever,平面運動,鋼,C52 p.5、127,A,,
-DL_FELever,第一升降臂長桿,BB-276,1,軸到前端銷 37.8 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.4–5；EP31 Figs. 1（14 號）、6,B,,由軸位與連桿位置算出；轂是長約 14 吋的套管；圖版左端另有往上的臂接輔助桿 BB-117，還沒做
-DL_FEAuxLever,第一升降臂輔助桿,BB-117,1,約 20 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.5；EP31 Fig. 7,B,,
+DL_FELever,第一升降臂長桿,BB-276,1,軸到前端銷 37.8 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.4–5；EP31 Figs. 1（14 號）、6,B,,由軸位與連桿位置算出；轂是長約 14 吋的套管；左端往上的臂長 8.4 吋（Fig. 1 讀值），臂頂接輔助桿 BB-117
+DL_FEAuxLever,第一升降臂輔助桿,BB-117,1,軸到滾子 20.2 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.4–5；EP5 p.11 步驟 36；EP31 Fig. 7,B,,與長桿套在同一根軸上；中段凸耳鎖在 BB-276 臂頂
+DL_FEAuxScrew,輔助桿鎖緊螺絲,BB-122,1,5/8-11×1 3/4 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5；EP5 p.11 步驟 36,A,,穿過凸耳的長圓孔鎖進長桿的臂頂
+DL_FEAuxWasher,輔助桿鎖緊螺絲墊圈,BB-123,1,5/8 吋用,DL_FEAuxLever,隨桿,鋼,C52 p.5,B,,
+DL_FEAuxAdjustScrew,輔助桿調整螺絲,BB-28,1,5/8-11×1 1/2 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5；EP5 p.11 步驟 36,A,,尖端頂著長桿臂頂
+DL_FEAuxAdjustNut,輔助桿調整螺絲螺帽,BB-247,1,5/8-11；對邊 1 1/16 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5,A,,
+DL_FEAuxSetScrew,輔助桿軸止付螺絲,B-85,1,3/8-16×3/4 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5,A,,
 DL_FECamRoll,第一升降臂凸輪滾子,B-8,1,直徑推定 1.88 吋,DL_FECamRollStud,滾動,鋼,C52 p.5,C,S023,
-DL_FECamRollStud,凸輪滾子軸柱,BB-118,1,直徑約 5/8 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5,B,,
+DL_FECamRollStud,凸輪滾子軸柱,BB-118,1,直徑約 5/8 吋,DL_FEAuxLever,隨桿,鋼,C52 p.4–5,B,,左端有頭、右端有螺紋
+DL_FECamRollStudNut,凸輪滾子軸柱螺帽,A-116,1,1/2-12；對邊 7/8 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5,A,,
 DL_FELeverShaft,第一升降臂與推出桿共用軸,BB-150,1,長約 32 吋,,擺動,鋼,C52 p.51；EP31 Figs. 1、6,B,,左端伸出左支架外
