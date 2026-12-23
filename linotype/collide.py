@@ -25,16 +25,18 @@ def _tess(v, poly):
 
     布林運算會留下上百邊、帶搭橋邊的凹多邊形；若等內縮之後才切，搭橋處稍微錯開就會切錯，把凹字、孔口蓋住。
     """
-    big, keep = [], []
-    for p in poly:
-        if len(p) == 4:
-            q = v[list(p)]
-            c = np.cross(np.roll(q, -1, 0) - q, np.roll(q, -2, 0) - np.roll(q, -1, 0))
-            (big if (c @ c.sum(0) < 0).any() else keep).append(p)
-        else:
-            (big if len(p) > 4 else keep).append(p)
-    if not big:
+    ln = np.fromiter(map(len, poly), np.int64, len(poly))
+    cut, k = ln > 4, np.flatnonzero(ln == 4)
+    if len(k):                          # 四邊形一次算完：任一角的外積和總法向相反就是凹的
+        q = v[np.array([poly[i] for i in k.tolist()])]
+        r = np.roll(q, -1, 1)
+        c = np.cross(r - q, np.roll(q, -2, 1) - r)
+        cut[k] = (np.matmul(c, c.sum(1)[:, :, None])[:, :, 0] < 0).any(1)
+    if not cut.any():
         return poly
+    big, keep = [], []
+    for p, b in zip(poly, cut.tolist()):
+        (big if b else keep).append(p)
     me = bpy.data.meshes.new("_tess")
     me.from_pydata(v.tolist(), [], big)
     me.calc_loop_triangles()

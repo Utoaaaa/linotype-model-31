@@ -43,36 +43,40 @@ def key(d):
     return tuple(int(round(float(c) * 1e6)) for c in d)
 
 
-def cloud(v, f, step=.45):
-    """表面取樣點：頂點、長邊的分點、大面的內點。"""
+def topology(f):
+    """網格的邊（不重複，由小到大）與扇形切開的三角形：(邊 N×2, 三角形 M×3) 的頂點編號。"""
+    ln = np.fromiter(map(len, f), np.int64, len(f))
+    idx = np.fromiter((i for p in f for i in p), np.int64, int(ln.sum()))
+    st = np.cumsum(ln) - ln
+    nxt = np.roll(idx, -1)
+    nxt[st + ln - 1] = idx[st]
+    m = int(idx.max()) + 1
+    u = np.unique(np.minimum(idx, nxt) * m + np.maximum(idx, nxt))
+    n = ln - 2
+    k = np.repeat(np.arange(len(f)), n)
+    i = np.arange(int(n.sum())) - (np.cumsum(n) - n)[k] + 1
+    return np.stack([u // m, u % m], 1), np.stack([idx[st[k]], idx[st[k] + i], idx[st[k] + i + 1]], 1)
+
+
+def cloud(v, f, step=.45, topo=None):
+    """表面取樣點：頂點、長邊的分點、大面的內點。topo：同一個網格算過的 topology(f)。"""
     out = [v]
-    tri, seg = [], set()
-    for p in f:
-        for i in range(len(p)):
-            a, b = p[i], p[(i + 1) % len(p)]
-            seg.add((a, b) if a < b else (b, a))
-        for i in range(1, len(p) - 1):
-            tri.append((p[0], p[i], p[i + 1]))
-    e = np.array(sorted(seg))
+    e, t = topo or topology(f)
     a, b = v[e[:, 0]], v[e[:, 1]]
     n = np.ceil(np.linalg.norm(b - a, axis=1) / step).astype(int)
-    for k in range(2, int(n.max(initial=1)) + 1):
+    for k in np.unique(n[n > 1]).tolist():
         q = n == k
-        if q.any():
-            for i in range(1, k):
-                out.append(a[q] + (b[q] - a[q]) * i / k)
-    t = np.array(tri)
+        i = np.arange(1, k)[:, None, None]
+        out.append((a[q] + (b[q] - a[q]) * i / k).reshape(-1, 3))
     a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]
     big = np.max([np.linalg.norm(b - a, axis=1), np.linalg.norm(c - b, axis=1), np.linalg.norm(a - c, axis=1)], axis=0)
     area = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2
     n = np.minimum(np.ceil(big / step).astype(int), 60)
     n[area < step * step * .3] = 1
-    for k in np.unique(n):
-        if k > 1:
-            q = n == k
-            for i in range(1, k):
-                for j in range(1, k - i):
-                    out.append(a[q] + (b[q] - a[q]) * i / k + (c[q] - a[q]) * j / k)
+    for k in np.unique(n[n > 2]).tolist():
+        q = n == k
+        i, j = (np.array(s)[:, None, None] for s in zip(*[(i, j) for i in range(1, k) for j in range(1, k - i)]))
+        out.append((a[q] + (b[q] - a[q]) * i / k + (c[q] - a[q]) * j / k).reshape(-1, 3))
     return np.concatenate(out)
 
 
@@ -114,7 +118,7 @@ class Geo:
         self.decl = W.decl
         st = home or {}
         pose = M.fk(st)
-        self.v, self.w, self.f, self.pts, self._t, self.R = {}, {}, {}, {}, {}, {}
+        self.v, self.w, self.f, self._t, self.R, self._cloud, self._topo = {}, {}, {}, {}, {}, {}, {}
         self.no = {n: i for i, n in enumerate(self.names)}
         for n in self.names:
             R, t = pose[n]
@@ -126,11 +130,22 @@ class Geo:
             self.v[n] = small(SOFT if soft else SHR)
             self.w[n] = small(collide.EPS) if strict else self.v[n]
             self.f[n] = W.solid(n).f
-            self.pts[n] = cloud(self.v[n], self.f[n])
             self.R[n] = R
         self.lo = np.array([self.w[n].min(0) for n in self.names])
         self.hi = np.array([self.w[n].max(0) for n in self.names])
-        self._box, self._loose, self._front, self._dir, self._fine = {}, {}, {}, {}, {}
+        self._box, self._loose, self._front, self._dir, self._sort = {}, {}, {}, {}, {}
+
+    def within(self, n, fine, a, b):
+        """n 的取樣點中落在世界座標範圍 (a, b) 內的。先沿最長的一軸排序，大鑄件不必每次掃過全部的點。"""
+        r = self._sort.get((n, fine))
+        if r is None:
+            p = self.cloud(n, fine)
+            k = int(np.argmax(np.ptp(p, axis=0)))
+            p = p[np.argsort(p[:, k], kind="stable")]
+            r = self._sort[n, fine] = k, p, p[:, k].copy()
+        k, p, x = r
+        p = p[np.searchsorted(x, a[k], "right"):np.searchsorted(x, b[k], "left")]
+        return p[np.all((p > a) & (p < b), axis=1)]
 
     def fine(self, a, b):
         """這一對要不要用細的內縮（沒有宣告過接觸）。"""
@@ -140,11 +155,14 @@ class Geo:
         return not any(frozenset(k) in self.decl for k in ((a, b), (p, q), (p, b), (a, q)))
 
     def cloud(self, n, fine=False):
-        if not fine:
-            return self.pts[n]
-        if n not in self._fine:
-            self._fine[n] = cloud(self.w[n], self.f[n])
-        return self._fine[n]
+        """取樣點，用到才算；同一個網格的多個零件共用邊與三角形的編號。"""
+        r = self._cloud.get((n, fine))
+        if r is None:
+            f = self.f[n]
+            if id(f) not in self._topo:
+                self._topo[id(f)] = topology(f)
+            r = self._cloud[n, fine] = cloud((self.w if fine else self.v)[n], f, topo=self._topo[id(f)])
+        return r
 
     def tree(self, n, fine=False):
         if (n, fine) not in self._t:
@@ -255,8 +273,7 @@ class Geo:
                 # 對方的表面往回射，碰到自己的正面
                 if short:
                     s = np.sort(np.stack([np.zeros(3), d * limit]), axis=0)
-                    p = self.cloud(n, fine)
-                    p = p[np.all((p > self.lo[i] + off + s[0]) & (p < self.hi[i] + off + s[1]), axis=1)]
+                    p = self.within(n, fine, self.lo[i] + off + s[0], self.hi[i] + off + s[1])
                 else:
                     p = self.front(n, -d, fine)[0]
                 rb = p @ B
@@ -649,7 +666,7 @@ class Planner:
             lo = np.array([g.lo[i] + inner[n] + pre for i, n in zip(I, op.names)]) - gap
             hi = np.array([g.hi[i] + inner[n] + pre for i, n in zip(I, op.names)]) + gap
             for q, o in at.items():
-                P = g.pts[q] + o
+                P = g.cloud(q) + o
                 bad += self._ban(lo, hi, d, P, P)
             if sweeps:
                 bad += self._ban(lo, hi, d, np.array([a for a, _ in sweeps]), np.array([b for _, b in sweeps]))
