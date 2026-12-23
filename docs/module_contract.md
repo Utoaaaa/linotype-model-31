@@ -184,7 +184,7 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 | 37 | 驅動軸承座 DR_DriveBearing；中間軸左座 DR_InterBracket（EP31 的 Bushing Bracket，鎖在立柱右壁），右軸承直接在 FR_DistSupport 的凸台（`BRG12`） | A | — |
 | 38 | 第二升降臂末端：長桿 → 連桿 26（銷接、可擺）→ 齒條；`kin.SE.at(a)`、`SE.link(t)`、`SE.bar(t)`，取樣用 `path.SE_KNOTS`。齒條保持直立，由中間通道**直上直下**離開；到頂由上導座推連桿背面坐進分類箱端，停止掣子在齒條坐定時頂起 | D 全包 | E：分類箱端、推桿滑座讓出齒條的路徑（`SE.bar`） |
 | 39 | 導引托架 J-4807（MG_LeverSupport）腳底 ↔ 間隔楔橫桿支架 H-3795（AS_SBKeyBracket）（EP31 p.21：裝在導引托架的**底面**） | 常數 `FR.KEYBRK`。F：鑄件下緣在 X ≤ 19.9 坐在面板腹板頂 `FR.FP_TOP` 43.30；X 19.93–22.18 是一個左上角帶圓角的缺口，缺口頂面 Z 44.00（Fig. 9 放大重讀），法向朝下。鑄件前面 Y −16.0 左右、後面在 Y −15.15 之前（橫桿右臂 Y ≈ −14.9 從後面經過） | G：支架掛在缺口裡，頂面貼 `KEYBRK["z"]`，垂到 Z ≈ 42.6；兩支 A-38（¼-24 × ¾）由下往上（定位銷 F-463 只列 29、30 型，不用）；鉸銷沿 Y 通過 `W.SB_KEY_HINGE`。孔由 G 用 `into=` 切在 MG_LeverSupport 上 |
-| 40 | 右前導引托架（MG_FrontGuideBracketR）↔ 疊字器托座（主控的 m12，EP31 p.29：Pi Stacker → R.H. bracket） | 常數 `FR.STACK_FIX`。F：耳座朝前平面 Y −14.05，X 27.15–28.10、Z 42.95–45.25，厚 ≥ .45 | 主控：托座 D-3293 背面貼這個面，兩支 ¼-24 圓柱頭螺絲 |
+| 40 | 右前導引托架（MG_FrontGuideBracketR）↔ 疊字器托座（主控的 m12，EP31 p.29：Pi Stacker → R.H. bracket） | 常數 `FR.STACK_FIX`（2026-12-23 改：Fig. 9、12 與型錄組立圖一起解，舊值偏上 1.3、偏左 .6、偏後 .7）。F：耳座朝前平面 Y −14.76，X 27.70–28.80、Z 41.55–44.15，厚 ≥ .45；由橫臂往下垂，左緣離鍵桿框架右板（X 27.6）留 .1 | 主控：托座 D-3293 的腳（前面 Y −15.18）背面貼這個面，兩支 D-142（¼-24 × 5/8）圓柱頭螺絲 |
 | 41 | 左、右前導引托架 ↔ 組字入口兩側（EP31 p.27：Entrance、Front Guide Holder、Cover 鎖在 Stationary Front Guide Holder Brackets 與面板） | 常數 `FR.GUIDE_FIX["L"]`、`["R"]`：每側兩個螺孔中心，座面朝前（C 級，照片被遮住；兩路都覺得不合理時在回報裡提，由主控改）。F：左、右托架伸出耳座到這個面，厚 ≥ .4、孔周圍半徑 ≥ .22 | G：入口、固定導引、蓋的耳片與螺絲（A-38、H-2290 ¼-24 × 5/8）照它做 |
 
 - 別人負責的件還沒出現時，照本表的座標先做；出現後再一起檢查。兩個機構互撞時，**表中乙方先讓**；若乙方確實無法讓，寫進回報。

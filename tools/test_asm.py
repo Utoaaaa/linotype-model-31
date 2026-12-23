@@ -13,7 +13,7 @@ sys.path.insert(0, ROOT)
 import numpy as np  # noqa: E402
 
 from linotype import collide, demo, geom as g, materials, scene  # noqa: E402
-from linotype.asm import Asm  # noqa: E402
+from linotype.asm import Asm, Curve  # noqa: E402
 
 OK = []
 
@@ -100,8 +100,30 @@ def depth_test():
         check(f"厚件壓進 {d:.2f} mm，回報 {q:.2f} 超出容許區間的量", max(a - q, q - b, 0.0), 0.0)
 
 
+def cycle_test():
+    """週期曲線：往兩邊重複並累加頭尾差，Blender 的循環修改器要和 numpy 同值；讀取器只認這一種修改器。"""
+    import bpy
+    from checks.model import Model
+    T = .175
+    fn = lambda t: 2057.0 * t + 9.0 * math.sin(4 * math.pi * t / T)        # 每圈快慢兩次的轉角，和萬向接頭同型
+    c = Curve.sample(fn, np.linspace(0, T, 61), eps=1e-6, extend="cycle")
+    e = bpy.data.objects.new("cycle_test", None)
+    e["v"] = 0.0
+    fc = e.driver_add('["v"]')
+    k = scene.XK["drive_s"]
+    scene.set_fcurve(fc, c, 1.0, 0.0, k)
+    ts = np.linspace(-1.3, 2.9, 997)
+    check("週期曲線與原函數（度）", max(abs(c(t) - fn(t)) for t in ts), 2e-3)
+    check("週期曲線在 Blender 與 numpy 的差（度）", max(abs(fc.evaluate(t * k) - c(t)) for t in ts), 5e-3)
+    good = Model._plain(fc.modifiers)
+    fc.modifiers.new("NOISE")
+    check("讀取器接受循環、拒絕雜訊（判錯的數量）", (not good) + Model._plain(fc.modifiers), 0)
+    bpy.data.objects.remove(e)
+
+
 def main():
     scene.reset()
+    cycle_test()
     A, crank, link, slide, pin, (p0, p1, p2) = toy()
     bad = A.finalize()
     check("非封閉網格", len(bad), 0)

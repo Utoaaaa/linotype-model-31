@@ -37,7 +37,10 @@ def read_bom():
 
 
 class Curve:
-    """單變數查表：節點 x、左右斜率，節點間三次 Hermite；兩端以端點斜率外插或保持。"""
+    """單變數查表：節點 x、左右斜率，節點間三次 Hermite；兩端以端點斜率外插或保持。
+
+    extend="cycle"：節點範圍是一個週期，往兩邊重複，每一週期加上頭尾的差（萬向接頭一類轉一圈才重複的動作）。
+    """
 
     def __init__(self, x, y, sl, sr, extend=False):
         self.x, self.y, self.sl, self.sr = (np.asarray(a, float) for a in (x, y, sl, sr))
@@ -85,6 +88,9 @@ class Curve:
 
     def __call__(self, t):
         x, y = self.x, self.y
+        if self.extend == "cycle" and not x[0] <= t <= x[-1]:
+            k = np.floor((t - x[0]) / (x[-1] - x[0]))
+            return self(t - k * (x[-1] - x[0])) + float(k * (y[-1] - y[0]))
         if t <= x[0]:
             return float(y[0] + (self.sr[0] * (t - x[0]) if self.extend else 0))
         if t >= x[-1]:

@@ -13,6 +13,14 @@
 - 第一段（七路的骨架與動作鏈）全部提交。第二段工作單在 `docs/segment2.md`，分兩次回報：2a 幾何與配合、2b 照片比對三輪。
 - 主控同時進行：疊字器與雜件（`linotype/m12_fittings.py`）、檢查程式 `py_compare`、`bl_disassembly`、`py_rebuild`、`py_deliverables`、`py_sabotage`、拆解資料寫入（`linotype/explode.py` 的 `apply`）。
 
+### 暫停點（2026-12-23 08:45，使用額度用完）
+- 疊字器模組 `linotype/m12_fittings.py` 是**草稿**：可以匯入、萬向接頭運動式正確，但沒有試建過，也還沒加進 `build.py`。尺寸、座標與接手步驟在 `docs/modules/12.md`。
+- 驅動曲線新增「週期重複並累加」，`tools/test_asm.py` 20／20 通過；整套 `verify.py` 沒有重跑。
+- 七路製作者已全部停下，**他們的修改都還在工作目錄、沒有提交、我也還沒審過**（`linotype/m01`–`m10`、`bom/01`–`10`、`docs/modules/01`–`10`、`parts.csv`、`known_issues.md`、第 3 輪鑄造比對圖）。各模組都能匯入；是否建得出來、有沒有互穿尚未確認：
+  - B（鑄造）已交 2a，等整合；自報剩 2 對互穿都和 C 的零件有關（`CA_Crucible × JU_PumpStopRodScrew`、`CA_PumpLeverShaft × TR_EjectorPawlNut`）。
+  - A、C、D、E、F、G 停在 2a 的最後檢查途中，沒有交件報告。
+- 接手順序：先整機試建一次 → 逐路續做並收 2a 報告 → 依路徑分別提交 → 完成疊字器模組 → 寫 `docs/segment2b.md` 發第二段照片比對 → 跑一次正式記錄的 `verify.py --all`。
+
 ## 固定約束（每輪都適用）
 - 門檻在 `checks/registry.py`，只能維持或收緊；檢查程式修正要寫入 `verification/CHANGES.md` 並重跑全部。
 - 分數退步就還原該輪修改。

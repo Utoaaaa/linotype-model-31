@@ -170,6 +170,14 @@ class Model:
             return n
         return sorted(obs, key=deep)
 
+    @staticmethod
+    def _plain(mods):
+        """曲線修改器只接受一個全程、兩邊都「重複並累加」的循環（週期動作）；雜訊、限幅之類一律不行。"""
+        m = list(mods)
+        return not m or (len(m) == 1 and m[0].type == "CYCLES" and m[0].mode_before == m[0].mode_after == "REPEAT_OFFSET"
+                         and not m[0].cycles_before and not m[0].cycles_after
+                         and not (m[0].mute or m[0].use_influence or m[0].use_restricted_range))
+
     def _add(self, it, fc):
         ch = _channel(fc)
         if ch is None:
@@ -182,7 +190,7 @@ class Model:
         ms = {f'["{p}"]': k for k, p in PROP.items()}.get(tg[0][2]) if len(tg) == 1 and tg[0][:2] == ("SINGLE_PROP", MASTER) else None
         # 橫軸＝主控值 × 倍數；只接受「m」或「m*數字」這種不會夾帶其他相依的簡單運算式
         q = re.fullmatch(r"m\*(\d+(?:\.\d+)?)", d.expression.replace(" ", "")) if d.type == "SCRIPTED" else None
-        if ms is None or not (q or d.type == "AVERAGE") or any(v.name != "m" for v in d.variables) or fc.modifiers:
+        if ms is None or not (q or d.type == "AVERAGE") or any(v.name != "m" for v in d.variables) or not self._plain(fc.modifiers):
             self.strange.append((it.name, f"{fc.data_path}：驅動來源不是單一的 MASTER 主控屬性"))
         it.drv[ch] = (ms, fc, float(q.group(1)) if q else 1.0)
 

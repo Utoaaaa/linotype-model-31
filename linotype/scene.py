@@ -80,7 +80,10 @@ def set_fcurve(fc, curve, scale, offset, k=1):
     kp.foreach_set("interpolation", np.full(n, 2, np.int32))
     kp.foreach_set("handle_left", L)
     kp.foreach_set("handle_right", R)
-    fc.extrapolation = "LINEAR" if curve.extend else "CONSTANT"
+    fc.extrapolation = "LINEAR" if curve.extend is True else "CONSTANT"
+    if curve.extend == "cycle":                 # 週期動作：重複並累加頭尾的差；checks/model.py 只接受這一種修改器
+        md = fc.modifiers.new("CYCLES")
+        md.mode_before = md.mode_after = "REPEAT_OFFSET"
     fc.update()
     if len(kp) != n:
         raise ValueError(f"Blender 把 {n} 個關鍵點合併成 {len(kp)} 個：節點間距太小（{h.min() / k:.2e}）")
