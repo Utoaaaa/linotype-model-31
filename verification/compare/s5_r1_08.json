@@ -1,0 +1,172 @@
+{
+ "stage": 5,
+ "round": 1,
+ "mechanism": "08",
+ "date": "2026-12-23",
+ "by": "D",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（移轉通道）",
+   "crop": [
+    1040,
+    180,
+    1580,
+    540
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_08_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（護罩與手指）",
+   "crop": [
+    300,
+    130,
+    1100,
+    480
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_08_02.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 p.4",
+   "crop": [
+    340,
+    680,
+    1080,
+    960
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_08_03.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p031.jpg",
+   "source": "C51-2 p.264（D-463、D-3154、E-4454）",
+   "crop": [
+    300,
+    1150,
+    1600,
+    1830
+   ],
+   "view": "v:-10,-60,50:-10.5,-16,47.3:85:08",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_08_04.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p031.jpg",
+   "source": "C51-2 p.264（移轉長桿與滾子桿）",
+   "crop": [
+    950,
+    230,
+    2320,
+    1280
+   ],
+   "view": "v:-34,-34,44:5,-8,38:60:08",
+   "state": "cam=0",
+   "hide": [
+    "RE_ChannelFront",
+    "RE_ChannelBack"
+   ],
+   "render": "verification/compare/img/s5_r1_08_05.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r1-08-01",
+   "severity": "major",
+   "text": "移轉桿護罩 E-4453：圖版右段深而高、中間斜轉折、左段收斂；模型（FR_CoverSlide）整段前後深 2.40 吋",
+   "status": "fixed",
+   "resolution": "新增 RE_LineStopCover：右段深 2.40、左段 1.48，X −14.0…−13.0 斜轉折"
+  },
+  {
+   "id": "s5r1-08-02",
+   "severity": "major",
+   "text": "護罩的鉸銷 E-4455、螺絲 I-2338 與護板上緣的兩個耳，模型沒有",
+   "status": "fixed",
+   "resolution": "護板加兩耳，護罩以銷吊著，右下一支螺絲鎖在面板架"
+  },
+  {
+   "id": "s5r1-08-03",
+   "severity": "major",
+   "text": "移轉手指 D-3154：照片在滑座中心以下還有 1.1 吋的舌片，模型沒有",
+   "status": "fixed",
+   "resolution": "加往下的舌片，到字模底以下 .82"
+  },
+  {
+   "id": "s5r1-08-04",
+   "severity": "major",
+   "text": "通道前板上緣的延伸板：照片寬 5.9、高 1.6，兩支大頭螺絲；模型只有寬 1.50 的小板",
+   "status": "fixed",
+   "resolution": "改為 D-3147，寬 5.28、高 1.18，D-3146 與套圈 D-3145 各兩件"
+  },
+  {
+   "id": "s5r1-08-05",
+   "severity": "minor",
+   "text": "第二升降下導座 #34：照片寬 .92，模型寬 1.50",
+   "status": "fixed",
+   "resolution": "改寬 .91"
+  },
+  {
+   "id": "s5r1-08-06",
+   "severity": "minor",
+   "text": "下導座頂端：照片高出前板上緣 .40，模型高出 .97",
+   "status": "fixed",
+   "resolution": "頂端由字模底以上 2.45 降到 1.98"
+  },
+  {
+   "id": "s5r1-08-07",
+   "severity": "minor",
+   "text": "燈座 #36：照片是直徑約 1.48 的圓座，模型是 1.10×1.12 的方座",
+   "status": "fixed",
+   "resolution": "改為直徑 1.40 的圓座加開口朝上的夾簧"
+  },
+  {
+   "id": "s5r1-08-08",
+   "severity": "minor",
+   "text": "燈座中心：照片離前板下緣 1.40，模型 1.73",
+   "status": "fixed",
+   "resolution": "移到離下緣 1.40"
+  },
+  {
+   "id": "s5r1-08-09",
+   "severity": "minor",
+   "text": "雜字盒 #32 左緣：照片離前板左緣 .68，模型 .44；前緣比後緣低 .30，露出盒內兩支螺絲，照片看不到",
+   "status": "fixed",
+   "resolution": "左緣改 .67，前緣加高到只低 .02"
+  },
+  {
+   "id": "s5r1-08-10",
+   "severity": "minor",
+   "text": "說明牌 #33：照片離前板左緣 1.17–4.07，模型 .84–3.94",
+   "status": "fixed",
+   "resolution": "改 1.16–4.06"
+  },
+  {
+   "id": "s5r1-08-11",
+   "severity": "minor",
+   "text": "前板下緣螺絲：照片頭在正面、離下緣 .47；模型是沉頭、離下緣 .20",
+   "status": "fixed",
+   "resolution": "改用 D-717（1/4-24×1 3/16），離下緣 .45，鎖在後板的腳上"
+  },
+  {
+   "id": "s5r1-08-12",
+   "severity": "minor",
+   "text": "前板下緣兩支螺絲之間的長淺槽（長約 3.3）模型沒有",
+   "status": "fixed",
+   "resolution": "加長 2.70、高 .18、深 .05 的槽"
+  }
+ ],
+ "digest": {
+  "08": "1057adef0f01c7c5a15b"
+ },
+ "style": "clay"
+}

@@ -1,0 +1,118 @@
+{
+ "stage": 4,
+ "round": 2,
+ "mechanism": "02",
+ "date": "2026-12-23",
+ "by": "F",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（升降機構、右前托架、曲柄）",
+   "crop": [
+    100,
+    100,
+    1900,
+    1700
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_02_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（右後方：蝸輪箱、軸殼、拉桿）",
+   "crop": [
+    100,
+    700,
+    1900,
+    2300
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_02_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7（後上方：庫框、彈簧筒、停止 pawl）",
+   "crop": [
+    500,
+    200,
+    2300,
+    1900
+   ],
+   "view": "photo_h7",
+   "state": "cam=0",
+   "hide": [
+    "MG_PlateUpper",
+    "MG_PlateLower",
+    "DI_MatrixTray",
+    "DI_MatrixTrayLeft",
+    "DI_MatrixTrayRight",
+    "DI_MatrixTraySupport"
+   ],
+   "render": "verification/compare/img/s4_r2_02_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10（左側：分框機構、指示托架、左前托架；字模庫在換庫位置）",
+   "crop": [
+    100,
+    100,
+    2400,
+    1900
+   ],
+   "view": "v:-55,-6,60:20,-2,57:100:02.09.11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_02_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（曲柄）",
+   "crop": [
+    1200,
+    100,
+    1950,
+    1700
+   ],
+   "view": "photo_h12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_02_05.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "CM-B（Model 31 No. 62558，右前：曲柄、右前托架、字模庫）",
+   "crop": [
+    500,
+    100,
+    1824,
+    1700
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_02_06.jpg"
+  }
+ ],
+ "diffs": [
+  {"id": "s4r2-02-01", "severity": "major", "text": "取庫承接臂：Figs. 6、10、12 與實機照片都在左、右前導引托架前端的夾縫裡，支軸約 (Y −15.8, Z 53.2)、(−16.8, 53.1)，尾端球形把手在 (−9…−9.7, 59.2–59.5)；模型掛在拱架腿內側 Z 57.8–69。", "status": "fixed", "resolution": "兩支臂移到托架夾縫，補支軸、把手與把手軸；托架加夾住轂的頰板。"},
+  {"id": "s4r2-02-02", "severity": "minor", "text": "右托架罩前槽裡的「弧形板」：實機照片看得出是承接臂的轂（寬約 1.2 吋），不是薄板。", "status": "fixed", "resolution": "刪除 MG_HoodPlate，由承接臂取代。"},
+  {"id": "s4r2-02-03", "severity": "minor", "text": "停止 pawl 的桿與彈簧在哪一側：Fig. 7 由後面看在左邊（機器右側），離軸殼中心約 2.9 吋；模型在另一側。", "status": "fixed", "resolution": "桿、彈簧、彈簧柱移到 X 22.98（右側）。"},
+  {"id": "s4r2-02-04", "severity": "minor", "text": "扇形齒輪蓋（Fig. 8 的 11 號）沒有：Figs. 7、11 在兩筒之間看得到一片寬約 1.7 吋的弧形蓋，兩端各兩顆螺絲。", "status": "fixed", "resolution": "新增 MG_SectorCover 與四支螺絲，下面開窗。"},
+  {"id": "s4r2-02-05", "severity": "minor", "text": "軸殼上端兩側的大頭開槽螺絲（Fig. 7，頭徑約 .6 吋、離中心 1.28 吋）沒有。", "status": "fixed", "resolution": "新增 MG_CasingScrew 兩支。"},
+  {"id": "s4r2-02-06", "severity": "minor", "text": "軸殼方窗：Fig. 11 上面一個約 1.0×.85、下面兩個 1.0×.85 與 .6×.55；模型兩個都是 .55×.6。", "status": "fixed", "resolution": "改成三個，照照片大小。"},
+  {"id": "s4r2-02-07", "severity": "minor", "text": "曲柄圓頂螺帽：Fig. 12 直徑約 1.35 吋，模型 1.68，大 25%。", "status": "fixed", "resolution": "螺帽改 1.36，曲柄轂改 1.40。"},
+  {"id": "s4r2-02-08", "severity": "minor", "text": "軸殼下段：Fig. 11 的斜筒往下比模型長約 1.5–2 吋，末端被馬達與離合器遮住。", "status": "open", "resolution": "末端位置在照片上看不到，未改。"},
+  {"id": "s4r2-02-09", "severity": "minor", "text": "分框手柄角度：實機把手往後倒約 3 吋，模型朝前上方。", "status": "accepted", "resolution": "手柄隨分框狀態轉動，正常位置照 LINE49。"},
+  {"id": "s4r2-02-10", "severity": "minor", "text": "右前托架在 Fig. 12（與 Fig. 9）的視角裡偏後約 1 吋。", "status": "accepted", "resolution": "兩組相機在庫口附近的讀值差約 1 吋，側形以 Fig. 6 為準。"},
+  {"id": "s4r2-02-11", "severity": "minor", "text": "左承接臂的連桿（I-5914，Fig. 10 弧形窗裡約 2.5 吋長的斜桿）與安全閂 I-6010 沒有。", "status": "open", "resolution": "窗裡目前只有凸輪軸操作桿；連桿接法照片看不全。"},
+  {"id": "s4r2-02-12", "severity": "minor", "text": "Fig. 7 的第三欄疊合顯示庫框比照片低約一個庫距（2.5 吋）。", "status": "accepted", "resolution": "照片拍的是升起的狀態，不是差異。"}
+ ],
+ "digest": {
+  "02": "86ee3a38b298d22c6945"
+ },
+ "style": "clay"
+}

@@ -1,0 +1,177 @@
+{
+ "stage": 6,
+ "round": 1,
+ "mechanism": "10",
+ "date": "2026-12-23",
+ "by": "A",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（驅動輪、護罩、離合器）",
+   "crop": [
+    1090,
+    1580,
+    1730,
+    2200
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r1_10_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（中間軸、軸承托架）",
+   "crop": [
+    540,
+    1260,
+    1160,
+    1680
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r1_10_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（馬達）",
+   "crop": [
+    1240,
+    1780,
+    1870,
+    2270
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r1_10_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（組字器皮帶齒輪護罩、雙槽輪）",
+   "crop": [
+    320,
+    1600,
+    800,
+    1960
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r1_10_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1（驅動軸、直立起動桿）",
+   "crop": [
+    230,
+    940,
+    1230,
+    1580
+   ],
+   "view": "photo_h1",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r1_10_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9（組字器皮帶輪與齒輪）",
+   "crop": [
+    330,
+    1080,
+    980,
+    1720
+   ],
+   "view": "photo_h9",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r1_10_06.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p030r.jpg",
+   "source": "EP31 Fig. 13 #6（中間軸襯套托架，轉正 90 度）",
+   "crop": [
+    850,
+    200,
+    1270,
+    920
+   ],
+   "view": "v:62,-20,37:9.5,-9,36:85:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_InterPulley",
+    "DR_InterShaft",
+    "DR_InterBelt",
+    "DR_BevelDriver",
+    "DR_BevelDriven",
+    "DR_DistPulley",
+    "DR_AssemblerPulley",
+    "DR_AssemblerShaft",
+    "DR_KeyboardPulley",
+    "DR_PulleyGear",
+    "DR_Idler",
+    "DR_Motor",
+    "DR_MotorGuard",
+    "DR_MotorBracket",
+    "DR_InterBushing",
+    "DR_Screw",
+    "DR_IdlerBracket",
+    "DR_IdlerSupport",
+    "DR_BevelGuard",
+    "DR_BevelGuardPlate"
+   ],
+   "render": "verification/compare/img/s6_r1_10_07.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p162.jpg",
+   "source": "C52 p.144（馬達後蓋 C-1918）",
+   "crop": [
+    1080,
+    1130,
+    1640,
+    1790
+   ],
+   "view": "v:-40,22,34:13,17,28:70:10",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r1_10_08.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p144.jpg",
+   "source": "C52 p.126（直立起動桿 BB-395、停止桿）",
+   "crop": [
+    1860,
+    220,
+    2260,
+    940
+   ],
+   "view": "v:22,22,30:3.9,1.2,25.5:80:10",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r1_10_09.jpg"
+  }
+ ],
+ "diffs": [
+  {"id": "s6r1-10-01", "severity": "major", "text": "驅動輪護罩（Fig. 6 #9）：照片的輪面是一片圓板，直徑約 13.5 吋（以齒頂 16.125 吋同圖換算），蓋住全部輻條，中央孔約 2.8 吋；模型沒有，看得到四支輻條", "status": "fixed", "resolution": "加 DR_PulleyGuard（C-1647）：半徑 6.87、孔半徑 1.40、厚 .06，貼在輻板右面"},
+  {"id": "s6r1-10-02", "severity": "major", "text": "中間軸左托架（Fig. 13 #6、Fig. 6 #22）：照片是由 Z 40.6 一直伸到 Z 30.0 的直立長板，中段收窄、下端外張；模型是只有 Z 37.9–40.6 的橫板", "status": "fixed", "resolution": "照 Fig. 13 量得的外形重做成一片長板，中段不貼牆，上下各有加工座面"},
+  {"id": "s6r1-10-03", "severity": "major", "text": "托架第三支螺栓：照片在臂尾 (Y −6.15, Z 31.2)；模型在凸台左下 (−11.2, 38.4)，差 8.8 吋", "status": "fixed", "resolution": "移到 (−6.20, 31.15)，改用目錄的短螺絲 B-295 1/2-12×1 1/2"},
+  {"id": "s6r1-10-04", "severity": "minor", "text": "托架上緣兩支螺栓：照片 (−10.10, 39.78)、(−6.71, 39.87)，孔距 3.39；模型 (−10.0, 40.0)、(−6.65, 40.1)，孔距 3.35，高了約 .2 吋", "status": "fixed", "resolution": "移到 (−10.10, 39.80)、(−6.71, 39.80)，用 E-134 1/2-12×1 3/4"},
+  {"id": "s6r1-10-05", "severity": "minor", "text": "托架臂尾有兩個定位銷孔，約 (−8.3, 32.1)、(−6.8, 32.0)；模型沒有定位銷", "status": "fixed", "resolution": "加兩支 .375×1 1/8 定位銷（A-188）"},
+  {"id": "s6r1-10-06", "severity": "major", "text": "離合器臂（Fig. 6 #10）：照片兩個臂端各有一片彎鉤片壓在摩擦蹄圓鈕外面，中心離軸約 5.1 吋、偏臂線 .6 吋；模型臂端是平的圓頭", "status": "fixed", "resolution": "臂端加鉤片（X 15.36–15.60），摩擦蹄加圓鈕，兩者間隙 .006"},
+  {"id": "s6r1-10-07", "severity": "minor", "text": "離合器臂輪轂的夾緊螺絲：照片在臂的 45° 斜上方、離軸約 1.5 吋，輪轂有剖縫；模型螺絲在正上方朝軸心鎖", "status": "fixed", "resolution": "輪轂在 45° 剖開 .06，螺絲 G-152 橫過剖縫（離軸 1.25）"},
+  {"id": "s6r1-10-08", "severity": "major", "text": "組字器傘齒輪護罩（Fig. 11 #6、Fig. 13 #10）：照片傘齒輪被護罩包住，右端扁耳在 X 32.0–33.2、Z 36.1–37.6，鎖兩支圓頭螺絲；模型齒輪外露，沒有護罩", "status": "fixed", "resolution": "加 DR_BevelGuard（D-4368），扁耳用兩支 A-38 鎖在 #12 軸承凸台背面"},
+  {"id": "s6r1-10-09", "severity": "major", "text": "護罩板（Fig. 11 #5、Fig. 13 #11）：照片在 Z 38.9 有一片水平 L 形板，右緣 X 30.35、右後角約 (29.98, −6.94)；模型沒有", "status": "fixed", "resolution": "加 DR_BevelGuardPlate（D-2632），內緣下折，兩支 A-112 鎖在護罩上"},
+  {"id": "s6r1-10-10", "severity": "major", "text": "馬達機身：照片前後兩緣間的直圓筒約 3.3 吋，前肩圓角小；模型只有 1.95 吋直段，其餘是大圓肩", "status": "fixed", "resolution": "直圓筒加前蓋做到 2.4 吋，肩部縮小；總長受 P.MOTOR_X（2.70）限制，還差約 .9 吋，已回報主控"},
+  {"id": "s6r1-10-11", "severity": "minor", "text": "馬達後緣有一圈細凸緣，圓筒右上側有長方形銘牌；模型都沒有", "status": "fixed", "resolution": "後緣加寬 .10、高 .05 的凸緣；加 DR_MotorNameplate"},
+  {"id": "s6r1-10-12", "severity": "major", "text": "馬達後蓋（C52 p.144 C-1918）：圖上是和機身同徑的圓盤、9 個通風孔、兩條斜腿端部開 U 口（相對中心約 ±4.3, −6.4 吋）；模型是直徑 9 吋的平板加兩條短腿", "status": "fixed", "resolution": "重做成直徑 10.9 吋圓盤、9 孔、開槽腳，腳鎖在右支架前後的凸台上"},
+  {"id": "s6r1-10-13", "severity": "major", "text": "馬達前蓋（C52 p.144 C-1917）：圖上是分開的端蓋，7 個通風孔、周邊 4 支螺絲；模型機身是一整塊，沒有端蓋", "status": "fixed", "resolution": "加 DR_MotorCover，7 孔、4 支螺絲，齒輪護罩改鎖在端蓋上"},
+  {"id": "s6r1-10-14", "severity": "minor", "text": "雙槽輪（Fig. 9）：照片兩道槽在 X 34.70／35.04，模型偏左 .17 吋", "status": "accepted", "resolution": "照片尺度誤差約 ±.2 吋；槽位跟分類器皮帶共用中央的 X 道，不單獨移動"},
+  {"id": "s6r1-10-15", "severity": "minor", "text": "驅動軸右端（C52 p.128 C-1788）：圖上裝離合器臂的一段車細，直徑比 72：78；模型整支同徑 1 3/8", "status": "fixed", "resolution": "X 14.13 以右車成直徑 1 1/4，肩部擋住驅動輪側"}
+ ],
+ "digest": {
+  "10": "79f7912926733b09256b"
+ },
+ "style": "clay"
+}

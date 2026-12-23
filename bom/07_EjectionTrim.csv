@@ -3,9 +3,37 @@ TR_KnifeBack,背刀,F-1190,1,30 em,CA_MoldSlide,隨模滑座,鋼,C52 p.27；LMP 
 TR_KnifeBackScrew,背刀調整螺絲,F-248,2,5/16-18×1 1/2 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.27；LMP p.144,A,,
 TR_KnifeBackClamp,背刀夾緊螺絲,F-4604,2,14-24×1 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.27；LMP p.144,A,,頁面印 14-24（牙徑 .242）；模型用 .25
 TR_MoldWiper,鑄模擦拭片,,1,約 5 吋,CA_MoldSlide,隨模滑座,毛氈,LMP ch.12,C,S030,
-TR_KnifeBlock,修刀座,E-2346,1,約 2.2×1.6 吋,JU_ViseFrame,固定,鑄鐵,C52 p.65；LMP Fig. 1-15,B,,
-TR_KnifeLeft,左修刀,E-290,1,30 em,TR_KnifeBlock,固定,鋼,C52 p.63；LMP p.219,B,,
-TR_KnifeRight,右修刀,E-1530,1,30 em,TR_KnifeSlide,依字級左右平移,鋼,C52 p.63；LMP p.219,B,,
+TR_KnifeBlock,修刀座,E-2346,1,約 3.5×2.5×9 吋,JU_ViseFrame,固定,鑄鐵,C52 p.64–65；LMP Fig. 1-15；EP31 Fig. 5,B,,
+TR_KnifeLeft,左修刀,E-290,1,30 em,JU_ViseFrame,固定,鋼,C52 p.62–63；LMP p.219,B,,
+TR_KnifeRight,右修刀,E-1530,1,30 em,TR_KnifeSlideBracket,依字級左右平移,鋼,C52 p.63；LMP p.219,B,,
+TR_KnifeSlideBracket,右修刀滑座架,E-2340,1,約 2×5.2 吋,TR_KnifeSlide,依字級左右平移,鋼,C52 p.64–65,B,,
+TR_KnifeSlideScrew,右修刀滑座螺絲,D-141,2,1/4-24×1 吋,TR_KnifeSlideBracket,隨滑座,鋼,C52 p.65,A,,
+TR_KnifeGibUpper,滑座外壓條（刀擦側）,E-925,1,約 .8×.94 吋,TR_KnifeBlock,固定,鋼,C52 p.64–65,B,,目錄印 slide gib wiper outside（不是 upper）；裝在上側為推定
+TR_KnifeGibLower,滑座外壓條（下）,E-926,1,約 .8×.9 吋,TR_KnifeBlock,固定,鋼,C52 p.64–65,B,,
+TR_KnifeGibScrew,滑座外壓條螺絲,G-304,4,1/4-24×1/2 吋,TR_KnifeGibUpper,固定,鋼,C52 p.65,A,,上下各 2
+TR_KnifeGibInside,滑座內壓條,E-927,1,約 .8×.18 吋,TR_KnifeBlock,可調,鋼,C52 p.64–65,B,,
+TR_KnifeGibSetScrew,滑座內壓條調整螺絲,B-236,1,1/4-24×1 1/4 吋,TR_KnifeBlock,固定,鋼,C52 p.63,A,,支數依 p.64 圖 E-927 的一個螺絲窩
+TR_KnifeGibNut,滑座內壓條螺絲螺帽,J-463,1,1/4-24×3/8 吋,TR_KnifeBlock,固定,鋼,C52 p.65,A,,
+TR_KnifeButton,定位螺絲的按鈕,E-2353,1,約 3/8×5/8 吋,TR_KnifeSlide,隨滑座,鋼,C52 p.64–65,B,,目錄印 setting screw button
+TR_KnifeSpringScrew,右修刀彈簧螺絲,E-1104,2,8-32×1/4 吋,TR_KnifeRight,隨右修刀,鋼,C52 p.63,B,,軸肩長依滑座架厚度推定
+TR_KnifePullSpring,右修刀彈簧,I-282,2,外徑約 .31 吋,TR_KnifeSlideBracket,固定,鋼,C52 p.63,B,,
+TR_KnifeAdjustScrew,右修刀調整螺絲,E-1622,2,1/4-40；滾花頭 .52×.65 吋,TR_KnifeSlideBracket,可調,鋼,C52 p.63；LMP Fig. 1-15,B,,目錄沒印尺寸；螺紋由螺帽 E-1623 推得
+TR_KnifeAdjustNut,右修刀調整螺絲螺帽,E-1623,2,1/4-40×3/8 吋,TR_KnifeSlideBracket,固定,鋼,C52 p.63,A,,
+TR_KnifeLeftAdjust,左修刀調整螺絲,E-952,2,3/8-32,TR_KnifeBlock,可調,鋼,C52 p.63,B,,目錄沒印尺寸；螺紋由螺帽 E-539 推得
+TR_KnifeLeftAdjustNut,左修刀調整螺絲螺帽,E-539,2,3/8-32×1/2 吋,TR_KnifeBlock,固定,鋼,C52 p.63,A,,
+TR_KnifeSlugPlate,鉛條板,E-1804,1,約 .24×.94×3.3 吋,JU_ViseFrame,固定,鋼,C52 p.63,B,,
+TR_KnifeSlugPlateScrew,鉛條板螺絲,B-99,2,8-32×3/8 吋,TR_KnifeSlugPlate,固定,鋼,C52 p.63,A,,
+TR_KnifeCover,選擇盤蓋,E-2341,1,弧長約 180 度,TR_KnifeBlock,固定,鋼,C52 p.64–65,B,,安裝方向由單件圖推定
+TR_KnifeCoverScrew,選擇盤蓋螺絲,E-2336,2,5/16-18×1 1/2 吋,TR_KnifeCover,固定,鋼,C52 p.64–65,A,,
+TR_KnifeFacing,刀座座面板,E-2345,1,半圓；半徑約 2.4 吋,TR_KnifeBlock,固定,鋼,C52 p.64–65,B,,
+TR_KnifeFacingScrew,刀座座面板螺絲,D-3067,2,8-32×7/16 吋,TR_KnifeFacing,固定,鋼,C52 p.65,A,,支數推定
+TR_KnifeCollar,旋鈕止動與釋放軸環,E-4064,1,外徑約 1.1 吋,TR_KnifeKnob,隨旋鈕,鋼,C52 p.64–65,B,,
+TR_KnifePusherRod,滑座推桿,E-2348,1,直徑 .60×約 3.3 吋,TR_KnifeSector,固定,鋼,C52 p.64–65,B,,
+TR_KnifeKnobScrew,滑座推桿螺絲,E-2349,1,3/8-16×1/2 吋,TR_KnifePusherRod,固定,鋼,C52 p.64–65,A,,
+TR_KnifeDrivePin,旋鈕傳動銷,I-883,2,3/16×1 1/8 吋,TR_KnifeSector,隨選擇盤,鋼,C52 p.65,A,,支數推定
+TR_KnifeKnobEdge,旋鈕緣套,F-7049,1,外徑 3.09 吋,TR_KnifeKnob,隨旋鈕,橡膠,C52 p.64–65；LINE49 p.4,B,,
+TR_KnifePointer,字級刻度指針,E-2329,1,約 .28×.6 吋,TR_KnifeBlock,固定,鋼,C52 p.64–65,B,,
+TR_KnifePointerScrew,字級刻度指針螺絲,E-3818,1,10-32×3/8 吋,TR_KnifePointer,固定,鋼,C52 p.65,A,,文字頁 p.65 印 3/8；圖版 p.64 印 1/2；兩頁矛盾，採文字頁
 TR_KnifeLeftScrew,左修刀螺絲,E-53,2,3/8-16；頭下長約 1 5/8 吋,TR_KnifeLeft,固定,鋼,C52 p.62–63,B,,目錄沒印尺寸；直徑由墊圈 D-107／G-3999 的孔推得、長度依 p.62 圖與 E-1836 的比例量得
 TR_KnifeLeftWasher,左修刀螺絲墊圈,D-107,2,孔 13/32、外徑 3/4、厚 1/8 吋,TR_KnifeLeft,固定,鋼,C52 p.62–63、163,A,,
 TR_KnifeRightScrew,右修刀螺絲,E-1836,2,3/8-16×7/8 吋,TR_KnifeRight,隨右修刀,鋼,C52 p.62–63,A,,
@@ -13,11 +41,14 @@ TR_KnifeRightWasher,右修刀螺絲墊圈,G-1135,2,孔 3/8、外徑 5/8、厚 1/
 TR_KnifeLockWasher,左右修刀螺絲鎖緊墊圈,G-3999,4,3/8 吋；外徑 11/16、厚 .035,TR_KnifeLeft,固定,鋼,C52 p.62–63、162,A,,左右刀各 2
 TR_KnifeSlide,右修刀滑座,E-2330,1,約 5 吋,TR_KnifeBlock,依字級左右平移,鋼,C52 p.65,B,,
 TR_KnifeSpringPlate,鉛條彈簧導板,E-1526,1,位移 .005 吋,TR_KnifeSlide,彈性,鋼,C52 p.63；LMP p.223,B,,
-TR_KnifeSector,字級選擇扇形輪,E-2342,1,直徑約 1.6 吋,TR_KnifeBlock,旋轉,鋼,C52 p.65；LMP p.221,B,,
-TR_KnifeKnob,字級選擇旋鈕,E-2344,1,直徑約 1 吋,TR_KnifeSector,旋轉,鋼,C52 p.65；LMP p.221,B,,
-TR_KnifeSetScrew,字級定位螺絲,E-2354,20,.310-32×7/16 吋,TR_KnifeSector,旋轉,鋼,C52 p.65；LMP p.219,A,,5–45 點
-TR_KnifeScale,字級刻度板,E-3284,1,5–45 點,TR_KnifeBlock,固定,黃銅,C52 p.65,A,,
-TR_KnifeSpring,右修刀滑座彈簧,E-928,1,外徑 3/8 吋；長 2 15/16；線徑 .051；24 圈,TR_KnifeSlide,伸縮,鋼,C52 p.162,A,,
+TR_KnifeSector,字級選擇扇形輪,E-2342,1,直徑 4.76×.69 吋,TR_KnifeBlock,旋轉,鋼,C52 p.64–65；LMP p.221；LINE49 p.4,B,,
+TR_KnifeKnob,字級選擇旋鈕,E-2344,1,直徑約 2.8×2.7 吋,TR_KnifeSector,旋轉,鋼,C52 p.64–65；LMP p.221；LINE49 p.4,B,,
+TR_KnifeSetScrew,字級定位螺絲（5–14 點）,E-2355,10,.310-32×15/16 吋,TR_KnifeSector,旋轉,鋼,C52 p.65；LMP p.219,A,,四種長度的分配依尖端位置推定
+TR_KnifeSetScrew34,字級定位螺絲（18–27 點）,E-2356,4,.310-32×3/4 吋,TR_KnifeSector,旋轉,鋼,C52 p.65；LMP p.219,A,,
+TR_KnifeSetScrew916,字級定位螺絲（30–39 點）,E-2357,4,.310-32×9/16 吋,TR_KnifeSector,旋轉,鋼,C52 p.65；LMP p.219,A,,
+TR_KnifeSetScrew716,字級定位螺絲（42、45 點）,E-2354,2,.310-32×7/16 吋,TR_KnifeSector,旋轉,鋼,C52 p.65；LMP p.219,A,,
+TR_KnifeScale,字級刻度板,E-3284,1,5–45 點,TR_KnifeSector,隨選擇盤,黃銅,C52 p.64–65,A,,
+TR_KnifeSpring,右修刀滑座彈簧,E-928,2,外徑 3/8 吋；長 2 15/16；線徑 .051；24 圈,TR_KnifeSlide,伸縮,鋼,C52 p.162,A,,
 TR_BladeWide,推出片（4 em）,F-1461,1,厚 .054 吋；寬 4 em,TR_EjectorSlide,前後平移約 2.35 吋,鋼,C52 p.53；LMP p.213,A,,行程為推定（S033）
 TR_Blade,推出片（2 em）,F-1460,13,厚 .054 吋；寬 2 em,TR_EjectorSlide,依行長選用後前後平移,鋼,C52 p.53；LMP p.213,A,,
 TR_BladeGuide,推出片導座,F-2328,1,約 5.4×2 吋,FR_Column,固定,鋼,C52 p.53,B,,
@@ -40,9 +71,39 @@ TR_ControllerRod,選擇器連接圓桿,F-1298,1,約 .20×5 1/2 吋,TR_Controller
 TR_Galley,鉛條收集盤,E-2051,1,約 17×6 吋；傾斜 31 度,TR_GalleyBracketL,固定,鋼,C52 p.77；LMP p.228；C56 p.25；LINE49 照片,B,,傾角 31 度見 C56 p.25
 TR_GalleyBracketL,收集盤左托架,E-1796,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
 TR_GalleyBracketR,收集盤右托架,E-2055,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
-TR_GalleyAdjuster,鉛條行寬擋,E-1597,1,約 5 吋,TR_Galley,固定,鋼,C52 p.77,B,,
+TR_GalleyAdjuster,鉛條導落板,E-1597,1,約 .74×6.9 吋,TR_AdjusterLeaf,可翻開,鋼,C52 p.76–77；EP31 Fig. 5,B,,
+TR_WiperRod,刀擦滑桿,E-2131,1,直徑 3/8×約 26.2 吋,JU_ViseFrame,隨第一升降滑座下壓,鋼,C52 p.66–67；LMP Fig. 6-10；EP31 Fig. 5,B,,
+TR_WiperRodCollar,刀擦滑桿軸環,E-2039,1,外徑約 .72 吋,TR_WiperRod,隨滑桿,鋼,C52 p.66–67,B,,
+TR_WiperAdjustCollar,刀擦滑桿調整套,E-2132,1,9/16-20×約 1.1 吋,TR_WiperRod,隨滑桿,鋼,C52 p.66–67,B,,目錄沒印尺寸；螺紋由鎖緊螺帽 E-2134 推得
+TR_WiperCollarPin,刀擦滑桿軸環銷,G-1933,2,5/32×.710 吋,TR_WiperRod,隨滑桿,鋼,C52 p.67,A,,
+TR_WiperAdjustNut,刀擦滑桿調整螺帽,E-2133,1,9/16-20×3/4 吋,TR_WiperRod,隨滑桿,鋼,C52 p.66–67,B,,目錄沒印尺寸；螺紋與對邊由鎖緊螺帽 E-2134 推得
+TR_WiperLockNut,刀擦滑桿調整螺帽的鎖緊螺帽,E-2134,1,9/16-20×3/4 吋,TR_WiperRod,隨滑桿,鋼,C52 p.67,A,,
+TR_WiperRodSpring,刀擦滑桿彈簧,E-2145,1,外徑約 .53；長約 11.7 吋,DL_FEGibLowerR,伸縮,鋼,C52 p.66–67；EP31 Fig. 5,B,,
+TR_WiperLink,刀擦桿連臂,E-2137,1,約 4.4×3.6×5.1 吋,TR_WiperRod,隨滑桿,鋼,C52 p.66–67；LMP Fig. 6-10,B,,
+TR_WiperLinkNut,刀擦桿連臂調整螺帽,I-186,2,3/8-16×5/8 吋,TR_WiperRod,隨滑桿,鋼,C52 p.67,A,,
+TR_WiperBar,刀擦桿,E-5889,1,直徑約 .185×19.6 吋,TR_WiperLink,隨滑桿,鋼,C52 p.68–69；LMP Fig. 6-10,B,,
+TR_WiperFlag,刀擦片,E-5888,1,約 .33×.65 吋,TR_WiperBar,走過兩把修刀,黃銅,C52 p.68–69；LMP p.117–118,B,,
+TR_WiperFlagScrew,刀擦片螺絲,E-2062,1,4-48×3/16 吋,TR_WiperFlag,隨刀擦桿,鋼,C52 p.69,A,,長度三頁矛盾：p.69 印 3/16；p.65 印 13/64；圖版 p.64 印 1/4；採 p.69
+TR_WiperFlagDowel,刀擦片定位銷,G-643,1,3/64×9/64 吋,TR_WiperFlag,隨刀擦桿,鋼,C52 p.69,A,,
+TR_WiperCotter,刀擦桿開口銷,E-42,1,3/32×1/2 吋,TR_WiperBar,隨刀擦桿,鋼,C52 p.69,A,,
+TR_WiperBarSpring,刀擦桿扭簧,E-2036,1,線徑約 .05 吋,TR_WiperLink,隨滑桿,鋼,C52 p.68–69；LMP Fig. 6-10,B,,
+TR_WiperLever,刀擦操作臂,E-2143,1,約 2.9 吋,DL_FESlide,隨滑座；到底時擺動,鋼,C52 p.66–67；LMP Fig. 6-10,B,,
+TR_WiperLeverScrew,刀擦操作臂螺絲,E-2147,1,5/16-18×3/8 吋；軸肩,DL_FESlide,隨滑座,鋼,C52 p.66–67,A,,
+TR_WiperPlunger,刀擦操作臂調整桿,E-2138,1,直徑約 1/4×1.16 吋,TR_WiperLever,隨操作臂,鋼,C52 p.66–67,B,,
+TR_WiperPlungerPin,調整桿銷,E-2140,1,5-40×19/32 吋,TR_WiperLever,隨操作臂,鋼,C52 p.67,A,,
+TR_WiperPlungerKnob,調整桿銷旋鈕,E-2141,1,直徑約 .34 吋,TR_WiperPlungerPin,隨操作臂,鋼,C52 p.66–67,B,,
+TR_WiperStud,刀擦滑桿操作柱,E-2042,1,5/16-18×1 1/2 吋,DL_FESlide,隨滑座,鋼,C52 p.66–67,A,,
+TR_WiperStudNut,操作柱鎖緊螺帽,G-744,1,5/16-18×1/2 吋,DL_FESlide,隨滑座,鋼,C52 p.67,A,,
+TR_AdjusterHinge,鉛條導落板鉸鏈（固定側）,E-4309,1,約 .5×1.1 吋,JU_ViseFrame,固定,鋼,C52 p.76–77,B,,目錄與 E-1365 同名 galley slug adjuster hinge；註 30 em；哪一片固定目錄沒寫，為推定
+TR_AdjusterLeaf,鉛條導落板鉸鏈（活動側）,E-1365,1,約 .5×1.05 吋,TR_AdjusterHinge,可翻開,鋼,C52 p.76–77,B,,目錄與 E-4309 同名 galley slug adjuster hinge；哪一片活動目錄沒寫，為推定
+TR_AdjusterHingePin,鉛條導落板鉸鏈銷,F-345,1,1/16×3/4 吋,TR_AdjusterHinge,固定,鋼,C52 p.77,A,,
+TR_AdjusterScrew,鉛條導落板手轉螺絲,E-4540,1,頭徑約 .58 吋,TR_AdjusterHinge,固定,鋼,C52 p.76–77,B,,
+TR_AdjusterLeather,鉛條導落板皮墊,E-1595,1,約 .6×3.3 吋,TR_GalleyAdjuster,隨導落板,皮革,C52 p.76–77,B,,
+TR_AdjusterRivet,鉛條導落板鉚釘,D-398,4,直徑約 3/32 吋,TR_GalleyAdjuster,隨導落板,鋼,C52 p.76–77,B,,支數推定
+TR_GalleyFinger,收集盤手指,E-861,1,約 5 吋,TR_Galley,可調,鋼,C52 p.76–77；LMP Fig. 4-16 的 36,B,,立邊為推定
+TR_GalleyFingerScrew,收集盤手指螺絲,D-1386,1,8-32×3/16 吋,TR_GalleyFinger,固定,鋼,C52 p.76–77,B,,目錄沒印尺寸；依 H-140 推定
 TR_GalleySlide,收集盤滑塊,E-864,1,約 2 吋,TR_Galley,左右平移,鋼,C52 p.77,B,,
-TR_SlugLever,推鉛條桿,B-773,1,軸到推板約 4 1/2 吋,JU_ViseFrame,擺動,鋼,C52 p.78–79；LMP p.229–231、Fig. 4-16,B,,下端短軸插在夾口架右下的軸轂
+TR_SlugLever,推鉛條桿,B-773,1,軸到推板約 5 1/2 吋；下端轂直徑 1.6 吋,JU_ViseFrame,擺動,鋼,C52 p.78–79；LMP p.229–231、Fig. 4-16,B,,下端短軸插在夾口架右下的軸轂
 TR_SlugArm,推鉛條操作臂,B-785,1,軸到滑片約 3 3/4 吋,TR_SlugArmShaft,擺動,鋼,C52 p.78–79；LMP Fig. 4-16,B,,端部裝單向滑片 B-786
 TR_SlugArmShaft,推鉛條臂軸,B-780,1,長 3 1/8 吋,TR_SlugArmBracket,擺動,鋼,C52 p.79,A,,
 TR_SlugArmBracket,推鉛條臂軸托架,B-779,1,約 2 1/2 吋,JU_ViseFrame,固定,鑄鐵,C52 p.78–79；LMP Fig. 4-16,B,,
@@ -67,7 +128,7 @@ TR_KnifeBlockScrew,修刀座螺絲,E-974,2,1/2-12×2 吋,TR_KnifeBlock,固定,�
 TR_KnifeScaleScrew,字級刻度板螺絲,D-713,2,4-48×5/32 吋,TR_KnifeBlock,固定,鋼,C52 p.65,A,,
 TR_KnifeBackNut,背刀調整螺絲螺帽,C-297,2,5/16-18；對邊 1/2 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.27,A,,厚度目錄未列，取 1/4 吋
 TR_KnifeBackWasher,背刀螺絲墊圈,H-457,2,孔 17/64、外徑 5/8、厚 1/16 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.27、163,A,,
-TR_GalleyBracketScrew,收集盤托架上螺絲,A-38,2,14-24×3/4 吋,TR_GalleyBracketL,固定,鋼,C52 p.77,A,,頁面印 14-24（牙徑 .242）；模型用 .25
+TR_GalleyBracketScrew,收集盤托架上螺絲,A-38,3,14-24×3/4 吋,TR_GalleyBracketL,固定,鋼,C52 p.77,A,,頁面印 14-24（牙徑 .242）；模型用 .25
 TR_GalleyBracketScrewLower,收集盤托架下螺絲,E-662,2,5/16-24×1 1/4 吋,TR_GalleyBracketL,固定,鋼,C52 p.77,A,,
 TR_SlugScrew,推鉛條凸輪片與托架螺絲,H-2290,4,1/4-24×5/8 吋,TR_SlugCam,凸輪片的隨滑座；托架的固定,鋼,C52 p.79,A,,凸輪片 2 支、軸托架 2 支
 TR_SlugOneWay,推鉛條臂單向滑片,B-786,1,約 1 1/2×1/4 吋,TR_SlugArm,凸輪片下降時往下翻、通過後落回,鋼,C52 p.78–79；LMP p.229–231,B,,L 形；回位靠自重為推定

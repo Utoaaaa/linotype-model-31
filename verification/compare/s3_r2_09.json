@@ -1,0 +1,148 @@
+{
+ "stage": 3,
+ "round": 2,
+ "mechanism": "09",
+ "date": "2026-12-23",
+ "by": "E",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（分類器右端與入口托架）",
+   "crop": [
+    1140,
+    120,
+    1700,
+    880
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r2_09_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（連桿 6、桿 23）",
+   "crop": [
+    820,
+    700,
+    1380,
+    1600
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r2_09_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（右側）",
+   "crop": [
+    460,
+    380,
+    1020,
+    1080
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r2_09_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（左側）",
+   "crop": [
+    1330,
+    300,
+    1890,
+    940
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r2_09_04.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s3r2-09-01",
+   "severity": "minor",
+   "text": "離合器軸座的右臂：照片是由軸心直直往後下方伸到支點的錐形臂（根部約 1.2 吋寬、眼部約 .6 吋），模型在中途往後鼓出約 .5 吋再折回",
+   "status": "fixed",
+   "resolution": "改為軸心到支點的直錐臂"
+  },
+  {
+   "id": "s3r2-09-02",
+   "severity": "minor",
+   "text": "離合器桿彈簧的座：模型有一塊往後凸出約 .6 吋的耳，Fig. 6 該處是空的",
+   "status": "fixed",
+   "resolution": "彈簧移到右臂內側（X 37.1），由側面看不到"
+  },
+  {
+   "id": "s3r2-09-03",
+   "severity": "minor",
+   "text": "離合器桿的配重：Fig. 6 是約 1.2 吋高的圓角實心塊，模型是 .5 吋厚的斜板",
+   "status": "fixed",
+   "resolution": "截面改為兩個半徑 .30 的圓所包的實心塊"
+  },
+  {
+   "id": "s3r2-09-04",
+   "severity": "minor",
+   "text": "入口鉸銷的圓頭：照片直徑約 .92 吋，模型 .60 吋",
+   "status": "fixed",
+   "resolution": "頭半徑改 .45，鉸眼跟著加大到半徑 .40"
+  },
+  {
+   "id": "s3r2-09-05",
+   "severity": "minor",
+   "text": "操作桿 3 的寬：照片約 .5–.6 吋，模型 .33 吋",
+   "status": "fixed",
+   "resolution": "改為 .46；受托架直肋與離合器齒輪限制"
+  },
+  {
+   "id": "s3r2-09-06",
+   "severity": "minor",
+   "text": "操作桿 4 的寬：照片在樞軸處約 .9 吋、下端 .7 吋，模型 .60、.40 吋",
+   "status": "fixed",
+   "resolution": "半徑改 .42、.34"
+  },
+  {
+   "id": "s3r2-09-07",
+   "severity": "minor",
+   "text": "操作桿 4 樞軸柱的頭：照片直徑約 .85 吋，模型 .60 吋",
+   "status": "fixed",
+   "resolution": "頭半徑改 .40"
+  },
+  {
+   "id": "s3r2-09-08",
+   "severity": "minor",
+   "text": "連桿 6 上端螺絲的頭：照片約 .75 吋，模型 .40 吋",
+   "status": "fixed",
+   "resolution": "頭徑改 .70"
+  },
+  {
+   "id": "s3r2-09-09",
+   "severity": "minor",
+   "text": "桿 23：照片的輪轂直徑約 1.5 吋（含後面的軸環）、臂根部寬約 .85 吋；模型 .84、.40 吋",
+   "status": "fixed",
+   "resolution": "輪轂半徑改 .60，臂半徑改 .46→.30"
+  },
+  {
+   "id": "s3r2-09-10",
+   "severity": "minor",
+   "text": "下定位塊：照片是約 1.9 × 1.3 吋的長方塊，模型右側被削成梯形，窄約 .5 吋",
+   "status": "fixed",
+   "resolution": "右角外移到 (5.95, 60.33)，再過去是操作桿 4 的座"
+  },
+  {
+   "id": "s3r2-09-11",
+   "severity": "major",
+   "text": "字模對位板的吊腳：Fig. 11 由後面看，後螺桿中段前後都沒有遮擋；模型有三條 .5 吋寬的黃銅吊腳橫過後螺桿（X 11.1、21.8、29.7）",
+   "status": "fixed",
+   "resolution": "吊腳全部取消；對位條移到三段分類軌背面（LMP p.259），原處改為隔片板 I-3274 的上半段（見 s3r3-09-01、05）"
+  }
+ ],
+ "digest": {
+  "09": "3396257464a8e08f87e0"
+ },
+ "style": "clay"
+}

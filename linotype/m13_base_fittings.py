@@ -1,6 +1,6 @@
 """11 機架與護蓋（三）：後方操作踏板、油脂杯與油管。
 
-踏板：平面尺寸依 EP31 p.3 平面圖（A），踏面高度與花紋依 EP31 Fig. 6 右下角（B）；支桿斷面、與底座的接法照片看不到（C）。
+踏板：平面尺寸依 EP31 p.3 平面圖（A），踏面高度與花紋依 EP31 Fig. 6 右下角（B）；支桿是圓桿（平面圖的折斷線），與底座的接法照片看不到（C）。
 油脂杯 A-572、C-555，油杯 C-556，油管 A-599、C-204：外形依 C52 pp.128–142 單件圖。
 位置與方向一律讀 m10_drive.CUP_SEATS（各軸承上攻牙孔的座面），這裡不另抄數字。依據見 docs/modules/12.md。
 """
@@ -10,15 +10,17 @@ import numpy as np
 
 from . import geom as g
 from . import m10_drive
+from . import params as P
 from .m11_frame import C, LEG_XO
 
 # ── 踏板 ─────────────────────────────────────────────────────────
 STEP_X, STEP_Y = (-18.22, 25.55), (24.40, 29.50)    # EP31 p.3 平面圖 A
 STEP_Z, RIM = 16.80, 1.40           # 踏面高、前緣下折高：EP31 Fig. 6 前緣兩端點，消失點修正後讀值一致 B（±.6）
 BAR_X = (-14.65, 8.55)              # 兩根支桿中心：平面圖 A
-BAR_T = .60                         # 支桿厚 C
-BAR_Z = (14.25, 16.10)              # 支桿頂面：底座下、踏板下 C
-PAD_Y = (13.10, 16.05)              # 底座兩側縱梁下緣的加工座面 C
+BAR_D = 1.25                        # 支桿直徑：平面圖上畫的是圓桿的折斷線，寬 1.13（線內）–1.40（含線）B
+BAR_Z = 15.40                       # 支桿中心高：踏板底下 C
+BAR_Y = (14.0, 29.10)               # 支桿前、後端 C（平面圖只畫到踏板前方約 2 吋就折斷）
+SOCKET = (13.75, (16.90, 16.38))    # 底座後端兩個套座的前面、後面（左、右）C
 KNURL = .216                        # 菱形花紋半距：Fig. 6 量得節距 .42–.45 B
 
 
@@ -27,7 +29,7 @@ def _tread():
     zp, zb = STEP_Z - .06, STEP_Z - RIM
     plate = g.ex("z", g.rrect(x0, y0, x1, y1, .62), zb, zp)
     pocket = g.ex("z", g.rrect(x0 + .30, y0 + .30, x1 - .30, y1 - .30, .34), zb - 1, zp - .27)
-    pads = [g.box(x - .62, x + .62, y0 + .25, y1 - .25, BAR_Z[1], zp - .20) for x in BAR_X]          # 鎖支桿的條座
+    pads = [g.box(x - .86, x + .86, y0 + .25, y1 - .25, BAR_Z + .20, zp - .20) for x in BAR_X]       # 鎖支桿的條座：底面有半圓槽
     # 花紋：交錯的四角錐，谷線走 45°；整片是一個封閉實體，再與踏板聯集
     m = .24
     nx, ny = (2 * round((b - a - 2 * m) / KNURL / 2) for a, b in (STEP_X, STEP_Y))
@@ -45,21 +47,23 @@ def _tread():
     top = [j * (nx + 1) + i for i, j in rim]
     f += [(n0 + q, n0 + (q + 1) % k, top[(q + 1) % k], top[q]) for q in range(k)] + [tuple(range(n0 + k - 1, n0 - 1, -1))]
     s = g.union(g.cut(plate, pocket), *pads, g.Mesh(v, f))
-    return g.cut(s, *[g.box(x - .54, x + .54, y0 - .2, y0 + .5, zb - .5, BAR_Z[1]) for x in BAR_X])  # 前緣讓支桿通過
+    r = BAR_D / 2 + .004
+    return g.cut(s, *[m for x in BAR_X for m in (g.cyl((x, y0 - .5, BAR_Z), (x, BAR_Y[1] + .06, BAR_Z), r, 40), g.box(x - r, x + r, y0 - .5, y0 + .5, zb - .5, BAR_Z))])  # 前緣讓支桿通過
 
 
 def step(A):
-    (y0, y1), (za, zb), h = STEP_Y, BAR_Z, BAR_T / 2
+    (y0, y1), z, r = STEP_Y, BAR_Z, BAR_D / 2
     st = A.add("FR_Step", _tread(), ((STEP_X[0] + STEP_X[1]) / 2, (y0 + y1) / 2, STEP_Z), bevel=0)
-    for x in BAR_X:
-        # 扁鋼：前端平貼在底座縱梁下面，中段往上折到踏板下
-        path = [(x, PAD_Y[0] + .1, za - h), (x, 17.6, za - h), (x, 22.4, zb - h), (x, y1 - .40, zb - h)]
-        bar = A.add("FR_StepBar", g.strap(path, 1.0, BAR_T, bend=1.6, ref=(1, 0, 0)), (x, y0, zb - h), parent=st, bevel=.03)
-        A.fuse("FR_Base", g.box(x - .70, x + .70, *PAD_Y, za - .10, za + 1.6))
-        A.cut("FR_Base", g.box(x - .78, x + .78, PAD_Y[0] - .3, PAD_Y[1] + .3, za - 1.0, za))
-        A.screw("FR_StepBolt", .5, 1.5, (x, 14.60, za - BAR_T), (0, 0, 1), "hex", through=[bar], into="FR_Base", hh=.33, hd=.75)
+    for x, yb, e in zip(BAR_X, SOCKET[1], (-1, 1)):
+        # 圓桿：前端插進底座後端的套座，一支螺栓由外側橫穿鎖住；後端以兩支螺栓鎖在踏板底下的半圓槽
+        bar = A.add("FR_StepBar", g.cyl((x, BAR_Y[0], z), (x, BAR_Y[1], z), r, 40, ch=.05), (x, y0, z), parent=st, bevel=0)
+        A.fuse("FR_Base", g.cyl((x, SOCKET[0], z), (x, yb, z), 1.02, 48), g.box(x - .60, x + .60, SOCKET[0], yb, z, 18.1))       # 往上接到支架座板、右台面的底面
+        A.cut("FR_Base", g.cyl((x, SOCKET[0] - .02, z), (x, yb + .4, z), r + .004, 48), g.cyl((x, yb, z), (x, yb + .6, z), 1.35, 40))
+        p, n = np.array((x + e * 1.0, 15.2, z)), (-e, 0, 0)
+        A.screw("FR_StepBolt", .5, 2.0, p, n, "hex", through=[bar], into="FR_Base", hh=.33, hd=.75, spot=.5)
+        A.cut("FR_Base", g.hole(p - np.multiply(n, .1), p + np.multiply(n, .5), .262, 24), g.cyl(p, p - np.multiply(n, .6), .47, 32))     # 外側壁是過孔，螺紋在內側壁
         for y in (y0 + 1.0, y1 - 1.1):
-            A.screw("FR_StepBolt", .375, 1.0, (x, y, zb - BAR_T), (0, 0, 1), "hex", through=[bar], into=st, hh=.25, hd=.56)
+            A.screw("FR_StepBolt", .375, 1.5, (x, y, z - r), (0, 0, 1), "hex", through=[bar], into=st, hh=.25, hd=.56, seat=.08)
     A.unit("操作踏板", [st.name], [(0, 1, 0)])                  # 鬆開兩支鎖底座的螺栓，連支桿往後抽出（EP5 步驟 40）
 
 

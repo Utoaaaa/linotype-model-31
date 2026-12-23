@@ -1,0 +1,200 @@
+{
+ "stage": 5,
+ "round": 3,
+ "mechanism": "08",
+ "date": "2026-12-23",
+ "by": "D",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（移轉通道）",
+   "crop": [
+    1040,
+    180,
+    1580,
+    540
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（護罩與手指）",
+   "crop": [
+    300,
+    130,
+    1100,
+    480
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [
+    "FR_CoverSlide"
+   ],
+   "render": "verification/compare/img/s5_r3_08_02.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 p.4",
+   "crop": [
+    340,
+    680,
+    1080,
+    960
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [
+    "FR_CoverSlide"
+   ],
+   "render": "verification/compare/img/s5_r3_08_03.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p031.jpg",
+   "source": "C51-2 p.264（E-4453、E-4454）",
+   "crop": [
+    960,
+    1200,
+    1660,
+    1830
+   ],
+   "view": "v:-26,-44,60:-12.2,-16.4,47.8:85:08",
+   "state": "cam=0",
+   "hide": [
+    "FR_CoverSlide"
+   ],
+   "render": "verification/compare/img/s5_r3_08_04.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p031.jpg",
+   "source": "C51-2 p.264（螺旋扣、彈簧臂、滾子桿）",
+   "crop": [
+    550,
+    230,
+    1800,
+    1000
+   ],
+   "view": "v:-14,-34,40:6.5,-9,31:60:08",
+   "state": "cam=0",
+   "hide": [
+    "RE_ChannelFront",
+    "RE_ChannelBack",
+    "RE_QuadBox"
+   ],
+   "render": "verification/compare/img/s5_r3_08_05.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r3-08-01",
+   "severity": "minor",
+   "text": "雜字盒前壁的兩個螺絲孔：上一輪放在盒底以上 .95，仍在照片的亮部（照片看不到）",
+   "status": "fixed",
+   "resolution": "移到盒底以上 .42 的暗部；孔的直徑加大到 .43，螺絲頭才放得進去"
+  },
+  {
+   "id": "s5r3-08-02",
+   "severity": "minor",
+   "text": "延伸板正面：照片有寬約 .2 的邊與中間的凹面、螺絲處是凸台，模型是平板",
+   "status": "fixed",
+   "resolution": "加深 .04 的凹面，邊寬 .22"
+  },
+  {
+   "id": "s5r3-08-03",
+   "severity": "minor",
+   "text": "護罩轉折處：圖版是半徑約 .4 的圓轉折，模型是尖角",
+   "status": "fixed",
+   "resolution": "轉折改半徑 .45、左右角 .25"
+  },
+  {
+   "id": "s5r3-08-04",
+   "severity": "minor",
+   "text": "護板 E-4454 中段往後壓出的長槽（長約 4.3、高 1.1）：模型是平板",
+   "status": "fixed",
+   "resolution": "新增長槽，深 .22"
+  },
+  {
+   "id": "s5r3-08-05",
+   "severity": "minor",
+   "text": "前板凹面上方兩角：照片半徑約 .6，模型 .35",
+   "status": "fixed",
+   "resolution": "改 .60"
+  },
+  {
+   "id": "s5r3-08-06",
+   "severity": "minor",
+   "text": "彈簧臂 B-362 的轂長：圖版約 2.0（以軸徑 1.0 定比例），模型 .84",
+   "status": "fixed",
+   "resolution": "加長到 1.50；後端再長會碰到傳送桿彈簧 DL_Spring"
+  },
+  {
+   "id": "s5r3-08-07",
+   "severity": "minor",
+   "text": "螺旋扣 B-654 本體：圖版直徑約 .73、模型 .34；兩端眼圈約 1.0、模型 .56",
+   "status": "fixed",
+   "resolution": "本體改 .48、眼圈 .66；立柱弧形窗與短臂之間只容得下這麼大"
+  },
+  {
+   "id": "s5r3-08-13",
+   "severity": "minor",
+   "text": "前板凹面有兩階：照片在延伸板右邊還有較淺的一階，高出深凹面上緣約 1.27；模型只有一階",
+   "status": "fixed",
+   "resolution": "新增深 .04 的一階，X 4.26–6.66，往上到字模底以上 1.10"
+  },
+  {
+   "id": "s5r3-08-14",
+   "severity": "minor",
+   "text": "護板 E-4454 的細部：圖版長槽一端有直徑約 .7 的圓頭與深缺口、兩耳相鄰；模型只有單純的長槽，兩耳相距 .45",
+   "status": "accepted",
+   "resolution": "照片看不到護板背面，圖版沒有尺寸，讀不出缺口讓開的是哪一件；兩耳的間距由鉸銷與護罩的管套決定"
+  },
+  {
+   "id": "s5r3-08-08",
+   "severity": "minor",
+   "text": "延伸板左螺絲：照片 X −1.27，模型 −.75",
+   "status": "accepted",
+   "resolution": "左邊是 duplex rail 操作塊（到 X −1.23），延伸板左緣只能到 X −1.11"
+  },
+  {
+   "id": "s5r3-08-09",
+   "severity": "minor",
+   "text": "前板下緣第三支螺絲：照片在 X 7.04，模型沒有",
+   "status": "accepted",
+   "resolution": "後面是間隔楔鍵的橫桿 AS_SBKeyLever（X 2.95 起），沒有可以攻牙的地方"
+  },
+  {
+   "id": "s5r3-08-10",
+   "severity": "minor",
+   "text": "滾子桿 B-292：圖版轂長約 4.6、兩支夾緊螺絲、叉形端；模型轂長 1.04、一支、單邊",
+   "status": "accepted",
+   "resolution": "軸後端在氣缸與凸輪之間只剩這段長度；動作與臂長不受影響"
+  },
+  {
+   "id": "s5r3-08-11",
+   "severity": "minor",
+   "text": "移轉長桿 B-360：圖版轂長約 2.0，下方的短臂與長桿是同一件；模型轂長 .48，短臂另做一件",
+   "status": "accepted",
+   "resolution": "長桿的道 LANE_TRLEV 只有 .5 寬（中央常數），短臂在立柱內、與長桿固定在同一支軸上，動作相同"
+  },
+  {
+   "id": "s5r3-08-12",
+   "severity": "minor",
+   "text": "整個移轉部位的高度：照片比模型低 .57",
+   "status": "accepted",
+   "resolution": "由中央常數 Z_TRF 決定；已回報主控"
+  }
+ ],
+ "digest": {
+  "08": "04ce5a8cf543ba5cc9a7"
+ },
+ "style": "clay",
+ "viewed": {
+  "digest": {
+   "08": "04ce5a8cf543ba5cc9a7"
+  },
+  "by": "D",
+  "date": "2026-12-23"
+ }
+}

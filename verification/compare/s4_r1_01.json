@@ -1,0 +1,155 @@
+{
+ "stage": 4,
+ "round": 1,
+ "mechanism": "01",
+ "date": "2026-12-23",
+ "by": "F",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（鍵盤左前、鎖定螺絲 6 號）",
+   "crop": [
+    130,
+    1500,
+    1230,
+    2300
+   ],
+   "view": "photo_h12",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_01_01.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 正面（鍵盤）",
+   "crop": [
+    850,
+    1250,
+    1750,
+    1900
+   ],
+   "view": "photo_h49",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_01_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（鍵盤右側、樞軸 14 號、稿鉤 15 號）",
+   "crop": [
+    60,
+    1200,
+    1100,
+    2200
+   ],
+   "view": "photo_h6",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_01_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9（鍵桿束與鍵桿框）",
+   "crop": [
+    300,
+    500,
+    1700,
+    1700
+   ],
+   "view": "photo_h9",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_01_04.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s4r1-01-01",
+   "severity": "major",
+   "text": "鍵帽：實機彩照量到方帽寬約 .64 吋（鍵距 .984 的 .65）、深約 .56；模型只有約一半面積。",
+   "status": "fixed",
+   "resolution": "鍵帽重做成 .64×.56 的方帽。"
+  },
+  {
+   "id": "s4r1-01-02",
+   "severity": "minor",
+   "text": "鍵帽正面看成 T 形：帽厚約 .17，下面接一塊寬約 .30、高約 .14 的窄座；模型是一整塊往下收小的錐台，總高只有 .16。",
+   "status": "fixed",
+   "resolution": "加窄座，總高改 .305；頂面加框線，刻字縮到框內（寬 .44 以下）。"
+  },
+  {
+   "id": "s4r1-01-03",
+   "severity": "major",
+   "text": "鍵盤本體底面：Fig. 6 讀 Z 22.99–23.06，模型 21.45，厚了約 1.5 吋。",
+   "status": "fixed",
+   "resolution": "底面移到 Z 22.98，底板厚 .22，只留 Y −20.40 以後。"
+  },
+  {
+   "id": "s4r1-01-04",
+   "severity": "major",
+   "text": "本體前段：照片由 Y −20.4 往前漸縮，前緣底 Z 23.5（Fig. 6）、23.6–23.7（LINE49）；模型是高約 3 吋的直立前牆。",
+   "status": "fixed",
+   "resolution": "側牆與前牆下緣改成斜的，前緣底 Z 23.50。"
+  },
+  {
+   "id": "s4r1-01-05",
+   "severity": "major",
+   "text": "鍵盤鎖定螺絲（Fig. 12 的 6 號）整組沒有：照片在左下方看得到直徑約 1 吋、長約 2.5 吋的圓筒手把。",
+   "status": "fixed",
+   "resolution": "新增 KB_LockScrew、襯套、軸環、手把、銷；位置 X 10.05、Y −14.45。"
+  },
+  {
+   "id": "s4r1-01-06",
+   "severity": "major",
+   "text": "鍵盤止擋（Fig. 5 的 5 號、步驟 89）沒有。",
+   "status": "fixed",
+   "resolution": "新增托架、兩支螺絲、調整螺絲與螺帽，頂在立柱前面。"
+  },
+  {
+   "id": "s4r1-01-07",
+   "severity": "minor",
+   "text": "稿鉤：照片兩個都在本體右側樑下，Y −23.0 與 −18.05，Z 23.55 到 21.6；模型在底板中間 X 13.0、22.5。",
+   "status": "fixed",
+   "resolution": "移到 X 26.98、Y −23.05 與 −18.05，鉤往右開。"
+  },
+  {
+   "id": "s4r1-01-08",
+   "severity": "minor",
+   "text": "側板輪廓：照片斜邊由 (Y −26.2, Z 24.5) 上到 (−19.7, 28.0) 後變平到 −17.2；模型一路斜上到面板架下緣 Z 31.2，高出約 3 吋。",
+   "status": "fixed",
+   "resolution": "側板改成斜邊、平段與滾筒軸承座三段。"
+  },
+  {
+   "id": "s4r1-01-09",
+   "severity": "minor",
+   "text": "面板（鍵帽底下那片板）：實機是黑色，模型是亮鋼色。",
+   "status": "fixed",
+   "resolution": "材質改 SteelDark。"
+  },
+  {
+   "id": "s4r1-01-10",
+   "severity": "minor",
+   "text": "稿架：照片有一片橫跨 X 11.6–25.7 的黑色底盤，托板只是其中一塊；模型只有 9.2 吋寬的托板。",
+   "status": "fixed",
+   "resolution": "新增 KB_CopyPan（14.1×4.5 吋），托板貼在上面，並補稿夾與鋼線。"
+  },
+  {
+   "id": "s4r1-01-11",
+   "severity": "minor",
+   "text": "托板的 X 形壓筋：LINE49 清楚看到兩條交叉的凸筋，模型是平板。",
+   "status": "fixed",
+   "resolution": "加兩條寬 .09 的交叉壓筋。"
+  },
+  {
+   "id": "s4r1-01-12",
+   "severity": "minor",
+   "text": "間隔楔鍵：photo_front 與 photo_right 交會得鍵面由 (Y −20.3, Z 26.3) 到 (−23.2, 24.4)、寬約 .6；模型長 1.9、寬 .97。",
+   "status": "fixed",
+   "resolution": "鍵面改長 2.85、寬 .65。"
+  }
+ ],
+ "digest": {
+  "01": "40ff4bbb72e0f9afdbf9"
+ },
+ "style": "clay"
+}

@@ -1,0 +1,178 @@
+{
+ "stage": 5,
+ "round": 1,
+ "mechanism": "04",
+ "date": "2026-12-23",
+ "by": "D",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（第一升降滑座）",
+   "crop": [
+    560,
+    430,
+    1330,
+    1750
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_04_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（傳送通道）",
+   "crop": [
+    1040,
+    580,
+    1500,
+    920
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_04_02.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 p.4",
+   "crop": [
+    440,
+    900,
+    1080,
+    1840
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_04_03.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p014.jpg",
+   "source": "C52 p.4（E-4249）",
+   "crop": [
+    270,
+    150,
+    490,
+    1200
+   ],
+   "view": "v:-22,-60,34:-4.8,-20.5,25.6:80:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FEGibL",
+    "DL_FEGibUpperR",
+    "DL_FEGibLowerR"
+   ],
+   "render": "verification/compare/img/s5_r1_04_04.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p027.jpg",
+   "source": "C51-2 p.260（氣缸）",
+   "crop": [
+    160,
+    850,
+    1130,
+    1950
+   ],
+   "view": "v:9,-46,34:9,1,31:75:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FESlide",
+    "DL_FEJawFront",
+    "DL_ChannelFront",
+    "DL_ChannelBack"
+   ],
+   "render": "verification/compare/img/s5_r1_04_05.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r1-04-01",
+   "severity": "major",
+   "text": "第一升降滑座下端：照片與圖版的兩腿伸到連桿上端銷下 7.65 吋（正常位置 Z 10.15），模型到 Z 17.50 就結束，短 7.35 吋",
+   "status": "fixed",
+   "resolution": "滑座改為由 Z 40.95 到 10.15 的一件長鑄件，下段分成兩腿"
+  },
+  {
+   "id": "s5r1-04-02",
+   "severity": "major",
+   "text": "滑座開窗：照片 Z 20.25–24.2、寬 2.05；模型 Z 24.07–28.07、寬 1.90，高了約 4 吋",
+   "status": "fixed",
+   "resolution": "窗上緣移到銷上 6.4（Z 24.2）；下緣先到 Z 22.55，等 TR_SlugCam（07）的螺絲移位"
+  },
+  {
+   "id": "s5r1-04-03",
+   "severity": "major",
+   "text": "滑座中段的指槽（寬 2.7、Z 29.9–31.1、深約 .4）模型沒有",
+   "status": "fixed",
+   "resolution": "新增指槽，下緣斜面"
+  },
+  {
+   "id": "s5r1-04-04",
+   "severity": "major",
+   "text": "滑座中間隆起的本體：圖版推得高約 .6、由頂一路往下；模型只高 .28、到 Z 29.67",
+   "status": "fixed",
+   "resolution": "隆起改 .50（後面有落條盤）、寬 3.2，斜著收到 Z 25.3"
+  },
+  {
+   "id": "s5r1-04-05",
+   "severity": "major",
+   "text": "導條：照片每塊高 1.25–1.5、一支螺絲；模型高 4.0–4.2、兩支螺絲",
+   "status": "fixed",
+   "resolution": "四塊改為高 1.15–1.22、各一支 E-4111 與墊圈 E-4689"
+  },
+  {
+   "id": "s5r1-04-06",
+   "severity": "major",
+   "text": "上導條位置：照片 Z 33.1–34.6（在夾口蓋前面），模型 Z 28.5–32.7（在夾口架直柱上）；下導條照片 Z 18.5–20.1，模型 22.0–26.0",
+   "status": "fixed",
+   "resolution": "上導條 Z 32.86–34.08 鎖在夾口蓋，下導條 Z 19.15–20.30 鎖在夾口架下橫檔"
+  },
+  {
+   "id": "s5r1-04-07",
+   "severity": "major",
+   "text": "上位止擋：LMP p.112 與 C52 p.4 是右腿下端的止擋塊加方頭螺絲 BB-175，模型是左上導條的凸耳加 5/16×1 螺絲",
+   "status": "fixed",
+   "resolution": "新增 E-792、E-90、C-1502、B-338、BB-175、E-4870，頂到夾口架下橫檔的凸耳"
+  },
+  {
+   "id": "s5r1-04-08",
+   "severity": "major",
+   "text": "傳送通道前板：照片與 p.256 左下是半徑約 2.9–4.2 吋的大弧、中間挖空；模型是 6.9×5.1 吋的整塊矩形板",
+   "status": "fixed",
+   "resolution": "前板改為弧邊的框，周圍留凸緣，下緣一支 E-38"
+  },
+  {
+   "id": "s5r1-04-09",
+   "severity": "major",
+   "text": "通道後板：照片左端有往下約 2.9 吋的圓頭尖角與大弧、右下有刻度窗；模型是高 2.6 吋的矩形板",
+   "status": "fixed",
+   "resolution": "後板依弧與尖角重做，加刻度窗 D-5767 與兩支 E-100"
+  },
+  {
+   "id": "s5r1-04-10",
+   "severity": "major",
+   "text": "傳送氣缸：圖版直徑約 2.75、高約 7.7，EP31 Fig. 1 在立柱右側；模型直徑 1.64、高約 4.1，在立柱背面 X 7.9",
+   "status": "fixed",
+   "resolution": "氣缸改內徑 2.5、外徑 2.76、高 7.7，以側座鎖在立柱右側壁 X 11.6"
+  },
+  {
+   "id": "s5r1-04-11",
+   "severity": "major",
+   "text": "活塞連桿 D-4572：目錄印 11 吋，模型孔距 2.9 吋",
+   "status": "fixed",
+   "resolution": "改為 11.0 吋，活塞行程由此重新算出"
+  },
+  {
+   "id": "s5r1-04-12",
+   "severity": "minor",
+   "text": "傳送長桿與彈簧臂：目錄用 .539 吋的銷 B-44、B-366 固定在軸上；模型用兩支 1/2 吋夾緊螺絲",
+   "status": "fixed",
+   "resolution": "改用兩支銷；夾緊螺絲 B-295 只留在滾子臂"
+  }
+ ],
+ "digest": {
+  "04": "67996f346b5f7a09faa9"
+ },
+ "style": "clay"
+}

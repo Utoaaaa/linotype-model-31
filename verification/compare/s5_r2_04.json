@@ -1,0 +1,200 @@
+{
+ "stage": 5,
+ "round": 2,
+ "mechanism": "04",
+ "date": "2026-12-23",
+ "by": "D",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（第一升降滑座）",
+   "crop": [
+    560,
+    430,
+    1330,
+    1750
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_04_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（傳送通道）",
+   "crop": [
+    1040,
+    580,
+    1500,
+    920
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_04_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（填片 #26）",
+   "crop": [
+    520,
+    500,
+    860,
+    760
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_04_03.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 p.4",
+   "crop": [
+    440,
+    900,
+    1080,
+    1840
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_04_04.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p014.jpg",
+   "source": "C52 p.4（E-4249）",
+   "crop": [
+    270,
+    150,
+    490,
+    1200
+   ],
+   "view": "v:-22,-60,34:-4.8,-20.5,25.6:58:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FEGibL",
+    "DL_FEGibUpperR",
+    "DL_FEGibLowerR"
+   ],
+   "render": "verification/compare/img/s5_r2_04_05.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p025.jpg",
+   "source": "C51-2 p.258（滾子臂、長桿）",
+   "crop": [
+    340,
+    220,
+    1880,
+    1080
+   ],
+   "view": "v:-26,-36,44:7,-3,30:50:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FESlide",
+    "DL_ChannelFront",
+    "DL_ChannelBack",
+    "DL_Spring",
+    "DL_AirCylinder"
+   ],
+   "render": "verification/compare/img/s5_r2_04_06.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r2-04-01",
+   "severity": "minor",
+   "text": "滑座指槽高度：照片 Z 30.37–31.67，模型 29.95–31.15，低 .42；LINE49 的讀值也低 .43",
+   "status": "fixed",
+   "resolution": "指槽改在上端銷以上 12.57–13.87"
+  },
+  {
+   "id": "s5r2-04-02",
+   "severity": "minor",
+   "text": "指槽形狀：照片高 1.30、下方是弧形斜出、兩下角半徑約 .45；模型是高 1.20 的方槽、角半徑 .28",
+   "status": "fixed",
+   "resolution": "改為圓弧斜出、下角半徑 .45"
+  },
+  {
+   "id": "s5r2-04-03",
+   "severity": "minor",
+   "text": "開窗上緣：照片 Z 24.68，模型 24.20",
+   "status": "fixed",
+   "resolution": "上緣提高 .48"
+  },
+  {
+   "id": "s5r2-04-04",
+   "severity": "minor",
+   "text": "隆起本體頂端圓角：照片約 .5，模型 .35",
+   "status": "fixed",
+   "resolution": "改 .50"
+  },
+  {
+   "id": "s5r2-04-05",
+   "severity": "major",
+   "text": "填片 #26：照片有鉸座、長片與旋鈕，模型沒有。這一輪把滑座左上寬 2.9 的雙螺絲板誤認成它，位置放錯，第三輪更正（s5r3-04-01）",
+   "status": "fixed",
+   "resolution": "新增 E-1479、E-1475、E-1564、G-274×2；第三輪改放到夾口蓋頂"
+  },
+  {
+   "id": "s5r2-04-06",
+   "severity": "major",
+   "text": "通道前板下緣：照片 Z 34.31，模型 35.22，短 .91",
+   "status": "fixed",
+   "resolution": "兩板下緣降到 34.40，弧的直半軸改 3.52"
+  },
+  {
+   "id": "s5r2-04-07",
+   "severity": "minor",
+   "text": "後板左端垂耳：照片底 Z 36.29，模型 37.02",
+   "status": "fixed",
+   "resolution": "加長到 36.29"
+  },
+  {
+   "id": "s5r2-04-08",
+   "severity": "minor",
+   "text": "垂耳寬：照片 .50（X −1.70…−1.21）、兩側近乎垂直；模型是上寬 1.1 的尖角",
+   "status": "fixed",
+   "resolution": "改為寬 .50 的圓底直條"
+  },
+  {
+   "id": "s5r2-04-09",
+   "severity": "minor",
+   "text": "刻度窗中心：照片 X 3.18、Z 36.11，模型 3.52、36.90",
+   "status": "fixed",
+   "resolution": "移到 X 3.25、Z 36.11"
+  },
+  {
+   "id": "s5r2-04-10",
+   "severity": "minor",
+   "text": "後板右側螺絲：照片 X 4.24、Z 35.94，模型 4.62、36.70",
+   "status": "fixed",
+   "resolution": "移到 X 4.30、Z 35.94"
+  },
+  {
+   "id": "s5r2-04-11",
+   "severity": "minor",
+   "text": "前板上緣橫帶：照片有兩支有槽螺絲（X −1.43、1.62），模型沒有",
+   "status": "fixed",
+   "resolution": "新增前軌螺絲 D-34（8-32×1/2）兩支與螺絲凸台"
+  },
+  {
+   "id": "s5r2-04-12",
+   "severity": "minor",
+   "text": "前板開口下緣：照片約 Z 35.1，模型 36.11",
+   "status": "fixed",
+   "resolution": "開口下緣改 35.15"
+  },
+  {
+   "id": "s5r2-04-13",
+   "severity": "minor",
+   "text": "刻度窗框的顏色：照片是深色金屬，模型是黃銅",
+   "status": "fixed",
+   "resolution": "材質改鋼"
+  }
+ ],
+ "digest": {
+  "04": "71f37423fa8beb93328c"
+ },
+ "style": "clay"
+}

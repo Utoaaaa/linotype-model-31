@@ -1,0 +1,126 @@
+{
+ "stage": 5,
+ "round": 2,
+ "mechanism": "05",
+ "date": "2026-12-23",
+ "by": "C",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（左夾口楔與彈簧）",
+   "crop": [310, 980, 720, 1980],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": ["TR_Galley", "TR_GalleyFinger", "TR_SlugFin"],
+   "render": "verification/compare/img/s5_r2_05_01.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p024.jpg",
+   "source": "C52 p.14（E-578、E-692、E-1881）",
+   "crop": [220, 160, 720, 1250],
+   "view": "v:-34,-34,27:-14.6,-19.4,25.2:60:05",
+   "state": "cam=0",
+   "hide": ["JU_ViseFrame", "JU_ViseCap", "JU_ViseClosingLever"],
+   "render": "verification/compare/img/s5_r2_05_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p030.jpg",
+   "source": "EP31 Fig. 13（2、3 號安全停機桿與彈簧）",
+   "crop": [180, 880, 1340, 1080],
+   "view": "v:-30,-34,30:-3.0,-19.5,28.8:60:05",
+   "state": "cam=0",
+   "hide": ["JU_ViseFrame", "JU_ViseCap", "JU_ViseClosingLever", "JU_Wedge", "JU_WedgeSpring", "JU_WedgeBracket"],
+   "render": "verification/compare/img/s5_r2_05_03.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r2-05-01",
+   "severity": "major",
+   "text": "左夾口楔 E-578：C52 p.14 是一件到底的長桿（上下各一個長孔、下端一側有彈簧爪），Fig. 5 的下端在 Z 16.8，全長約 16.7 吋；模型分成上下兩件、以 BB-68 相接，下端到 Z 11.9",
+   "status": "fixed",
+   "resolution": "改成一件：上下兩個長孔、下端彈簧爪，下端 Z 16.62、長約 16.8 吋。中段往左偏一段讓開模盤小齒輪手把（目錄圖是直桿）"
+  },
+  {
+   "id": "s5r2-05-02",
+   "severity": "major",
+   "text": "閉合桿（15 號）左端的高度：Fig. 5 的叉端與橫銷在 h5 (375–442, 1772)＝Z 17.7（Y −19.4）；模型橫銷 Z 12.20，低 5.5 吋",
+   "status": "fixed",
+   "resolution": "橫銷抬到 Z 17.30，差 .4 吋。分叉由鍋腳下方繞上來，路徑為推定"
+  },
+  {
+   "id": "s5r2-05-03",
+   "severity": "minor",
+   "text": "楔彈簧下掛點：Fig. 5 的 h5 (402, 1772)＝X −14.43、Z 17.78；模型 X −15.25、Z 18.36，差 1.0 吋（.82、.58）",
+   "status": "fixed",
+   "resolution": "移到 X −14.91、Z 17.855（h5 投影 375.6, 1768.8），差 .49 吋。不能再往右：楔桿要繞過 CA_DiskPinionHandle。photo_h5 看得到，收集盤只擋住中下段一截"
+  },
+  {
+   "id": "s5r2-05-04",
+   "severity": "minor",
+   "text": "楔彈簧上掛點：Fig. 5 的 h5 (379, 1052)＝X −14.80、Z 31.11；模型 X −15.25、Z 30.96，差 .48 吋；彈簧全長露在外面，photo_h5 看得到",
+   "status": "fixed",
+   "resolution": "為了讓整支彈簧避開楔桿，掛點移到 X −15.27；第二輪出圖時 Z 30.955，差 .495 吋；之後把 Z 提高到 31.055，差 .47 吋"
+  },
+  {
+   "id": "s5r2-05-05",
+   "severity": "minor",
+   "text": "楔桿位置：Fig. 5 下端 h5 (407, 1825)＝X −14.34；模型下段 X −14.68，差 .34 吋",
+   "status": "fixed",
+   "resolution": "下段中心移到 X −14.36"
+  },
+  {
+   "id": "s5r2-05-06",
+   "severity": "minor",
+   "text": "BB-68 的用途：C52 p.14 是帶舌板的銷，用 BB-148 8-32×5/16 鎖住，裝在閉合桿端；模型是兩段楔桿之間的光銷，沒有 BB-148",
+   "status": "fixed",
+   "resolution": "BB-68 改裝在閉合桿端、加舌板與 BB-148"
+  },
+  {
+   "id": "s5r2-05-07",
+   "severity": "minor",
+   "text": "楔的調整螺絲 E-4352 與螺帽 D-802：C52 p.14 的 E-1881 下端看得到，Fig. 5 的 h5 (407, 1800–1825) 也有突出的尖端；模型 0 件",
+   "status": "fixed",
+   "resolution": "加上 JU_WedgeAdjustScrew、JU_WedgeAdjustNut，螺絲頂面承住鉸銷"
+  },
+  {
+   "id": "s5r2-05-08",
+   "severity": "minor",
+   "text": "停機桿（Fig. 13 的 2）中段有寬塊：長 55、寬 35 像素（全長 520），換成模型全長 12.7 吋是約 1.3×.85 吋；模型是直徑 .23–.33 的圓桿",
+   "status": "fixed",
+   "resolution": "加上 1.1×.73×.28 吋的寬塊；受兩側導座限制，比照片小約 .2×.1 吋"
+  },
+  {
+   "id": "s5r2-05-09",
+   "severity": "minor",
+   "text": "鎖緊手柄外形：Fig. 5 右手柄寬約 20 像素＝.35 吋、往外漸粗、圓頭；模型直徑 .30 等粗，端部有 .48 的圓盤",
+   "status": "fixed",
+   "resolution": "改成往外漸粗到 .36 的圓頭（第三輪再依 C52 p.10 改成分件的橫桿與旋頭）"
+  },
+  {
+   "id": "s5r2-05-10",
+   "severity": "minor",
+   "text": "停機桿彈簧（Fig. 13 的 3）：下端是寬約 50 像素（1.2 吋）的三角形大環；模型兩端都是約 .3 吋的普通鉤",
+   "status": "open",
+   "resolution": "大環掛在哪裡查不到（可能跨過停機桿掛在銷上），不推測；彈簧本身有作用"
+  },
+  {
+   "id": "s5r2-05-11",
+   "severity": "minor",
+   "text": "模滑座安全止動連桿與托架（Fig. 13 的 4、5；C52 p.28–29 F-7573、F-7570）：模型沒有",
+   "status": "open",
+   "resolution": "EP31 只說裝在上導件 22 與 Mold Gear Arm 上；連桿鉸在導件螺絲的哪一面、托架鎖在齒輪臂哪裡查不到，沒有照片看得到裝好的樣子，不推測"
+  },
+  {
+   "id": "s5r2-05-12",
+   "severity": "minor",
+   "text": "楔支架 E-1880：C52 p.14 與 LMP Fig. 5-11 的圓座上方有開縫的夾耳與 G-304 夾緊螺絲；模型是實心圓座",
+   "status": "fixed",
+   "resolution": "加上開縫夾耳與 JU_WedgeBushingScrew"
+  }
+ ],
+ "digest": {
+  "05": "b8eb9e1d5eab19a79b5d"
+ },
+ "style": "clay"
+}

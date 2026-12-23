@@ -1,0 +1,126 @@
+{
+ "stage": 7,
+ "round": 1,
+ "mechanism": "11",
+ "date": "2026-12-23",
+ "by": "主控",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9",
+   "crop": [
+    170,
+    1000,
+    1870,
+    2270
+   ],
+   "view": "photo_h9",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11",
+   "crop": [
+    240,
+    700,
+    1850,
+    2150
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7",
+   "crop": [
+    150,
+    160,
+    2280,
+    1810
+   ],
+   "view": "photo_h7",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10",
+   "crop": [
+    400,
+    400,
+    1600,
+    1860
+   ],
+   "view": "photo_h10",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6",
+   "crop": [
+    300,
+    900,
+    1720,
+    2160
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1",
+   "crop": [
+    230,
+    700,
+    1830,
+    2270
+   ],
+   "view": "photo_h1",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_06.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5",
+   "crop": [
+    180,
+    230,
+    1860,
+    2200
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_07.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "The Linotype Line 1949，Model 31 正面",
+   "crop": [
+    330,
+    900,
+    1750,
+    2000
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_08.jpg"
+  }
+ ],
+ "diffs": [],
+ "digest": {
+  "11": "25da76000be5e0eccf01"
+ },
+ "style": "clay"
+}

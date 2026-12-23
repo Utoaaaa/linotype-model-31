@@ -1,0 +1,112 @@
+{
+ "stage": 4,
+ "round": 3,
+ "mechanism": "02",
+ "date": "2026-12-23",
+ "by": "F",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（右前托架、承接臂、升降機構）",
+   "crop": [
+    450,
+    500,
+    1750,
+    1500
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_02_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（彈簧筒、軸殼、蝸輪箱）",
+   "crop": [
+    700,
+    1250,
+    1800,
+    2300
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_02_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7（停止 pawl、軸殼上端）",
+   "crop": [
+    700,
+    1000,
+    1600,
+    1900
+   ],
+   "view": "photo_h7",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_02_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10（左側：左前托架、承接臂、分框連桿、指示托架）",
+   "crop": [
+    100,
+    100,
+    2400,
+    1900
+   ],
+   "view": "v:-55,-4,60:20,-2,57:66:02.09.11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_02_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（曲柄、右前托架）",
+   "crop": [
+    1200,
+    100,
+    1950,
+    1700
+   ],
+   "view": "photo_h12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_02_05.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "CM-B（Model 31 No. 62558，右前：承接臂、庫框）",
+   "crop": [
+    560,
+    480,
+    1660,
+    1380
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_02_06.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "CM-B（Model 31 No. 62558，左前：左前托架、承接臂、手柄）",
+   "crop": [
+    850,
+    700,
+    1500,
+    1250
+   ],
+   "view": "photo_left",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_02_07.jpg"
+  }
+ ],
+ "diffs": [],
+ "digest": {
+  "02": "58eccd8cf5ae6b9f70ce"
+ },
+ "style": "clay"
+}

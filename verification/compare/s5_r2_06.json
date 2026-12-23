@@ -161,7 +161,7 @@
   {"id": "s5r2-06-05", "severity": "minor", "text": "長軸煞車稜角太利，實物是鑄件圓角", "status": "fixed", "resolution": "倒角加大到 .05"},
   {"id": "s5r2-06-06", "severity": "major", "text": "泵托架仍像骨架：A-735 是整片腹板，只有上緣一個長窗", "status": "fixed", "resolution": "下方腹板全部補滿，只留上緣長窗"},
   {"id": "s5r2-06-07", "severity": "minor", "text": "泵托架中間臂有大圓窗，實物沒有", "status": "fixed", "resolution": "圓窗取消"},
-  {"id": "s5r2-06-08", "severity": "minor", "text": "支撐托架 A-970 是方板、螺栓 2×2 排列；模型是帶狀、一列四支", "status": "open", "resolution": "拱架左腳這一段深度不到 1 吋，放不下兩列；要先改拱架接合面"},
+  {"id": "s5r2-06-08", "severity": "minor", "text": "支撐托架 A-970 是方板、螺栓 2×2 排列；模型是帶狀、一列四支", "status": "fixed", "resolution": "拱架左腳依照片改形後重做成方板 3.74×6.0、2×2 螺栓，見第三輪 s5r3-06-12"},
   {"id": "s5r2-06-09", "severity": "minor", "text": "支撐托架下方軸轂比實物短", "status": "open", "resolution": "左側緊鄰泵彈簧桿的軸轂，沒有空間加長"},
   {"id": "s5r2-06-10", "severity": "minor", "text": "煞車在實物上分前、後兩半夾合，模型是一件開縫", "status": "open", "resolution": "拆成兩件要改清單，列入尚未確定"},
   {"id": "s5r2-06-11", "severity": "minor", "text": "鍋腳上端與鍋套的交接沒有寬大的鑄造過渡", "status": "open", "resolution": "鍋腳以螺栓鎖在鍋套上，外形推定"}

@@ -11,7 +11,7 @@ from functools import lru_cache
 import numpy as np
 
 from . import geom as g, kin as K, matrix as M, params as P
-from .m04_delivery import FE_LEVER_X, FINGER_UP, STOP_L, STOP_TAIL, _clear, duplex, oil_covers, stop_c, tapered, JAW_AT, JAW_LEVER, JAW_LEVER_TOP
+from .m04_delivery import FE_LEVER_X, FE_TOP, FINGER_UP, STOP_L, STOP_TAIL, _clear, duplex, oil_covers, stop_c, tapered, JAW_AT, JAW_LEVER, JAW_LEVER_TOP
 from .m11_frame import FP_X
 from .path import SE_KNOTS
 
@@ -27,6 +27,8 @@ TB0, TB1 = T.STEP[3]                                  # 退回、拉回間隔楔
 KT = np.unique(np.concatenate([K.knots("transfer", step=1.0), np.arange(T0, TB1 + .6, .5)]))
 KBK = np.arange(TB1 - 19.0, TB1 + .01, .1)            # 退回末段：凸起推開釋放桿的鉤、頂起導軌右端後離開
 KS = np.unique(np.concatenate([K.knots("second_elevator", step=1.0), SE_KNOTS]))
+(SE_GO, SE_DOWN), (SE_RISE, SE_END) = (m[:2] for m in K.moves("second_elevator"))        # 第二升降：離開上位、坐到通道；離開通道、回到上位
+SPM = K.moves("safety_pawl_se")                       # 安全 pawl 凸輪片：推開、放回……
 
 
 # ── 間隔楔 pawl 53：叉形板，以樞軸掛在桿頭 ───────────────────
@@ -181,16 +183,44 @@ def _line_stop_guard(A):
     外形由 EP31 Fig. 5 護罩下方露出的部分讀得；背面看不到，螺絲位置放在滑座導軌下方 C。
     """
     y0, y1 = FY1 + .22, FY1 + .32                     # 板：在滑座導軌與移轉桿後面
-    out = [(-9.05, 45.42), (-11.3, 45.38), (-15.6, 46.15), (-16.3, 46.75), (-16.3, 47.55), (-15.9, 48.55), (-13.0, 48.95), (-11.25, 48.95), (-11.25, 47.35), (-9.05, 47.35)]
-    lip = [(-11.3, 45.38), (-11.3, 45.48), (-15.56, 46.25), (-15.6, 46.15)]
-    pts = [(-9.45, 45.75), (-10.75, 45.75)]
+    w = lambda *q: [(FINGER + x, ZT + z) for x, z in q]       # 相對手指右面、字模底
+    out = w((-1.675, -1.05), (-3.925, -1.09), (-8.225, -.32), (-8.925, .28), (-8.925, 1.08), (-8.525, 2.08), (-5.625, 2.48), (-3.875, 2.48), (-3.875, .88), (-1.675, .88))
+    lip = w((-3.925, -1.09), (-3.925, -.99), (-8.185, -.22), (-8.225, -.32))
+    pts = w((-2.075, -.72), (-3.375, -.72))
     gd = A.add("RE_LineStopGuard", g.union(g.ex("y", g.fillet(out, [.1, .1, .2, .3, .2, .3, .1, .1, .05, .1]), y0, y1), g.ex("y", lip, FY0 + .1, y1 - .01),
-                                           *[g.cyl((x, FY1, z), (x, y1 - .01, z), .24, 28) for x, z in pts]), (-10.75, y0, 45.75), parent="FR_FacePlate", bevel=.01)
+                                           *[g.cyl((x, FY1, z), (x, y1 - .01, z), .24, 28) for x, z in pts]), (pts[1][0], y0, pts[1][1]), parent="FR_FacePlate", bevel=.01)
     A.cut(gd, g.hole((FINGER - 2.8, FY1, ZT - .10), (FINGER - 2.8, FY1 + 2, ZT - .10), .21))      # 讓開導軌的螺絲頭
+    # 往後壓出的長槽（C51-2 p.264 E-4454 中段，長約 4.3、高 1.1）：移轉桿在槽裡走
+    rib = g.fillet(w((-8.45, .55), (-4.15, .30), (-4.15, 1.40), (-8.45, 1.40)), .2)
+    A.fuse(gd, g.ex("y", rib, y1 - .06, y1 + .22))
+    A.cut(gd, g.ex("y", g.ccw(g.inset(rib, .09).tolist()), y0 - .1, y1 + .13))
     for x, z in pts:
         A.cut(gd, g.hole((x, FY1 + .20, z), (x, FY1 + 1, z), .185))
         A.add("RE_LineStopGuardWasher", g.cyl((x, FY1 + .201, z), (x, FY1 + .257, z), .167, 28, bore=.097), (x, FY1 + .22, z), parent=gd, bevel=0)
         A.screw("RE_LineStopGuardScrew", .19, .50, (x, FY1 + .258, z), (0, -1, 0), "round", through=[gd], into="FR_FacePlate", parent=gd, hh=.12, hd=.33)
+    _line_stop_cover(A, gd, y0, y1)
+
+
+def _line_stop_cover(A, gd, y0, y1):
+    """移轉桿護罩 E-4453（C51-2 p.264；EP31 Fig. 5 #30）：薄殼，右段深而高、中間斜轉折、左段收斂。
+
+    頂上以鉸銷 E-4455 掛在護板 E-4454 的兩個耳上，右下以螺絲 I-2338 鎖在面板架前面；底面開口讓移轉桿的爪與行擋塊的尾端進出。
+    """
+    xr, xm, xl = P.X_JAW[0] - 1.15, P.X_JAW[0] - 3.90, P.X_JAW[0] - 8.66      # EP31 Fig. 5：右緣 −8.54、轉折 −11.3、左端 −16.06
+    yf, ys, t = YL - 1.60, YL - .68, .10              # 右段前面、左段前面、壁厚
+    out = g.fillet([(xl, ZT + .94), (xm, ZT + .23), (xr, ZT + .23), (xr, ZT + 2.78), (xm, ZT + 2.78), (xl, ZT + 2.36)], [.3, .5, .2, .2, .5, .3])
+    top = lambda yb: g.fillet(g.ccw([(xl, yb), (xl, ys), (xm - .55, ys), (xm + .1, yf), (xr, yf), (xr, yb)]), [0, .25, .45, .45, .25, 0])         # 壓製的薄鐵：轉折都是圓的
+    shell = g.cut(g.common(g.ex("y", out, yf - 1, FY0), g.ex("z", top(FY0), ZT - 1, ZT + 4)),
+                  g.common(g.ex("y", g.inset(out, t).tolist(), yf - 1, FY0 + 1), g.ex("z", g.inset(top(FY0 + 1), t).tolist(), ZT - 1, ZT + 4)),
+                  g.box(xr - .2, xr + .3, yf + t, FY0 + 1, ZT + .35, ZT + 2.66),
+                  g.box(xl + .9, xm + .1, ys + t, FY0 - .75, ZT, ZT + 1.05), g.box(xl + .9, xl + 3.2, ys + t, FY0 + 1, ZT, ZT + 1.05), g.box(xm + .05, xr + .25, yf + t, FY0 - .75, ZT, ZT + .60))
+    xh, yh, zh = xm - .80, y0 - .08, ZT + 2.60        # 鉸銷：在護板 E-4454 上緣最高的一段
+    q = (xr - .45, FY0 - .12, ZT)                     # 螺絲
+    cv = A.add("RE_LineStopCover", g.union(shell, g.box(xh - .22, xh + .22, FY0 - .3, yh, zh, zh + .09), g.cyl((xh - .22, yh, zh), (xh + .22, yh, zh), .13, 28),
+                                           g.box(q[0] - .30, q[0] + .30, q[1], FY0 - .001, ZT - .20, ZT + .30)), (xm, FY0, ZT + 1.5), parent="FR_FacePlate", mat="SteelPaint", bevel=.01)
+    A.fuse(gd, *[g.box(xh + a, xh + b, yh - .13, y1, ZT + 2.20, zh + .13) for a, b in ((-.44, -.225), (.225, .44))])
+    A.pin("RE_LineStopCoverPin", .156, (xh - .46, yh, zh), (xh + .46, yh, zh), through=[gd, cv], parent=gd)
+    A.screw("RE_LineStopCoverScrew", .19, .50, q, (0, 1, 0), "fil", through=[cv], into="FR_FacePlate", parent=cv, hh=.16, hd=.32)
 
 
 def _transfer_slide(A):
@@ -216,8 +246,6 @@ def _transfer_slide(A):
     for x in (f - 3.405, f - 2.40):
         A.screw("RE_LineStopRodScrew", .164, .3125, (x, rb, ZT + .54), (0, -1, 0), "flat", through=[rod], into=sl, parent=rod, hd=.30)
     A.touch(rod.name, "DL_FELineStop", "移轉桿把行擋塊推回右端", .02)
-    # 護罩的底面開口：移轉桿的爪與夾板升上來時的行擋塊尾端由此進去（EP31 Fig. 5：護罩下方露出後面的護板）
-    A.cut("FR_CoverSlide", g.box(-15.2, -8.3, -18.47, FY0 + .5, ZT, ZT + .60))
     _line_stop_guard(A)
     A.cut("FR_FacePlate", g.box(FP_X[0] - .3, -10.5, FY0 - 1, FY1 + 1, ZT + .15, ZT + .93))      # 滑道往左開到底：滑座左緣比滑道長
     # 手指 D-3154：由滑座右上往上，跨過後夾板再伸進前後夾板之間（LMP Fig. 4-17「由夾板上方開口伸入」）；
@@ -230,7 +258,10 @@ def _transfer_slide(A):
                      g.box(u0, u1, YL + .21, ya[1] - .02, ZT + BRIDGE[0], ZT + BRIDGE[1] - .17), g.box(u0 + .15, u1, YL + .21, ya[1] - .02, ZT + BRIDGE[0], ZT + BRIDGE[1] - .002),
                      g.box(u0, u1, YL + .21, YL + .29, ZT + .20, ZT + BRIDGE[0] + .1),
                      g.box(u0, f, YL + .21, YL + .28, ZT + .20, ZT + .66), g.box(w0, f - .1, YL - .24, YL + .25, ZT + .20, ZT + .50),
-                     g.box(f - .16, f, YL - .24, YL + .28, ZT + .20, ZT + .66)),
+                     g.box(f - .16, f, YL - .24, YL + .28, ZT + .20, ZT + .66),
+                     # 往下的舌片（C51-2 p.264 D-3154、EP31 Fig. 5 #31：下端在字模底以下約 1.0），推字模的下半
+                     # 前面在 YL−.115 以後：第二行程末段（約 305°）第一升降已開始下降，行擋塊下緣的斜唇（到 YL−.135）由舌片前面落下
+                     g.ex("x", [(YL - .20, ZT + .21), (YL - .20, ZT + .17), (YL - .115, ZT + .12), (YL - .115, ZT - .92), (YL - .04, ZT - 1.00), (YL + .10, ZT - 1.00), (YL + .20, ZT - .88), (YL + .20, ZT + .21)], w0, f)),
              (f, YL, ZT + .4), parent=sl, bevel=0)
     for x in (f - .62, f + .09):
         # D-168 只有 1/4 吋長，所以頭沉到手指根部的深孔底
@@ -267,7 +298,7 @@ def _transfer_slide(A):
              (sx, ym, sz), parent=sh, cast=dict(fillet=.12, round_=.04, voxel=.05))
     # 叉口：連桿相對長桿擺動的範圍
     slot = [g.ex("y", g.circle(*top, .44, 40), ly[0] - .02, ly[1] + .02)]
-    for t in (0.0, 252, 258, 262, TE):
+    for t in (0.0, T0 + 3, T0 + 9, T0 + 13, TE):
         e = np.array(K.roty((p + T.s(t), pz), -T.lever(t), (sx, sz))) - top
         e /= np.linalg.norm(e)
         slot.append(g.ex("y", g.thick([top, tuple(np.array(top) + e * 1.3)], [.46, .46], 0), ly[0] - .02, ly[1] + .02))
@@ -277,8 +308,8 @@ def _transfer_slide(A):
     yk = sum(ly) / 2
     lk = add("RE_TransferLink", g.ex("y", g.thick([(p, pz), top], [.40, .40], 0), *ly, [g.hcircle(p, pz, .1265), g.hcircle(*top, .1265)], ch=.02), (p, yk, pz), parent=sl)
     A.aim(lk, lv, (top[0], yk, top[1]), {"cam": KT})
-    A.pin("RE_Screw", .25, (p, ly[0] - .015, pz), (p, sy[1] - .01, pz), through=[sl], parent=sl)
-    A.pin("RE_Screw", .25, (top[0], ky[0] + .01, top[1]), (top[0], ky[1] - .01, top[1]), parent=lv)
+    A.pin("RE_TransferLinkPin", .25, (p, ly[0] - .015, pz), (p, sy[1] - .01, pz), through=[sl], parent=sl)
+    A.pin("RE_TransferLinkScrew", .25, (top[0], ky[0] + .01, top[1]), (top[0], ky[1] - .01, top[1]), parent=lv)
     # 短臂 44：在立柱內、前軸承後面，往下接螺旋扣
     ax, az = T.arm(0)
     ys = cy0 + 1.70                                   # 轂前面
@@ -286,7 +317,7 @@ def _transfer_slide(A):
     sa = add("RE_ShortArm", [g.cyl((sx, ys, sz), (sx, ys + .85, sz), .72), g.ex("y", g.thick([(sx, sz), (ax, az)], [.72, .42], 0), *pa), g.cyl((ax, pa[0], az), (ax, pa[1], az), .34)],
              (sx, sum(pa) / 2, sz), parent=sh, cast=dict(fillet=.10, round_=.04, voxel=.05))
     A.cut(sa, g.hole((sx, ys - 1, sz), (sx, ys + 2, sz), .502))
-    A.screw("RE_Screw", .25, .22, (sx, ys + .60, sz - .725), (0, 0, 1), "set", into=sa, parent=sa)
+    A.screw("RE_ShortArmScrew", .25, .22, (sx, ys + .60, sz - .725), (0, 0, 1), "set", into=sa, parent=sa)
     A.cut("FR_Column", g.box(P.COL["x1"] - 2.2, P.COL["x1"] - .70, ys - .15, ys + 1.0, sz - 5.2, sz + 1.0), g.cyl((sx, ys - .06, sz), (sx, ys + .92, sz), .77),        # 橫隔與右壁內面讓開短臂
           g.box(ax - .5, ax + .34, ys - .75, ys - .10, az - .45, az + .45))
     # 滾子臂 40：軸後端，氣缸後面
@@ -297,11 +328,12 @@ def _transfer_slide(A):
     cl = add("RE_TransferCamLever",
              [g.cyl((sx, y0, sz), (sx, y1, sz), .84), g.ex("y", g.hull_circles([(sx, sz, .72), (xo + .30, rz + .1, .32)]), y0 + .06, y0 + .62),
               g.box(xo, xo + .60, y0 + .06, yr + 1.02, rz - .36, rz + .40), g.ex("y", g.hull_circles([(rx, rz, .34), (xo + .28, rz, .36)]), yr + .56, yr + 1.02),
-              g.box(sx - 1.12, sx - .2, y0 + .1, y1 - .1, sz - .32, sz + .32)],
+              g.box(sx - 1.24, sx - .2, y0 + .08, y1 - .08, sz - .80, sz + .38)],
              (sx, (y0 + y1) / 2, sz), parent=sh, cast=dict(fillet=.12, round_=.05, voxel=.06))
     A.cut(cl, g.hole((sx, y0 - 1, sz), (sx, y1 + 2, sz), .502), g.box(sx - 1.4, sx, y0 - .5, y1 + .5, sz - .05, sz + .05), g.cyl((rx, yr - .5, rz), (rx, yr + .52, rz), r + .06))
-    A.screw("RE_Screw", .375, .62, (sx - .84, (y0 + y1) / 2, sz + .32), (0, 0, -1), "hex", through=[cl], parent=cl, hh=.22, hd=.56, spot=.4)
-    pn = A.pin("RE_Screw", .375, (rx, yr - .46, rz), (rx, yr + 1.0, rz), through=[cl], parent=cl)
+    # B-452 1/2-12×2；p.264 的圖有兩個夾緊耳，這裡的轂只容得下一支
+    A.screw("RE_TransferClampScrew", .5, 2.0, (sx - .82, (y0 + y1) / 2, sz + .38), (0, 0, -1), "hex", through=[cl], parent=cl, hh=.375, hd=.75, spot=.45)
+    pn = A.pin("RE_TransferCamRollPin", .375, (rx, yr - .46, rz), (rx, yr + 1.0, rz), through=[cl], parent=cl)
     ro = add("RE_TransferCamRoll", g.cyl((rx, yr - .44, rz), (rx, yr + .44, rz), r, 64, ch=.03, bore=.191), (rx, yr, rz), parent=pn)
     A.drive(ro, "ry", "cam", lambda t: K.spin(11, t), np.arange(0, 361, 1.0))
     A.turn(ro, (0, 1, 0))
@@ -311,7 +343,7 @@ def _transfer_slide(A):
     yh = cy0 + 3.80
     half = max(T.lever(t) for t in KT) / 2
     qx, qz = K.roty((sx - 2.9, sz), -half, (sx, sz))
-    hk = add("RE_TransferHook", [g.cyl((sx, yh - .42, sz), (sx, yh + .42, sz), .72), g.ex("y", g.thick([(sx, sz), K.roty((sx - 1.6, sz - .18), -half, (sx, sz)), (qx, qz)], [1.1, .52, .48], 0), yh - .16, yh + .16)],
+    hk = add("RE_TransferHook", [g.cyl((sx, yh - .90, sz), (sx, yh + .60, sz), .72), g.ex("y", g.thick([(sx, sz), K.roty((sx - 1.6, sz - .18), -half, (sx, sz)), (qx, qz)], [1.1, .52, .48], 0), yh - .16, yh + .16)],
              (sx, yh, sz), parent=sh, cast=dict(fillet=.14, round_=.05, voxel=.06))
     A.cut(hk, g.hole((sx, yh - 1, sz), (sx, yh + 1, sz), .502), g.hole((qx, yh - 1, qz), (qx, yh + 1, qz), .118))
     zc = P.COL["z1"]
@@ -319,8 +351,8 @@ def _transfer_slide(A):
     A.spring("RE_TransferSpring", hk, (qx, yh, qz), "FR_Column", (xb, yh, hz), 1.215, .160, 51, {"cam": KT})
     dz = .36 - .020 - .11 - .080 - .006               # 鉤底貼著彈簧鉤的線材（間隙 .006）
     J = [(0, zc + .30 - hz), (0, .95 + dz), (.05, .82 + dz), (.31, .56 + dz), (.36, .44 + dz)] + [(.36 * math.cos(q), .020 + dz + .36 * math.sin(q)) for q in np.radians(np.arange(0, -196, -15))]
-    add("RE_Screw", g.union(g.rod([(xb + a, yh, hz + b) for a, b in J], .11), g.nut_ring((xb, yh, zc - .025), (0, 0, 1), .10, .20, .36)), (xb, yh, zc), parent="FR_Column", bevel=0)
-    A.cut("FR_Column", g.cyl((sx, yh - .5, sz), (sx, yh + .5, sz), .77), g.hole((xb, yh, hz + 1.1), (xb, yh, zc + .4), .132), g.hole((xb + .02, yh, sz - 2), (xb + .02, yh, hz + .2), .80), g.box(xb - .5, xb + .5, yh - .5, yh + .5, zc - .025, zc + .6))
+    add("RE_TransferSpringHook", g.union(g.rod([(xb + a, yh, hz + b) for a, b in J], .11), g.nut_ring((xb, yh, zc - .025), (0, 0, 1), .10, .20, .36)), (xb, yh, zc), parent="FR_Column", bevel=0)
+    A.cut("FR_Column", g.cyl((sx, yh - .98, sz), (sx, yh + .98, sz), .77), g.hole((xb, yh, hz + 1.1), (xb, yh, zc + .4), .132), g.hole((xb + .02, yh, sz - 2), (xb + .02, yh, hz + .2), .80), g.box(xb - .5, xb + .5, yh - .5, yh + .5, zc - .025, zc + .6))
 
 
 # ── 間隔楔桿與 pawl ──────────────────────────────────────────
@@ -333,12 +365,13 @@ def _spaceband(A):
     sh = add("RE_SpacebandLeverShaft", g.cyl((sx, l0 - .05, sz), (sx, cy1 + .75, sz), .4375, 48, ch=.04), (sx, -7.0, sz), parent=None)
     A.drive(sh, "ry", "cam", T.sb, KT)
     A.turn(sh, (0, 1, 0))
-    add("RE_Screw", g.ring([(0, .4395), (0, .70), (.34, .70), (.34, .4395)], (sx, cy1 + .36, sz), (0, 1, 0)), (sx, cy1 + .5, sz), parent=sh, bevel=.02)
-    A.cut("FR_Column", g.hole((sx, P.COL["y0"] - 1.5, sz), (sx, cy1 + .9, sz), .4395), g.cyl((sx, cy1 + .34, sz), (sx, cy1 + 1.2, sz), .76))      # 軸穿過立柱底座；後端的環 B-102
+    co = add("RE_SpacebandShaftCollar", g.ring([(0, .4395), (0, .94), (.34, .94), (.34, .4395)], (sx, cy1 + .36, sz), (0, 1, 0)), (sx, cy1 + .5, sz), parent=sh, bevel=.02)
+    A.screw("RE_SpacebandCollarScrew", .25, .50, (sx, cy1 + .53, sz + .941), (0, 0, -1), "set", into=co, parent=co)
+    A.cut("FR_Column", g.hole((sx, P.COL["y0"] - 1.5, sz), (sx, cy1 + .9, sz), .4395), g.cyl((sx, cy1 + .34, sz), (sx, cy1 + 1.2, sz), 1.0))      # 軸穿過立柱底座；後端的環 B-102
     # 長桿 B-359：後柱（螺旋扣接點）以上往右彎；頂端往前彎，由移轉桿叉頭的上方越過
     att = T._attp(0.0)
-    path = [(sx, ym, sz), (4.33, ym, 25.0), (att[0] - .52, ym, att[1]), (6.85, ym, 33.4), (7.5, ym, 36.0), (8.4, ym, 39.0), (9.66, ym, 44.2), (9.95, -13.6, 45.5),
-            (10.2, -14.5, 47.2), (10.5, -15.1, 48.35), (10.62, -15.7, 48.68), (10.62, YL + .42, 48.72)]
+    path = [(sx, ym, sz), (sx - 1.77, ym, sz + 5.1), (att[0] - .52, ym, att[1]), *[(sx + x, ym, sz + z) for x, z in ((.75, 13.5), (1.4, 16.1), (2.3, 19.1))],
+            (px - .86, ym, pzz - 3.56), *[(px + x, YL + y, pzz + z) for x, y, z in ((-.57, 3.4, -2.26), (-.32, 2.5, -.56), (-.02, 1.9, .59), (.10, 1.3, .92), (.10, .42, .96))]]
     # 頭部：在兩桿最近的姿態（TE）下設計，再轉回正常位置
     b = T.sb(TE)
     cx, cz = _pivot(TE)
@@ -351,12 +384,12 @@ def _spaceband(A):
             turn(g.ex("y", g.hull_circles([(cx, cz, .19), (cx + .12, bz - .1, .30)]), YL - .165, YL + .165)), turn(g.box(cx - .20, cx + .36, YL - .165, by + .2, bz - .30, bz + .22)),
             g.box(px - .05, px + .40, YL - .41, YL - .10, pzz + .32, pzz + .60)]
     lv = add("RE_SpacebandLever", [tapered(path, [.60, .515, .485, .42, .40, .39, .34, .30, .28, .27, .27, .28], [.24] * 7 + [.23, .22, .21, .20, .21], 1.0),
-                                   g.cyl((sx, l0 + .01, sz), (sx, l1 - .01, sz), .80), g.cyl((att[0], ym, att[1]), (att[0], YL + 5.52, att[1]), .28),
+                                   g.cyl((sx, l0 + .01, sz), (sx, l1 - .01, sz), .80), g.cyl((sx + .6, ym, sz), (sx + 1.12, ym, sz), (l1 - l0) / 2 - .01), g.cyl((att[0], ym, att[1]), (att[0], YL + 5.52, att[1]), .28),
                                    g.ex("y", g.hull_circles([(*att, .34), (att[0] - .45, att[1], .46)]), l0 + .01, l1 - .01), *head],
              (sx, ym, sz), parent=sh, cast=dict(fillet=.08, round_=.035, voxel=.05))
     A.cut(lv, g.hole((sx, l0 - 1, sz), (sx, l1 + 1, sz), .4395), g.hole((px, YL - 1, pzz), (px, YL + .5, pzz), .080),
-          g.box(11.075, 13, YL - 1, FY0 + .3, pzz - .9, pzz + 1.5))      # 頭部右側銑平：正常位置時離組字入口下板的左緣（X 11.13）.05
-    A.screw("RE_Screw", .3125, .36, (sx + .82, ym, sz), (-1, 0, 0), "set", into=lv, parent=lv)
+          g.box(px + .555, px + 2.5, YL - 1, FY0 + .3, pzz - .9, pzz + 1.5))      # 頭部右側銑平：正常位置時離組字入口下板的左緣（X 11.13）.05
+    A.screw("RE_SpacebandLeverScrew", .375, .75, (sx + .4395 + .752, ym, sz), (-1, 0, 0), "set", into=lv, parent=lv)       # B-85 3/8-16×3/4
     # 緩衝塊 55（B-235）
     q = home(bx, bz)
     bu = add("RE_Buffer", turn(g.union(g.cyl((bx, by, bz), (bx + .155, by, bz), .20, 28, ch=.02), g.cyl((bx + .1, by, bz), (bx + .62, by, bz), .09, 20))), (q[0], by, q[1]), parent=lv, bevel=0)
@@ -371,15 +404,15 @@ def _spaceband(A):
     L = float(np.linalg.norm(d))
     u = d / L
     q = lambda s: (ax + u[0] * s, ty, az + u[1] * s)
-    tb = add("RE_Turnbuckle", g.union(*[g.cyl((c[0], y0, c[1]), (c[0], y1, c[1]), .28, 32) for c in ((ax, az), att)],
-                                      g.cyl(q(.2), q(L - .2), .115, 20), g.cyl(q(L * .26), q(L * .74), .17, 24, ch=.03), g.cyl(q(L * .19), q(L * .25), .18, 6), g.cyl(q(L * .75), q(L * .81), .18, 6)), (ax, ty, az), parent="RE_ShortArm", bevel=0)
+    tb = add("RE_Turnbuckle", g.union(*[g.cyl((c[0], y0, c[1]), (c[0], y1, c[1]), .33, 32) for c in ((ax, az), att)],
+                                      g.cyl(q(.2), q(L - .2), .125, 20), g.cyl(q(L * .28), q(L * .72), .24, 32, ch=.03), g.cyl(q(L * .22), q(L * .272), .22, 6), g.cyl(q(L * .728), q(L * .78), .22, 6)),(ax, ty, az), parent="RE_ShortArm", bevel=0)
     for c in ((ax, az), att):
         A.cut(tb, g.hole((c[0], y0 - 1, c[1]), (c[0], y1 + 1, c[1]), .127))
     A.aim(tb, lv, (att[0], ty, att[1]), {"cam": KT})
-    A.pin("RE_Screw", .25, (ax, y0 - .03, az), (ax, P.COL["y0"] + 2.0, az), through=["RE_ShortArm"], parent="RE_ShortArm")
-    A.pin("RE_Screw", .25, (att[0], y0 - .7, att[1]), (att[0], y1 + .02, att[1]), through=[lv], parent=lv)
+    A.pin("RE_TurnbucklePin", .25, (ax, y0 - .03, az), (ax, P.COL["y0"] + 2.0, az), through=["RE_ShortArm"], parent="RE_ShortArm")
+    A.pin("RE_TurnbucklePin", .25, (att[0], y0 - .7, att[1]), (att[0], y1 + .02, att[1]), through=[lv], parent=lv)
     # 立柱前壁的弧形窗：後柱由此伸進立柱
-    w = [(*K.roty(att, T.sb(t), (sx, sz)), .40) for t in (0, 257, 262, 270, TE)]
+    w = [(*K.roty(att, T.sb(t), (sx, sz)), .40) for t in (0, T0 + 8, T0 + 13, T1, TE)]
     A.cut("FR_Column", *[g.ex("y", g.hull_circles([a, c]), P.COL["y0"] - .6, P.COL["y0"] + 1.0) for a, c in zip(w[:-1], w[1:])])
     # pawl 53（B-243）：叉口朝左跨住手指頸；推面在齒的右側
     h, z0 = T.PAWL_HOME, ZT
@@ -393,9 +426,9 @@ def _spaceband(A):
                      g.box(xp - .07, xp + .07, YL + .572, YL + .605, z0 + 1.53, z0 + 1.75), g.cyl((xp, YL + .58, pzz + PAD[1]), (xp, YL + .77, pzz + PAD[1]), PAD_R, 24)),
              (px, YL, pzz), parent=lv, bevel=0)
     A.cut(pw, g.hole((px, YL - 1, pzz), (px, YL + .55, pzz), .080))
-    A.pin("RE_Screw", .156, (px, YL - .395, pzz), (px, YL + .395, pzz), parent=lv)       # B-100 印刷長 .880；這裡取 .79，讓開前耳軌的防升唇
+    A.pin("RE_SpacebandPawlPin", .15625, (px, YL - .395, pzz), (px, YL + .465, pzz), parent=lv)       # B-100 5/32×.860（C51-2 p.267）：前端讓開前耳軌的防升唇，多的長度放在後面
     t0 = _drop()
-    KL = np.unique(np.concatenate([KT, np.linspace(t0 - .3, t0 + _fall(), 24), np.arange(249, 262, .1), KBK, np.arange(_off() - 1.02, _off() - .01, .05), np.linspace(_off() - .02, _off() + 1.4, 15)]))
+    KL = np.unique(np.concatenate([KT, np.linspace(t0 - .3, t0 + _fall(), 24), np.arange(T0, T0 + 13, .1), KBK, np.arange(_off() - 1.02, _off() - .01, .05), np.linspace(_off() - .02, _off() + 1.4, 15)]))
     A.drive(pw, "ry", "cam", lambda t: pawl(t) - T.sb(t), KL)
     A.turn(pw, (0, 1, 0))
     A.touch(pw.name, "AS_SBSleeve", "推面推著間隔楔的耳", .05)
@@ -406,7 +439,7 @@ def _spaceband(A):
     A.spring("RE_SpacebandPawlSpring", lv, (e[0] + .04, e[1], pzz + 1.26), pw, (*e, z0 + 1.506), .199, .020, 13, {"cam": KL}, ends="closed")      # 下端留 .045：pawl 相對桿頭轉 23 度時線圈不咬進板面
     e = (px + .24, YL - .285)
     zs = pzz + .155 - .025 * .24 / .34 + .035
-    A.screw("RE_Screw", .138, .42, (*e, zs + .42), (0, 0, -1), "set", into=lv, parent=lv)
+    A.screw("RE_PawlStopScrew", .138, .42,(*e, zs + .42), (0, 0, -1), "set", into=lv, parent=lv)
     # 導軌 76：左端以銷鉸在通道後板的托座上，右端下彎
     ry = (YL + .612, YL + .775)
     hx, hz = HINGE
@@ -418,8 +451,8 @@ def _spaceband(A):
     A.fuse("RE_ChannelBack", g.box(hx - .20, hx + .25, YL + .60, YL + .90, ZT + 1.0, ZT + 1.44), g.box(hx - .20, hx + .25, YL + .785, YL + .90, ZT + 1.0, ZT + 1.95))
     # 鎖片 58：鎖在通道前板右端，平時放下；重鑄時扳起來擋住 pawl
     lp = add("RE_PawlLatch", g.ex("y", g.fillet([(7.05, ZT + .90), (9.20, ZT + .84), (9.20, ZT + 1.30), (8.95, ZT + 1.52), (8.55, ZT + 1.52), (8.40, ZT + 1.22), (7.05, ZT + 1.28)], .08), YL - .862, YL - .802), (7.28, YL - .83, ZT + 1.09), parent="RE_ChannelFront", bevel=0)
-    A.screw("RE_Screw", .19, .28, (7.28, YL - .862, ZT + 1.09), (0, 1, 0), "fil", through=[lp], into="RE_ChannelFront", parent="RE_ChannelFront", hh=.09, hd=.32)
-    A.pin("RE_Screw", .0625, (hx, ry[0] - .005, ZT + hz), (hx, YL + .89, ZT + hz), through=["RE_ChannelBack"], parent="RE_ChannelBack")
+    A.screw("RE_PawlLatchScrew", .19, .28, (7.28, YL - .862, ZT + 1.09), (0, 1, 0), "fil", through=[lp], into="RE_ChannelFront", parent="RE_ChannelFront", hh=.09, hd=.32)
+    A.pin("RE_HingedRailScrew", .0625, (hx, ry[0] - .005, ZT + hz), (hx, YL + .89, ZT + hz), through=["RE_ChannelBack"], parent="RE_ChannelBack")
 
 
 # ── 移轉通道、中間齒條、釋放桿 ───────────────────────────────
@@ -439,12 +472,14 @@ def _channel(A):
     add = A.add
     o = (0, YL, ZT)
     fr = add("RE_ChannelFront", [g.box(XC0, XC1, YL - .80, YL - .56, ZT - 4.25, ZT + 1.48),
-                                 *[g.box(x, x + .8, YL - .80, FY0, ZT - 4.25, ZT - 3.85) for x in (-1.5, 1.7)]], (2.8, YL - .7, ZT), parent="FR_FacePlate")
-    bk = add("RE_ChannelBack", [g.box(XC0, XC1, YL + .40, FY0, ZT - 3.75, ZT - .72), g.box(XC0, XC1, YL + .47, FY0, ZT - .75, ZT + .56), g.box(XC0, XC1, YL + .47, YL + .65, ZT + .5, ZT + 1.46)], (2.8, YL + .6, ZT), parent="FR_FacePlate")
-    for x in (-1.1, 2.1):                                 # 兩腳避開間隔楔鍵的橫桿 AS_SBKeyLever（X ≥ 2.95）
-        A.screw("RE_Screw", .25, .9, (x, YL - .80, ZT - 4.05), (0, 1, 0), "flat", through=[fr], into="FR_FacePlate", parent=fr)
-    for x in (-.8, 3.2, 6.8):
-        A.screw("RE_Screw", .19, .95, (x, YL + .40, ZT - 2.10), (0, 1, 0), "flat", through=[bk], into="FR_FacePlate", parent=bk)
+                                 *[g.box(x, x + .8, YL - .80, YL - .002, ZT - 4.25, ZT - 3.55) for x in (-1.5, 2.1)]], (2.8, YL - .7, ZT), parent="FR_FacePlate")
+    bk = add("RE_ChannelBack", [g.box(XC0, XC1, YL + .40, FY0, ZT - 3.75, ZT - .72), *[g.box(x, x + .8, YL, FY0, ZT - 4.25, ZT - 3.55) for x in (-1.5, 2.1)], g.box(XC0, XC1, YL + .47, FY0, ZT - .75, ZT + .56), g.box(XC0, XC1, YL + .47, YL + .65, ZT + .5, ZT + 1.46)], (2.8, YL + .6, ZT), parent="FR_FacePlate")
+    for x in (-1.27, 2.64):                              # 兩腳避開間隔楔鍵的橫桿 AS_SBKeyLever（X ≥ 2.95），所以照片右下的第三支沒有做
+        # D-717 1/4-24×1 3/16：前板鎖在後板的腳上，後板再鎖在面板架（目錄把兩板列為一組 D-6691）；頭在前板正面（EP31 Fig. 5）
+        A.screw("RE_ChannelFrontScrew", .25, 1.1875, (x, YL - .80, ZT - 3.80), (0, 1, 0), "fil", through=[fr], into=bk, parent=fr, hh=.12, hd=.44)
+    A.cut(fr, g.ex("y", g.rrect(-.85, ZT - 3.98, 2.25, ZT - 3.80, .08), YL - 1, YL - .75))         # 兩支螺絲之間的長淺槽（同圖）
+    for x in (-.8, 3.2, 6.8):                             # D-31 3/8-16×3/4
+        A.screw("RE_ChannelBackScrew", .375, .75, (x, YL + .40, ZT - 2.10), (0, 1, 0), "fil", through=[bk], into="FR_FacePlate", parent=bk, hh=.18, hd=.5625, seat=.20)
     # 間隔楔耳承軌：兩側全長；前軌上方有防升起的溝（LMP Fig. 6-17）
     fc = [(-.558, .95), (-.385, 1.06), (-.385, EAR), (-.475, EAR), (-.475, EAR + .125), (-.402, EAR + .125), (-.402, 1.478), (-.558, 1.478)]
     add("RE_SpacebandRail", g.ex("x", fc, XC0, XC1).move(*o), (2.8, YL - .45, ZT + 1.1), parent=fr)
@@ -462,7 +497,7 @@ def _channel(A):
     gd = add("RE_FEGuide", g.union(g.box(FE_LEVER_X[0] + .25, b, YL - .16, YL + .16, g0, g1), g.box(b - .9, b + .02, YL - .66, YL - .155, g0, g1),
                                    g.box(b, xp[1], YL - .80, YL - .42, g0, g1), g.box(*xp, YL - .80, YL - .56, ZT + 1.482, g1)),
              (xp[0], YL - .3, g0), parent=fr)
-    A.screw("RE_Screw", .164, 1.5, (sum(xp) / 2, YL - .68, g1), (0, 0, -1), "flat", through=[gd], into=fr, parent=gd)
+    A.screw("RE_FEGuideScrew", .164, 1.5,(sum(xp) / 2, YL - .68, g1), (0, 0, -1), "flat", through=[gd], into=fr, parent=gd)
     # 中間齒條：夾板由下往上升進來，所以只有腹板、沒有軌肋（截面在各層齒尖之間）
     ib = add("RE_IntermediateBar", g.ex("x", M.rail_core(g0 - ZT, .12), a, b).move(*o), ((a + b) / 2, YL, ZT + 1.2), parent=gd, bevel=0)
     A.cut(ib, g.box(b - .66, b - .06, YL - .0115, YL + .0115, ZT + .8, ZT + 1.16))
@@ -472,19 +507,19 @@ def _channel(A):
     ly, lz = JAW_LEVER
     zl = lz - P.Z_DEL + ZT                                # 移轉高度時的支點高度
     tp = zl + JAW_LEVER_TOP
-    dy = JAW_LEVER_TOP * math.sin(math.radians(-duplex(250.0)))
-    yf = ly - .065
+    dy = JAW_LEVER_TOP * math.sin(math.radians(-duplex(FE_TOP)))
+    yf = ly - .061                                        # 桿的上端寬 .12，前面在 ly−.06
     for i, x in enumerate(FE_LEVER_X):
         zt = tp + .06 if i else ZT + 3.46
-        poly = [(yf + dy - .003, zt), (yf + dy - .003, tp - .02), (yf - .026, tp - JAW_AT - .12), (yf - .26, tp - JAW_AT - .12), (yf - .26, zt)]
+        poly = [(yf + dy, zt), (yf + dy, tp - .02), (yf - .026, tp - JAW_AT - .12), (yf - .26, tp - JAW_AT - .12), (yf - .26, zt)]
         if i:                                             # 右塊：橫臂在導件前面走到通道前板，鎖在它的前面
-            s = [g.ex("x", poly, x - .11, x + .11), g.box(x - .11, XC0 + .5, yf - .26, YL - .815, tp - .4, tp + .06), g.box(XC0 + .1, XC0 + .5, yf - .26, YL - .80, ZT + .9, tp + .06)]
+            s = [g.ex("x", poly, x - .11, x + .11), g.box(x - .11, XC0 + .5, yf - .26, YL - .815, tp - .4, tp + .06), g.box(XC0 + .03, XC0 + .5, yf - .26, YL - .80, ZT + .9, tp + .06), g.box(XC0 + .03, XC0 + .5, yf - .32, yf - .25, ZT + .78, ZT + 1.56)]
         else:                                             # 左塊：由釋放桿上方伸到面板架
             s = [g.ex("x", poly, x - .11, x + .11), g.box(x - .11, x + .11, yf - .26, FY0, ZT + 3.26, ZT + 3.46)]
         it = add("RE_DuplexBlock", g.union(*s), (x, ly, tp), parent=fr if i else "FR_FacePlate")
         if i:
-            for z in (1.0, 1.32):
-                A.screw("RE_Screw", .164, .42, (XC0 + .3, yf - .26, ZT + z), (0, 1, 0), "flat", through=[it], into=fr, parent=it)
+            for z in (.96, 1.32):                         # D-584 1/4-24×1/2：座加厚 .06，尖端才留在前板裡；X 讓開導件的長螺絲
+                A.screw("RE_DuplexBlockScrew", .25, .50, (XC0 + .21, yf - .32, ZT + z), (0, 1, 0), "fil", through=[it], into=fr, parent=it, hh=.12, hd=.34)
     A.touch("RE_DuplexBlock", "DL_FEDuplexLever", "升到移轉高度時推開 duplex rail 桿", .05)
 
 
@@ -496,38 +531,41 @@ def _channel_fittings(A):
     add = A.add
     fr = "RE_ChannelFront"
     yf = YL - .72                                     # 凹面
-    A.cut(fr, g.ex("y", g.rrect(-1.42, 42.85, 6.66, 46.30, .35), YL - 1, yf))
+    A.cut(fr, g.ex("y", g.fillet([(XC0 + .62, ZT - 3.62), (XC1 - .84, ZT - 3.62), (XC1 - .84, ZT - .17), (XC0 + .62, ZT - .17)], [.08, .35, .60, .60]), YL - 1, yf))
+    # 凹面右上方還有較淺的一階，往上到延伸板旁邊（同圖）
+    A.cut(fr, g.ex("y", g.fillet([(XC0 + 6.0, ZT - .60), (XC1 - .84, ZT - .60), (XC1 - .84, ZT + 1.10), (XC0 + 6.0, ZT + 1.10)], [.05, .05, .20, .05]), YL - 1, YL - .76))
     # 雜字盒：前下方是大圓弧的槽盒，上方開口；螺絲穿過盒內的長座，頭在盒裡
-    x0, x1, z0, z1, dp = -1.30, 5.00, 43.00, 44.87, 1.12
-    R = .80
-    outer = [(0, z1), (0, z0), (-dp + R, z0)] + [(-dp + R - R * math.sin(t), z0 + R - R * math.cos(t)) for t in np.linspace(0, math.pi / 2, 13)[1:]] + [(-dp, z1 - .30)]
+    x0, x1, z0, z1, dp = XC0 + .67, XC1 - 2.5, ZT - 3.47, ZT - 2.08, 1.12
+    R, zs = .80, ZT - 3.05                              # 螺絲孔落在照片盒子的暗部（盒底以上 .42）
+    outer = [(0, z1), (0, z0), (-dp + R, z0)] + [(-dp + R - R * math.sin(t), z0 + R - R * math.cos(t)) for t in np.linspace(0, math.pi / 2, 13)[1:]] + [(-dp, z1 - .02)]          # 前緣與後緣幾乎同高，正面看不到盒內的螺絲
     k = .06
     q = [(-k, z1 + 1), (-k, z0 + k), (-dp + R, z0 + k)] + [(-dp + R - (R - k) * math.sin(t), z0 + R - (R - k) * math.cos(t)) for t in np.linspace(0, math.pi / 2, 13)[1:]] + [(-dp + k, z1 + 1)]
     xs = (x0 + .55, x1 - .55)
-    box = add("RE_QuadBox", g.union(g.cut(g.ex("x", g.ccw(outer), x0, x1), g.ex("x", g.ccw(q), x0 + k, x1 - k)), *[g.cyl((x, -.03, 44.15), (x, -.92, 44.15), .20, 28) for x in xs]).move(0, yf, 0),
+    box = add("RE_QuadBox", g.union(g.cut(g.ex("x", g.ccw(outer), x0, x1), g.ex("x", g.ccw(q), x0 + k, x1 - k)), *[g.cyl((x, -.03, zs), (x, -.92, zs), .20, 28) for x in xs]).move(0, yf, 0),
               (x0, yf, z0), parent=fr, bevel=0)
     for x in xs:
-        A.screw("RE_QuadBoxScrew", .25, 1.1875, (x, yf - .92, 44.15), (0, 1, 0), "fil", through=[box], into=fr, parent=box, hh=.13, hd=.37)
+        # 螺絲比盒深還長，只能由前壁的孔放進去；Fig. 5 盒的下半在暗部，孔看不到也排除不了 C
+        A.screw("RE_QuadBoxScrew", .25, 1.1875, (x, yf - .92, zs), (0, 1, 0), "fil", through=[box], into=fr, parent=box, hh=.13, hd=.37, spot=.5)
     # 說明牌
-    x0, x1, z0, z1 = -.90, 2.20, 44.93, 45.87
+    x0, x1, z0, z1 = XC0 + 1.16, XC0 + 4.06, ZT - 2.04, ZT - .63
     pl = add("RE_SpacebandPlate", g.ex("y", g.rrect(x0, z0, x1, z1, .05), yf - .032, yf - .001), (x0, yf, z0), parent=fr, bevel=0)
     for x in (x0 + .12, x1 - .12):
         for z in (z0 + .12, z1 - .12):
             A.screw("RE_SpacebandPlateScrew", .112, .1875, (x, yf - .032, z), (0, 1, 0), "round", through=[pl], into=fr, parent=pl, hh=.05, hd=.19)
-    # 燈座托架：絕緣座、直立的插座與三片夾簧；螺絲頭下有纖維墊圈
-    xc, zc = 5.80, 43.95
-    lh = add("RE_LightHolder", [g.ex("y", g.rrect(xc - .55, zc - .62, xc + .55, zc + .50, .12), yf - .14, yf - .001), g.box(xc - .20, xc + .20, yf - .36, yf - .10, zc - .35, zc + .05),
-                                g.cut(g.cyl((xc, yf - .44, zc - .45), (xc, yf - .44, zc + .20), .30, 32, ch=.03), g.hole((xc, yf - .44, zc - .25), (xc, yf - .44, zc + 1), .22))]
-             + [g.box(xc + a - .035, xc + a + .035, yf - .44 + b - .035, yf - .44 + b + .035, zc + .10, zc + .55) for a, b in ((-.255, 0), (.255, 0), (0, .255))], (xc, yf, zc), parent=fr, bevel=0)
-    for x in (xc - .40, xc + .40):
-        A.add("RE_LightHolderWasher", g.cyl((x, yf - .181, zc - .45), (x, yf - .141, zc - .45), .15, 24, bore=.085), (x, yf - .15, zc - .45), parent=lh, bevel=0)
-        A.screw("RE_LightHolderScrew", .164, .50, (x, yf - .182, zc - .45), (0, 1, 0), "round", through=[lh], into=fr, parent=lh, hh=.09, hd=.28)
+    # 燈座托架：圓形絕緣座，中間立著開口朝上的夾簧；兩支螺絲在夾簧左右，頭下有纖維墊圈
+    xc, zc = XC1 - 1.64, ZT - 2.85
+    clip = [(xc - .07, zc - .10), (xc - .07, zc + .55), *[(xc + .20 * math.cos(math.radians(w)), zc + .78 + .20 * math.sin(math.radians(w))) for w in np.arange(-115, -231, -15)]]
+    lh = add("RE_LightHolder", [g.cyl((xc, yf - .14, zc), (xc, yf - .001, zc), .70, 64, ch=.02), g.box(xc - .20, xc + .20, yf - .40, yf - .10, zc - .35, zc + .28),
+                                *[g.ex("y", g.thick([(xc + s * (x - xc), z) for x, z in clip], [.06] * len(clip), 0), yf - .38, yf - .18) for s in (1, -1)]], (xc, yf, zc), parent=fr, bevel=0)
+    for x in (xc - .46, xc + .46):
+        A.add("RE_LightHolderWasher", g.cyl((x, yf - .181, zc), (x, yf - .141, zc), .15, 24, bore=.085), (x, yf - .15, zc), parent=lh, bevel=0)
+        A.screw("RE_LightHolderScrew", .164, .50, (x, yf - .182, zc), (0, 1, 0), "round", through=[lh], into=fr, parent=lh, hh=.09, hd=.28)
 
 
 def _oil(A):
     """潤滑手冊（610-19-I-X）7、8 頁的油孔：48、50（前後軸承）、89 移轉滾子、91 安全 pawl、97 第二升降滾子（2）。"""
-    oil_covers(A, "RE_OilCover", T.SHAFT, .5, ("FR_ShaftBearing_001", "FR_ShaftBearing_002"), (0, -40))      # 後面往左轉，避開軸承蓋拉桿
-    oil_covers(A, "RE_OilCover", T.SB_SHAFT, .4375, ("FR_ShaftBearing_005", "FR_ShaftBearing_006"))
+    oil_covers(A, "RE_TransferOilCover", T.SHAFT, .5, (0, -40))      # 後面往左轉，避開軸承蓋拉桿
+    oil_covers(A, "RE_OilCover", T.SB_SHAFT, .4375)
     rx, rz = T.roll(0)
     A.oil("RE_TransferCamLever", (rx, T.ROLL_Y + .79, rz + .34), (0, 0, 1), .125, .16)
     c = math.sqrt(.5)
@@ -548,7 +586,7 @@ def _slide_guide(A):
              (f, FY1 + .1, ZT), parent="FR_FacePlate")
     A.cut(gd, g.box(f - 3.7, f - 2.9, FY1 - .1, FY1 + .065, ZT + .335, ZT + .79))      # 左端連接板讓移轉桿 E-3839 通過
     for x in (f - 2.8, f, -3.2, .6):
-        A.screw("RE_Screw", .19, .5, (x, FY1 + .20, ZT - .10), (0, -1, 0), "fil", through=[gd], into="FR_FacePlate", parent=gd, hh=.1, hd=.3)
+        A.screw("RE_SlideGuideScrew", .19, .5, (x, FY1 + .20, ZT - .10), (0, -1, 0), "fil", through=[gd], into="FR_FacePlate", parent=gd, hh=.1, hd=.3)
     # 釋放桿 16（D-148）：左鉤擋住凸起 18，右端由第二升降的螺絲 24 壓下
     yb = (FY0 - .21, FY0 - .04)
     p = tuple(RL)
@@ -558,10 +596,10 @@ def _slide_guide(A):
              (p[0], sum(yb) / 2, p[1]), parent="FR_FacePlate", bevel=0)
     ye = yb[0] + .045
     A.cut(lv, g.hole((p[0], yb[0] - 1, p[1]), (p[0], FY0 + .3, p[1]), .096), g.hole((e[0], ye - .2, e[1]), (e[0], ye + .1, e[1]), .032))
-    KR = np.unique(np.concatenate([KS, KT, np.arange(236, 246, .1), np.arange(284, 292, .1), KBK]))
+    KR = np.unique(np.concatenate([KS, KT, np.arange(SE_DOWN - 5, SE_DOWN + 5, .1), np.arange(SE_RISE, SE_RISE + 8, .1), KBK]))
     A.drive(lv, "ry", "cam", release, KR)
     A.turn(lv, (0, 1, 0))
-    A.screw("RE_Screw", .1875, .62, (p[0], yb[0] - .005, p[1]), (0, 1, 0), "fil", into="FR_FacePlate", parent="FR_FacePlate", hh=.10, hd=.30)
+    A.screw("RE_ReleasingLeverPin", .1875, .62, (p[0], yb[0] - .005, p[1]), (0, 1, 0), "fil", into="FR_FacePlate", parent="FR_FacePlate", hh=.10, hd=.30)
     A.touch(lv.name, "RE_TransferFinger", "鉤擋住滑座凸起、回位時被推開", .05)
     q = (e[0] - 2.44, e[1])
     # 掛耳由面板架頂緣伸下來：鉤在 X-Y 面內，耳只能從上方接
@@ -618,7 +656,7 @@ def _second(A):
     A.cut(cl, g.hole((xa - 1, py, pz), (x0 + 1, py, pz), r))
     A.fuse(lv, g.ex("x", g.hull_circles([(py, pz, .8), (lug[0] + .25, lug[1] - 1.85, .42)]), x0 + .05, x0 + .75))
     # 緩衝螺栓沿切線（Z 向）：凸輪桿耳在上、長桿耳在下，壓簧在下耳下方
-    pn = A.pin("RE_Screw", .5, (xm[0], ry, rz), (xa + .75, ry, rz), through=[cl], parent=cl)
+    pn = A.pin("RE_SECamRollPin", .5, (xm[0], ry, rz), (xa + .75, ry, rz), through=[cl], parent=cl)
     ro = add("RE_SECamRoll", g.cyl((xm[0] - .02, ry, rz), (xm[1] + .02, ry, rz), SE.ROLL_R, 64, ch=.04, bore=.253), (sum(xm) / 2, ry, rz), parent=pn)
     A.drive(ro, "rx", "cam", lambda t: K.spin(6, t), np.arange(0, 361, 1.0))
     A.turn(ro, (1, 0, 0))
@@ -639,19 +677,19 @@ def _second(A):
     A.spring("RE_SECushionSpring", lv, (bx, by, lug[1] - 1.965), bolt, (bx, by, lug[1] - 3.33), .875, .1875, 5, {}, ends="closed")
     # 起動彈簧：轂右段的耳往下拉，幫助長臂離開上位
     # 鉤套在兩片耳之間的橫銷上；耳由上方伸到銷，線圈在銷下面
-    # 彈簧要從凸輪 10（半徑 8.15）與兩個停機 pawl 的後面經過，所以耳短、彈簧近乎垂直
+    # 彈簧要從凸輪 10（半徑 8.10）與兩個停機 pawl 的後面經過，所以耳短、彈簧近乎垂直
     ex, (ey, ez) = 3.10, (py - 1.30, pz + .50)
     side, off = ((-.56, -.22), (.22, .56)), .1535       # 耳片的 X（鑄件要夠厚）；銷中心在鉤頂線材內側多遠
     A.fuse(lv, *[g.ex("x", g.thick([(py - .3, pz + .45), (ey + .6, ez + .26), (ey, ez - .17)], [.60, .36, .26], 0), ex + s0, ex + s1) for s0, s1 in side])
     # 長臂擺動時彈簧仍近乎垂直，鉤在銷上轉：銷預先往回轉半個擺角，兩端都還在鉤內
     q = (ey - .184 * math.sin(math.radians(SE.SWING / 2)), ez - .184 *math.cos(math.radians(SE.SWING / 2)))
-    A.pin("RE_Screw", .12, (ex - .58, *q), (ex + .58, *q), through=[lv], parent=lv)
+    A.pin("RE_SEStartSpringPin", .12, (ex - .58, *q), (ex + .58, *q), through=[lv], parent=lv)
     zb = P.JUST_SHAFT[1] + 1.70
     yb = P.JUST_SHAFT[0] + 1.35
     A.fuse("FR_CamBracketR", g.box(ex - .40, P.BRK_R[0] + 1.6, yb - .22, yb + .22, zb - .76, zb - .34),
            *[g.box(ex + s0, ex + s1, yb - .32, yb + .32, zb - .50, zb + .66) for s0, s1 in ((-.62, -.22), (.22, .62))])     # 鑄件的耳要夠厚
     A.cut("FR_CamBracketR", g.box(ex - .215, ex + .215, yb - .8, yb + .8, zb - .33, zb + 1.2), g.box(ex - 1, ex + 1, yb - .8, yb + .8, zb + .36, zb + 1.2))
-    A.pin("RE_Screw", .13, (ex - .56, yb, zb + off), (ex + .56, yb, zb + off), through=["FR_CamBracketR"], parent="FR_CamBracketR")
+    A.pin("RE_SEStartSpringPin", .13, (ex - .56, yb, zb + off), (ex + .56, yb, zb + off), through=["FR_CamBracketR"], parent="FR_CamBracketR")
     A.spring("RE_SEStartSpring", lv, (ex, ey, ez), "FR_CamBracketR", (ex, yb, zb), .856, .175, 47, {"cam": KS})
 
 
@@ -753,7 +791,7 @@ def _second_bar(A):
                                       g.box(xg - .05, xp + .03, .30, .383, 1.51, 1.62)).move(*o), (xp + .03, hy + sy, hz + sz), parent=pl, bevel=0)
     A.cut(sp, g.hole((xp - 1, hy + sy, hz + sz), (xp + 1, hy + sy, hz + sz), .0325))
     st = lambda fn: (lambda t: fn(*SE.bar(t)))
-    KP = np.unique(np.concatenate([KS, np.arange(203.5, 211, .1), np.arange(318, 328, .1)]))
+    KP = np.unique(np.concatenate([KS, np.arange(SE_GO - 3.5, SE_GO + 4, .1), np.arange(SE_END - 10, SE_END, .1)]))
     A.drive(sp, "rx", "cam", st(stop_pawl), KP)
     A.turn(sp, (1, 0, 0))
     ye = .595                                             # 柱塞後端（未推進時）：第二升降臂帶齒條上升時要留在導軌 76（y .612 起）前面
@@ -762,28 +800,40 @@ def _second_bar(A):
     A.drive(pg, "y", "cam", st(lambda y, z: -plunge(y, z)), KP)
     # 回復彈簧 112（G-78）：板 28 右端的小座頂著，套在掣子小腳前面的銷 G-190 上，把尾端往後推
     A.fuse(pl, g.box(X1 - .01, b, -.40, -.30, 1.49, 1.66).move(*o))
-    A.pin("RE_SEPawlSpringPin", .045, (xg, hy + .37, hz + zp), (xg, hy + .21, hz + zp), through=[sp], parent=sp, fit=.0005)
-    A.spring("RE_SEPawlSpring", pl, (xg, hy - .296, hz + zp), sp, (xg, hy + .284, hz + zp), .108, .014, 14, {"cam": KP}, ends="closed")
+    # 掣子會轉 16.5 度：小腳前面加一段凸台把銷包住，銷只露 .05；彈簧端離凸台 .03，凸台歪斜時才不咬進端圈（.061 × sin 16.5° ＝ .017）
+    A.fuse(sp, g.cyl((xg, hy + .15, hz + zp), (xg, hy + .32, hz + zp), .070, 24))
+    A.pin("RE_SEPawlSpringPin", .0625, (xg, hy + .38, hz + zp), (xg, hy + .38 - .28125, hz + zp), through=[sp], parent=sp, fit=.0005)
+    A.spring("RE_SEPawlSpring", pl, (xg, hy - .284, hz + zp), sp, (xg, hy + .120, hz + zp), .108, .014, 14, {"cam": KP}, ends="closed")
     A.touch(pg.name, sp.name, "柱塞頂著掣子尾端", .06)
     A.touch(pg.name, "RE_SEUpperGuide", "齒條坐定時上導座把柱塞頂進去", .05)
     # 壓下釋放桿的螺絲 24：齒條左端塊往後、往上的支臂
     xr = RL[0] + RL_X - .03
     yb = FY0 - .125 - YL
     zt = RL[1] - ZT + .10 - RL_X * math.sin(math.radians(RL_UP)) + .005
-    A.fuse(ba, *[q.move(*o) for q in (g.box(a, a + .32, .15, yb + .085, 1.50, 1.74), g.box(a, a + .32, yb - .115, yb + .085, 1.50, zt + .50), g.box(xr - .16, a + .32, yb - .115, yb + .085, zt + .26, zt + .50))])
-    A.screw("RE_Screw", .1875, .50, (xr, hy + yb, hz + zt + .50), (0, 0, -1), "fil", into=ba, parent=ba, hh=.09, hd=.28)
-    A.touch("RE_Screw", "RE_ReleasingLever", "第二升降坐到底時螺絲壓下釋放桿", .05)
+    A.fuse(ba, *[q.move(*o) for q in (g.box(a, a + .32, .15, yb + .085, 1.50, 1.74), g.box(a, a + .32, yb - .115, yb + .085, 1.50, zt + .36), g.box(xr - .22, a + .32, yb - .115, yb + .085, zt + .22, zt + .36), g.cyl((xr, yb, zt + .22), (xr, yb, zt + .36), .22, 28))])
+    # 螺絲 24 與螺帽 B-237（C51-2 p.273）：由上面鎖進支臂，轉它調下端高度
+    # 目錄 G-910 長 1 3/4，這裡放不下：齒條板升到約 213.5° 時由推桿導軌 DI_ShifterGuide 下面經過，下端以上最多 .72；
+    # 接觸點也不能降低，移轉手指的橋（BRIDGE）在釋放桿下面走
+    A.screw("RE_ReleasingAdjustScrew", .25, .62, (xr, hy + yb, hz + zt + .62), (0, 0, -1), "fil", into=ba, parent=ba, hh=.08, hd=.375)
+    A.add("RE_ReleasingAdjustNut", g.cut(g.nut_ring((xr, hy + yb, hz + zt + .361), (0, 0, 1), .13, .25, .25), g.hole((xr, hy + yb, hz + zt), (xr, hy + yb, hz + zt + 2), .126)), (xr, hy + yb, hz + zt + .45), parent=ba, bevel=0)
+    A.touch("RE_ReleasingAdjustScrew", "RE_ReleasingLever", "第二升降坐到底時螺絲壓下釋放桿", .05)
     # 下導座 35：裝在移轉通道前板頂上，舌片進板 28 前緣的缺口
-    lg = add("RE_SELowerGuide", g.union(g.box(nt[0] - .28, nt[1] + .28, YL - .80, YL - .605, ZT + 1.482, ZT + 2.45), g.box(nt[0] + .012, nt[1] - .012, YL - .61, YL - .50, ZT + 1.482, ZT + 2.45),
-                                        g.ex("x", [(YL - .51, ZT + 1.482), (YL - .402, ZT + 1.482), (YL - .402, ZT + 2.05), (YL - .47, ZT + 2.45), (YL - .51, ZT + 2.45)], nt[0] + .012, nt[1] - .012)),
-             (XSE, YL - .6, ZT + 2), parent="RE_ChannelFront", bevel=0)
-    ad = add("RE_SEAdjustPlate", g.ex("y", g.fillet([(nt[0] - .28, ZT + .80), (nt[1] + .28, ZT + .80), (nt[1] + .28, ZT + 2.35), (nt[0] - .28, ZT + 2.35)], .06), YL - .92, YL - .802), (XSE, YL - .86, ZT + 1.6), parent="RE_ChannelFront", bevel=0)
-    # D-5247：一支 1/4×5/8 鎖在通道前板上緣（EP5 步驟 31j）；座墊厚 .16，尖端留在承軌下方、字模之前
-    A.fuse(ad, g.box(XSE - .30, XSE + .30, YL - 1.08, YL - .91, ZT + .56, ZT + 1.10), g.box(XSE - .30, XSE + .30, YL - .93, YL - .802, ZT + .52, ZT + .90))
-    zd = ZT + .78
-    A.screw("RE_SELowerGuideScrew", .25, .625, (XSE, YL - 1.08, zd), (0, 1, 0), "fil", through=[ad], into="RE_ChannelFront", parent=ad, hh=.14, hd=.38)
-    for x in (XSE - .45, XSE + .45):
-        A.screw("RE_Screw", .164, .27, (x, YL - .92, ZT + 1.98), (0, 1, 0), "fil", through=[ad], into=lg, parent=ad, hh=.09, hd=.26)
+    # EP31 Fig. 5：導座 D-1587 是一支寬約 .92 的直片，頂在通道前板上緣以上約 .4，前面一支螺絲 D-5247；
+    # 它鎖在橫的延伸板 D-3147 上（寬 5.9、高 1.6），延伸板以兩支大頭螺絲鎖在前板，可以上下調
+    zg = ZT + 1.98
+    ad = add("RE_SEAdjustPlate", g.ex("y", g.fillet([(XC0 + .62, ZT + .30), (XC0 + 5.90, ZT + .30), (XC0 + 5.90, ZT + 1.86), (XC0 + .62, ZT + 1.86)], .08), YL - .92, YL - .802), (XSE, YL - .86, ZT + .9), parent="RE_ChannelFront", bevel=0)
+    # 正面凹下 .04，四周留 .22 的邊，兩支螺絲處是凸台（同圖）
+    dish = g.ex("y", g.rrect(XC0 + .84, ZT + .52, XC0 + 5.68, ZT + 1.64, .15), YL - 1, YL - .88)
+    A.cut(ad, g.cut(dish, *[g.cyl((x, YL - 2, ZT + .70), (x, YL, ZT + .70), .36, 40) for x in (XC0 + .98, XC0 + 5.50)], g.box(nt[0] - .1, nt[1] + .1, YL - 2, YL, ZT, ZT + 3)))
+    for x in (XC0 + .98, XC0 + 5.50):                     # D-3146 1/4-24×1/2，頭下的大套圈是 D-3145
+        w = add("RE_SEAdjustPlateBushing", g.cyl((x, YL - .921, ZT + .70), (x, YL - .981, ZT + .70), .27, 32, bore=.129), (x, YL - .95, ZT + .70), parent=ad, bevel=0)
+        A.screw("RE_SEAdjustPlateScrew", .25, .50, (x, YL - .982, ZT + .70), (0, 1, 0), "fil", through=[w, ad], into="RE_ChannelFront", parent=ad, hh=.12, hd=.42)
+    n0, n1 = nt[0] + .012, nt[1] - .012
+    A.cut(ad, g.box(n0 - .012, n1 + .012, YL - 1, YL - .7, ZT + 1.47, ZT + 3))         # 導座往後伸的舌片由上緣的缺口通過
+    lg = add("RE_SELowerGuide", g.union(g.box(n0, n1, YL - 1.08, YL - .921, ZT + .45, zg), g.box(n0, n1, YL - 1.08, YL - .50, ZT + 1.482, zg),
+                                        g.ex("x", [(YL - .51, ZT + 1.482), (YL - .402, ZT + 1.482), (YL - .402, ZT + 1.80), (YL - .47, zg), (YL - .51, zg)], n0, n1)),
+             (XSE, YL - .6, ZT + 1.7), parent=ad, bevel=0)
+    A.screw("RE_SELowerGuideScrew", .25, .625, (sum(nt) / 2, YL - 1.08, ZT + .74), (0, 1, 0), "fil", through=[lg, ad], into="RE_ChannelFront", parent=lg, hh=.14, hd=.38)
     # 上導座 G-1354：鎖在分類箱托架左耳；斜面在連桿後段 71 下方，最後幾度把連桿推回入座角
     rp = [q for q in _seat_ramp() if q[0] > -1.05]        # 斜面只做後段；更前面的部分會擋住還在路上的板 28
     rp = [*rp, (rp[-1][0] + .16, rp[-1][1] + .02), (rp[-1][0] + .16, 2.25), (.80, 2.25), *[(q[0] + .06, q[1] - .20) for q in rp[::-1] if q[0] < .5]]
@@ -793,7 +843,7 @@ def _second_bar(A):
                                         g.box(c, 3.0, 1.0, 1.60, 2.20, 2.60), g.box(xg - .12, xg + .12, yw, .84, zp - .06, 2.60)).move(*o), (3.5, hy + 1.2, hz + 2.4), parent="DI_BracketL")
     A.touch(ug.name, lk.name, "斜面把連桿後段推回入座角", .05)
     for y in (1.05, 1.40):
-        A.screw("RE_Screw", .19, 1.1, (3.02, hy + y, hz + 2.42), (1, 0, 0), "fil", through=[ug], into="DI_BracketL", parent=ug, hh=.1, hd=.28, seat=.10)
+        A.screw("RE_SEUpperGuideScrew", .19, 1.1,(3.02, hy + y, hz + 2.42), (1, 0, 0), "fil", through=[ug], into="DI_BracketL", parent=ug, hh=.1, hd=.28, seat=.10)
 
 
 # ── 第二升降安全 pawl（凸輪 10 外緣的小凸輪片推開） ──────────
@@ -810,7 +860,7 @@ _f_sp = K.T("safety_pawl_se")
 
 def f_sp(t):
     """凸輪片推開的比例。長臂回程（約 301–320 度）把 pawl 頂開的那一段不是凸輪推的，由 safety_pawl() 的接觸幾何決定。"""
-    return _f_sp(t) if t < 260.0 else 0.0
+    return _f_sp(t) if t < SE_RISE else 0.0
 
 
 def _tooth(t, a=None):
@@ -847,7 +897,7 @@ def _safety(A):
     e = np.array(SP_NOSE) - AX
     e /= np.linalg.norm(e)
     bow = tuple(np.array(SP_NOSE) + e * .80)
-    # 凸輪 10 外帶（半徑 8.15）的左面在 X 1.75：臂在帶外往左錯開，圓鼻由帶的左邊伸到輻板外緣
+    # 凸輪 10 外帶（半徑 8.10）的左面在 X 1.75：臂在帶外往左錯開，圓鼻由帶的左邊伸到輻板外緣
     jog = tuple(np.array(SP_NOSE) + e * .52)
     body = [g.ex("x", g.thick([SP, (SP[0] + .20, SP[1] - 1.6), bow, jog], [.56, .32, .28, .25], 0), x0, x1), g.ex("x", TIP, x0, x1),
             g.cyl((SN_X[0] + .001, *jog), (x1 - .001, *jog), .135), g.ex("x", g.thick([jog, SP_NOSE], [.25, .26], 0), SN_X[0] + .002, SN_X[1] - .002),
@@ -855,11 +905,11 @@ def _safety(A):
             g.cyl((x0, *SP), (x1, *SP), .36), g.cyl((SN_X[0], *SP_NOSE), (SN_X[1], *SP_NOSE), SP_NR)]
     pw = A.add("RE_SESafetyPawl", g.union(*body), ((x0 + x1) / 2, *SP), parent="FR_CamBracketR", bevel=0)
     A.cut(pw, g.hole((x0 - 1, *SP), (x1 + 1, *SP), .1895))
-    k = np.unique(np.concatenate([K.knots("safety_pawl_se", "second_elevator", step=1.0), np.arange(200, 235, .25), np.arange(296, 331, .25)]))
+    k = np.unique(np.concatenate([K.knots("safety_pawl_se", "second_elevator", step=1.0), np.arange(SPM[0][0] + 4, SPM[1][1] + 5, .25), np.arange(SE_RISE + 12, SE_END + 3, .25)]))
     A.drive(pw, "rx", "cam", safety_pawl, k)
     A.turn(pw, (1, 0, 0))
     A.fuse("FR_CamBracketR", g.cyl((x1 + .03, *SP), (P.BRK_R[0] + 1.2, *SP), .36), g.ex("x", g.hull_circles([(*SP, .36), (*SE.PIVOT, 1.0)]), P.BRK_R[0] + .85, P.BRK_R[0] + 1.6))
-    A.pin("RE_Screw", .375, (x0 - .03, *SP), (x1 + .9, *SP), through=["FR_CamBracketR"], parent="FR_CamBracketR")
+    A.pin("RE_SESafetyPawlPin", .375, (x0 - .03, *SP), (x1 + .9, *SP), through=["FR_CamBracketR"], parent="FR_CamBracketR")
     A.touch("RE_SESafetyPawl", "RE_SELever", "鉤擋住長桿轂上的凸起", .05)
     # 凸輪片：外形由圓鼻的路徑包絡得出，鎖在凸輪 10 圓盤右面
     b, rho = K.radial_profile(lambda t, cam=False: K.rot(SP_NOSE, SP_OPEN * f_sp(t), SP), SP_NR + .012, 1440)
@@ -901,7 +951,7 @@ def safety(name="second_elevator"):
     a = _caught()
     q, r = SE.at(a)
     y, z = q[0] - SE.PIN[0], q[1] - SE.PIN[1]
-    return {"state": {"cam": 236.0},
+    return {"state": {"cam": SPM[1][1] + 6.0},
             "over": {"RE_SEShaft": {"rx": a}, "RE_SEBarLink": {"rx": r}, "RE_SEBarPlate": {"y": y, "z": z},
                      "RE_SEStopPawl": {"rx": stop_pawl(y, z)}, "RE_SEPawlPlunger": {"y": -plunge(y, z)}},
             "contacts": [("RE_SELever", "RE_SESafetyPawl")], "clear": [("RE_SECamRoll", "DR_Cam06SecondElevator")],

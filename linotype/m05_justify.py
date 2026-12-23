@@ -69,9 +69,13 @@ YR = -17.62                         # 推桿軸線
 YB = -17.662                        # 夾口架後面（B 的定位座、抵擋塊貼在這一面）
 YF = -20.65                         # 夾口架前面（D 的導條座面）
 Z_TOP = 32.80                       # 夾口架頂面＝夾口蓋底面
-XW = -8.35                          # 楔桿 X
+XW = -14.00                         # 楔的 X：在橫梁左端面外（LMP Figs. 2-11、4-11、5-11；EP31 Fig. 5 的 13）
+X_END = -13.75                      # 橫梁左端面
+XB, XBL = -14.755, -14.36           # 楔桿經過模盤小齒輪手把處（往左讓開）與下段的 X；EP31 Fig. 5 讀得下端 X −14.34
+XSP, XSL = -15.27, -14.91           # 楔彈簧上、下掛點的 X（EP31 Fig. 5 讀得 −14.80、−14.43；手把與楔桿擋住，只能到這裡）
+PIN_W = (-19.40, 17.30)             # 閉合桿左端的橫銷 BB-68（夾口座標 Y, Z；cam 0），穿過楔下段的長孔；照片讀得 Z 17.7
 YW = -19.40                         # 楔與調整桿的 Y
-Z_ADJ = 33.55                       # 調整桿軸線高
+Z_ADJ, R_ADJ = 33.43, .16           # 調整桿軸線高、半徑
 W_UP = .25                          # 楔上升量
 TAPER = .012 / W_UP
 KV = K.knots("vise_closing", step=1.0)
@@ -86,6 +90,13 @@ def rod(which):
 def wedge_z(t):
     """楔上升量：閉合桿的爪抬起後，彈簧把楔往上拉，到夾口貼住行端為止。"""
     return min(W_UP, JU.rod("vc", t) + JU.STROKE)
+
+
+def pin_path(t):
+    """閉合桿左端橫銷相對 cam 0 的位移（Y, Z）。"""
+    p = (PIN_W[0] + OFF[1], PIN_W[1] + OFF[2])
+    q = K.rot(p, JU.lever("vc", t) - JU.lever("vc", 0), JU.PIVOT)
+    return q[0] - p[0], q[1] - p[1]
 
 
 def jaw_left(t):
@@ -118,7 +129,8 @@ def zhole(x, y, z0, z1, r, n=None):
 
 # ── 夾口架、蓋、軸 ───────────────────────────────────────────
 HUB_L, HUB_R = (-9.50, -8.70), (-.80, .14)      # 下轂：避開鍋腳（−9.6 左、.2 右）與兩長桿的叉
-LEG_L, LEG_R = (-9.95, -8.66), (-.90, .75)
+# 腿的左右緣（EP31 Fig. 5）：左腿藏在收集盤左托架與第一升降滑座後面，X −10.5…−8.9 看得到模盤齒圈；右腿可見面 X −1.31…−.18
+LEG_L, LEG_R = (-8.86, -7.45), (-1.31, .75)
 
 
 def _frame(A):
@@ -128,27 +140,38 @@ def _frame(A):
     s = []
     for leg, hub in ((LEG_L, HUB_L), (LEG_R, HUB_R)):
         up = g.common(g.ex("x", side, *leg), g.box(-14, 2, -22, -17, 18.4, 34))
-        s += [up, g.ex("x", side, *hub), g.cyl((hub[0], VY, VZ), (hub[1], VY, VZ), 1.12, 48)]
-    s += [g.box(-13.75, 1.40, YF, -17.60, 31.35, 32.86),                    # 上橫梁
-          g.ex("y", [(-13.6, 31.5), (-9.4, 31.5), (-9.4, 27.6)], -19.6, -18.7),  # 左端托肋
-          g.box(-9.4, .3, -20.4, -17.60, 22.55, 24.55),                     # 中橫梁（推桿上導座）
-          g.box(-9.4, .3, -20.4, -17.60, 19.00, 20.30)]                     # 下橋（推桿下導座）
+        s += [up, g.common(g.ex("x", side, *hub), g.box(-14, 2, -22, -10, 8, 20.6)), g.cyl((hub[0], VY, VZ), (hub[1], VY, VZ), 1.12, 48)]
+    beam = g.fillet([(-17.60, 32.86), (YF, 32.86), (YF, 31.35), (-17.60, 31.35)], [0, 0, .50, .30])
+    s += [g.ex("x", beam, -13.85, 1.40),                                    # 上橫梁：前下緣是大圓角（EP31 Fig. 5）
+          g.box(-12.2, 1.0, -19.6, -18.9, 31.10, 31.60),                    # 梁底的縱肋（同圖梁下的亮邊）
+          g.ex("y", g.hull_circles([(-9.35, 28.95, .60), (-9.35, 27.70, .60), (-8.3, 29.6, .5), (-8.3, 27.05, .5)]), -18.60, -17.60),      # 左定位柱座的凸台（LMP Fig. 2-11 的 8）
+          g.box(-8.80, .3, -20.4, -17.60, 22.55, 24.55),                    # 中橫梁（推桿上導座）
+          g.box(-9.50, .3, -20.4, -17.60, 18.60, 20.40)]                    # 下橋（推桿下導座）
     for x in (XL, XR):
         s += [zcyl(x, YR, 22.35, 24.85, .64), zcyl(x, YR, 18.75, 20.60, .64)]
-    m = [g.box(-9.55, -9.05, -21, -18.3, 25.2, 30.8), g.box(-.45, .30, -21, -18.3, 25.2, 30.8),      # 腿內減重槽（前方開口）
-         g.box(-6.2, -3.8, -19.7, -17.0, 22.9, 24.2)]
+    m = [g.box(-6.2, -3.8, -19.7, -17.0, 22.9, 24.2)]
     f = A.add("JU_ViseFrame", s, (-4.7, VY, VZ), minus=m, cast=dict(fillet=.32, round_=.10, voxel=.105))
-    cuts = [g.box(-15, 3, -22, -16, Z_TOP, 33.5), g.box(-15, 3, -22.5, YF, 21.0, 34),
+    cuts = [g.box(-15, 3, -22, -16, Z_TOP, 33.5), g.box(-15, 3, -22.5, YF, 18.2, 34),
             g.hole((-11, VY, VZ), (2, VY, VZ), P.SHAFT_D["vise"] / 2 + .003, 48)]
     # 後面銑平，只留推桿導座凸出
     cuts += [g.box(a, b, YB, -16, 18.3, 34) for a, b in ((-15, XL - .66), (XL + .66, XR - .66), (XR + .66, 3))]
     cuts += [g.box(x - .66, x + .66, YB, -16, z0, z1) for x in (XL, XR) for z0, z1 in ((24.80, 34), (20.55, 22.40))]
     for x in (XL, XR):
-        cuts += [zhole(x, YR, 18, 26, .3145, 28), g.box(x - .47, x + .47, -18.12, -17, 24.75, 33)]
+        cuts += [zhole(x, YR, 18, 26, .3145, 28), g.box(x - .47, x + .47, -18.12, -17, 24.75, 33), g.box(x - .63, x + .63, -17.74, -16, 24.75, 33)]
+    cuts += [g.box(XR - 1.75, XR + .62, -18.30, -16, 16, 18.76)]             # 推桿升到最高時，斜撐座的淨空
+    # 上導座的襯套（C52 p.18 E-4464、E-4465）；軸的止付螺絲 G-113 由右轂上方鎖入
+    for x, z0, z1 in ((XL, 22.50, 24.625), (XR, 22.34, 24.871)):
+        cuts.append(zhole(x, YR, z0 - .10, 25.2, .4615, 32))
+    zg, xg = VZ + P.SHAFT_D["vise"] / 2 + .0005 + .8125, sum(HUB_R) / 2
+    cuts.append(zhole(xg, VY, zg, zg + .7, .20, 20))
     zb = VZ + 5.3
     cuts += [g.box(-15, HUB_L[0] - .01, -17.5, VY + 2.2, VZ - 2, zb - .3), g.box(HUB_L[1] + .01, HUB_R[0] - .01, -17.6, VY + 2.2, VZ - 2, zb),
              g.box(HUB_R[1] + .01, 3, -17.5, VY + 2.2, VZ - 2, zb - .3)]
+    cuts += [g.box(-15, X_END, -22, -16, 31, 33.5)]                          # 左端面銑平，鎖楔支架
     A.cut(f, *cuts)
+    for part, x, z0, z1 in (("JU_RodSleeveFirst", XL, 22.50, 24.625), ("JU_RodSleeveSecond", XR, 22.34, 24.871)):
+        A.add(part, g.cut(zcyl(x, YR, z0, z1, .46, n=40, ch=.02), zhole(x, YR, z0 - 1, z1 + 1, .3145, 32)), (x, YR, z0), parent=f, bevel=0)
+    A.screw("JU_ViseShaftScrew", .375, .8125, (xg, VY, zg), (0, 0, -1), "set", into=f, parent=f)
 
     # 夾口蓋：下方空腔容納夾口座、楔與調整桿；後緣下方的縫讓夾口的腳滑動
     c = g.box(-13.8, 1.40, -20.85, -18.005, Z_TOP, 34.72)       # 後緣：第一升降的前夾板降下時到 −17.988
@@ -268,13 +291,23 @@ def _levers(A):
                g.box(xr - .60, xr + .60, yp - 2, vy - .80, zp + JU.PAD_R + .002, zp + 4.5),
                g.box(xa - 2, xa + 2, ys - 1.6, ys + 1.6, zt - 1.5, zt)]
         if w == "vc":
-            cut.append(g.box(XW - .50, XW + .20, yp - 2, vy - 1.32, zp - 1, zp + 4.5))
+            # 往左的分叉：由托墊旁邊從夾口架下轂前下方繞過鍋腳，再往上彎到機器左緣，端部以橫銷 BB-68 壓住楔下段長孔裡的調整螺絲
+            # （端部高度照 EP31 Fig. 5；路徑為 C：照片裡由上方斜下，模型的夾口架軸比照片低約 2.6 吋，只能由下面繞）
+            py_, pz_ = PIN_W[0] + OFF[1], PIN_W[1] + OFF[2]
+            s += [g.rod([(-8.30, yp, zp), (-10.4, yp - .45, zp + .45), (-12.6, py_, pz_ - 4.2), (-13.35, py_, pz_ - 1.2), (-13.80, py_, pz_)], .28, .9, 24), g.sphere((-13.80, py_, pz_), .28, 20),
+                  g.cyl((-14.22, py_, pz_), (-13.342, py_, pz_), .26, 28), g.box(-13.80, -13.342, py_, py_ + .66, pz_ - .20, pz_ + .20)]
         lev = A.add(part, g.cut(g.union(*s), *cut), (hub[0] / 2 + hub[1] / 2, PY, PZ), bevel=.05, mat="CastIronPaint")
         A.drive(lev, "rx", "cam", lambda t, w=w: JU.lever(w, t) - JU.lever(w, 0), KB)
         A.turn(lev, (1, 0, 0))
         # 轂上方的油孔（A-901；C52 p.18 圖上標 OIL HOLE、p.21）
         A.oil(lev, ((-10.9 if w == "vc" else -5.6), PY, PZ + 1.10), (0, 0, 1), depth=.50)
         if w == "vc":
+            # 楔鉸銷 BB-68：帶一片舌板，用 BB-148 鎖在分叉端的右面（C52 p.14 照片）
+            hp = lambda e: g.union(g.cyl((-14.50 - e, py_, pz_), (-13.25 + 3 * e, py_, pz_), .125 + e, 28, ch=0 if e else .02),
+                                   g.ex("x", g.hull_circles([(py_, pz_, .18 + e), (py_ + .44, pz_, .16 + e)]), -13.34, -13.25 + 90 * e))
+            A.cut(lev, hp(.0008))
+            hg = A.add("JU_WedgeHingePin", hp(0.0), (-13.34, py_, pz_), parent=lev, bevel=0, kind="pin", axis=(1, 0, 0))
+            A.screw("JU_WedgeHingePinScrew", .164, .3125, (-13.25, py_ + .44, pz_), (-1, 0, 0), "round", through=[hg], into=lev, parent=lev)
             A.screw("JU_ViseClosingLeverSetScrew", .375, 1.0, (-11.9, PY, PZ + 1.0 + P.SHAFT_D["just"] / 2 + .004), (0, 0, -1), "sq", into=lev, parent=lev)
         a, b = cx0 + .08, cx1 - .08
         r = A.add(roll, g.cyl((a, ry, rz), (b, ry, rz), JU.ROLL_R, 96, ch=.02, bore=.252), ((a + b) / 2, ry, rz), parent=lev, bevel=0)
@@ -295,18 +328,19 @@ def _levers(A):
         A.cam(k, cam, r, JU.ROLL_R)
         A.touch(roll, cam, "滾子貼著凸輪", .05)
         # 彈簧與調整座
-        D = (2.875 if w == "ju" else 2.75) - wire
+        D = (2.875 if w == "ju" else 2.17) - wire               # F-32：C52 p.18 照片以線徑 5/16 為比例尺，外徑約 2.17、約 18 圈
         ad = g.union(zcyl(xa, ys, zs - 1.62, zs - .2, .4375, n=32, ch=.05), zcyl(xa, ys, zs - .29, zs, 1.36, n=48),
                      zcyl(xa, ys, zs - .1, zs + .20, D / 2 - wire / 2 - .07, n=56, ch=.05))
         A.add("JU_SpringAdjuster", ad, (xa, ys, zs), bevel=0)
         A.cut("FR_Base", zhole(xa, ys, zs - 1.82, zs + .8, .4395, 32), zcyl(xa, ys, SPRING_SEAT, zs + 1.8, 1.50, n=48))
-        A.spring(spr, "FR_Base", (xa, ys, zs - .006), lev, (xa, ys + .035, zt + .006), D, wire, 17 if w == "ju" else 14, {"cam": KB}, ends="closed")
+        A.spring(spr, "FR_Base", (xa, ys, zs - .006), lev, (xa, ys + .035, zt + .006), D, wire, 17 if w == "ju" else 18, {"cam": KB}, ends="closed")
         A.touch("JU_SpringAdjuster", spr, "桿擺動時彈簧歪斜 .34 度，端圈一側壓在座上", .10)
         A.touch(part, spr, "桿擺動時彈簧歪斜 .34 度，端圈一側壓在座上", .10)
         out.append(lev)
     A.touch("JU_ViseClosingLever", "JU_RodCollar", "叉端托墊頂起左推桿的環（滑動接觸）", .05)
     A.touch("JU_JustificationLever", "JU_RodCollar", "叉端托墊頂起右推桿的環（滑動接觸）", .05)
-    A.touch("JU_ViseClosingLever", "JU_WedgeRod", "叉端托墊壓下夾口楔（滑動接觸）", .05)
+    A.touch("JU_WedgeHingePin", "JU_WedgeAdjustScrew", "鉸銷壓在楔的調整螺絲上（滑動接觸）", .05)
+    A.touch("JU_WedgeHingePin", "JU_Wedge", "鉸銷在楔的長孔內滑動", .05)
     return out
 
 
@@ -323,65 +357,84 @@ def _jaws(A, f, cap):
     # 左：楔 → 楔塊 → 調整桿 → 定位銷 → 左夾口座 → 左夾口
     zm = 33.5
     xf = lambda z: XW + .15 - TAPER * (z - zm)           # 楔的斜面（cam 0，下寬上窄）
-    zl, zh = 32.62, 34.02
+    zl, zh = 32.62, 33.46                               # 上緣升起後仍低於左鎖柱的凸耳
     head = g.ex("y", [(XW - .157, zl), (xf(zl), zl), (xf(zh), zh), (XW - .157, zh)], YW - .42, YW + .42)
-    # 楔桿分上下兩段，在中、上橫梁之間以鉸銷（BB-68）相接：上段帶楔、往上抽；下段彎到推桿那一列，橫梁與下橋的導槽開在背面，往後拿
-    zj, tie = 27.85, lambda y0, y1: g.ex("y", g.hull_circles([(XW, 27.85, .22), (XW, 27.85 + (.5 if y0 < YW - .1 else -.5), .155)]), y0, y1)
-    up = g.union(head, zcyl(XW, YW, zj + .35, 32.8, .155, n=20), tie(YW - .155, YW - .003))
-    w = A.add("JU_Wedge", up, (XW, YW, zm), parent=f, bevel=0)
+    # 楔 E-578 是一件到底的長扁桿（C52 p.14：上段與下段各有長孔，下端一側伸出掛彈簧的爪）：上段長孔由支架上的 C-141 導引，
+    # 下段長孔裡是閉合桿的鉸銷；桿下降時銷壓著孔底的調整螺絲把楔往下拉，桿上升時楔由彈簧拉起、銷在孔內空走（LMP p.126）。
+    # 中段往左偏一段，讓開模盤小齒輪的手把（目錄圖是直的）
+    strip = g.ex("y", g.thick([(XW - .097, 31.15), (XW - .097, 30.0), (XB, 29.25), (XB, 27.05), (XBL, 26.35), (XBL, 20.9)], .09, cap="flat"), YW - .18, YW + .18)
+    tab = g.cut(g.box(XW - .157, XW - .037, YW - .42, YW + .42, 30.95, 32.66), g.ex("x", g.rrect(YW - .13, 31.42, YW + .13, 32.34, .125), XW - 1, XW + 1))
+    zs0 = 18.00                                         # 下端的彈簧爪
+    c0 = (PIN_W[0], PIN_W[1] + .050)
+    lift = max(pin_path(t)[1] for t in KV)
+    c1 = (PIN_W[0] + min(pin_path(t)[0] for t in KV) * (lift + .10) / lift, c0[1] + lift + .10)
+    lo = g.ex("x", g.hull_circles([(YW, 21.0, .18), (c1[0], c1[1], .26)]), XBL - .11, XBL + .11)
+    run = [(c0[0] + y, c0[1] + z - w) for y, z, w in ((*pin_path(t), wedge_z(t)) for t in KV)]       # 橫銷在桿的座標裡走的弧線
+    run = sorted({(round(y, 4), round(z, 4)) for y, z in run}, key=lambda q: q[1])
+    run = [c0, (min(q[0] for q in run if q[1] < c0[1] + .02), c0[1])] + [q for k, q in enumerate(run) if q[1] > c0[1] + .02 and k % 4 == 0] + [run[-1]]
+    zb = 16.62                                          # 下端面
+    lo = g.cut(g.union(lo, g.ex("x", g.hull_circles([(*c0, .34), (*c1, .34)]), XBL - .11, XBL + .11), g.box(XBL - .11, XBL + .11, YW - .17, YW + .17, zb, 17.12)),
+               *[g.ex("x", g.hull_circles([(*p, .18), (*q, .18)]), XBL - .2, XBL + .2) for p, q in zip(run, run[1:]) if p != q])
+    claw = g.union(g.rod([(XBL, YW + .275, 17.50), (-14.68, YW + .275, 17.50), (-14.68, YW, zs0)], .09, .12, 16), g.sphere((-14.68, YW, zs0), .09, 14),
+                   g.cyl((-14.68, YW, zs0), (XSL - .20, YW, zs0), .09, 20))
+    w = A.add("JU_Wedge", g.union(head, tab, strip, lo, claw), (XW, YW, zm), parent=f, bevel=0)
     A.drive(w, "z", "cam", wedge_z, KV)
-    bent = g.rod([(XW, YR, PADC[1] - .95), (XW, YR, 20.75), (XW, YW, 22.05), (XW, YW, zj - .35)], .155, .35, 20)
-    zc = PADC[1] - JU.PAD_R
-    lo = g.union(bent, tie(YW + .003, YW + .155), zcyl(XW, YR, zc - .22, zc, .34, n=32, ch=.02), g.box(XW - .16, XW - .10, YW, YW + .62, 26.42, 26.55),
-                 g.cyl((XW - .13, YW + .55, 26.4925), (XW + .10, YW + .55, 26.4925), .062, 16))
-    lo = A.add("JU_WedgeRod", lo, (XW, YW, zj), parent=w, bevel=0)
-    A.A.pin("JU_WedgeHingePin", .25, np.add((XW, YW + .32 - 1.25, zj), OFF), np.add((XW, YW + .32, zj), OFF), through=[w, lo], parent=w, fit=.0005)
-    A.cut(f, zhole(XW, YR, 18, 20.6, .157, 24), g.box(XW - .157, XW + .157, YR, -16, 18, 20.6), zhole(XW, YW, 22.2, 25, .157, 24), g.box(XW - .157, XW + .157, YW, -16, 22.2, 25),
-          g.box(XW - .235, XW + .235, YW - .18, YW + .18, 31, 33), g.box(XW - .2, XW + .30, YW - .46, YW + .46, 32.30, 33))
-    # 彈簧上鉤掛在鎖進左腿的螺絲 E-703 的圓柱端上；上下兩支掛柱都朝右，彈簧往右就能脫開
-    zt, zn = 31.10, 31.10 - .06 - .0235
-    A.spring("JU_WedgeSpring", f, (XW, YW + .55, zt), lo, (XW, YW + .55, 26.4), .34, .045, 38, {"cam": KV}, ends="hook")
-    A.cut(f, g.box(XW - .30, XW + .30, YW + .27, YW + .83, 30.5, 31.6))
-    xl = LEG_L[1]
-    es = g.turned((XW + .30, YW + .55, zn), (-1, 0, 0), [(.15, .045), (.17, .06), (XW + .30 - xl - .105, .06), (XW + .30 - xl - .10, .25), (XW + .30 - xl - .002, .25), (XW + .30 - xl - .002, .1875), (1.33, .1875), (1.36, .16)], 28)
-    es = g.cut(es, *[g.box(xl + .001, xl + .2, YW + .55 + a, YW + .55 + a + .2, zn - 1, zn + 1) for a in (-.41, .21)])      # 環肩兩側銑平給扳手
-    A.add("JU_WedgeSpringScrew", es, (xl, YW + .55, zn), parent=f, bevel=0, kind="screw", axis=(1, 0, 0))
-    A.cut(f, g.hole((xl + .05, YW + .55, zn), (xl - 1.1, YW + .55, zn), .1895, 24), g.cyl((xl, YW + .55, zn), (xl + .3, YW + .55, zn), .30, 28))
-    br = g.union(g.box(XW - 1.45, XW - .1575, YW - .55, YW + .55, Z_TOP + .002, 34.2), g.box(XW - .2, XW + .75, YW + .43, YW + .56, Z_TOP + .002, 34.2))
-    br = g.union(br, g.box(XW - 1.50, XW - .02, YW - 1.0, YW - .5, Z_TOP + .002, 33.10), g.box(XW - 1.45, XW - .85, YW + .5, YW + 1.0, Z_TOP + .002, 33.10))      # 兩側的腳
-    br = A.add("JU_WedgeBracket", g.cut(br, g.hole((XW - 2, YW, Z_ADJ), (XW - .4, YW, Z_ADJ), .3145, 28)), (XW - .8, YW, Z_TOP), parent=f, bevel=0)
-    for x, y in ((XW - 1.12, YW - .685), (XW - .40, YW - .685), (XW - 1.15, YW + .685)):
-        washer(A.A, "JU_WedgeBracketWasher", .375, np.add((x, y, 33.101), OFF), (0, 0, 1), .6875, .035, br)
-        A.screw("JU_WedgeBracketScrew", .375, 1.0, (x, y, 33.137), (0, 0, -1), "hex", through=[br], into=f, parent=br, hd=.50, hh=.24)
-        A.cut(br, zcyl(x, y, 33.10, 34.3, .36, n=28))
-    ze = Z_ADJ + .03
-    bush = g.cut(g.cyl((XW - 1.95, YW, Z_ADJ), (XW - .45, YW, Z_ADJ), .3125, 32, ch=.02), g.hole((XW - 3, YW, ze), (XW, YW, ze), .189, 24))
-    A.add("JU_AdjustBushing", bush, (XW - 1.4, YW, Z_ADJ), parent=br, bevel=0)
-    knob = g.turned((XW - .5, YW, ze), (-1, 0, 0), [(0, .1865), (1.46, .1865), (1.46, .30), (1.60, .30), (1.60, .1865), (5.62, .1865), (5.62, .50), (5.70, .54), (6.25, .54), (6.32, .48)], 40)
-    A.add("JU_AdjustKnob", knob, (XW - 6.4, YW, ze), parent=br, bevel=0, handle=1)
-    A.cut(cap, g.hole((-14.5, YW, ze), (-13, YW, ze), .195, 28), g.box(-14.5, -13, YW - .195, YW + .195, 32, ze))      # 槽口朝下：蓋可以直接往上拿
+    # 調整螺絲 E-4352 與螺帽 D-802：由下端往上穿進長孔，頂面承住閉合桿的鉸銷
+    A.cut(w, g.hole((XBL, YW, zb - .1), (XBL, YW, 17.30), .0840, 20))
+    s = A.screw("JU_WedgeAdjustScrew", .164, .875, (XBL, YW, PIN_W[1] - .125 - .0005 - .875), (0, 0, 1), "fil", into=w, parent=w, hd=.25, hh=.12)
+    nut(A.A, "JU_WedgeAdjustNut", .164, np.add((XBL, YW, zb - .001), OFF), (0, 0, -1), .125, .3125, w)
+    # 楔支架（E-1880）：鎖在橫梁左端面，中間的圓座夾住微調套；下緣的 E-703 掛彈簧，彈簧由橫梁一直垂到楔桿下段
+    xa, xc = XW - .475, XW - .175                       # 支架腹板的外、內面
+    br = g.union(g.box(xa, xc, YW - 1.20, YW + 1.20, 31.45, 32.62), g.box(xa, xc, YW - .36, YW + .36, 30.62, 31.6),
+                 g.ex("x", g.hull_circles([(YW, Z_ADJ, .62), (YW - .75, 32.35, .27), (YW + .75, 32.35, .27)]), xa, xc),
+                 g.cyl((XW - .92, YW, Z_ADJ), (xc, YW, Z_ADJ), .62, 40, ch=.03),
+                 *[g.box(xa, X_END - .002, y - .37, y + .37, 31.45, 32.60) for y in (YW - .83, YW + .83)])
+    # 圓座上方的夾耳：開縫，用 G-304 夾緊微調套（C52 p.14、LMP Fig. 5-11）
+    ze = Z_ADJ + .78
+    br = g.union(br, g.box(-14.90, -14.42, YW - .25, YW + .25, Z_ADJ + .40, ze + .20))
+    br = g.cut(br, g.hole((XW - 2, YW, Z_ADJ), (XW, YW, Z_ADJ), .3145, 32), g.box(-15.5, -14.40, YW - .03, YW + .03, Z_ADJ + .2, ze + 1))
+    br = A.add("JU_WedgeBracket", br, (xc, YW, 32.0), parent=f, bevel=0)
+    A.screw("JU_WedgeBushingScrew", .25, .50, (-14.66, YW - .251, ze), (0, 1, 0), "fil", into=br, parent=br)
+    A.cut(br, g.hole((-14.66, YW - .5, ze), (-14.66, YW - .03, ze), .137, 20))
+    A.A.pin("JU_WedgeBracketPin", .25, np.add((XW - .70, YW, 31.88), OFF), np.add((XW - .70 + .9375, YW, 31.88), OFF), through=[br], parent=br, fit=.0005)       # C-141：穿過楔上段的長孔，導引楔上下
+    for y in (YW - .84, YW + .84):
+        washer(A.A, "JU_WedgeBracketWasher", .375, np.add((XW - .001, y, 31.85), OFF), (-1, 0, 0), .6875, .035, br)
+        A.screw("JU_WedgeBracketScrew", .375, 1.0, (XW - .037, y, 31.85), (1, 0, 0), "hex", through=[br], into=f, parent=br, hd=.50, hh=.24)
+        A.cut(br, g.cyl((XW - 1.5, y, 31.85), (XW, y, 31.85), .36, 28))
+    zt = 31.20                                      # 上掛點 Z 31.055：EP31 Fig. 5 讀得 31.11
+    zn = zt - .09 - .055
+    A.spring("JU_WedgeSpring", f, (XSP, YW, zt), w, (XSL, YW, zs0 - .09 - .055), .595, .095, 112, {"cam": KV}, ends="hook")
+    es = g.turned((XSP - .38, YW, zn), (1, 0, 0), [(0, .07), (.02, .09), (xa - XSP + .27, .09), (xa - XSP + .275, .25), (xa - XSP + .378, .25), (xa - XSP + .378, .1875), (xc - XSP + .34, .1875), (xc - XSP + .37, .16)], 28)
+    A.add("JU_WedgeSpringScrew", es, (xa, YW, zn), parent=br, bevel=0, kind="screw", axis=(-1, 0, 0))
+    A.cut(br, g.hole((xa - .1, YW, zn), (xc + .1, YW, zn), .1895, 24))
+    bush = g.cut(g.cyl((XW - 1.55, YW, Z_ADJ), (XW - .1575, YW, Z_ADJ), .3125, 32, ch=.02), g.hole((XW - 3, YW, Z_ADJ), (XW, YW, Z_ADJ), .189, 24))
+    A.add("JU_AdjustBushing", bush, (XW - .8, YW, Z_ADJ), parent=br, bevel=0)
+    knob = g.turned((XW - .36, YW, Z_ADJ), (-1, 0, 0), [(0, .1865), (1.195, .1865), (1.195, .54), (1.25, .56), (1.60, .56), (1.66, .50)], 40)
+    A.add("JU_AdjustKnob", knob, (XW - 1.7, YW, Z_ADJ), parent=br, bevel=0, handle=1)
+    # 夾口蓋左端的開口：楔塊與調整桿由下面放得進來；鎖緊螺絲的凸耳底下讓出桿的高度
+    A.cut(cap, g.box(-14.5, -13.40, YW - .42, YW + .42, 32, 33.60), g.box(-14.5, -13.0, YW - .18, YW + .18, 32, 33.62))
 
-    x0 = -7.62
-    wb = g.ex("y", [(xf(33.0) + .0005, 33.0), (x0, 33.0), (x0, 34.0), (xf(34.0) + .0005, 34.0)], YW - .40, YW + .40)
+    x0 = -13.47
+    wb = g.ex("y", [(xf(32.86) + .0005, 32.86), (x0, 32.86), (x0, 33.57), (xf(33.57) + .0005, 33.57)], YW - .40, YW + .40)
     # 調整桿：每 1/2 em 一條圓槽
     em2 = P.POINT * 6
-    pr, x = [(0, .25)], .55
-    while x < 3.55:
-        pr += [(x - .021, .25), (x - .021, .205), (x + .021, .205), (x + .021, .25)]
-        x += em2
-    pr += [(3.75, .25)]
-    ar = A.add("JU_AdjustRod", g.turned((x0 - .35, YW, Z_ADJ), (1, 0, 0), pr, 32), (x0, YW, Z_ADJ), parent=f, bevel=0)
+    xg, xa0 = -7.42 + 14 * em2, x0 - .34                 # 定位銷落在的槽、桿的左端
+    pr = [(0, R_ADJ)]
+    for k in range(int((xa0 + .55 - xg) / em2), int((-4.42 - xg) / em2) + 1):
+        x = xg + k * em2 - xa0
+        pr += [(x - .021, R_ADJ), (x - .021, R_ADJ - .035), (x + .021, R_ADJ - .035), (x + .021, R_ADJ)]
+    pr += [(-4.24 - xa0, R_ADJ)]
+    ar = A.add("JU_AdjustRod", g.turned((xa0, YW, Z_ADJ), (1, 0, 0), pr, 28), (x0, YW, Z_ADJ), parent=f, bevel=0)
     A.drive(ar, "x", "cam", lambda t: jaw_left(t) - jaw_left(0), KV)
-    A.add("JU_WedgeBlock", g.cut(wb, g.hole((x0 - .352, YW, Z_ADJ), (x0 + 1, YW, Z_ADJ), .2515, 32)), (x0 - .2, YW, Z_ADJ), parent=ar, bevel=0)
-    xg = x0 - .35 + .55 + 14 * em2                      # 定位銷落在的槽
+    A.add("JU_WedgeBlock", g.cut(wb, g.hole((xa0 - .002, YW, Z_ADJ), (x0 + 1, YW, Z_ADJ), R_ADJ + .0015, 28)), (x0 - .2, YW, Z_ADJ), parent=ar, bevel=0)
     d = -.012                                           # 正常位置整組比夾緊時偏左 .012
-    lb = g.cut(g.box(-6.75, -5.30, -20.34, -18.42, Z_TOP + .003, 34.25), g.hole((-8, YW, Z_ADJ), (-4, YW, Z_ADJ), .2525, 32),
+    lb = g.cut(g.box(-6.75, -5.30, -20.34, -18.42, Z_TOP + .003, 34.25), g.hole((-8, YW, Z_ADJ), (-4, YW, Z_ADJ), R_ADJ + .0025, 28),
                g.box(-6.42, -5.48, -18.47, -18.1, 32, 33.33))
     lb = A.add("JU_JawLeftBlock", lb, (-6.0, YW, Z_TOP), parent=ar, bevel=.03)
-    zk = Z_ADJ + .215
+    zk = Z_ADJ + R_ADJ - .030
     A.add("JU_LockPin", g.cyl((xg, -20.42, zk), (xg, -18.9, zk), .0620, 16), (xg, YW, zk), parent=lb, bevel=0)
     A.cut(lb, g.hole((xg, -21, zk), (xg, -18.8, zk), .0630, 16))
-    A.cut(ar, g.box(xg - .064, xg + .064, YW - .3, YW + .3, Z_ADJ + .15, Z_ADJ + .3))
+    A.cut(ar, g.box(xg - .064, xg + .064, YW - .3, YW + .3, Z_ADJ + R_ADJ - .094, Z_ADJ + .3))
     zs = P.Z_DEL + SEAT + .74 - .025 - OFF[2]          # 滑座在低位時行擋塊（DL_FELineStop）的底面；夾口在行端以外要低於它
     jl = g.cut(_jaw(-8.48 + d, X1 + d), g.box(-9, -7.55, -19, -17.95, 32, 34), g.box(-9, X1 + d - .45, -18, -16, zs, 35))
     jl = g.union(jl, g.box(-6.4, -5.5, -18.45, -18.2, 32.803, 33.31))
@@ -488,7 +541,7 @@ def _safety(A, f, cap):
     A.add("JU_VADogBuffer", g.turned((XS, yb, ZD), (0, 1, 0), [(0, .19), (.02, .2185), (.205, .2185), (.205, .28), (.235, .28), (.25, .25)], 32), (XS, NOSE, ZD), parent=d, bevel=0)
     A.touch("JU_VADogBuffer", "CA_MoldBody", "模盤前進時把安全 dog 往前推（LMP p.113）", .05)
     A.cut(f, g.hole((XS, -19, ZD), (XS, -17, ZD), .254, 40), g.box(XS - .42, XS + .50, -21, -18.70, 22.3, ZD + .36),       # 右側多留 .08，pawl 才能整個由側面滑出
-          *[g.box(XS - RS - .005, XS + RS + .005, YS - RS - q, YS + RS + .005, *z) for q, z in ((2.2, (22, 25)), (.075, (31, 33)))])     # 下端的槽往前開通：桿可以往前擺，也由這裡拿出來
+          *[g.box(XS - RS - .005, XS + RS + .005, YS - RS - q, YS + RS + .005, *z) for q, z in ((2.2, (22, 25)), (.075, (30.6, 33)))])     # 下端的槽往前開通：桿可以往前擺，也由這裡拿出來
     A.pin("JU_VADogPin", .125, (XS - .375, yq, ZD), (XS + .375, yq, ZD), through=[f], parent=f, fit=.0005)
     A.cut(f, g.hole((XS - .30, yq, ZD), (-5.0, yq, ZD), .0635, 20))                # 銷孔往左通到橫梁中間的窗口：銷往左退出 dog，由窗口拿出來
     A.spring("JU_VADogSpring", f, (XS, yq + .0625, ZD), d, (XS, yb, ZD), .34375 - .048, .048, 13, {"cam": kn}, ends="closed")
@@ -503,7 +556,9 @@ def _safety(A, f, cap):
                 g.box(XS - 1, XS + 1, hy, -18, hz - .1015, hz + .0315))
     # 上端的導柱（E-185）另外鎖上去：拆下它，桿才能從中橫梁前面的開口拿出來
     zj = 30.88                                      # 在上橫梁（31）之下
-    r = A.add("JU_VAStopRod", g.cut(g.union(zcyl(XS, YS, 22.45, zj, RS, n=24, ch=.02), zcyl(XS, YS, zc + PRESS - .24, zc + PRESS + .24, .165, n=24, ch=.04), g.cut(ear, ycyl(XS, zp - .15, Y_PAWL - .30, -18, .088, n=20)),
+    r = A.add("JU_VAStopRod", g.cut(g.union(zcyl(XS, YS, 22.45, zj, RS, n=24, ch=.02), zcyl(XS, YS, zc + PRESS - .24, zc + PRESS + .24, .165, n=24, ch=.04),
+                                            g.ex("x", g.fillet([(YS - .11, 26.72), (YS - .11, 25.62), (YS + .62, 25.62), (YS + .62, 26.40), (YS + .40, 26.72)], [.05, .05, .15, .10, .10]), XS - .14, XS + .14),      # 中段的寬塊（EP31 Fig. 13 的 2：長約 1.3、寬約 .85 吋）
+                                            g.cut(ear, ycyl(XS, zp - .15, Y_PAWL - .30, -18, .088, n=20)),
                                             g.box(XS + .16, XS + .22, YS, YS + .46, 27.93, 28.06), g.box(XS, XS + .22, YS - .05, YS + .05, 27.93, 28.06),
                                             g.cyl((XS - .10, YS + .40, 27.9785), (XS + .18, YS + .40, 27.9785), .060, 16)), zhole(XS, YS, zj - .40, zj + 1, .0720, 16)).move(*dn),
               (XS, YS, ztop - PRESS), parent=f, bevel=0)
@@ -545,7 +600,7 @@ def _safety(A, f, cap):
     A.A.cut("DL_FESlide", g.ex("x", g.ccw([(SBACK + .1, zo - .1 * RAMP), (SBACK, zo), (SBACK - .08, zo + .6), (SBACK - .08, rc[1] - SEAT + .35), (SBACK + .1, rc[1] - SEAT + .55)]),
                                xa - .32, xa + .02).move(*OFF))
     # 搖桿（E-201）：平放的直條，夾在右腿的橫槽裡。桿的下端把左端往前推，右端把連接桿往後推
-    A.fuse(f, g.box(PVX - .36, LEG_R[0] + .05, PVY - .30, YV + .30, 22.24, ZV0 - .025))                      # 樞軸銷的下座
+    A.fuse(f, g.box(PVX - .36, -.85, PVY - .30, YV + .30, 22.24, ZV0 - .025))                      # 樞軸銷的下座
     A.cut(f, g.box(XS - .42, LEG_R[1] + .3, PVY - .43, YV + .26, ZV0 - .03, ZV1 + .04))
     lv = g.fillet([(XS - .24, YV), (XS - .24, YV - .17), (PVX - .85, YV - .17), (PVX - .75, YV - VW), (XF + .26, YV - VW), (XF + .26, YV)], [.05, .06, .05, .05, .20, .04])
     lv = A.add("JU_VALever", g.cut(g.ex("z", lv, ZV0, ZV1), zhole(PVX, PVY, 22, 24, .1265, 24)), (PVX, PVY, ZV0), parent=f, bevel=.02)
@@ -584,23 +639,38 @@ R_STUDL = .36
 
 def _locks(A, f, cap):
     """兩支鎖柱是空心套柱，鎖緊螺絲穿過夾口蓋兩端的凸耳、以前端小頭與徑向小銷卡進柱內（LMP p.123、Fig. 1-11；C52 p.10）。"""
-    y0, y1 = -20.85 + OFF[1], -16.40 + OFF[1]
+    ext = 1.35                                      # 凸耳比夾口蓋前面多伸出的長度：EP31 Fig. 5 與 LINE49 交會，右鎖柱手柄轂 Y −23.5、左 −22.8
+    y0, y1 = -20.85 - ext + OFF[1], -16.40 + OFF[1]
     A.fuse("CA_MoldGearArm", g.box(LOCK_L[0] - .55, LOCK_L[0] + .55, Y_BOSS, Y_BOSS + 1.5, 30.4, LOCK_L[1]), g.cyl((LOCK_L[0], Y_BOSS, LOCK_L[1]), (LOCK_L[0], Y_BOSS + 1.5, LOCK_L[1]), .55))
     A.cut("CA_MoldGearArm", g.box(LOCK_L[0] - .8, LOCK_L[0] + .8, Y_BOSS - .5, Y_BOSS, 31.4, LOCK_L[1] + .8))
     # 鎖緊螺絲前端是帶頸的圓頭（C52 p.10 E-1875 照片），圓頭一側銑平；柱內橫著一支偏心的銷（E-231），平的一側朝銷時才能進出，轉 90 度後圓頭扣在銷後面
-    yn, hp = 5.81, .17                              # 頸的中心（螺絲座標）、銷離軸心的高度
+    yn, hp = 5.81 + ext, .17                            # 頸的中心（螺絲座標）、銷離軸心的高度
     yl = y0 - .62 + yn - Y_BOSS                     # 銷在鎖柱座標的 Y
     st = g.cut(g.turned((0, 1.0, 0), (0, -1, 0), [(0, .24), (.03, .27), (1.0, .27), (1.0, .50), (1.12, .50), (1.12, R_STUDL), (2.92, R_STUDL), (2.95, R_STUDL - .03)], 40), g.hole((0, -.9, 0), (0, -3, 0), .205, 28),
                g.hole((-1, yl, hp), (1, yl, hp), .0630, 20))
     x = g.cut(g.turned((0, 0, 0), (0, 1, 0), [(0, .26), (.05, .32), (.55, .32), (.60, .26), (.60, .19), (yn - .10, .19), (yn - .08, .095), (yn + .08, .095), (yn + .10, .19), (yn + .21, .19), (yn + .24, .15)], 32), g.box(.10, 1, yn + .07, yn + 1, -1, 1))
-    x = g.union(x, g.turned((0, .30, 0), (-.6, 0, -.8), [(0, .12), (.25, .15), (2.75, .15), (2.75, .20), (2.82, .24), (3.02, .24), (3.08, .18)], 24))      # 手柄斜向左下（LINE49 正面照）
+    # 手柄 E-138 是一支穿過螺絲頭、可以滑動的圓桿，兩端各鎖一顆旋頭 E-236（C52 p.10 E-1875）；正常靠自重滑到一邊，斜向左下：
+    # 右邊的伸到第一升降滑座旁（EP31 Fig. 5 的 25：由 X 1.2、Z 33.7 到 X −2.1、Z 31.9）；左邊的照 LINE49 正面照
+    kb = [(0, .10), (.02, .165), (.08, .20), (.17, .20), (.23, .165), (.25, .10)]
+    # 鎖緊螺絲的調整襯套 E-4733：前端是帶齒槽的凸緣，套在凸耳裡（C52 p.10）
+    bs = g.cut(g.union(g.cyl((0, .002, 0), (0, .118, 0), .455, 48), g.cyl((0, .10, 0), (0, 1.0, 0), .300, 40)), g.hole((0, -1, 0), (0, 2, 0), .194, 32),
+               *[g.box(-.045, .045, -.1, .07, .385, .6).rot("y", k * 22.5) for k in range(16)])
     for (cx, cz), base, rib in ((LOCK_R, "FR_Column", (1.06, LOCK_R[0])), (LOCK_L, "CA_MoldGearArm", (LOCK_L[0], -13.44))):
         A.A.cut(base, g.hole((cx, Y_BOSS - .1, cz), (cx, Y_BOSS + 1.05, cz), .272, 32))
         sd = A.A.add("JU_ViseLockStud", st, (cx, Y_BOSS, cz), None, base, local=True, bevel=0)
         A.A.pin("JU_ViseLockStudPin", .125, (cx - .1875, Y_BOSS + yl, cz + hp), (cx + .1875, Y_BOSS + yl, cz + hp), parent=sd)
-        A.A.fuse(cap, g.cyl((cx, y0, cz), (cx, y1, cz), .46, 40), g.box(*rib, y0, -18.005 + OFF[1], cz - .30, cz + .30))
-        A.A.cut(cap, g.hole((cx, y0 - 1, cz), (cx, y1 + 1, cz), .194, 32))
-        A.A.add("JU_ViseLockScrew", x, (cx, y0 - .62, cz), None, cap, local=True, bevel=0, handle=1)
+        A.A.fuse(cap, g.cyl((cx, y0 + .12, cz), (cx, y1, cz), .46, 40), g.box(*rib, y0 + .12, -18.005 + OFF[1], cz - .30, cz + .30))
+        A.A.cut(cap, g.hole((cx, y0 - 1, cz), (cx, y1 + 1, cz), .194, 32), g.hole((cx, y0 - 1, cz), (cx, y0 + 1.002, cz), .3015, 32))
+        A.A.add("JU_ViseLockBushing", bs, (cx, y0, cz), None, cap, local=True, bevel=0)
+        d, n = (np.array((-.885, 0, -.466)), 3.55) if cx > -5 else (np.array((-.6, 0, -.8)), 2.95)
+        d = d / np.linalg.norm(d)
+        c = np.array((0, .30, 0))
+        sw = A.A.add("JU_ViseLockScrew", g.cut(x, g.hole(c - d, c + d, .127, 24)), (cx, y0 - .62, cz), None, cap, local=True, bevel=0)
+        o = np.array((cx, y0 - .62, cz)) + c
+        hd = A.A.add("JU_ViseLockHandle", g.cyl(o - d * .42, o + d * n, .125, 24, ch=.02), o, parent=sw, bevel=0, handle=1, kind="pin", axis=tuple(d))
+        for e, u in ((n - .02, d), (.40, -d)):
+            A.A.add("JU_ViseLockKnob", g.cut(g.turned(o + u * e, u, kb, 24), g.hole(o + u * (e - .1), o + u * (e + .025), .1255, 20)), o + u * e, parent=hd, bevel=0, kind="pin", axis=tuple(u))
+    A.cut(cap, g.box(-14.5, -13.76, YW - .46, YW + .46, 33.2, 33.78))      # 左凸耳底下讓楔升起
 
 
 def _balance(A, f):
@@ -808,6 +878,22 @@ def safety(name):
     raise KeyError(name)
 
 
+def _aux_rod(A, cap):
+    """輔助行安全桿 D-2914（30 em）：躺在夾口蓋頂面右後方的溝裡，右端往上彎；彈簧 H-544 把它往右拉（EP31 Fig. 5 的 35、Fig. 13 的 12；C52 p.6–7）。
+    長 5 吋、彎腳 1/2 吋由 p.6 圖對 E-1649 的 A 尺寸量得；X、Y、Z 由 h5 量得（右端 X 4.2、貼著夾口蓋頂）。"""
+    r, y, z = .0625, -18.25, 34.72 - .030
+    rod = A.add("JU_AuxRod", g.rod([(-.80, y, z), (4.20, y, z), (4.20, y, z + .52)], r, .15, 16), (0, y, z), parent=cap, bevel=0)
+    A.cut(cap, g.hole((-1.05, y, z), (2, y, z), r + .002, 20), g.box(-1.05, 2, y - r - .002, y + r + .002, z, 36))
+    st = g.union(g.cyl((-.10, y, z + .02), (-.10, y, z + .19), .031, 14), g.cyl((-.10, y - .03, z + .215), (-.10, y + .03, z + .215), .065, 20))
+    st = A.add("JU_AuxRodStud", g.cut(st, g.hole((-.10, y - 1, z + .215), (-.10, y + 1, z + .215), .030, 14), g.box(-.100 - .014, -.100 + .014, y - 1, y + 1, z + .215, z + 1)), (-.10, y, z), parent=rod, bevel=0, kind="screw", axis=(0, 0, 1))
+    A.cut(rod, g.hole((-.10, y, z + .018), (-.10, y, z + .3), .0320, 14))
+    ys = -18.37
+    sc = g.cut(g.turned((.83, ys, 34.72 - .25), (0, 0, 1), [(0, .04), (.02, .056), (.40, .056), (.40, .10), (.44, .10), (.47, .06)], 20), g.box(.6, 1.0, ys - .012, ys + .012, 34.72 + .19, 35))
+    A.add("JU_AuxRodSpringScrew", sc, (.83, ys, 34.72), parent=cap, bevel=0, kind="screw", axis=(0, 0, 1))
+    A.cut(cap, g.hole((.83, ys, 34.4), (.83, ys, 35), .057, 16))
+    A.spring("JU_AuxRodSpring", rod, (-.10, y, z + .215), cap, (.83 - .056 - .010, ys, 34.72 + .105), .203 - .020, .020, 24, {}, ends="hook")
+
+
 def build(A):
     F = Front(A)
     f, cap = _frame(F)
@@ -818,4 +904,5 @@ def build(A):
     _safety(F, f, cap)
     _locks(F, f, cap)
     _balance(F, f)
+    _aux_rod(F, cap)
     _pump_stop(A)

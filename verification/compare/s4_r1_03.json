@@ -1,0 +1,150 @@
+{
+ "stage": 4,
+ "round": 1,
+ "mechanism": "03",
+ "date": "2026-12-23",
+ "by": "G",
+ "pairs": [
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 正面（組字入口蓋）",
+   "crop": [
+    902,
+    561,
+    1514,
+    1035
+   ],
+   "view": "photo_h49",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_03_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（入口、惰輪、皮帶；照片中蓋是掀開的）",
+   "crop": [
+    560,
+    330,
+    1560,
+    1450
+   ],
+   "view": "photo_h12",
+   "state": "kbd=0",
+   "hide": [
+    "AS_EntranceCover"
+   ],
+   "render": "verification/compare/img/s4_r1_03_02.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51a/p218.jpg",
+   "source": "C51-1 印刷 p.208（D-5024 入口蓋總成）",
+   "crop": [
+    1030,
+    260,
+    1640,
+    790
+   ],
+   "view": "v:20,-70,44:20,-17.4,44.3:85:03",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_03_03.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s4r1-03-01",
+   "severity": "major",
+   "text": "入口蓋右緣：照片 X 28.65，模型 26.46，窄 2.2 吋；照片的蓋遮住惰輪，模型的惰輪露在外面。",
+   "status": "fixed",
+   "resolution": "COV_X＝(11.47, 28.65)。"
+  },
+  {
+   "id": "s4r1-03-02",
+   "severity": "major",
+   "text": "蓋的吊架：照片在蓋上方 Z 51.5 有一支橫桿、三支臂（X 12.0、19.1、25.7）往下接到蓋的上緣；模型只有一條 Z 49.2–49.5 的鉸鏈直條，橫桿與臂都沒有。",
+   "status": "fixed",
+   "resolution": "刪去直條，依 C51-1 p.208 做架 D-3548（長 15.7 吋）與銷 D-3557。"
+  },
+  {
+   "id": "s4r1-03-03",
+   "severity": "major",
+   "text": "橡膠緩衝片：照片在蓋上方 Z 49.1–50.6 有一條深色片，寬約 16 吋；模型是兩條 14×1 吋的橡膠貼在蓋的內面，蓋上方直接看到導片。",
+   "status": "fixed",
+   "resolution": "改成一片 D-4488（16.6 吋寬，右上角有四分之一圓缺口），順著導片前緣垂到蓋後。"
+  },
+  {
+   "id": "s4r1-03-04",
+   "severity": "major",
+   "text": "緩衝片的鋼條：照片有一條白色 U 形亮條，X 12.4–26.2、Z 50.6，兩端往上約 .7 吋；模型沒有。",
+   "status": "fixed",
+   "resolution": "加 D-4489 的鋼條與托條 D-3554。"
+  },
+  {
+   "id": "s4r1-03-05",
+   "severity": "major",
+   "text": "蓋的左支架：照片在蓋左上方有一支彎臂，由 (11.5, 51.1) 到 (11.0, 48.2)；模型沒有。",
+   "status": "fixed",
+   "resolution": "加 D-4571，下端以 3/8 肩螺絲 G-1194 與墊圈 E-525 鎖在側牆左面。"
+  },
+  {
+   "id": "s4r1-03-06",
+   "severity": "major",
+   "text": "蓋的斜邊：照片通過 (23.3, 44.4) 與 (15.2, 38.1)，離上帶外表面 1.4 吋；模型只有 .57 吋，露出上帶與支撐板。",
+   "status": "fixed",
+   "resolution": "COV_N＝−1.40。"
+  },
+  {
+   "id": "s4r1-03-07",
+   "severity": "minor",
+   "text": "蓋的左段下緣：照片 Z 38.07，模型 38.68，高 .61 吋；組字器護板的上緣跟著偏高。",
+   "status": "fixed",
+   "resolution": "COV_Z＝38.07，護板上緣 38.04。"
+  },
+  {
+   "id": "s4r1-03-08",
+   "severity": "minor",
+   "text": "蓋的上緣：照片 Z 49.10，模型 49.54（含鉸鏈葉），高 .44 吋。",
+   "status": "fixed",
+   "resolution": "COV_T＝49.10。"
+  },
+  {
+   "id": "s4r1-03-09",
+   "severity": "major",
+   "text": "百葉窗位置：照片開口 X 12.9–16.1，模型 11.4–14.6，偏左 1.5 吋。",
+   "status": "fixed",
+   "resolution": "開口改為 X 12.88–16.12。"
+  },
+  {
+   "id": "s4r1-03-10",
+   "severity": "minor",
+   "text": "百葉窗葉片：照片葉距 .84 吋、葉高約 .75 吋，兩側各有一支 .2 吋寬、長 3.7 吋的直條；模型葉距 .78、葉高 .47，沒有直條。",
+   "status": "fixed",
+   "resolution": "葉距 .84、葉高 .76，加兩側直條 Z 44.20–47.92。"
+  },
+  {
+   "id": "s4r1-03-11",
+   "severity": "minor",
+   "text": "鎖扣：照片在 (18.7, 40.55)，模型在 (18.4, 41.3)，高 .75 吋。",
+   "status": "fixed",
+   "resolution": "鎖扣與托架跟著斜邊往下移。"
+  },
+  {
+   "id": "s4r1-03-12",
+   "severity": "minor",
+   "text": "鉸鏈：照片在蓋上緣有三組小方塊，每組寬約 .6–.8 吋；模型是三片 .7×1.0 吋的葉板。",
+   "status": "fixed",
+   "resolution": "改成鉸鏈塊 D-3162 ×6 與銷 D-327、D-331。"
+  },
+  {
+   "id": "s4r1-03-13",
+   "severity": "minor",
+   "text": "護板上緣的折邊：照片兩條水平線在 Z 38.04 與 37.6，相距 .44 吋；模型折邊只有 .10 吋。",
+   "status": "fixed",
+   "resolution": "折邊改為 .44 吋。"
+  }
+ ],
+ "digest": {
+  "03": "902810febda50a3b3022"
+ },
+ "style": "clay"
+}

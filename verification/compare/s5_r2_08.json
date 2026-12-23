@@ -1,0 +1,167 @@
+{
+ "stage": 5,
+ "round": 2,
+ "mechanism": "08",
+ "date": "2026-12-23",
+ "by": "D",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（移轉通道）",
+   "crop": [
+    1040,
+    180,
+    1580,
+    540
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_08_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（護罩與手指）",
+   "crop": [
+    300,
+    130,
+    1100,
+    480
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_08_02.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 p.4",
+   "crop": [
+    340,
+    680,
+    1080,
+    960
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_08_03.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p031.jpg",
+   "source": "C51-2 p.264（E-4453、E-4454）",
+   "crop": [
+    960,
+    1200,
+    1660,
+    1830
+   ],
+   "view": "v:-26,-44,60:-12.2,-16.4,47.8:85:08",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_08_04.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p031.jpg",
+   "source": "C51-2 p.264（移轉長桿與滾子桿）",
+   "crop": [
+    950,
+    230,
+    2320,
+    1280
+   ],
+   "view": "v:-34,-34,44:5,-3,38:55:08",
+   "state": "cam=0",
+   "hide": [
+    "RE_ChannelFront",
+    "RE_ChannelBack",
+    "RE_QuadBox",
+    "RE_SpacebandLever"
+   ],
+   "render": "verification/compare/img/s5_r2_08_05.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r2-08-01",
+   "severity": "minor",
+   "text": "雜字盒上緣：扣掉整體 .57 的高度差，模型高 .40（照片盒高約 1.4，模型 1.79）",
+   "status": "fixed",
+   "resolution": "上緣降 .40"
+  },
+  {
+   "id": "s5r2-08-02",
+   "severity": "minor",
+   "text": "說明牌露出的高度：照片 1.0 吋，模型 .66",
+   "status": "fixed",
+   "resolution": "隨盒上緣降低，並把牌加高到 1.41"
+  },
+  {
+   "id": "s5r2-08-03",
+   "severity": "minor",
+   "text": "雜字盒前壁上兩個直徑 .27 的孔與螺絲頭：照片亮部看不到；模型在下緣以上 1.15",
+   "status": "fixed",
+   "resolution": "螺絲降到離盒底 .95，落在照片的暗部；目錄長度 1 3/16 比盒深長，孔一定要有，位置 C"
+  },
+  {
+   "id": "s5r2-08-04",
+   "severity": "minor",
+   "text": "前板下緣第二支螺絲：照片 X 2.86，模型 2.27",
+   "status": "fixed",
+   "resolution": "移到 2.64；再往右會碰到間隔楔鍵的橫桿 AS_SBKeyLever（X 2.95 起）"
+  },
+  {
+   "id": "s5r2-08-05",
+   "severity": "minor",
+   "text": "兩支螺絲之間的長槽：照片長 3.4，模型 2.70",
+   "status": "fixed",
+   "resolution": "加長到 3.10"
+  },
+  {
+   "id": "s5r2-08-06",
+   "severity": "minor",
+   "text": "前板凹面左緣：照片 X −.80，模型 −1.42",
+   "status": "fixed",
+   "resolution": "移到 −1.11；再往右會切到雜字盒的座面"
+  },
+  {
+   "id": "s5r2-08-07",
+   "severity": "major",
+   "text": "護罩左端：照片 X −16.06（LINE49 −15.97），模型 −17.20，長 1.14",
+   "status": "fixed",
+   "resolution": "左端改 −16.06"
+  },
+  {
+   "id": "s5r2-08-08",
+   "severity": "major",
+   "text": "護罩的斜轉折：照片 X −11.8…−11.3，模型 −13.9…−12.9",
+   "status": "fixed",
+   "resolution": "轉折移到 −11.85…−11.2，鉸銷跟著移到 −12.1"
+  },
+  {
+   "id": "s5r2-08-09",
+   "severity": "minor",
+   "text": "護罩左端高：照片 1.36，模型 1.60",
+   "status": "fixed",
+   "resolution": "改 1.42"
+  },
+  {
+   "id": "s5r2-08-10",
+   "severity": "minor",
+   "text": "手指下端：扣掉整體高度差後，照片在字模底以下 1.01，模型 .82",
+   "status": "fixed",
+   "resolution": "加長到 1.00"
+  },
+  {
+   "id": "s5r2-08-11",
+   "severity": "minor",
+   "text": "延伸板上緣：照片高出前板 .40，模型齊平",
+   "status": "fixed",
+   "resolution": "上緣提高到高出 .38"
+  }
+ ],
+ "digest": {
+  "08": "c3cd96daae00fc0f8671"
+ },
+ "style": "clay"
+}

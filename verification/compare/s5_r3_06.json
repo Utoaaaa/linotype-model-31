@@ -137,6 +137,131 @@
     "CA_PotLeg"
    ],
    "render": "verification/compare/img/s5_r3_06_06.jpg"
+  },
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p120.jpg",
+   "source": "C52 p.102（A-970 支撐托架）",
+   "crop": [
+    960,
+    380,
+    1120,
+    590
+   ],
+   "view": "v:-14,22,46:5.4,3.9,42.4:72:06",
+   "state": "cam=0",
+   "hide": [
+    "CA_PumpBracket",
+    "CA_PumpLever",
+    "CA_PumpSpringLever",
+    "CA_MoldCamLever",
+    "CA_MoldCamLeverHandle",
+    "CA_PumpLeverShaft",
+    "CA_MoldCamLeverShaft",
+    "CA_PumpSpring",
+    "CA_PumpRetainRod",
+    "CA_Screw"
+   ],
+   "render": "verification/compare/img/s5_r3_06_07.jpg"
+  },
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p098.jpg",
+   "source": "C52 p.80（鍋蓋 F-3640、端子蓋 F-3639、蓋板 F-7282、軟管 F-7224）",
+   "crop": [
+    90,
+    195,
+    550,
+    790
+   ],
+   "view": "v:-52,-30,50:-6,-6,26:62:06",
+   "state": "cam=0",
+   "hide": [
+    "CA_MoldGearArm",
+    "CA_MoldGearArmSupport",
+    "CA_MoldDisk",
+    "CA_MoldSlide",
+    "CA_DiskGuideUpper",
+    "CA_DiskGuideLower",
+    "CA_PumpBracket",
+    "CA_DiskPinionHandle",
+    "CA_PinionShaft",
+    "CA_PinionBrake",
+    "CA_DiskPinion",
+    "CA_MoldBody",
+    "CA_MoldCap",
+    "CA_MoldCamLever",
+    "CA_PumpBracketSupport",
+    "CA_ControlBox",
+    "CA_ControlBoxDoor",
+    "CA_ControlBoxLatch",
+    "CA_PilotLamp",
+    "CA_ToggleSwitch",
+    "CA_MoldLinerL",
+    "CA_MoldLinerR",
+    "CA_DrivingGear",
+    "CA_DrivingPinion",
+    "CA_DiskPlate",
+    "CA_DiskStud"
+   ],
+   "render": "verification/compare/img/s5_r3_06_08.jpg"
+  },
+  {
+   "photo": "research/raw/pages/c52/linotype-catalog-52-300dpi-jpgs_text_p120.jpg",
+   "source": "C52 p.102（B-915 泵桿保持桿；用途與裝法見 EP31 步驟 55、Fig. 4）",
+   "crop": [
+    95,
+    105,
+    385,
+    580
+   ],
+   "view": "v:-52,-2,33:-4.9,3.6,28.8:66:06",
+   "state": "cam=0",
+   "hide": [
+    "CA_PotJacket",
+    "CA_PotLeg",
+    "CA_PotLegCap",
+    "CA_PotLegBushing",
+    "CA_PotLegScrew",
+    "CA_Crucible",
+    "CA_PotCover",
+    "CA_PotCoverFlap",
+    "CA_PotCoverPin",
+    "CA_PotCoverHandle",
+    "CA_TerminalLid",
+    "CA_PotThermostat",
+    "CA_PotThermostatCover",
+    "CA_PotThermostatKnob",
+    "CA_ThermostatConduit",
+    "CA_Conduit",
+    "CA_ConduitClip",
+    "CA_ControlBox",
+    "CA_ControlBoxDoor",
+    "CA_MoldGearArm",
+    "CA_MoldGearArmSupport",
+    "CA_BevelPinion",
+    "CA_BevelFacing",
+    "CA_BlockShaft",
+    "CA_DrivingGear",
+    "CA_DrivingPinion",
+    "CA_PinionShaft",
+    "CA_PinionBearing",
+    "CA_PinionBrake",
+    "CA_DiskPinion",
+    "CA_PumpBracket",
+    "CA_MoldSlide",
+    "CA_MoldDisk",
+    "CA_PotLeverShaft",
+    "CA_CrucibleHeater",
+    "CA_MouthHeater",
+    "CA_MetalBath",
+    "CA_MetalFlow",
+    "CA_TerminalBlock",
+    "CA_Plunger",
+    "CA_MoldCamLeverShaft",
+    "CA_MoldCamLever",
+    "CA_PumpBracketPin",
+    "CA_PumpBracketBolt"
+   ],
+   "render": "verification/compare/img/s5_r3_06_09.jpg"
   }
  ],
  "diffs": [
@@ -201,7 +326,7 @@
    "severity": "minor",
    "text": "C52 p.80 兩條軟管之間有夾片固定，模型沒有",
    "status": "fixed",
-   "resolution": "補第二條細軟管與兩半式夾片 CA_ConduitClip，一支螺絲；尺寸依圖上比例，料號查不到"
+   "resolution": "補第二條細軟管與兩半式夾片 CA_ConduitClip，一支螺絲；尺寸依圖上比例，料號查不到。細軟管 F-7224 的上端當時接錯到控制盒，已真的改接，見 s5r3-06-20"
   },
   {
    "id": "s5r3-06-10",
@@ -216,10 +341,87 @@
    "text": "插圖的鍋是煤氣鍋（圓頂排氣口、瓦斯管與閥），模型是電鍋",
    "status": "accepted",
    "resolution": "Model 31 這台採電鍋（EP31 Fig. 1 #9 控制盒），煤氣件不做"
+  },
+  {
+   "id": "s5r3-06-12",
+   "severity": "major",
+   "text": "泵托架支座 A-970（EP31 Fig. 1 #31、Fig. 7）是貼在拱架左腿外板上的方板，板邊到腿後緣 Y 約 4.15、Z 41.3–47.3、2×2 螺栓；模型是 Y 只到 1.3、Z 40.1–45.0 的窄板、一列四支",
+   "status": "fixed",
+   "resolution": "重做成 Y .36–4.10、Z 41.3–47.3 的方板，2×2 螺栓（Y 1.05、3.50，Z 42.45、46.55），斜肋由板頂斜下到上軸轂"
+  },
+  {
+   "id": "s5r3-06-13",
+   "severity": "minor",
+   "text": "A-970 板的後緣與下段手臂有立邊，四個螺栓孔有圓凸台，下軸轂比上軸轂長；模型都沒有",
+   "status": "open",
+   "resolution": "後排螺栓離板邊 .60，放不下立邊；螺栓頭離泵托架凸緣只有 .08，不能再墊高；下軸轂左側緊鄰泵彈簧桿的軸轂（間隙 .06）"
+  },
+  {
+   "id": "s5r3-06-14",
+   "severity": "major",
+   "text": "缺泵桿保持桿（EP31 Fig. 4 的 1–5 號、步驟 55；C52 p.102 B-915、B-914）與它的彈簧（Fig. 2 的 6 號，G-183）",
+   "status": "fixed",
+   "resolution": "新增桿、指、托板、襯套、支撐螺絲與鎖緊螺帽、彈簧、柱、眼共 11 種；C-807 前緣推指，最大擺角 3.65°，泵桿抬回後彈簧拉回。整支比 Fig. 4 往後 .35 吋，讓開鍋桿軸"
+  },
+  {
+   "id": "s5r3-06-15",
+   "severity": "minor",
+   "text": "B-896 指的前段較寬、上緣平直，B-904 托板是三角形；模型的指往後上斜、托板是矩形",
+   "status": "open",
+   "resolution": "指要在泵桿落下前碰到 C-807 又不碰滾子，所以斜著往上；托板依底座可用的位置取矩形"
+  },
+  {
+   "id": "s5r3-06-16",
+   "severity": "minor",
+   "text": "保持桿彈簧在 EP31 接到鍋平衡彈簧座，模型接到底座台面後方的眼",
+   "status": "open",
+   "resolution": "模型的平衡彈簧在鍋下方（桿的前面），接過去方向相反；平衡彈簧的位置要另外查證"
+  },
+  {
+   "id": "s5r3-06-17",
+   "severity": "major",
+   "text": "鍋蓋 F-3640 前端是方的、往前蓋過喉道並高過鍋口（C52 p.80）；模型是直徑 8.84 吋的圓蓋",
+   "status": "fixed",
+   "resolution": "加寬 5.9、往前 2.8 吋的方形前段，前上緣圓角 .45，頂面高過鍋殼頂 .62、高過鍋口"
+  },
+  {
+   "id": "s5r3-06-18",
+   "severity": "minor",
+   "text": "鍋蓋頂在 C52 p.80 是一整片，停止桿 BB-567 鎖在蓋頂；模型在圓蓋與方形前段之間有一道寬約 .5 的槽",
+   "status": "open",
+   "resolution": "停止桿屬機構 05，現在鎖在蓋的凸緣上（低處）；05 把桿抬到蓋頂後才能補平"
+  },
+  {
+   "id": "s5r3-06-19",
+   "severity": "minor",
+   "text": "L 形端子蓋 F-3639 旁有一條橫軌、鍋套蓋有提把（C52 p.80）",
+   "status": "accepted",
+   "resolution": "兩樣模型都已經有：橫軌就是停止桿 BB-567（05 的 JU_PumpStopRod），提把是 F-264（CA_PotCoverHandle）"
+  },
+  {
+   "id": "s5r3-06-20",
+   "severity": "minor",
+   "text": "細軟管 F-7224 在 C52 p.80 通到坩堝溫控器盒底，模型接到控制盒",
+   "status": "fixed",
+   "resolution": "改接到盒底前側並隨鍋彎曲，下段仍與粗管並行、由軟管夾夾住"
+  },
+  {
+   "id": "s5r3-06-21",
+   "severity": "minor",
+   "text": "底座後方兩支彈簧（EP31 Fig. 1）的下端杯座接近底座下緣，模型的座在 Z 4.90",
+   "status": "open",
+   "resolution": "彈簧屬 05、座屬 11（SPRING_AT、SPRING_SEAT），不是 06 的零件，已回報主控"
   }
  ],
  "digest": {
-  "06": "026f9ae0a519dd533d64"
+  "06": "e0f629b27c082575a959"
  },
- "style": "clay"
+ "style": "clay",
+ "viewed": {
+  "digest": {
+   "06": "e0f629b27c082575a959"
+  },
+  "by": "B",
+  "date": "2026-12-23"
+ }
 }

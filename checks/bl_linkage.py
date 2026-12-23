@@ -91,7 +91,9 @@ def k07():
 
 # ── K08 ──────────────────────────────────────────────────────────
 def k08():
-    """每個銷接在兩件上的位置必須重合；同一支連桿的兩個銷接，由相鄰零件量到的孔距必須等於連桿本身的孔距。"""
+    """每個銷接在兩件上的位置必須重合；同一支連桿的兩個銷接，由相鄰零件量到的孔距必須等於連桿本身的孔距。
+
+    連桿本身的孔距由它的網格量（孔壁或銷身的圓柱面），不是只看宣告的銷點：把網格拉長、孔畫錯位置都會被抓到。"""
     M = model()
     by, pairs, miss = {}, [], []
     for j in M.joints:
@@ -113,6 +115,15 @@ def k08():
     links = {n: v for n, v in by.items() if len(v) > 1 and np.ptp(np.array([p for _, p in v]), axis=0).max() > .1}
     want = [p for p, r in bom().items() if r["零件名稱"].endswith("連桿") and r["運動方式"].startswith("平面運動")]
     miss += [f"{n}（連桿要有兩端的銷接點）" for p in want for n in (M.by_part.get(p) or [p]) if n not in links]
+    hole, hwho = 0.0, ""
+    for n, v in links.items():
+        it = M.items[n]
+        for m, p in v:
+            r = measure.bore(it.final.v, it.final.f, (np.asarray(p, float) - it.t) @ it.R)
+            if r is None:
+                miss.append(f"{n} 與 {m} 的銷接處，{n} 的網格上沒有孔或銷")
+            elif r[0] * MM > hole:
+                hole, hwho = r[0] * MM, f"{n} 與 {m} 的銷接處"
     need = sorted({n for a, b, *_ in pairs for n in (a, b)})
     worst, who, longest, lwho = 0.0, "", 0.0, ""
     fr = frames()
@@ -128,9 +139,9 @@ def k08():
                 e = abs(float(np.linalg.norm(q[i] - q[0])) - float(np.linalg.norm(v[i][1] - v[0][1]))) * MM
                 if e > longest:
                     longest, lwho = e, f"{n} @第 {f} 格"
-    v = BAD if miss or len(want) < 10 else round(max(worst, longest), 4)
+    v = BAD if miss or len(want) < 10 else round(max(worst, longest, hole), 4)
     return res(v, (f"量不到：{head(miss, 10)}。" if miss else "") + f"{len(pairs)} 個銷接、{len(links)} 支連桿 × {len(fr)} 格；"
-               f"銷接最大錯開 {worst:.4f} mm（{who}），孔距最大變化 {longest:.4f} mm（{lwho}）")
+               f"銷接最大錯開 {worst:.4f} mm（{who}），孔距最大變化 {longest:.4f} mm（{lwho}），網格上的孔心離銷點最多 {hole:.4f} mm（{hwho}）")
 
 
 # ── K09 ──────────────────────────────────────────────────────────

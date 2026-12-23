@@ -1,0 +1,172 @@
+{
+ "stage": 4,
+ "round": 1,
+ "mechanism": "02",
+ "date": "2026-12-23",
+ "by": "F",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（升降機構、右前托架 24 號、曲柄 21 號）",
+   "crop": [
+    100,
+    100,
+    1900,
+    1700
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_02_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（右後方：蝸輪箱、軸殼、拉桿）",
+   "crop": [
+    100,
+    700,
+    1900,
+    2300
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_02_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7（後上方：庫框、彈簧筒、停止 pawl）",
+   "crop": [
+    500,
+    200,
+    2300,
+    1900
+   ],
+   "view": "photo_h7",
+   "state": "cam=0",
+   "hide": [
+    "MG_PlateUpper",
+    "MG_PlateLower"
+   ],
+   "render": "verification/compare/img/s4_r1_02_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10（左側：分框機構、指示托架、左前托架；字模庫在換庫位置）",
+   "crop": [
+    100,
+    100,
+    2400,
+    1900
+   ],
+   "view": "v:-32,-28,70:12,-4,56:70:02.09.11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_02_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（曲柄）",
+   "crop": [
+    1200,
+    100,
+    1950,
+    1700
+   ],
+   "view": "photo_h12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r1_02_05.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s4r1-02-01",
+   "severity": "major",
+   "text": "彈簧筒：照片直徑約 8.6 吋、寬約 4 吋；模型直徑 4.0、寬 1.75。",
+   "status": "fixed",
+   "resolution": "兩個彈簧筒重做，筒蓋在外側、每蓋一圈螺絲。"
+  },
+  {
+   "id": "s4r1-02-02",
+   "severity": "major",
+   "text": "升降軸殼：照片是寬約 3.5、長約 15.4 吋的斜圓筒形鑄件；模型是兩片側板夾著外露齒條。",
+   "status": "fixed",
+   "resolution": "改成封閉的軸殼，滑柱與齒條在殼內。"
+  },
+  {
+   "id": "s4r1-02-03",
+   "severity": "major",
+   "text": "蝸輪箱：Figs. 6、11 有直徑約 7 吋的圓蓋與箱體；模型的蝸桿蝸輪沒有箱。",
+   "status": "fixed",
+   "resolution": "新增蝸輪箱、圓蓋、後蓋、托架。"
+  },
+  {
+   "id": "s4r1-02-04",
+   "severity": "major",
+   "text": "庫框：Fig. 7 是深肋交叉成格的鑄鐵框；模型是平板加直條。",
+   "status": "fixed",
+   "resolution": "四個庫框改成有深肋的格框。"
+  },
+  {
+   "id": "s4r1-02-05",
+   "severity": "major",
+   "text": "左側分框連桿、下軸與手柄（Fig. 10 的 1–3、6 號）沒有。",
+   "status": "fixed",
+   "resolution": "新增三支連桿、安全托架、下軸與長彎手柄。"
+  },
+  {
+   "id": "s4r1-02-06",
+   "severity": "major",
+   "text": "字體指示托架與四個刻度盤、指示桿（Fig. 10 的 8、9 號）沒有。",
+   "status": "fixed",
+   "resolution": "新增托架、四個刻度盤、操作鈕與指示桿。"
+  },
+  {
+   "id": "s4r1-02-07",
+   "severity": "major",
+   "text": "左前導引托架（Fig. 10 的 5 號）外側有弧形窗的板；模型沒有這片外板。",
+   "status": "fixed",
+   "resolution": "補外板與弧形窗。"
+  },
+  {
+   "id": "s4r1-02-08",
+   "severity": "major",
+   "text": "換庫曲柄：Figs. 9、12 的臂由圓頂轂往下垂、略成 S 形、末端是球形握柄；模型的臂朝上、握柄是圓柱。",
+   "status": "fixed",
+   "resolution": "曲柄靜止位置改朝下，轂、臂、握柄重做；蝸輪比不變。"
+  },
+  {
+   "id": "s4r1-02-09",
+   "severity": "minor",
+   "text": "曲柄軸承座：照片是往前縮小的錐形殼；模型是等徑直管。",
+   "status": "fixed",
+   "resolution": "改成錐形殼。"
+  },
+  {
+   "id": "s4r1-02-10",
+   "severity": "major",
+   "text": "升降拉桿（Fig. 8 的 14 號、Fig. 11）沒有；目錄長 12 1/4 吋。",
+   "status": "fixed",
+   "resolution": "新增拉桿、兩端接頭、螺帽與銷，下端鎖在 FR_ElevSupport。"
+  },
+  {
+   "id": "s4r1-02-11",
+   "severity": "major",
+   "text": "停止 pawl（Fig. 7 的 6、7、14、16 號）：照片有導座、操作桿、連桿與拉簧；模型只有一片 pawl。",
+   "status": "fixed",
+   "resolution": "補導座、操作桿、彈簧與彈簧柱。"
+  },
+  {
+   "id": "s4r1-02-12",
+   "severity": "major",
+   "text": "右前導引托架 #24：側板外面照片 X 31.25、罩外面 32.2；模型偏右約 1 吋，側形也不同。",
+   "status": "fixed",
+   "resolution": "整件依 Fig. 6 在新平面重新量取。"
+  }
+ ],
+ "digest": {
+  "02": "66781653269c7597cc6d"
+ },
+ "style": "clay"
+}

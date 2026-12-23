@@ -1,0 +1,162 @@
+{
+ "stage": 3,
+ "round": 1,
+ "mechanism": "09",
+ "date": "2026-12-23",
+ "by": "E",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（分類器右端與入口托架）",
+   "crop": [
+    1140,
+    120,
+    1700,
+    880
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r1_09_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（連桿 6、桿 23）",
+   "crop": [
+    820,
+    700,
+    1380,
+    1600
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r1_09_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（右側托盤托架）",
+   "crop": [
+    560,
+    380,
+    1020,
+    1080
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r1_09_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（左側）",
+   "crop": [
+    1380,
+    300,
+    1880,
+    940
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r1_09_04.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s3r1-09-01",
+   "severity": "major",
+   "text": "Fig. 6 的 5 號（槽道入口托架）是一片由 Z 55.7 到 67.5、Y 1.6 到 11.0 的帶孔鑄板，鎖在拱架腿上；模型只有兩片約 .29 × .30 吋的直條鎖在分類器梁背面",
+   "status": "fixed",
+   "resolution": "重做成鑄板＋法蘭，外形在 X 33.7 平面量得，父零件改為 FR_Arch，每側 2 螺絲 2 定位銷（EP5 26a）"
+  },
+  {
+   "id": "s3r1-09-02",
+   "severity": "major",
+   "text": "入口框的鉸銷：照片兩圖交會在 (Y 6.20, Z 65.30)，模型在 (8.40, 68.20)，高 2.9 吋、偏後 2.2 吋",
+   "status": "fixed",
+   "resolution": "HINGE 改為 (6.20, 65.30)，框的側板下端伸出腿到鉸銷"
+  },
+  {
+   "id": "s3r1-09-03",
+   "severity": "minor",
+   "text": "字模托盤下緣：照片 (Y 12.73, Z 59.94)，模型 (12.00, 60.62)，差 (.73, .68) 吋",
+   "status": "fixed",
+   "resolution": "TRAY_1 改用量得的位置"
+  },
+  {
+   "id": "s3r1-09-04",
+   "severity": "minor",
+   "text": "字模托盤斜度：照片中托架後緣約 56 度，模型 53 度",
+   "status": "fixed",
+   "resolution": "TRAY_0 由 TRAY_1 往上 (−4.35, +6.53)，56.3 度"
+  },
+  {
+   "id": "s3r1-09-05",
+   "severity": "minor",
+   "text": "托盤托架的兩支 1/4 吋螺絲在板面下 2.29 吋，模型 1.65 吋；中央圓孔直徑約 .67，模型 .60",
+   "status": "fixed",
+   "resolution": "H_TB 2.30、W_TB 2.62、孔 .66"
+  },
+  {
+   "id": "s3r1-09-06",
+   "severity": "minor",
+   "text": "托盤下端：照片由下緣往前下方折出約 4.2 吋長的底（到 Y 9.4, Z 57.4），模型是往後 .55 吋再往下 .86 吋的唇",
+   "status": "fixed",
+   "resolution": "支板下端折 90 度往前，末端小唇"
+  },
+  {
+   "id": "s3r1-09-07",
+   "severity": "major",
+   "text": "Fig. 6 的 3 號（螺桿護罩操作桿，托架外側、由 Z 62.6 到 72 的平桿）模型沒有",
+   "status": "fixed",
+   "resolution": "新增 DI_GuardLever 與調整螺絲"
+  },
+  {
+   "id": "s3r1-09-08",
+   "severity": "major",
+   "text": "Fig. 6 的 4、6、23 號（上桿、約 20 吋長的扁連桿、護板軸端的下桿）模型沒有",
+   "status": "fixed",
+   "resolution": "新增 DI_GuardLeverUpper、DI_GuardLeverStud、DI_GuardLink、DI_GuardLeverLower"
+  },
+  {
+   "id": "s3r1-09-09",
+   "severity": "major",
+   "text": "螺桿護罩 G-886（C51-2 p.314–315）是約 1.8 吋寬的平板，吊在一支橫軸上可以退開；模型是 1.03 吋寬、以三片彎腳直接鎖在梁上的導板",
+   "status": "fixed",
+   "resolution": "DI_Guard 改為平板，新增軸、兩臂、兩托架與銷"
+  },
+  {
+   "id": "s3r1-09-10",
+   "severity": "major",
+   "text": "離合器桿（Fig. 6 的 2 號）的支點：照片 (Y 7.08, Z 69.69)，模型 (6.75, 70.35)；照片的桿是繞過皮帶輪後下方、左端伸到入口框 (X 33.0) 的 U 形，模型只有凸面環旁一根 2.4 吋的短桿",
+   "status": "fixed",
+   "resolution": "改為 U 形桿 G-1538（C51-2 p.330–331），支點 (Y 7.08, Z 69.69)；加彈簧 G-58、尖頭螺絲 G-429、入口框上的調整托架 G-1541"
+  },
+  {
+   "id": "s3r1-09-11",
+   "severity": "minor",
+   "text": "入口彈簧 I-1173：Fig. 11 只看得到左側一支（EP31 步驟 120、EP5 41b 也只寫一支），模型左右各一共兩支",
+   "status": "fixed",
+   "resolution": "改為左側一支，前端掛在拱架上的彈簧鉤"
+  },
+  {
+   "id": "s3r1-09-12",
+   "severity": "minor",
+   "text": "入口鉸銷直徑：目錄 3/8 吋（右長 1 3/64、左 63/64），模型 1/4 吋、兩端相同",
+   "status": "fixed",
+   "resolution": "改用目錄尺寸，另加鉸座與止付螺絲"
+  },
+  {
+   "id": "s3r1-09-13",
+   "severity": "minor",
+   "text": "分類器手輪中心：兩圖交會 (X 39.09, Y 4.89, Z 71.34)，模型 (39.49, 5.10, 71.43)，差 (.40, .21, .09)",
+   "status": "accepted",
+   "resolution": "位置來自中央參數 P.DIST_KNOB，本模組不改；已列入回報請主控決定"
+  }
+ ],
+ "digest": {
+  "09": "0a3f7710ca67298d66ad"
+ },
+ "style": "clay"
+}

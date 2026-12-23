@@ -124,7 +124,7 @@ def main(argv=None):
     for c in checks:
         groups.setdefault(c["runner"], []).append(c["id"])
 
-    results = {}
+    results = ctx["results"] = {}           # 破壞測試要看同一次驗收裡「沒有破壞時」的結果
     for runner, ids in groups.items():
         kind, module = runner.split(":")
         t = time.time()

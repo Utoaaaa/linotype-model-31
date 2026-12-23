@@ -1,0 +1,154 @@
+{
+ "stage": 5,
+ "round": 3,
+ "mechanism": "05",
+ "date": "2026-12-23",
+ "by": "C",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（夾口架全貌）",
+   "crop": [
+    240,
+    760,
+    1480,
+    2100
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [
+    "TR_Galley",
+    "TR_GalleyFinger",
+    "TR_SlugFin"
+   ],
+   "render": "verification/compare/img/s5_r3_05_01.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p020.jpg",
+   "source": "C52 p.10（E-1875、E-138、E-236、E-4733、E-4853）",
+   "crop": [
+    1080,
+    160,
+    2260,
+    1000
+   ],
+   "view": "v:14,-44,42:0.3,-22.0,33.2:110:05",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_05_02.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p030.jpg",
+   "source": "C52 p.18（F-32、E-71、E-74、E-78、E-4464、E-4465）",
+   "crop": [
+    240,
+    200,
+    2400,
+    1840
+   ],
+   "view": "v:-26,30,33:-6.0,-14.0,20.0:55:05",
+   "state": "cam=0",
+   "hide": [
+    "JU_JustificationSpring"
+   ],
+   "render": "verification/compare/img/s5_r3_05_03.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r3-05-01",
+   "severity": "minor",
+   "text": "鎖緊螺絲手柄 E-138：C52 p.10 的 E-1875 是一支穿過螺絲頭橫孔的圓桿，兩側都伸出；模型是只往一側伸的錐形桿，和螺絲合成一件（0 件獨立手柄）",
+   "status": "fixed",
+   "resolution": "改成獨立的 .25 吋圓桿穿過螺絲頭，左右各 1 支；長 3.97、3.37 吋（E-1875 照片比例 103／155 像素換算約 4.7 吋；停留位置與伸出長依 Fig. 5、LINE49）"
+  },
+  {
+   "id": "s5r3-05-02",
+   "severity": "minor",
+   "text": "手柄頭 E-236：C52 p.10 手柄兩端各有一顆旋頭（E-138 兩端有細頸）；模型 0 顆",
+   "status": "fixed",
+   "resolution": "加上 4 顆 JU_ViseLockKnob，直徑 .40 吋"
+  },
+  {
+   "id": "s5r3-05-03",
+   "severity": "minor",
+   "text": "鎖緊螺絲調整襯套 E-4733：C52 p.10 是帶齒槽凸緣的套筒，凸緣寬 60、筒身寬 50 像素，裝在夾口蓋兩端；模型的螺絲直接穿過鑄件",
+   "status": "fixed",
+   "resolution": "加上 2 件 JU_ViseLockBushing：凸緣 .91 吋、16 個槽，筒身 .60 吋。凸耳外徑只有 .92 吋，筒身比照片細"
+  },
+  {
+   "id": "s5r3-05-04",
+   "severity": "minor",
+   "text": "第一齊行推桿襯套 E-4464：C52 p.18 長 2 1/8 吋；模型的推桿直接在鑄鐵孔裡滑動",
+   "status": "fixed",
+   "resolution": "加上 JU_RodSleeveFirst，長 2.125、外徑 .92 吋"
+  },
+  {
+   "id": "s5r3-05-05",
+   "severity": "minor",
+   "text": "第二齊行推桿襯套 E-4465：C52 p.18 長 2 17/32 吋；模型沒有",
+   "status": "fixed",
+   "resolution": "加上 JU_RodSleeveSecond，長 2.531、外徑 .92 吋"
+  },
+  {
+   "id": "s5r3-05-06",
+   "severity": "minor",
+   "text": "夾口閉合彈簧 F-32：C52 p.18 線徑標 5/16 吋（30 像素），外徑 208 像素＝2.17 吋；模型外徑 2.75 吋，差 .58 吋",
+   "status": "fixed",
+   "resolution": "外徑改 2.17 吋"
+  },
+  {
+   "id": "s5r3-05-07",
+   "severity": "minor",
+   "text": "夾口閉合彈簧 F-32 的圈數：C52 p.18 照片約 18 圈；模型 14 圈",
+   "status": "fixed",
+   "resolution": "改成 18 圈"
+  },
+  {
+   "id": "s5r3-05-08",
+   "severity": "minor",
+   "text": "夾口架軸止付螺絲 G-113 3/8-16×13/16（C52 p.10–11）：模型 0 件",
+   "status": "fixed",
+   "resolution": "加上 JU_ViseShaftScrew，由右轂上方鎖入（位置為推定）"
+  },
+  {
+   "id": "s5r3-05-09",
+   "severity": "minor",
+   "text": "楔彈簧上掛點高度：Fig. 5 為 Z 31.11；第二輪模型 Z 30.955，兩點距離 .495 吋，幾乎在 .5 吋的上限",
+   "status": "fixed",
+   "resolution": "Z 提高到 31.055，距離 .47 吋；下掛點 .49 吋"
+  },
+  {
+   "id": "s5r3-05-10",
+   "severity": "minor",
+   "text": "行長調整旋鈕中心高度：LMP Fig. 5-11、LINE49 約 Z 32.6；模型 33.43，差約 .8 吋",
+   "status": "open",
+   "resolution": "調整桿、左夾口座與定位銷同一條軸線，要降低就得連夾口的高度一起改，而夾口高度由模盤與字模決定；桿與旋鈕之間是否有偏心查不到"
+  },
+  {
+   "id": "s5r3-05-11",
+   "severity": "minor",
+   "text": "楔刷 C-349 與夾片 E-591、E-1878、螺絲 F-267 6-48×3/16（C52 p.14–15、LMP Fig. 5-11）：模型 0 件",
+   "status": "open",
+   "resolution": "夾片鎖在支架哪一面、刷毛長度看不清楚，不推測"
+  },
+  {
+   "id": "s5r3-05-12",
+   "severity": "minor",
+   "text": "鎖緊螺絲的安全銷組 E-4319 3/16×1、G-126、E-1288、C-148（C52 p.10 的 E-1961 側面有一支突出的銷）：模型 0 件",
+   "status": "open",
+   "resolution": "止擋螺絲在夾口蓋上的位置與銷的止動角度查不到，不推測"
+  }
+ ],
+ "digest": {
+  "05": "490686e5f57d730ca641"
+ },
+ "style": "clay",
+ "viewed": {
+  "digest": {
+   "05": "490686e5f57d730ca641"
+  },
+  "by": "C",
+  "date": "2026-12-23"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "stage": 5,
+ "round": 2,
+ "mechanism": "07",
+ "date": "2026-12-23",
+ "by": "C",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（刀擦桿組 4／11、推鉛條桿 10）",
+   "crop": [930, 1560, 1560, 2160],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": ["TR_Galley", "TR_GalleyFinger", "TR_SlugFin"],
+   "render": "verification/compare/img/s5_r2_07_01.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p084.jpg",
+   "source": "C52 p.66（刀擦桿組）",
+   "crop": [180, 220, 640, 1710],
+   "view": "v:-9,-52,25:-1.4,-20.5,25.0:62:07",
+   "state": "cam=0",
+   "hide": ["TR_Galley", "TR_GalleyFinger", "TR_SlugLever", "TR_SlugLink", "TR_SlugFin", "TR_GalleySlugAdjuster", "TR_GalleyBracketR"],
+   "render": "verification/compare/img/s5_r2_07_02.jpg"
+  },
+  {
+   "photo": "research/raw/pages/LMP-chapter15_p003.jpg",
+   "source": "LMP Fig. 2-15（選擇盤與旋鈕）",
+   "crop": [500, 300, 1190, 1240],
+   "view": "v:14,-40,33:4.8,-19.8,29.3:85:07",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r2_07_03.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r2-07-01",
+   "severity": "major",
+   "text": "推鉛條桿 B-773 的直臂（Fig. 5 的 10、LINE49、C52 p.78）：粗圓鑄件，h5 量得寬約 75 像素＝1.3 吋（含近側放大），由 X −.2、Z 16.2 往右上斜到 X 1.9、Z 20.1；模型是 .36 吋厚的平板，直立在 X −.35",
+   "status": "fixed",
+   "resolution": "改成斜的粗圓錐鑄件（.94→.72 吋）；下端軸轂的高度與大小在第三輪再修"
+  },
+  {
+   "id": "s5r2-07-02",
+   "severity": "major",
+   "text": "刀擦桿連臂 E-2137 的下臂：Fig. 5 的下端與扭簧在 h5 (1070–1130, 2080)＝Z 12.3–12.5（Y −21.9），C52 p.66 也是由耳部往下彎；模型下臂在 Z 19.15，高 6.8 吋",
+   "status": "fixed",
+   "resolution": "下臂改成大圓弧往下彎到 Z 12.1"
+  },
+  {
+   "id": "s5r2-07-03",
+   "severity": "minor",
+   "text": "連臂兩耳：Fig. 5 的兩組螺帽在 Z 16.91、14.63，間距 2.28；模型 Z 18.13、16.20，間距 1.93",
+   "status": "fixed",
+   "resolution": "兩耳改到 Z 16.90、14.60，間距 2.30"
+  },
+  {
+   "id": "s5r2-07-04",
+   "severity": "minor",
+   "text": "滑桿 E-2131 下端：Fig. 5 的 h5 (1045, 2000)＝約 Z 13.9；模型 15.55，短 1.7 吋",
+   "status": "fixed",
+   "resolution": "下端改到 Z 13.95"
+  },
+  {
+   "id": "s5r2-07-05",
+   "severity": "minor",
+   "text": "刀擦桿 E-5889 長度：下端移到 Z 12.1 後應約 19.7 吋；模型 12.6 吋",
+   "status": "fixed",
+   "resolution": "改成約 19.6 吋；為避開鉛條滑道，桿身在 Z 19 往後偏 .24 吋（推定）"
+  },
+  {
+   "id": "s5r2-07-06",
+   "severity": "minor",
+   "text": "旋鈕 E-2344 端面：LMP Figs. 1-15、2-15 中央是約外徑一半的深凹孔；模型凹孔直徑 1.20 而且被軸環與螺絲填滿、螺絲頭凸出端面 .27 吋",
+   "status": "fixed",
+   "resolution": "凹孔直徑改 1.48、深 .68，軸環與螺絲退到孔內"
+  },
+  {
+   "id": "s5r2-07-07",
+   "severity": "minor",
+   "text": "旋鈕筒身：LMP Fig. 1-15 筒徑／緣套外徑＝185／350＝.53，換算直徑 1.63 吋；模型 1.80 吋",
+   "status": "fixed",
+   "resolution": "筒身直徑改 1.64"
+  },
+  {
+   "id": "s5r2-07-08",
+   "severity": "minor",
+   "text": "刻度 E-3284 有 5–45 共 20 個數字（C52 p.64、LMP Fig. 2-15）；模型只有刻線",
+   "status": "fixed",
+   "resolution": "加上 20 個數字"
+  },
+  {
+   "id": "s5r2-07-09",
+   "severity": "minor",
+   "text": "盤面的定位銷 E-2333／E-2337 與滾花頭（LMP Fig. 2-15 盤面下方）：模型沒有",
+   "status": "open",
+   "resolution": "銷要插進刀座哪一組孔、行程多少查不到，不推測"
+  },
+  {
+   "id": "s5r2-07-10",
+   "severity": "minor",
+   "text": "旋鈕的推凸輪 E-2352、滾子 E-2350、回位彈簧 E-2331 與兩支眼螺絲 G-2790、旋鈕鎖 E-4066（LMP Figs. 1-15、2-15）：模型沒有",
+   "status": "open",
+   "resolution": "壓下旋鈕退開滑座的機構沒有剖面圖，凸輪槽行程查不到；目前選字級只做轉盤"
+  },
+  {
+   "id": "s5r2-07-11",
+   "severity": "minor",
+   "text": "左出條托架 E-662（17 號）下端的腳：Fig. 5 的 h5 (650–690, 1650)＝X −9.05…−8.38（Y −24）、Z 20.1–20.5；模型 X −8.85…−8.01、下緣 Z 20.40，差 .2–.4 吋",
+   "status": "open",
+   "resolution": "在相機 Y 誤差範圍（±.4）內，沒有改"
+  }
+ ],
+ "digest": {
+  "07": "b2c0fd8d87e9d9ebd504"
+ },
+ "style": "clay"
+}

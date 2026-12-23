@@ -1,0 +1,245 @@
+{
+ "stage": 5,
+ "round": 3,
+ "mechanism": "04",
+ "date": "2026-12-23",
+ "by": "D",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（第一升降滑座）",
+   "crop": [
+    560,
+    430,
+    1330,
+    1750
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（傳送通道）",
+   "crop": [
+    1040,
+    580,
+    1500,
+    920
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（填片 #26、導條 #24）",
+   "crop": [
+    560,
+    740,
+    900,
+    1000
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_03.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 p.4",
+   "crop": [
+    440,
+    900,
+    1080,
+    1840
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_04.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p014.jpg",
+   "source": "C52 p.4（E-4249）",
+   "crop": [
+    270,
+    150,
+    490,
+    1200
+   ],
+   "view": "v:-22,-60,34:-4.8,-20.5,25.6:58:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FEGibL",
+    "DL_FEGibUpperR",
+    "DL_FEGibLowerR"
+   ],
+   "render": "verification/compare/img/s5_r3_04_05.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p019.jpg",
+   "source": "C51-2 p.252（滑座與止擋）",
+   "crop": [
+    600,
+    520,
+    1970,
+    1000
+   ],
+   "view": "v:-22,-52,50:0,-16,39.5:55:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FESlide",
+    "DL_FEJawFront",
+    "DL_ChannelFront",
+    "DL_ChannelBack"
+   ],
+   "render": "verification/compare/img/s5_r3_04_06.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1（第一升降長桿 #14 的套管）",
+   "crop": [
+    700,
+    1500,
+    1800,
+    2250
+   ],
+   "view": "photo_h1",
+   "state": "cam=0",
+   "hide": [
+    "FR_Step",
+    "FR_StepBar",
+    "FR_StepBolt"
+   ],
+   "render": "verification/compare/img/s5_r3_04_07.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r3-04-01",
+   "severity": "major",
+   "text": "填片 #26 的位置：上一輪認錯零件，放在滑座左翼 Z 40.0–40.9；引線指的是夾口蓋頂上 Z 34.5–34.9 的長片",
+   "status": "fixed",
+   "resolution": "整組改放在夾口蓋頂，長片 Z 34.73–34.95；投影位置與照片相符，但模型的夾口蓋（05）前緣較高，正面把長片擋住，照片的蓋是圓背；已回報"
+  },
+  {
+   "id": "s5r3-04-02",
+   "severity": "minor",
+   "text": "填片旋鈕：照片是正對前方的圓盤，直徑約 .7、中心 X −7.58、Z 34.89；上一輪做成橫的圓柱，直徑 .44",
+   "status": "fixed",
+   "resolution": "改為軸 E-1564 前端的旋鈕 E-2837，直徑 .66、X −7.80、Z 34.88；再往右會碰到滑座"
+  },
+  {
+   "id": "s5r3-04-03",
+   "severity": "minor",
+   "text": "填片軸的吊片 E-1649（目錄長 1 25/32）模型沒有；照片上它由旋鈕往下接到左上導條的螺絲",
+   "status": "fixed",
+   "resolution": "新增，全長 1.79"
+  },
+  {
+   "id": "s5r3-04-04",
+   "severity": "minor",
+   "text": "止擋調整螺絲 E-194：圖版是有槽無頭的螺絲，模型有對邊 .56 的六角頭",
+   "status": "fixed",
+   "resolution": "改為無頭"
+  },
+  {
+   "id": "s5r3-04-05",
+   "severity": "minor",
+   "text": "E-90（滑座止擋與止擋塊各一支）：圖版是六角頭，模型是直徑 .56 的有槽圓柱頭",
+   "status": "fixed",
+   "resolution": "改為六角頭，對邊 .5625"
+  },
+  {
+   "id": "s5r3-04-06",
+   "severity": "minor",
+   "text": "通道前板的弧：照片在離左緣 2.77 處只低 .71，模型低 .90；離左緣 3.53 處 1.41 對 1.67",
+   "status": "fixed",
+   "resolution": "改用指數 2.35 的超橢圓，兩處算得 .69、1.43"
+  },
+  {
+   "id": "s5r3-04-07",
+   "severity": "minor",
+   "text": "前板開口左上角：照片是半徑約 .3 的圓角，模型是 .10 的斜角",
+   "status": "fixed",
+   "resolution": "改半徑 .30"
+  },
+  {
+   "id": "s5r3-04-08",
+   "severity": "minor",
+   "text": "滑座隆起本體的寬：照片 3.34，模型 3.20",
+   "status": "fixed",
+   "resolution": "改 3.34"
+  },
+  {
+   "id": "s5r3-04-09",
+   "severity": "minor",
+   "text": "上導條的高：照片 1.36（Z 33.13–34.49），模型 1.22",
+   "status": "fixed",
+   "resolution": "改 1.33；上緣要讓開 em 刻度尺"
+  },
+  {
+   "id": "s5r3-04-10",
+   "severity": "minor",
+   "text": "滑座右肋的長條加工座與兩個孔：圖版在開窗右側，長約 3.2；模型沒有",
+   "status": "fixed",
+   "resolution": "新增，Z 20.3–23.9、凸出 .26，兩孔"
+  },
+  {
+   "id": "s5r3-04-11",
+   "severity": "minor",
+   "text": "滑座全寬：照片 4.12（X −6.95…−2.83），模型 5.20",
+   "status": "accepted",
+   "resolution": "寬度由夾口架的直槽與兩側導條決定，要和 05 一起改；已回報"
+  },
+  {
+   "id": "s5r3-04-12",
+   "severity": "minor",
+   "text": "滑座開窗下緣：圖版在上端銷以上 2.45，模型 4.75",
+   "status": "accepted",
+   "resolution": "TR_SlugCam（07）的螺絲鎖在這一段；07 依照片移位後改 WIN_LOW 即可；已回報"
+  },
+  {
+   "id": "s5r3-04-13",
+   "severity": "minor",
+   "text": "隆起本體的下端：照片一路到腿端，模型到 Z 25.3",
+   "status": "accepted",
+   "resolution": "滑座降到傳送高度以下 5.2 時，推鉛條滑片 TR_SlugOneWay 停在 Z 24.5、Y −21.6…−21.4，再往下會相碰"
+  },
+  {
+   "id": "s5r3-04-14",
+   "severity": "minor",
+   "text": "滑座左端止擋：照片是蓋在滑道左端的長板（X −10.7…−7.65、高 .93、兩支圓頭螺絲相距 2.04），左端一個直徑約 .76 的深色圓頭；模型是角形塊加一支六角頭螺絲",
+   "status": "accepted",
+   "resolution": "31 型的零件表（C51-2 p.253）只列角形塊 D-1548、E-90、E-194；照片的長板應屬面板架（11），料號查不到；已回報"
+  },
+  {
+   "id": "s5r3-04-15",
+   "severity": "major",
+   "text": "第一升降長桿的轂：Fig. 1 是長套管，X −15.65…−.40（長約 15.2）、外徑約 2.6–2.9；模型只有 3.2 長、外徑 2.24",
+   "status": "fixed",
+   "resolution": "改成 X −15.60…−1.62（長 13.98）、外徑 2.60；右端 1.2 是同軸的推出桿轂（07）佔用"
+  },
+  {
+   "id": "s5r3-04-16",
+   "severity": "major",
+   "text": "長桿 BB-276 左端往上的臂：C52 p.4 圖版的輔助桿 BB-117 銷在臂頂，中段有調整螺絲；模型沒有這支臂，BB-117 直接固定在軸上（X −20.25…−19.25）",
+   "status": "open",
+   "resolution": "要連同 kin.FE.ROLL0、LANE_FEAUX 與左軸承 FE_BRG 一起改；等主控改完軸承位置後在 2c 做"
+  }
+ ],
+ "digest": {
+  "04": "3e3d53bca5f8e435bfb7"
+ },
+ "style": "clay",
+ "viewed": {
+  "digest": {
+   "04": "3e3d53bca5f8e435bfb7"
+  },
+  "by": "D",
+  "date": "2026-12-23"
+ }
+}

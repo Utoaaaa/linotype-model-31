@@ -1,0 +1,521 @@
+{
+ "stage": 6,
+ "round": 3,
+ "mechanism": "10",
+ "date": "2026-12-23",
+ "by": "A",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（驅動輪、護罩、離合器）",
+   "crop": [
+    1090,
+    1580,
+    1730,
+    2200
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r3_10_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（馬達）",
+   "crop": [
+    1240,
+    1780,
+    1870,
+    2270
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r3_10_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（組字器皮帶齒輪護罩、雙槽輪）",
+   "crop": [
+    320,
+    1600,
+    800,
+    1960
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r3_10_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（凸輪，右下）",
+   "crop": [
+    1480,
+    1640,
+    1870,
+    2150
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r3_10_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1（驅動軸 19、叉桿 23、直立起動桿 25；照片拆掉凸輪軸）",
+   "crop": [
+    230,
+    940,
+    1230,
+    1580
+   ],
+   "view": "photo_h1",
+   "state": "cam=0",
+   "hide": [
+    "DR_CamShaft",
+    "DR_Cam01FirstElevator",
+    "DR_Cam02Shifter",
+    "DR_Cam03MoldTurning",
+    "DR_Cam04ViseClosing",
+    "DR_Cam05Justification",
+    "DR_Cam06SecondElevator",
+    "DR_Cam07Pump",
+    "DR_Cam08Pot",
+    "DR_Cam09MoldGear",
+    "DR_Cam10Delivery",
+    "DR_CamBolt",
+    "DR_CamCollar",
+    "DR_CamKey",
+    "DR_CamSetScrew"
+   ],
+   "render": "verification/compare/img/s6_r3_10_05.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p154.jpg",
+   "source": "C52 p.136（凸輪軸總成，30 em，左後方）",
+   "crop": [
+    740,
+    610,
+    2180,
+    1690
+   ],
+   "view": "v:-52,46,46:-6,11,29.8:70:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_Motor",
+    "DR_MotorCover",
+    "DR_MotorBracket",
+    "DR_MotorGuard",
+    "DR_VerticalBracket",
+    "DR_StartBracket"
+   ],
+   "render": "verification/compare/img/s6_r3_10_06.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p154.jpg",
+   "source": "C52 p.136（凸輪 9、10 剖視）",
+   "crop": [
+    270,
+    190,
+    1030,
+    1000
+   ],
+   "view": "v:42,40,46:1,11,30:70:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_Motor",
+    "DR_MotorCover",
+    "DR_MotorBracket",
+    "DR_MotorGuard",
+    "DR_MotorPinion",
+    "DR_MotorRotor",
+    "DR_MotorNameplate",
+    "DR_PulleyGear",
+    "DR_PulleyGuard",
+    "DR_InterBelt",
+    "DR_ClutchArm",
+    "DR_FrictionShoe",
+    "DR_FrictionBuffer"
+   ],
+   "render": "verification/compare/img/s6_r3_10_07.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p162.jpg",
+   "source": "C52 p.144（馬達後蓋 C-1918）",
+   "crop": [
+    1080,
+    1130,
+    1640,
+    1790
+   ],
+   "view": "v:-40,8,27:10,10.8,27.2:95:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_Cam01FirstElevator",
+    "DR_Cam02Shifter",
+    "DR_Cam03MoldTurning",
+    "DR_Cam04ViseClosing",
+    "DR_Cam05Justification",
+    "DR_Cam06SecondElevator",
+    "DR_CamBolt",
+    "DR_Cam07Pump",
+    "DR_Cam08Pot",
+    "DR_Cam09MoldGear",
+    "DR_Cam10Delivery",
+    "DR_CamShaft",
+    "DR_CamBearing",
+    "DR_CamCollar",
+    "DR_PulleyGear",
+    "DR_PulleyGuard",
+    "DR_Screw",
+    "DR_StopPawl",
+    "DR_SafetyPawl",
+    "DR_CamKey",
+    "DR_CamSetScrew"
+   ],
+   "render": "verification/compare/img/s6_r3_10_08.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p148.jpg",
+   "source": "C52 p.130（離合器臂組 C-237）",
+   "crop": [
+    1250,
+    210,
+    2240,
+    560
+   ],
+   "view": "v:60,4,26:15,10.4,20.8:110:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_InterBelt",
+    "DR_Idler",
+    "DR_IdlerBracket",
+    "DR_IdlerSupport",
+    "DR_MotorGuard",
+    "DR_PulleyGear",
+    "DR_PulleyGuard",
+    "DR_PulleyBushing",
+    "DR_DriveBearing",
+    "DR_ForkedLever"
+   ],
+   "render": "verification/compare/img/s6_r3_10_09.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p144.jpg",
+   "source": "C52 p.126（直立起動桿 BB-395、停止桿）",
+   "crop": [
+    1860,
+    220,
+    2260,
+    940
+   ],
+   "view": "v:34,22,28:3.9,1.4,25:92:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_InterBelt",
+    "DR_Idler",
+    "DR_IdlerBracket",
+    "DR_IdlerSupport",
+    "DR_IdlerStud",
+    "DR_PulleyGear",
+    "DR_PulleyGuard",
+    "DR_ClutchArm",
+    "DR_FrictionShoe",
+    "DR_FrictionBuffer",
+    "DR_MotorGuard",
+    "DR_MotorBracket",
+    "DR_Motor",
+    "DR_MotorCover",
+    "DR_DriveBearing",
+    "DR_VerticalBracket",
+    "DR_Cam10Delivery"
+   ],
+   "render": "verification/compare/img/s6_r3_10_10.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p144.jpg",
+   "source": "C52 p.126（自動停機叉桿 BB-13）",
+   "crop": [
+    1670,
+    1220,
+    2260,
+    1820
+   ],
+   "view": "v:-4,-6,46:6,6.5,22:95:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_Cam01FirstElevator",
+    "DR_Cam02Shifter",
+    "DR_Cam03MoldTurning",
+    "DR_Cam04ViseClosing",
+    "DR_Cam05Justification",
+    "DR_Cam06SecondElevator",
+    "DR_CamBolt",
+    "DR_Cam07Pump",
+    "DR_Cam08Pot",
+    "DR_Cam09MoldGear",
+    "DR_Cam10Delivery",
+    "DR_CamShaft",
+    "DR_CamBearing",
+    "DR_CamCollar",
+    "DR_StopPawl",
+    "DR_SafetyPawl",
+    "DR_VerticalLever",
+    "DR_VerticalShaft",
+    "DR_VerticalBracket",
+    "DR_StopLeverUpper"
+   ],
+   "render": "verification/compare/img/s6_r3_10_11.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p150.jpg",
+   "source": "C52 p.132（中間軸驅動輪 C-584）",
+   "crop": [
+    1870,
+    180,
+    2250,
+    500
+   ],
+   "view": "v:36,-24,42:14.75,-9.07,37.16:200:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_InterBelt",
+    "DR_DistPulley",
+    "DR_KeyboardPulley",
+    "DR_BevelDriver",
+    "DR_BevelDriven",
+    "DR_BevelGuard",
+    "DR_BevelGuardPlate",
+    "DR_AssemblerPulley",
+    "DR_InterShaft"
+   ],
+   "render": "verification/compare/img/s6_r3_10_12.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p152.jpg",
+   "source": "C52 p.134（惰輪托架 C-1620、支臂 C-1621）",
+   "crop": [
+    190,
+    210,
+    640,
+    720
+   ],
+   "view": "v:40,-20,28:12,-1.5,21.5:150:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_InterBelt",
+    "DR_Idler",
+    "DR_PulleyGear",
+    "DR_PulleyGuard",
+    "DR_MotorGuard"
+   ],
+   "render": "verification/compare/img/s6_r3_10_13.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p150.jpg",
+   "source": "C52 p.132（雙槽輪 C-1402）",
+   "crop": [
+    905,
+    1005,
+    1235,
+    1385
+   ],
+   "view": "v:62,-26,42:35.2,-9.07,37.16:200:10",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r3_10_14.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p144.jpg",
+   "source": "C52 p.126（手柄托架 E-1112、手柄 E-147）",
+   "crop": [
+    500,
+    1260,
+    1240,
+    1790
+   ],
+   "view": "v:32,-36,30:3.2,-14.2,21.2:120:10",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s6_r3_10_15.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p160.jpg",
+   "source": "C52 p.142（擋圈 C-91）",
+   "crop": [
+    1920,
+    250,
+    2260,
+    640
+   ],
+   "view": "v:-34,38,42:-11.9,11,29.8:120:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_Cam01FirstElevator",
+    "DR_Cam02Shifter",
+    "DR_Cam03MoldTurning",
+    "DR_Cam04ViseClosing",
+    "DR_Cam05Justification",
+    "DR_Cam06SecondElevator",
+    "DR_CamBolt",
+    "DR_Cam07Pump",
+    "DR_Cam08Pot",
+    "DR_Cam09MoldGear",
+    "DR_Cam10Delivery",
+    "DR_CamBearing",
+    "DR_Motor",
+    "DR_MotorCover",
+    "DR_MotorBracket"
+   ],
+   "render": "verification/compare/img/s6_r3_10_16.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p160.jpg",
+   "source": "C52 p.142（掣子 C-1269、C-1268）",
+   "crop": [
+    1100,
+    1170,
+    1530,
+    1440
+   ],
+   "view": "v:45,4,34:3.9,5.2,28.9:200:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_InterBelt",
+    "DR_InterBracket",
+    "DR_InterPulley",
+    "DR_PulleyGear",
+    "DR_PulleyGuard",
+    "DR_ClutchArm",
+    "DR_FrictionShoe",
+    "DR_FrictionBuffer",
+    "DR_Motor",
+    "DR_MotorCover",
+    "DR_MotorBracket",
+    "DR_MotorGuard",
+    "DR_VerticalBracket",
+    "DR_CamBearing"
+   ],
+   "render": "verification/compare/img/s6_r3_10_17.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s6r3-10-01",
+   "severity": "major",
+   "text": "掣子 C-188、C-1268 的尾端（C52 p.142）：照片有一個開口的方槽，寬約 .5 吋、深約 .5 吋（以掣子寬 1.55、長 4.1 換算），鉸銷橫過槽口；模型尾端是實心，只靠兩側的鉸耳",
+   "status": "fixed",
+   "resolution": "尾端開寬 .50、到鉸銷前方 .34 的方槽，凸輪 10 加一片厚 .47 的中間鉸耳"
+  },
+  {
+   "id": "s6r3-10-02",
+   "severity": "minor",
+   "text": "凸輪軸擋圈 C-91（C52 p.142、p.136）：照片凸緣端面有四個方槽，槽寬約 .6 吋（以凸緣外徑 4.5 換算）；模型端面是整圈平的",
+   "status": "fixed",
+   "resolution": "兩件凸緣各銑四個寬 .60、深 .30 的槽"
+  },
+  {
+   "id": "s6r3-10-03",
+   "severity": "major",
+   "text": "手柄 E-147（C52 p.126）：照片是細頸往外漸粗的握把，頸徑約柄長的 .09、最粗約 .16，端部是圓的（換算約 .42 與 .70 吋）；模型是直徑 .33 的圓桿接一顆直徑 .72 的圓球",
+   "status": "fixed",
+   "resolution": "改成車削外形的握把：頸 .40、最粗 .70、圓端；輪轂直徑 .80 改 .86"
+  },
+  {
+   "id": "s6r3-10-04",
+   "severity": "minor",
+   "text": "手柄 E-147 短臂的端部凸台：照片直徑約柄長的 .14（約 .63 吋）；模型 .42",
+   "status": "fixed",
+   "resolution": "加大到直徑 .60"
+  },
+  {
+   "id": "s6r3-10-05",
+   "severity": "major",
+   "text": "手柄托架 E-1112（C52 p.126）：照片的直立板高過上臂約 .45 倍臂間距的一段，上螺栓鎖在上臂的上方、下螺栓在下臂的下方，下端右側再往下伸一條窄尾；模型兩支螺栓一支在兩臂之間，板頂和上臂齊平、沒有窄尾",
+   "status": "fixed",
+   "resolution": "板頂加高 .77 吋，上螺栓與定位銷移到上臂上方 .39；窄尾做到 Z 19.82（立柱底緣 19.75 擋住，照片比例還要再長約 .5 吋）"
+  },
+  {
+   "id": "s6r3-10-06",
+   "severity": "minor",
+   "text": "托架 E-1112 上臂的端部：照片端部厚約 .39、中段約 .23 吋（以臂間距 1.24 換算）；模型一樣厚 .26",
+   "status": "fixed",
+   "resolution": "端部在上面加 .13 的圓凸台，支銷跟著加長"
+  },
+  {
+   "id": "s6r3-10-07",
+   "severity": "minor",
+   "text": "托架 E-1112 的兩臂間距：以螺栓孔（3/8 吋的間隙孔）換算約 2.3 吋；模型 1.24 吋",
+   "status": "accepted",
+   "resolution": "上臂受連接桿 E-152 的高度（kin.ST.ROD_Z）、下端受立柱底緣限制，空間不夠；列入偏離"
+  },
+  {
+   "id": "s6r3-10-08",
+   "severity": "minor",
+   "text": "直立起動桿 BB-392 的臂 53（C52 p.126）：照片端面高約 .95 吋（以鑄件全高 7.9 換算）；模型 .50",
+   "status": "fixed",
+   "resolution": "端部加高到 .95（Z 28.62–29.57）"
+  },
+  {
+   "id": "s6r3-10-09",
+   "severity": "minor",
+   "text": "直立起動桿 BB-392 的臂 54：照片端部是方塊，約 .75×.6 吋；模型是半徑 .20 的圓頭",
+   "status": "fixed",
+   "resolution": "端部改 .56×.40×.50 的方塊；再寬會碰到托架 BB-389 的耳"
+  },
+  {
+   "id": "s6r3-10-10",
+   "severity": "minor",
+   "text": "叉桿 BB-13 短臂的端部（C52 p.126）：照片圓凸台直徑約為兩孔距的 .14 倍（約 .86 吋）；模型端部直徑只有 .40",
+   "status": "fixed",
+   "resolution": "加直徑 .84 的圓凸台，臂端寬 .56"
+  },
+  {
+   "id": "s6r3-10-11",
+   "severity": "minor",
+   "text": "雙槽輪 C-1402 外面的環線：目錄圖半徑是外半徑的 .77 倍，Fig. 11 為 .78 倍（1.74 吋），環線以內沒有突起的輪轂；模型凹槽在 1.03–1.90，中央多一圈平環",
+   "status": "fixed",
+   "resolution": "半徑 1.74 以內整片車低 .03–.07"
+  },
+  {
+   "id": "s6r3-10-12",
+   "severity": "minor",
+   "text": "馬達前蓋的螺絲耳（Fig. 11）：照片直徑約為銘牌長的 .29（約 1.0 吋）；模型 .72",
+   "status": "fixed",
+   "resolution": "加大到直徑 .98"
+  },
+  {
+   "id": "s6r3-10-13",
+   "severity": "minor",
+   "text": "馬達後蓋 C-1918（C52 p.144）：照片中央輪轂直徑約 4.2 吋、周圍凹進，通風孔直徑約 .76 吋，腿上各有一個三角凹窩；模型左面全平，孔徑 .70",
+   "status": "fixed",
+   "resolution": "輪轂與外圈之間凹進 .12，孔徑改 .76，兩腿各挖 .15 深的凹窩"
+  },
+  {
+   "id": "s6r3-10-14",
+   "severity": "minor",
+   "text": "馬達銘牌（Fig. 11）：照片四周有一圈約 .1 吋的亮邊；模型是整片平板",
+   "status": "fixed",
+   "resolution": "四周留 .10 的凸邊、中間低 .012；沒有可讀的原文，不刻字"
+  },
+  {
+   "id": "s6r3-10-15",
+   "severity": "minor",
+   "text": "中間軸的直徑：C52 p.132 的輪孔換算，C-1402 為 1.17 吋、C-584 約 1.4 吋；模型 1.00",
+   "status": "accepted",
+   "resolution": "兩張圖讀值差 .2 吋以上，定不出數字；目錄沒有印軸徑，維持 1 吋（C，S039）"
+  }
+ ],
+ "digest": {
+  "10": "fafaa29ef96292380bf3"
+ },
+ "style": "clay",
+ "viewed": {
+  "digest": {
+   "10": "fafaa29ef96292380bf3"
+  },
+  "by": "A",
+  "date": "2026-12-23"
+ }
+}

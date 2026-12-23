@@ -1,72 +1,103 @@
 物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
 RE_ChannelFront,移轉通道前板,D-6688,1,約 9.2×6.2 吋,FR_FacePlate,固定,鋼,C51-2 p.269；LINE49 照片,B,,
 RE_ChannelBack,移轉通道後板,D-6690,1,約 9.2×3 吋,FR_FacePlate,固定,鋼,C51-2 p.269,B,,上緣較低讓第二升降臂齒條後退
-RE_SpacebandRail,間隔楔耳承軌,,2,承托楔耳,RE_ChannelFront,固定,鋼,LMP Fig. 6-17,B,,料號查不到；字模被提起後間隔楔留在此軌
+RE_ChannelFrontScrew,移轉通道前板長螺絲,D-717,2,1/4-24×1 3/16 吋,RE_ChannelFront,固定,鋼,C51-2 p.269；EP31 Fig. 5,A,,把前板鎖在後板的腳上；照片右下的第三支會碰到間隔楔鍵的橫桿，沒有做
+RE_ChannelBackScrew,移轉通道後板螺絲,D-31,3,3/8-16×3/4 吋,RE_ChannelBack,固定,鋼,C51-2 p.269；C52 p.143,A,,
+RE_SpacebandRail,間隔楔耳承軌,D-2622,2,承托楔耳,RE_ChannelFront,固定,鋼,C51-2 p.269；LMP Fig. 6-17,B,,後軌鎖在後板；字模被提起後間隔楔留在此軌
 RE_WedgeRail,楔下端導軌,,1,約 9 吋,RE_ChannelBack,固定,鋼,LMP Fig. 6-17,B,,料號查不到
-RE_HingedRail,鉸接導軌,,1,約 7.8 吋,RE_ChannelBack,擺動,鋼,LMP Fig. 7-17,B,,料號查不到；讓間隔楔 pawl 通過
+RE_HingedRail,鉸接導軌,B-842,1,約 7.8 吋,RE_ChannelBack,擺動,鋼,C51-2 p.269；LMP Fig. 7-17（編號 76）,B,,目錄品名是 spaceband lever pawl guide rail；讓間隔楔 pawl 通過
+RE_HingedRailScrew,鉸接導軌支點螺絲,B-843,1,直徑約 1/16 吋,RE_ChannelBack,固定,鋼,C51-2 p.269,C,S039,目錄沒有尺寸
 RE_SlideGuide,移轉滑座導軌,,1,長約 14 吋,FR_FacePlate,固定,鋼,LMP Fig. 4-17；LINE49 照片,B,,料號查不到
-RE_TransferSlide,移轉滑座,D-463,1,長約 6 吋,RE_SlideGuide,左右平移,鋼,C51-2 p.264–265；LMP p.236,B,,
-RE_TransferFinger,移轉手指,D-3154,1,定位 5 5/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；LMP Fig. 4-17,B,,由夾板上方開口伸入
+RE_SlideGuideScrew,移轉滑座導軌螺絲,,4,10 號×1/2 吋,RE_SlideGuide,固定,鋼,LMP Fig. 4-17,C,S039,
+RE_TransferSlide,移轉滑座,D-463,1,長約 6 吋,,左右平移,鋼,C51-2 p.264–265；LMP p.236,B,,在面板架的滑道內滑動
+RE_TransferFinger,移轉手指,D-3154,1,定位 5 5/8 吋；下伸約 .85 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；LMP Fig. 4-17；EP31 Fig. 5,B,,由夾板上方開口伸入
+RE_TransferFingerScrew,移轉手指螺絲,D-168,2,4-48×1/4 吋,RE_TransferFinger,隨滑座,鋼,C51-2 p.265,A,,頭沉到深孔底是推定
 RE_LineStopRod,第一升降行擋塊移轉桿,E-3839,1,長約 5.1 吋（圖版比例 14:1）,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265；EP5 步驟 32d,B,,兩孔距 1.0 吋與滑座左端兩孔相同；左端的爪推行擋塊的彎頭
 RE_LineStopRodScrew,行擋塊移轉桿螺絲,B-264,2,8-32×5/16 吋,RE_LineStopRod,隨滑座,鋼,C51-2 p.265,A,,平頭（p.264 圖）；另列 BB-148 圓頭
-RE_LineStopGuard,行擋塊移轉桿護板,E-4454,1,約 7.3×3.5 吋,FR_FacePlate,固定,鑄鐵,C51-2 p.264–265；EP31 Fig. 5,B,,鎖在面板架背面；螺絲位置推定
+RE_LineStopGuard,行擋塊移轉桿護板,E-4454,1,約 7.3×3.5 吋,FR_FacePlate,固定,鑄鐵,C51-2 p.264–265；EP31 Fig. 5,B,,鎖在面板架背面；上緣兩個耳吊著護罩；螺絲位置推定
 RE_LineStopGuardScrew,行擋塊移轉桿護板螺絲,J-1233,2,10-32×1/2 吋,RE_LineStopGuard,固定,鋼,C51-2 p.265；EP5 步驟 32e,A,,
 RE_LineStopGuardWasher,行擋塊移轉桿護板墊圈,F-2445,2,10 號；厚 .056 吋,RE_LineStopGuard,固定,鋼,C51-2 p.265；C52 p.162,A,,
+RE_LineStopCover,行擋塊移轉桿護罩,E-4453,1,約 7.5×2.5×2.4 吋,FR_FacePlate,固定（可掀）,鋼,C51-2 p.264–265；EP31 Fig. 5 #30；LINE49 照片,B,,30 em；右段深而高、左段收斂
+RE_LineStopCoverPin,移轉桿護罩鉸銷,E-4455,1,約 5/32×.9 吋,RE_LineStopGuard,固定,鋼,C51-2 p.264–265,C,S039,目錄沒有尺寸；位置由護板的耳
+RE_LineStopCoverScrew,移轉桿護罩螺絲,I-2338,1,10 號×1/2 吋（推定）,RE_LineStopCover,固定,鋼,C51-2 p.264–265,C,S039,29–32 型；目錄沒有尺寸，位置推定
 RE_QuadBox,雜字盒,,1,約 6.3×1.9×1.1 吋,RE_ChannelFront,固定,鋼,EP31 Fig. 5（32 號）,B,,尺寸由圖換算；料號查不到
-RE_QuadBoxScrew,雜字盒螺絲,,2,1/4×1 3/16 吋,RE_QuadBox,固定,鋼,EP5 步驟 31h,A,,
+RE_QuadBoxScrew,雜字盒螺絲,,2,1/4×1 3/16 吋,RE_QuadBox,固定,鋼,EP5 p.9 步驟 31h,B,,EP5 是 5 型的安裝說明，所以最高 B
 RE_SpacebandPlate,間隔楔說明牌,,1,約 3.1×0.9 吋,RE_ChannelFront,固定,黃銅,EP31 Fig. 5（33 號）,B,,料號查不到；牌面文字未做
 RE_SpacebandPlateScrew,間隔楔說明牌螺絲,,4,4-48×3/16 吋（推定）,RE_SpacebandPlate,固定,鋼,EP31 Fig. 5,C,S039,
-RE_LightHolder,燈座與絕緣座,,1,約 1.1×1.2 吋,RE_ChannelFront,固定,塑料,EP31 Fig. 5（36 號）；EP5 步驟 31i,B,,實物應為電木；只做座與夾簧，不含燈泡與電線
-RE_LightHolderScrew,燈座螺絲,,2,8-32×1/2 吋,RE_LightHolder,固定,鋼,EP5 步驟 31i,A,,
-RE_LightHolderWasher,燈座纖維墊圈,,2,8 號,RE_LightHolder,固定,纖維,EP5 步驟 31i,B,,
-RE_OilCover,移轉軸與間隔楔桿軸油孔蓋,F-6195,4,孔徑約 1/8 吋,FR_Column,固定,鋼,C51-2 p.265、267；LUB 48、50 號,B,,每軸前後各一；斜孔方向推定
-RE_SELowerGuideScrew,第二升降臂下導件螺絲,D-5247,1,1/4×5/8 吋,RE_SEAdjustPlate,固定,鋼,C51-1 p.221；EP5 步驟 31j,A,,
+RE_LightHolder,燈座與絕緣座,,1,約 1.1×1.2 吋,RE_ChannelFront,固定,塑料,EP31 Fig. 5（36 號）；EP5 p.9 步驟 31i,B,,實物應為電木；只做座與夾簧，不含燈泡與電線
+RE_LightHolderScrew,燈座螺絲,,2,8-32×1/2 吋,RE_LightHolder,固定,鋼,EP5 p.9 步驟 31i,B,,EP5 是 5 型的安裝說明，所以最高 B
+RE_LightHolderWasher,燈座纖維墊圈,,2,8 號,RE_LightHolder,固定,纖維,EP5 p.9 步驟 31i,B,,
+RE_OilCover,間隔楔桿軸油孔蓋,F-6195,2,孔徑約 1/8 吋,FR_Column,固定,鋼,C51-2 p.267；LUB 50 號,B,,前後各一；斜孔方向推定
+RE_TransferOilCover,移轉軸油孔蓋,,2,孔徑約 1/8 吋,FR_Column,固定,鋼,LUB 48 號；C51-2 p.265,C,S039,油孔依潤滑手冊；目錄的 F-6195 在這個位置只列 5 型
+RE_SELowerGuideScrew,第二升降臂下導件螺絲,D-5247,1,1/4×5/8 吋,RE_SELowerGuide,固定,鋼,C51-1 p.221；EP5 步驟 31j,A,,
 RE_TransferLink,移轉連桿,D-222,1,孔距約 9.5 吋,RE_TransferSlide,平面運動,鋼,C51-2 p.264–265；CM-B 照片,C,S025,孔距由 kin.TR.LINK
+RE_TransferLinkPin,移轉連桿鉸銷,B-108,1,直徑約 1/4 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265,B,,滑座端；止付螺絲 B-96 未做
+RE_TransferLinkScrew,移轉連桿鉸鏈螺絲,E-82,1,直徑約 1/4 吋,RE_TransferLever,隨長桿,鋼,C51-2 p.264–265,B,,長桿叉口端
 RE_TransferLever,移轉長桿,B-358,1,軸心到叉頭銷約 15.4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17；CM-B 照片,B,,長度由 p.264 圖版比例，與實機照片反算相符
-RE_TransferShaft,移轉軸,B-113,1,長約 18.2 吋,FR_Column,擺動,鋼,C51-2 p.264–265,B,,前後向；長度由圖版比例
+RE_TransferShaft,移轉軸,B-113,1,長約 18.2 吋,,擺動,鋼,C51-2 p.264–265,B,,前後向；長度由圖版比例
 RE_TransferSpring,移轉彈簧,B-50,1,外徑 1 3/8 吋；長 8.160；線徑 .160,RE_TransferHook,伸縮,鋼,C51-2 p.264、411,A,,
+RE_TransferSpringHook,移轉彈簧鉤,B-35,1,約 2 吋,FR_Column,固定,鋼,C51-2 p.264–265,B,,含柱頂的螺帽
 RE_TransferHook,移轉彈簧臂,B-362,1,約 4 吋,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265；LMP Fig. 3-17,B,,LMP 編號 38；在立柱內朝左，彈簧往上拉
 RE_TransferCamLever,移轉凸輪滾子桿,B-292,1,臂長約 3.2 吋（推定）,RE_TransferShaft,繞軸擺動,鑄鐵,C51-2 p.264–265,C,S025,
-RE_TransferCamRoll,移轉凸輪滾子,B-61,1,直徑推定 1.25 吋,RE_TransferCamLever,滾動,鋼,C51-2 p.264–265,C,S023,直徑依 kin.TR.ROLL_R
-RE_TransferAdjustScrew,移轉滑座調整螺絲,B-471,1,8-32×7/8 吋,RE_TransferSlide,隨滑座,鋼,C51-2 p.264–265,A,,
-RE_ShortArm,間隔楔桿驅動短臂,,1,臂長約 4.7 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,C,S025,由 kin.TR 連桿解算
-RE_Turnbuckle,鬆緊螺旋扣,B-654,1,孔距約 2.8 吋,RE_ShortArm,平面運動,鋼,C51-2 p.264–265；LMP p.240,C,S025,由 kin.TR 連桿解算；本體 B-826、眼端 B-55／B-56、銷 B-58、螺帽 B-825／C-93
+RE_TransferClampScrew,移轉凸輪滾子桿夾緊螺絲,B-452,1,1/2-12×2 吋,RE_TransferCamLever,隨桿,鋼,C51-2 p.264–265,A,,圖版有兩個夾緊耳，模型的轂只容得下一支
+RE_TransferCamRoll,移轉凸輪滾子,B-61,1,直徑推定 1.25 吋,RE_TransferCamRollPin,滾動,鋼,C51-2 p.264–265,C,S023,直徑依 kin.TR.ROLL_R
+RE_TransferCamRollPin,移轉凸輪滾子銷,B-293,1,直徑約 3/8 吋,RE_TransferCamLever,隨桿,鋼,C51-2 p.264–265,B,,
+RE_TransferAdjustScrew,移轉滑座調整螺絲,B-471,1,8-32×7/8 吋,RE_TransferFinger,隨滑座,鋼,C51-2 p.264–265,A,,
+RE_ShortArm,間隔楔桿驅動短臂,,1,臂長約 4.7 吋,RE_TransferShaft,繞軸擺動,鑄鐵,LMP Fig. 3-17,C,S025,由 kin.TR 連桿解算；目錄的 B-358 與這支臂鑄成一件
+RE_ShortArmScrew,短臂止付螺絲,,1,1/4 吋×.22,RE_ShortArm,隨軸,鋼,LMP Fig. 3-17,C,S039,
+RE_Turnbuckle,鬆緊螺旋扣,B-654,1,孔距約 2.8 吋,RE_ShortArm,平面運動,鋼,C51-2 p.264–265；LMP p.240,C,S025,由 kin.TR 連桿解算；本體 B-826、眼端 B-55／B-56、螺帽 B-825／C-93
+RE_TurnbucklePin,螺旋扣鉸銷,B-58,2,直徑約 1/4 吋,RE_ShortArm,平面運動,鋼,C51-2 p.264–265,B,,一支在短臂、一支在間隔楔長桿；實物一端帶固定片
 RE_SpacebandLever,間隔楔長桿,B-359,1,軸心到 pawl 樞軸約 28 吋,RE_SpacebandLeverShaft,繞軸擺動,鑄鐵,C51-2 p.266–267；CM-B 照片,B,,長度由 p.266 圖版比例，與實機照片反算相符
-RE_SpacebandLeverShaft,間隔楔桿軸,B-112,1,長約 14 吋,FR_Column,擺動,鋼,C51-2 p.266–267,B,,
+RE_SpacebandLeverScrew,間隔楔長桿止付螺絲,B-85,1,3/8-16×3/4 吋,RE_SpacebandLever,隨桿,鋼,C51-2 p.267,A,,
+RE_SpacebandLeverShaft,間隔楔桿軸,B-112,1,長約 14 吋,,擺動,鋼,C51-2 p.266–267,B,,
+RE_SpacebandShaftCollar,間隔楔桿軸環,B-102,1,外徑約 1.9 吋,RE_SpacebandLeverShaft,隨軸,鋼,C51-2 p.267,B,,外徑依止付螺絲的長度
+RE_SpacebandCollarScrew,間隔楔桿軸環止付螺絲,B-103,1,1/4-24×1/2 吋,RE_SpacebandShaftCollar,隨軸,鋼,C51-2 p.267,A,,
 RE_SpacebandPawl,間隔楔 pawl,B-243,1,最近距離 1/8 吋,RE_SpacebandLever,隨桿並小幅擺動,鋼,C51-2 p.266–267；LMP Fig. 7-17,B,,
+RE_SpacebandPawlPin,間隔楔 pawl 鉸銷,B-100,1,5/32×.860 吋,RE_SpacebandLever,隨桿,鋼,C51-2 p.267,A,,
 RE_SpacebandPawlSpring,間隔楔 pawl 彈簧,B-104,1,外徑 7/32 吋；長 1 3/16；線徑 .020；13 圈,RE_SpacebandLever,伸縮,鋼,C51-2 p.410,A,,
-RE_ReleasingLever,移轉滑座釋放桿,D-148,1,升起間隙 1/32 吋,RE_SlideGuide,擺動,鋼,C51-2 p.265；LMP p.236,B,,
+RE_PawlStopScrew,間隔楔 pawl 停止螺絲,,1,6 號×.42 吋,RE_SpacebandLever,隨桿,鋼,LMP Fig. 7-17（編號 59）,C,S039,
+RE_PawlLatch,間隔楔 pawl 鎖片,,1,約 1.7 吋,RE_ChannelFront,擺動（重鑄時才用）,鋼,LMP Fig. 7-17（編號 58）,B,,料號查不到；平時放下
+RE_PawlLatchScrew,間隔楔 pawl 鎖片螺絲,,1,10 號×.28 吋,RE_ChannelFront,固定,鋼,LMP Fig. 7-17,C,S039,
+RE_ReleasingLever,移轉滑座釋放桿,D-148,1,升起間隙 1/32 吋,FR_FacePlate,擺動,鋼,C51-2 p.263；LMP p.236,B,,
+RE_ReleasingLeverPin,釋放桿鉸銷,D-153,1,直徑約 3/16 吋,FR_FacePlate,固定,鋼,C51-2 p.263,B,,C52 p.15 印 1/4×1/2，與插圖不合，沒有採用；尺寸推定
 RE_ReleasingSpring,釋放桿彈簧,D-154,1,外徑 7/16 吋；長 2 1/4；線徑 .028；12 圈,RE_ReleasingLever,伸縮,鋼,C51-2 p.410,A,,
+RE_ReleasingAdjustScrew,釋放桿調整螺絲,,1,1/4-24×5/8 吋,RE_SEBar,隨齒條板,鋼,LMP Fig. 4-17（編號 24）,C,S039,第二升降坐到底時壓下釋放桿；目錄 G-910 是 1/4-24×1 3/4，會碰到分配部的推桿導軌，放不下
+RE_ReleasingAdjustNut,釋放桿調整螺絲螺帽,B-237,1,1/4-24；厚 1/4、對邊 1/2 吋,RE_SEBar,隨齒條板,鋼,C51-2 p.273；C52 p.163,A,,
 RE_Buffer,間隔楔桿緩衝塊,B-235,1,約 0.7 吋,RE_SpacebandLever,隨桿,鋼,C51-2 p.267；LMP Fig. 7-17（編號 55）,B,,第二行程終點由移轉滑座的螺絲 54 頂住；墊圈組 B-234
-RE_FEGuide,第一升降滑座上導件,,1,約 2 吋,RE_ChannelFront,固定,鋼,LMP Fig. 4-17,B,,料號查不到
-RE_IntermediateBar,移轉通道中間齒條,,1,長約 5.5 吋,RE_FEGuide,固定,黃銅,LMP Fig. 4-17、p.237,B,,料號查不到；與夾板同長，夾板由下升進，所以沒有軌肋
-RE_IntermediatePawl,中間齒條 pawl,,1,約 0.7 吋,RE_IntermediateBar,小幅擺動,鋼,LMP p.237,B,,料號查不到
-RE_DuplexBlock,duplex rail 操作塊,,2,約 1 吋,RE_ChannelFront,固定,鋼,LMP Fig. 4-17、p.108,B,,料號查不到
-RE_SEShaft,第二升降臂軸,B-223,1,長 23 1/8 吋,FR_CamBracketR,擺動,鋼,C51-2 p.272–273；EP31 #35,A,,裝在兩支架的上後軸承
+RE_FEGuide,第一升降滑座上導件,D-2159,1,約 2 吋,RE_ChannelFront,固定,鋼,C51-2 p.263；LMP Fig. 4-17,B,,
+RE_FEGuideScrew,第一升降滑座上導件螺絲,,1,8 號×1 1/2 吋,RE_FEGuide,固定,鋼,LMP Fig. 4-17,C,S039,目錄 D-1806 是 3/8-16×2，模型的立柱寬 .24 放不下
+RE_IntermediateBar,移轉通道中間齒條,D-2332,1,長約 5.5 吋,RE_FEGuide,固定,黃銅,C51-2 p.263；LMP Fig. 4-17、p.235、237,B,,與夾板同長，夾板由下升進，所以沒有軌肋
+RE_IntermediatePawl,中間齒條 pawl,D-150,1,約 0.7 吋,RE_IntermediateBar,固定（被字模頂起時才擺）,鋼,C51-2 p.263；LMP p.235,B,,底面與第二升降齒條最低齒同高，壓住字模與長楔；正常循環不動
+RE_DuplexBlock,duplex rail 操作塊,D-583,2,約 1 吋,RE_ChannelFront,固定,鋼,C51-2 p.263；LMP Fig. 4-17、p.108,B,,左塊鎖在面板架
+RE_DuplexBlockScrew,duplex rail 操作塊螺絲,D-584,2,1/4-24×1/2 吋,RE_DuplexBlock,固定,鋼,C51-2 p.263,A,,
+RE_SEShaft,第二升降臂軸,B-223,1,長 23 1/8 吋,,擺動,鋼,C51-2 p.272–273；EP31 #35,A,,裝在兩支架的上後軸承
 RE_SELever,第二升降臂長桿,B-488,1,約 42 吋,RE_SEShaft,繞軸擺動,鑄鐵,C51-2 p.272–273；EP31 Fig. 6,B,,臂長由兩端位置聯立
 RE_SECamLever,第二升降臂凸輪桿,B-307,1,約 11 吋,RE_SEShaft,繞軸擺動,鑄鐵,C51-2 p.272–273,B,,
-RE_SECamRoll,第二升降臂凸輪滾子,B-309,1,直徑推定 2 吋,RE_SECamLever,滾動,鋼,C51-2 p.272–273,C,S023,
+RE_SECamRoll,第二升降臂凸輪滾子,B-309,1,直徑推定 2 吋,RE_SECamRollPin,滾動,鋼,C51-2 p.272–273,C,S023,
+RE_SECamRollPin,第二升降臂凸輪滾子銷,B-9,1,直徑約 1/2 吋,RE_SECamLever,隨桿,鋼,C51-2 p.273,B,,
 RE_SEBolt,第二升降臂緩衝螺栓,B-3,1,1/2-12,RE_SECamLever,隨桿,鋼,C51-2 p.272–273,B,,長度印刷值疑誤
 RE_SECushionSpring,第二升降臂緩衝彈簧,B-4,1,外徑 1 1/16 吋；長 1 5/8；線徑 3/16；5 圈,RE_SEBolt,壓縮,鋼,C51-2 p.410,A,,
 RE_SEStartSpring,第二升降臂起動彈簧,B-238,1,外徑 1 1/32 吋；長 13；線徑 .175；47 圈,RE_SELever,伸縮,鋼,C51-2 p.410,A,,
-RE_SEBarPlate,第二升降臂齒條板,G-136,1,缺口寬約 15/16 吋,RE_SEBarLink,平面運動（保持直立）,鋼,C51-2 p.274–275；LMP p.249,B,,
+RE_SEStartSpringPin,起動彈簧掛銷,,2,直徑約 1/8 吋,RE_SELever,隨桿,鋼,C51-2 p.273,C,S039,一支在長桿、一支在支架；實物下端用螺栓 B-379、螺栓帽 B-380 與銷 E-84
+RE_SEBarPlate,第二升降臂齒條板,G-136,1,缺口寬約 15/16 吋,,平面運動（保持直立）,鋼,C51-2 p.274–275；LMP p.249,B,,吊在連桿下端
 RE_SEBar,第二升降臂齒條,G-1821,1,7 層齒；長約 5.5 吋,RE_SEBarPlate,隨齒條板,黃銅,C51-2 p.274–275；LMP p.238,B,,
 RE_SEBarLink,齒條板連桿,G-1269,1,框寬約 2.2 吋、高約 3.8 吋,RE_SELever,平面運動,鋼,C51-2 p.274–275；LMP Fig. 3-17,B,,
-RE_SELinkSpring,齒條板連桿彈簧,G-183,1,外徑 3/8 吋；長 5；線徑 .045,RE_SELever,伸縮,鋼,C51-2 p.411,A,,
+RE_SELinkSpring,齒條板連桿彈簧,G-183,1,外徑 3/8 吋；長 5；線徑 .045,RE_SEBarLink,伸縮,鋼,C51-2 p.411,A,,
 RE_SEStopPawl,齒條右端止擋 pawl,G-77,1,約 0.5 吋,RE_SEBarPlate,小幅擺動,鋼,C51-2 p.274–275；LMP p.243,B,,LMP 編號 107；樞軸 G-79、回位簧 G-78、頂銷 G-132
-RE_SESafetyPawl,第二升降臂安全 pawl,B-331,1,約 4 吋,FR_Column,擺動,鋼,C51-2 p.276–277；LMP p.244,B,,
+RE_SESafetyPawl,第二升降臂安全 pawl,B-331,1,約 4 吋,FR_CamBracketR,擺動,鋼,C51-2 p.276–277；LMP p.244,B,,
+RE_SESafetyPawlPin,第二升降臂安全 pawl 鉸銷,B-20,1,直徑約 3/8 吋,FR_CamBracketR,固定,鋼,C51-2 p.277,B,,
 RE_SEUpperGuide,第二升降臂上導件,G-1354,1,約 3 吋,DI_BracketL,固定,鋼,C51-2 p.276–277,B,,
-RE_SELowerGuide,第二升降臂下導件,,1,約 3 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
-RE_SEAdjustPlate,下導件調整板,,1,約 2 吋,RE_ChannelBack,固定,鋼,LMP Fig. 4-17,B,,料號查不到
+RE_SEUpperGuideScrew,第二升降臂上導件螺絲,,2,10 號×1.1 吋,RE_SEUpperGuide,固定,鋼,C51-2 p.276–277,C,S039,目錄 G-152 是 3/8-16×1，模型的座高 .40 放不下
+RE_SELowerGuide,第二升降臂下導件,D-1587,1,寬約 .9 吋；高約 1.5 吋,RE_SEAdjustPlate,固定,鋼,C51-1 p.221；EP31 Fig. 5 #34；LMP Fig. 4-17、p.235,B,,
+RE_SEAdjustPlate,移轉通道前板延伸板,D-3147,1,約 5.3×1.6 吋,RE_ChannelFront,固定（可調）,鋼,C51-2 p.269；EP31 Fig. 5；LMP p.235,B,,左端讓開 duplex rail 操作塊，比照片短 .6 吋
+RE_SEAdjustPlateScrew,延伸板螺絲,D-3146,2,1/4-24×1/2 吋,RE_SEAdjustPlate,固定,鋼,C51-2 p.269,A,,文字頁 p.269 與圖版 p.268 的 D-3145／D-3146 互換；料號照文字頁
+RE_SEAdjustPlateBushing,延伸板螺絲套圈,D-3145,2,外徑約 .54 吋,RE_SEAdjustPlate,固定,鋼,C51-2 p.269；EP31 Fig. 5,B,,文字頁 p.269 與圖版 p.268 的 D-3145／D-3146 互換；料號照文字頁
 RE_SELinkPin,連桿與長桿鉸銷,G-2053,1,1/4 吋（推定）,RE_SELever,隨桿,鋼,C51-2 p.275；LMP Fig. 11-17,B,,直徑由圖版比例
 RE_SEHingePin,連桿與齒條板鉸銷,G-70,1,1/8×2 13/32 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275；LMP Fig. 11-17（編號 111）,A,,
 RE_SELinkStopPin,連桿止動銷,B-13,1,1/4×2 3/8 吋,RE_SEBarLink,隨連桿,鋼,C51-2 p.275,A,,
 RE_SEBarScrew,齒條固定螺絲,BB-138,2,8-32×1/2 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275,A,,
-RE_SEPawlSpring,止擋掣子回復彈簧,G-78,1,外徑約 .10 吋（圖版比例）,RE_SEPawlStud,伸縮,鋼,C51-2 p.275；LMP p.249（編號 112）,B,,
-RE_SEPawlSpringPin,止擋掣子彈簧銷,G-190,1,直徑約 .05 吋（圖版比例）,RE_SEStopPawl,隨掣子,鋼,C51-2 p.275,B,,
-RE_PawlLatch,間隔楔 pawl 鎖片,,1,約 1.7 吋,RE_ChannelFront,擺動（重鑄時才用）,鋼,LMP Fig. 7-17（編號 58）,B,,料號查不到；平時放下
+RE_SEPawlSpring,止擋掣子回復彈簧,G-78,1,外徑約 .10 吋（圖版比例）,RE_SEBarPlate,伸縮,鋼,C51-2 p.275；LMP p.249（編號 112）,B,,
+RE_SEPawlSpringPin,止擋掣子彈簧銷,G-190,1,1/16×9/32 吋,RE_SEStopPawl,隨掣子,鋼,C51-2 p.275,A,,
 RE_SEPawlStud,止擋掣子柱,G-79,1,約 0.7 吋,RE_SEBarPlate,隨齒條板,鋼,C51-2 p.275；LMP p.249（編號 108）,B,,
 RE_SEPawlPin,止擋掣子柱銷,E-175,1,1/16×7/16 吋,RE_SEPawlStud,隨齒條板,鋼,C51-2 p.275；LMP p.249（編號 109）,A,,
-RE_SEPawlPlunger,止擋掣子柱塞,G-132,1,直徑約 0.1 吋；長約 0.65 吋,RE_SEBarPlate,前後平移,鋼,C51-2 p.275；LMP p.242（編號 113）,B,,齒條坐進分類箱時由上導座頂進
-RE_TransferFingerScrew,移轉手指螺絲,D-168,2,4-48×1/4 吋,RE_TransferFinger,隨滑座,鋼,C51-2 p.265,A,,頭沉到深孔底是推定
-RE_Screw,移轉機構螺絲,,36,8-32 至 3/8-16,RE_ChannelFront,固定,鋼,C51-2 p.262–277 圖,C,S039,含桿端銷、滾子軸與彈簧銷；數量依模組實際固定點計
+RE_SEPawlPlunger,止擋掣子柱塞,G-132,1,直徑 .07、長 .21 吋,RE_SEBarPlate,前後平移,鋼,C51-2 p.275；LMP p.242（編號 113）,C,S048,齒條坐進分類箱時由上導座頂進；圖版比例約 .1×.65，後端要留在導軌 76 前面，所以縮短

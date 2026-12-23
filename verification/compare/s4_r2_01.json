@@ -1,0 +1,96 @@
+{
+ "stage": 4,
+ "round": 2,
+ "mechanism": "01",
+ "date": "2026-12-23",
+ "by": "F",
+ "pairs": [
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "CM-B DSC05526（Model 31 No. 62558，正面：鍵盤）",
+   "crop": [
+    930,
+    1430,
+    1530,
+    1930
+   ],
+   "view": "photo_front",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_01_01.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "CM-B（Model 31 No. 62558，右前：鍵盤、樞軸、稿鉤）",
+   "crop": [
+    500,
+    1400,
+    1250,
+    2100
+   ],
+   "view": "photo_right",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_01_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（鍵盤右側）",
+   "crop": [
+    60,
+    1200,
+    1100,
+    2200
+   ],
+   "view": "photo_h6",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_01_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（鍵盤左前、鎖定螺絲）",
+   "crop": [
+    130,
+    1500,
+    1230,
+    2300
+   ],
+   "view": "photo_h12",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_01_04.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 正面（鍵盤）",
+   "crop": [
+    850,
+    1250,
+    1750,
+    1900
+   ],
+   "view": "photo_h49",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r2_01_05.jpg"
+  }
+ ],
+ "diffs": [
+  {"id": "s4r2-01-01", "severity": "minor", "text": "鎖定螺絲手把：四張照片的上下緣交會得 Z 15.4–17.55；模型 14.43–17.0，低約 .8 吋、長 .4 吋。", "status": "fixed", "resolution": "手把改 Z 15.30–17.50，螺絲與橫銷跟著上移。"},
+  {"id": "s4r2-01-02", "severity": "minor", "text": "稿架底盤深度：photo_front 右側露出的部分約 1.9 吋，後面看得到鍵盤內部；模型深 4.5 吋，把後面全遮住。", "status": "fixed", "resolution": "底盤改深 1.95，支臂改接托板背面。"},
+  {"id": "s4r2-01-03", "severity": "minor", "text": "側板斜邊：photo_right 的面板一路蓋到側板外緣，沒有凸邊；模型側板高出面板約 .27 吋，成一圈框。", "status": "fixed", "resolution": "側板斜邊降到面板下面，面板加寬到 X 9.81–27.09。"},
+  {"id": "s4r2-01-04", "severity": "minor", "text": "鍵帽與面板的間隙：照片窄座下緣離面板約 .15 吋；模型約 .28 吋，看得到一截細鍵桿。", "status": "fixed", "resolution": "面板抬高 .065，間隙剩 .21；再高鍵按下時會碰到（鍵行程約 .12）。"},
+  {"id": "s4r2-01-05", "severity": "minor", "text": "皮帶輪端面：Fig. 6 是凹面加凸轂（轂徑約 1.2 吋），模型是平的。", "status": "fixed", "resolution": "外側車出 .16 深的凹面，留直徑 1.24 的轂。"},
+  {"id": "s4r2-01-06", "severity": "minor", "text": "托板壓筋太弱：照片的筋寬約 .15 吋、有明顯高光；模型寬 .09、只凸 .025，圖上幾乎看不到。", "status": "fixed", "resolution": "筋改寬 .16、凸 .05。"},
+  {"id": "s4r2-01-07", "severity": "minor", "text": "稿夾鋼線貼著壓筋：照片鋼線浮在托板上約 .1 吋；模型離板面 .06，會壓到加高後的筋。", "status": "fixed", "resolution": "鋼線抬高 .05。"},
+  {"id": "s4r2-01-08", "severity": "minor", "text": "托板左右位置：實機在 X 11.7–20.6（靠底盤左緣），LINE49 在 13.43–22.63。", "status": "accepted", "resolution": "原廠照片優先，照 LINE49。"},
+  {"id": "s4r2-01-09", "severity": "minor", "text": "支桿孔列：Fig. 6 六點由 (Y −17.37, Z 27.58) 到 (−19.93, 25.08)，模型低約 .75 吋；側板斜邊也低約 .4 吋。", "status": "open", "resolution": "會牽動 90 支鍵桿的運動，留到下一段。"},
+  {"id": "s4r2-01-10", "severity": "minor", "text": "Fig. 6 側板上有一條斜的凸條裝支桿端（長約 3.5 吋、上面約 6 顆頭）；模型只有六個孔。", "status": "open", "resolution": "和支桿孔列一起改。"},
+  {"id": "s4r2-01-11", "severity": "minor", "text": "藍色鍵帽：實機是淺藍（約 RGB 100,140,200），模型是深藍；白鍵實機泛黃。", "status": "accepted", "resolution": "實機已褪色；顏色由中央材質檔決定，寫在回報裡。"}
+ ],
+ "digest": {
+  "01": "35c343aac7b2cc0d3362"
+ },
+ "style": "material"
+}

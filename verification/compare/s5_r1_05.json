@@ -1,0 +1,141 @@
+{
+ "stage": 5,
+ "round": 1,
+ "mechanism": "05",
+ "date": "2026-12-23",
+ "by": "C",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5",
+   "crop": [
+    310,
+    800,
+    1330,
+    1980
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_05_01.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 p.4",
+   "crop": [
+    330,
+    1080,
+    900,
+    1720
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_05_02.jpg"
+  },
+  {
+   "photo": "research/raw/pages/LMP-chapter11_p005.jpg",
+   "source": "LMP Fig. 5-11（夾口架左端由內側看）",
+   "crop": [
+    60,
+    800,
+    1160,
+    1560
+   ],
+   "view": "v:-6.5,1.5,38.5:-12.6,-19.0,32.6:60:05",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_05_03.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r1-05-01",
+   "severity": "major",
+   "text": "夾口架左側：Fig. 5 的 h5 像素 x 600–690、y 1025–1375（Y −20 平面 X −10.5…−8.9、Z 24.5–31）看得到模盤與齒圈，沒有夾口架；模型左腿佔 X −9.95…−8.66、整片到 Z 31.35，擋住 1.3 吋寬",
+   "status": "fixed",
+   "resolution": "左腿改到 X −8.86…−7.45；X −8.9 以左只剩橫樑與左定位柱座的凸台"
+  },
+  {
+   "id": "s5r1-05-02",
+   "severity": "major",
+   "text": "夾口架左端托肋：照片橫樑下緣（Z 31.4）以下到左端是空的；模型有 X −13.6…−9.4、Z 27.6–31.5 的三角肋（4.2×3.9 吋）",
+   "status": "fixed",
+   "resolution": "三角肋拿掉，橫樑到 X −13.75"
+  },
+  {
+   "id": "s5r1-05-03",
+   "severity": "major",
+   "text": "左夾口楔的位置：Fig. 5 的楔桿與彈簧（13 號）在夾口架最左端外側，h5 (384–410, 1300)＝X −14.6…−14.1（Y −20）；LMP Fig. 5-11 也畫在橫樑端面外。模型在 X −8.35（藏在左腿裡），差 6 吋",
+   "status": "fixed",
+   "resolution": "楔移到橫樑左端面外 X −14.0，楔桿 X −14.8、彈簧 X −15.25；閉合桿加左分叉壓楔桿"
+  },
+  {
+   "id": "s5r1-05-04",
+   "severity": "major",
+   "text": "楔支架（LMP Fig. 5-11 的 14）：照片在橫樑左端外 X −15.2…−14.5、Z 31.6–33.5；模型在夾口蓋空腔內 X −9.8，由外面看不到",
+   "status": "fixed",
+   "resolution": "支架 E-1880 改鎖在橫樑左端面，X −14.9…−13.75、Z 30.6–34.05"
+  },
+  {
+   "id": "s5r1-05-05",
+   "severity": "major",
+   "text": "右腿減重槽：照片右腿可見面是平的直條（h5 x 1106–1165＝X −1.31…−.18），上面有四支帶墊圈的螺絲；模型是 X −.45…+.30 的長孔槽（寬 .75、長 5.6 吋）",
+   "status": "fixed",
+   "resolution": "槽拿掉，前面是平的凹面，左刀 E-53 兩支螺絲與墊圈由前面鎖入"
+  },
+  {
+   "id": "s5r1-05-06",
+   "severity": "minor",
+   "text": "右腿左緣：照片 X −1.31，模型 −.90，差 .41 吋",
+   "status": "fixed",
+   "resolution": "左緣改 −1.31"
+  },
+  {
+   "id": "s5r1-05-07",
+   "severity": "minor",
+   "text": "左腿減重槽：照片沒有；模型左腿有 X −9.55…−9.05、長 5.6 吋的槽",
+   "status": "fixed",
+   "resolution": "槽拿掉"
+  },
+  {
+   "id": "s5r1-05-08",
+   "severity": "minor",
+   "text": "楔彈簧長度：照片由 Z 31.0 到 18.0 共約 13 吋（h5 y 1061–1755）、外徑約 .69 吋；模型 4.7 吋、外徑 .385 吋",
+   "status": "fixed",
+   "resolution": "Z 31.1–18.36（長 12.7 吋）、外徑 .69 吋"
+  },
+  {
+   "id": "s5r1-05-09",
+   "severity": "minor",
+   "text": "行長調整旋鈕：照片（LMP Fig. 5-11 的 19）是緊接支架的滾花套，離端面約 1 吋；模型是由 X −8.85 伸到 −15.17、長 6.3 吋的長軸旋鈕",
+   "status": "fixed",
+   "resolution": "改成支架外的短套與旋鈕，外端 X −16.02"
+  },
+  {
+   "id": "s5r1-05-10",
+   "severity": "minor",
+   "text": "行長調整桿長度：LMP Figs. 4-11、5-11 由左端面一直到左夾口座（約 9 吋、全長有槽）；模型 3.75 吋、有槽段 3.0 吋",
+   "status": "fixed",
+   "resolution": "調整桿 9.57 吋，槽由左端附近排到左夾口座"
+  },
+  {
+   "id": "s5r1-05-11",
+   "severity": "minor",
+   "text": "橫樑下緣：照片前下緣是半徑約 .5 吋的圓角（h5 y 995 以下轉暗），下面有 Z 31.42–31.69 的小凸緣；模型是直角",
+   "status": "fixed",
+   "resolution": "前下緣圓角 .50，梁底加 Z 31.1 起的縱肋"
+  },
+  {
+   "id": "s5r1-05-12",
+   "severity": "minor",
+   "text": "右鎖柱軸心：meet h5(1238.5,862)／h49(800.8,1137.2)＝X 1.30、Z 33.72（殘差 .163 吋）；模型 1.25、33.60，差 .05／.12，在殘差內。螺絲頭前面 Y −23.46，模型 −21.47，差約 2 吋",
+   "status": "fixed",
+   "resolution": "軸心不動；兩個凸耳與鎖緊螺絲往前加長 1.35 吋，螺絲頭前面 Y −22.82，剩下 .64 吋在 meet 的 Y 誤差（約 ±.4）附近"
+  }
+ ],
+ "digest": {
+  "05": "7613e88f4970a855d451"
+ },
+ "style": "clay"
+}

@@ -1,0 +1,84 @@
+{
+ "stage": 4,
+ "round": 3,
+ "mechanism": "01",
+ "date": "2026-12-23",
+ "by": "F",
+ "pairs": [
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "CM-B DSC05526（Model 31 No. 62558，正面：鍵盤）",
+   "crop": [
+    930,
+    1430,
+    1530,
+    1930
+   ],
+   "view": "photo_front",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_01_01.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "CM-B（Model 31 No. 62558，右前：鍵盤）",
+   "crop": [
+    540,
+    1480,
+    1200,
+    2020
+   ],
+   "view": "photo_right",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_01_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（鍵盤右側）",
+   "crop": [
+    150,
+    1500,
+    900,
+    2100
+   ],
+   "view": "photo_h6",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_01_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（鎖定螺絲、鍵盤左前）",
+   "crop": [
+    450,
+    1550,
+    1230,
+    2250
+   ],
+   "view": "photo_h12",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_01_04.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 正面（鍵盤、稿架）",
+   "crop": [
+    950,
+    1080,
+    1550,
+    1560
+   ],
+   "view": "photo_h49",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_01_05.jpg"
+  }
+ ],
+ "diffs": [],
+ "digest": {
+  "01": "74d43c5d2aa7733973bf"
+ },
+ "style": "material"
+}

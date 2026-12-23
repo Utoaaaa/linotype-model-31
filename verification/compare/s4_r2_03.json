@@ -1,0 +1,193 @@
+{
+ "stage": 4,
+ "round": 2,
+ "mechanism": "03",
+ "date": "2026-12-23",
+ "by": "G",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（間隔楔盒與滑槽正面）",
+   "crop": [
+    1490,
+    170,
+    1770,
+    560
+   ],
+   "view": "photo_h5",
+   "state": "kbd=0",
+   "hide": [
+    "AS_EntranceCover"
+   ],
+   "render": "verification/compare/img/s4_r2_03_01.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51a/p234.jpg",
+   "source": "C51-1 印刷 p.224（鉸鏈板 D-547）",
+   "crop": [
+    1560,
+    640,
+    1660,
+    908
+   ],
+   "view": "v:11.2,-40,43.8:11.2,-17,43.8:150:03",
+   "state": "kbd=0",
+   "hide": [
+    "AS_EntranceCover"
+   ],
+   "render": "verification/compare/img/s4_r2_03_02.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51a/p234.jpg",
+   "source": "C51-1 印刷 p.224（滑槽長板 D-2416、D-2417）",
+   "crop": [
+    1064,
+    1030,
+    1348,
+    1396
+   ],
+   "view": "v:30,-17,39.5:11.3,-17,39.4:85:03",
+   "state": "kbd=0",
+   "hide": [
+    "AS_EntranceCover",
+    "AS_CoverSupport",
+    "AS_CoverFrame",
+    "AS_CoverBuffer",
+    "AS_BufferStrip",
+    "AS_BufferBar",
+    "AS_Belt",
+    "AS_BeltPlate",
+    "AS_BeltPulley",
+    "AS_IdlerPulley",
+    "AS_TensionPulley",
+    "AS_TensionBracket",
+    "AS_TensionStud",
+    "AS_IdlerStud",
+    "AS_CoverLatch",
+    "AS_FacePlateCover",
+    "AS_AssemblerCover",
+    "AS_CoverHandle",
+    "AS_ReturnDrum",
+    "AS_EntrancePlateLower",
+    "AS_EntrancePlateUpper",
+    "AS_Guide",
+    "AS_GuideRodUpper",
+    "AS_GuideRodLower",
+    "AS_ShifterRod",
+    "AS_BeltShifter",
+    "AS_Block",
+    "AS_PulleyShaft",
+    "AS_SBKeyLever",
+    "AS_SBKeyBracket",
+    "AS_DriveBelt",
+    "AS_TightPulley",
+    "AS_LoosePulley",
+    "AS_PulleyGear",
+    "AS_StarWheel",
+    "AS_CoverPost",
+    "AS_CoverLever",
+    "AS_LeverStud",
+    "AS_LeverRoll",
+    "AS_ChuteFinger"
+   ],
+   "render": "verification/compare/img/s4_r2_03_03.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s4r2-03-01",
+   "severity": "major",
+   "text": "盒的鉸鏈板 D-547 位置：照片在盒的右緣 X 11.30–11.68、Z 42.25–45.60，是一條直立黑片；模型是橫在盒前、X 7.98–11.22 的 U 形板。",
+   "status": "fixed",
+   "resolution": "改成直立板 X 10.65–11.67、Z 42.00–45.65，嵌在前板背面的淺槽。"
+  },
+  {
+   "id": "s4r2-03-02",
+   "severity": "major",
+   "text": "鉸鏈板外形：型錄圖換算 1.04×3.65 吋、中央直窗 .34×2.6 吋；模型 3.24×2.54 吋、沒有直窗。",
+   "status": "fixed",
+   "resolution": "依圖重做：窗 (10.985–11.32, 42.52–45.10)。"
+  },
+  {
+   "id": "s4r2-03-03",
+   "severity": "major",
+   "text": "滑槽長板 D-2416：型錄圖長 5.76 吋；模型長 9.05 吋。",
+   "status": "fixed",
+   "resolution": "長板改為 Z 36.50–42.26。"
+  },
+  {
+   "id": "s4r2-03-04",
+   "severity": "minor",
+   "text": "長板的窗與彈舌：板長由 9.05 改 5.76 吋後，原來的窗與舌縫位置超出型錄圖的比例。",
+   "status": "fixed",
+   "resolution": "窗與舌縫依圖的比例重排。"
+  },
+  {
+   "id": "s4r2-03-05",
+   "severity": "major",
+   "text": "短板 D-677：型錄圖 1.14×3.45 吋、四孔；模型 .48×.55 吋、一孔。",
+   "status": "fixed",
+   "resolution": "改成 1.08×3.45 吋、四支螺絲鎖在兩桿的左面。"
+  },
+  {
+   "id": "s4r2-03-06",
+   "severity": "minor",
+   "text": "盒鎖 D-3634：型錄圖是 .60×.26 吋的長圓板；模型是直徑 .34 吋的圓片。",
+   "status": "fixed",
+   "resolution": "改成長圓板，中心 (10.92, 41.73)。"
+  },
+  {
+   "id": "s4r2-03-07",
+   "severity": "minor",
+   "text": "把手位置：照片在鉸鏈板右上 (11.5, 45.25)；模型在左邊 (8.1, 44.5)，差 3.4 吋。",
+   "status": "fixed",
+   "resolution": "移到 (11.51, 45.25)。"
+  },
+  {
+   "id": "s4r2-03-08",
+   "severity": "minor",
+   "text": "中央桿 D-487 左端：型錄圖削尖；模型是平頭。",
+   "status": "fixed",
+   "resolution": "左端削尖。"
+  },
+  {
+   "id": "s4r2-03-09",
+   "severity": "minor",
+   "text": "長板下端的縫：型錄圖長約 .5 吋；模型 1.2 吋。",
+   "status": "fixed",
+   "resolution": "依圖縮短。"
+  },
+  {
+   "id": "s4r2-03-10",
+   "severity": "minor",
+   "text": "鉸鏈板左緣：型錄圖在中段有一個 V 形缺口（換算 Z 約 44.1）；模型沒有。",
+   "status": "fixed",
+   "resolution": "加 V 形缺口。"
+  },
+  {
+   "id": "s4r2-03-11",
+   "severity": "minor",
+   "text": "滑槽兩桿：型錄圖長 5.95 吋、下端有外張的腳；模型長 4.9 吋、直腳。",
+   "status": "open",
+   "resolution": "下端緊鄰星輪與滑槽前軌，加長會碰到，未改。"
+  },
+  {
+   "id": "s4r2-03-12",
+   "severity": "minor",
+   "text": "片簧 D-182／D-183：型錄圖是長彎刃；模型是短舌片。",
+   "status": "open",
+   "resolution": "鎖處在圖上看不到，未改。"
+  },
+  {
+   "id": "s4r2-03-13",
+   "severity": "minor",
+   "text": "長板頂緣：型錄圖是斜邊；模型是平邊。",
+   "status": "open",
+   "resolution": "斜度在圖上量不準，未改。"
+  }
+ ],
+ "digest": {
+  "03": "902810febda50a3b3022"
+ },
+ "style": "clay"
+}

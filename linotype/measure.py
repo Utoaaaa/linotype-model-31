@@ -78,6 +78,74 @@ def springs(A, states):
     return out
 
 
+def bore(v, f, p, reach=.7, shift=.12):
+    """網格上最靠近 p 的圓柱面（孔壁或銷身）：(軸心離 p 的垂直距離, 半徑, 法線涵蓋的角度)，長度單位同 v；找不到回傳 None。
+
+    只看網格，不讀設計值：圓柱軸通過 p＋δ 時，每個側面滿足 ±(面上任一點 − p)·n ＝ r ± δ·n，用最小平方解 δ 與 r。
+    軸的方向取附近相鄰側面共用的邊（圓柱母線）；法線涵蓋不到 150 度的弧面不算。
+    """
+    v, p = np.asarray(v, float), np.asarray(p, float)
+    cnt = np.fromiter((len(q) for q in f), int, len(f))
+    lv, st = np.fromiter((i for q in f for i in q), int, int(cnt.sum())), np.cumsum(cnt) - cnt
+    P = v[lv]
+    lo, hi = np.minimum.reduceat(P, st), np.maximum.reduceat(P, st)
+    near = np.flatnonzero(np.linalg.norm(np.maximum(0, np.maximum(lo - p, p - hi)), axis=1) < reach)
+    N, H, V, who, E = [], [], [], {}, []
+    for k in near.tolist():
+        q = v[list(f[k])] - p
+        c = np.cross(q - q[0], np.roll(q, -1, 0) - q[0]).sum(0)
+        s = float(np.linalg.norm(c))
+        if s < 1e-10:
+            continue
+        N.append(c / s)
+        H.append(float(q[0] @ N[-1]))
+        V.append(q)
+        for a, b in zip(f[k], (*f[k][1:], f[k][0])):
+            o = who.setdefault((a, b) if a < b else (b, a), len(N) - 1)
+            if o != len(N) - 1 and .766 < float(N[o] @ N[-1]) < .9994:     # 兩面夾 2–40 度
+                e = v[b] - v[a]
+                E.append((float(np.linalg.norm(e)), e))
+    if not E:
+        return None
+    N, H = np.array(N), np.array(H)
+    L = np.array([a for a, _ in E])
+    D = np.array([e for _, e in E]) / L[:, None]
+    left, axes = np.ones(len(L), bool), []
+    while left.any() and len(axes) < 8:
+        i = int(np.argmax(np.where(left, L, 0)))
+        q = left & (np.abs(D @ D[i]) > .9998)
+        axes.append((float(L[q].sum()), D[i]))
+        left &= ~q
+    best = None
+    for _, u in sorted(axes, key=lambda q: -q[0]):
+        side = np.flatnonzero(np.abs(N @ u) < .004)
+        t = np.cross(u, N[side])
+        w = [V[k] @ t[i] for i, k in enumerate(side)]
+        side = side[[a.min() < shift and a.max() > -shift for a in w]] if len(side) else side
+        if len(side) < 6:
+            continue
+        e1 = np.cross(u, [1, 0, 0] if abs(u[0]) < .8 else [0, 1, 0])
+        e1 /= np.linalg.norm(e1)
+        X = np.stack([N[side] @ e1, N[side] @ np.cross(u, e1)], 1)
+        for sg in (-1, 1):
+            r = sg * H[side]
+            for r0 in np.unique(np.round(r[r > .02], 2)):
+                q, x = np.abs(r - r0) < shift, None
+                for tol in (.06, .02, .006, .002, .0008):
+                    if q.sum() < 6:
+                        break
+                    x = np.linalg.lstsq(np.c_[sg * X[q], np.ones(q.sum())], r[q], rcond=None)[0]
+                    q = np.abs(np.c_[sg * X, np.ones(len(r))] @ x - r) < tol
+                if x is None or q.sum() < 6:
+                    continue
+                a = np.sort(np.degrees(np.arctan2(X[q, 1], X[q, 0])))
+                cover = 360 - float(np.diff(np.r_[a, a[0] + 360]).max())
+                d = float(np.hypot(*x[:2]))
+                if cover >= 150 and d < shift and (best is None or d < best[0]):
+                    best = d, float(x[2]), cover
+    return best
+
+
 # ── 齒輪 ─────────────────────────────────────────────────────────
 def _angle(R0, R1, axis):
     """R0 → R1 繞 axis（世界方向）的轉角（−180…180 度）。"""

@@ -1,0 +1,141 @@
+{
+ "stage": 5,
+ "round": 1,
+ "mechanism": "07",
+ "date": "2026-12-23",
+ "by": "C",
+ "pairs": [
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（刀座）",
+   "crop": [
+    1080,
+    860,
+    1680,
+    1460
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_07_01.jpg"
+  },
+  {
+   "photo": "research/raw/pages/LMP-chapter15_p002.jpg",
+   "source": "LMP Fig. 1-15（刀座背面）",
+   "crop": [
+    60,
+    150,
+    1170,
+    1090
+   ],
+   "view": "v:-6.0,6.0,34.0:3.2,-18.6,29.2:55:07",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_07_02.jpg"
+  },
+  {
+   "photo": "research/raw/pages/LMP-chapter15_p003.jpg",
+   "source": "LMP Fig. 2-15（刀座正面）",
+   "crop": [
+    60,
+    300,
+    1190,
+    1700
+   ],
+   "view": "v:-7.0,-46.0,34.0:3.2,-19.5,29.0:62:07",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r1_07_03.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s5r1-07-01",
+   "severity": "major",
+   "text": "選擇盤軸向：Fig. 5 只看到盤的周緣（h5 x 1391–1428、y 990–1247 的窄直帶），LMP Figs. 1-15、2-15 的軸是左右向；模型的盤軸是前後向（差 90 度）",
+   "status": "fixed",
+   "resolution": "軸改成與 X 平行"
+  },
+  {
+   "id": "s5r1-07-02",
+   "severity": "major",
+   "text": "選擇盤直徑：照片 Z 27.12–31.89＝4.77 吋；模型 1.60 吋",
+   "status": "fixed",
+   "resolution": "直徑 4.76 吋"
+  },
+  {
+   "id": "s5r1-07-03",
+   "severity": "major",
+   "text": "選擇盤位置：照片 X 3.96–4.65、中心 Z 29.5；模型中心 X 2.55，差約 1.8 吋",
+   "status": "fixed",
+   "resolution": "X 3.96–4.65、中心 Z 29.34（與滑座中心同高）"
+  },
+  {
+   "id": "s5r1-07-04",
+   "severity": "major",
+   "text": "轉動旋鈕：照片 X 6.64–7.34、Z 27.61–30.70（直徑 3.09 吋），軸左右向；模型直徑 1.0 吋、朝前",
+   "status": "fixed",
+   "resolution": "旋鈕 X 6.66–7.34、直徑 3.09 吋，緣套 F-7049 另成一件"
+  },
+  {
+   "id": "s5r1-07-05",
+   "severity": "major",
+   "text": "刀座寬度：照片由 X .9 到旋鈕外緣 7.34 共約 6.4 吋；模型 X .13…2.95 共 2.8 吋",
+   "status": "fixed",
+   "resolution": "右刀到旋鈕螺絲 X 1.14–7.61"
+  },
+  {
+   "id": "s5r1-07-06",
+   "severity": "major",
+   "text": "Galley Slug Adjuster（3 號）：照片是直立長板 X −.08…+.66、Z 25.91–32.25（寬 .74、長 6.3 吋），在鉛條通道左前方；模型沒有直立段，只有盤上 4.6 吋的矮條",
+   "status": "fixed",
+   "resolution": "新做 E-1597 長板 X −.08…+.66、Z 25.95–31.98，鉸鏈 E-4309／E-1365、手轉螺絲 E-4540、皮墊 E-1595"
+  },
+  {
+   "id": "s5r1-07-07",
+   "severity": "major",
+   "text": "左刀螺絲 E-53：照片在夾口架右腿前面看得到螺絲頭與墊圈（Z 30.9、30.0、28.4、27.4），LMP p.219 說由前面穿過夾口架的間隙孔旋進左刀；模型由後面鎖入",
+   "status": "fixed",
+   "resolution": "兩支 E-53 方頭改由右腿前面穿入，Z 26.94、29.94；另外兩支是鎖定座的螺絲，屬 06"
+  },
+  {
+   "id": "s5r1-07-08",
+   "severity": "major",
+   "text": "刀座本體形狀：C52 p.64 E-2346 是半圓盤面加上下兩臂；模型是 2.4×6.3 吋的長方塊",
+   "status": "fixed",
+   "resolution": "整件重做：後半圓盤面、上下兩臂、左側滑座導槽、上下鎖耳"
+  },
+  {
+   "id": "s5r1-07-09",
+   "severity": "minor",
+   "text": "定位螺絲：C52 p.65 有 7/16、9/16、3/4、15/16 四種長度，平行盤軸排在盤緣約 190 度內；模型 20 支同長 7/16、徑向排兩圈",
+   "status": "fixed",
+   "resolution": "四種長度 2／4／4／10 支，平行盤軸，半徑 2.05，間隔 9.5 度"
+  },
+  {
+   "id": "s5r1-07-10",
+   "severity": "minor",
+   "text": "字級刻度 E-3284：照片與 LMP Fig. 2-15 貼在盤的周緣（帶寬約 .69 吋）；模型是盤後的平面圓片",
+   "status": "fixed",
+   "resolution": "改貼周緣，帶寬 .57 吋，20 條刻線，指針 E-2329 在上臂前面"
+  },
+  {
+   "id": "s5r1-07-11",
+   "severity": "minor",
+   "text": "滑座壓條 E-925、E-926、E-927：LMP Fig. 1-15 的 20、21 與 Fig. 2-15 的 32；模型 0 片",
+   "status": "fixed",
+   "resolution": "三片壓條與螺絲都做了"
+  },
+  {
+   "id": "s5r1-07-12",
+   "severity": "minor",
+   "text": "左右刀的調整螺絲：LMP Fig. 1-15 的 5（E-952 ×2）、11（E-1622 ×2）；模型 0 支",
+   "status": "fixed",
+   "resolution": "E-952 ×2＋E-539 ×2、E-1622 ×2＋E-1623 ×2，另有彈簧螺絲 E-1104 ×2 與彈簧 I-282 ×2"
+  }
+ ],
+ "digest": {
+  "07": "f923078bf32265506fe0"
+ },
+ "style": "clay"
+}

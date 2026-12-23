@@ -144,6 +144,21 @@ def arc(cx, cy, r, a0, a1, n=None):
              cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 
 
+def spline(pts, k=6):
+    """通過每一點的平滑曲線（向心 Catmull–Rom，不會打圈），每段細分成 k 段；鑄件的自由輪廓用，端點不變。"""
+    p = np.asarray(pts, float)
+    a = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    out = [tuple(p[0])]
+    for i in range(1, len(a) - 2):
+        q = a[i - 1:i + 3]
+        t = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1) ** .5)])
+        for s in np.linspace(t[1], t[2], k + 1)[1:]:
+            u = [((t[j + 1] - s) * q[j] + (s - t[j]) * q[j + 1]) / (t[j + 1] - t[j]) for j in range(3)]
+            w = [((t[j + 2] - s) * u[j] + (s - t[j]) * u[j + 1]) / (t[j + 2] - t[j]) for j in range(2)]
+            out.append(tuple(((t[2] - s) * w[0] + (s - t[1]) * w[1]) / (t[2] - t[1])))
+    return out
+
+
 def fillet(pts, r):
     """多邊形倒圓角。r 可為單一值或每點一個值。"""
     n = len(pts)
