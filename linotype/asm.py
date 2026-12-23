@@ -110,7 +110,7 @@ class Curve:
 
 class Item:
     __slots__ = ("name", "part", "mesh", "R", "t", "want", "parent", "mats", "group", "cuts", "bevel",
-                 "props", "drv", "keys", "final", "empty", "smooth", "cast", "fuses", "minus", "pivots", "flex")
+                 "props", "drv", "keys", "final", "empty", "smooth", "cast", "fuses", "minus", "pivots", "flex", "crisp")
 
     def __init__(self, name, part, mesh, R, t, want, mats, group, bevel):
         self.name, self.part, self.mesh, self.want, self.parent = name, part, mesh, want, None
@@ -118,7 +118,7 @@ class Item:
         self.mats, self.group, self.bevel = mats, group, bevel
         self.cuts, self.props, self.drv, self.keys = [], {}, {}, {}
         self.final, self.empty, self.smooth = None, mesh is None, 35.0
-        self.cast, self.fuses, self.minus, self.pivots = None, [], [], {}
+        self.cast, self.fuses, self.minus, self.pivots, self.crisp = None, [], [], {}, []
         self.flex = None        # 拆裝時的彈性張開形狀：世界座標頂點 → 世界座標頂點
 
 
@@ -184,6 +184,7 @@ class Asm:
         if cast:
             it.cast = dict(fillet=0.35, round_=0.10, voxel=0.10, adaptivity=0.03)
             it.cast.update(cast if isinstance(cast, dict) else {})
+            it.smooth = 55.0            # 鑄造圓角的相鄰小面可差到 40° 以上，不可當成銳邊；加工面切出來的邊接近直角，仍是銳邊
         if (more or minus) and local:
             raise ValueError(f"{name}: local=True 時不能同時給多個實體或 minus")
         it.fuses, it.minus = more, list(minus)
@@ -228,7 +229,7 @@ class Asm:
                 it = self.items.get(ref) or (self.find(ref) if ref in self.by_part else None)
                 if it is not None:
                     for kind, solids in self.later.pop(ref):
-                        (it.cuts if kind == "cut" else it.fuses).extend(solids)
+                        dict(cut=it.cuts, fuse=it.fuses, crisp=it.crisp)[kind].extend(solids)
             pend = {a["item"]: a for a in self.aims if not a.get("done") and self.find(a["b"], a["item"]) is not None}
             for n, a in pend.items():
                 chain = self._up(n)[1:] + self._up(self.find(a["b"], n).name)
@@ -288,7 +289,7 @@ class Asm:
 
     LISTS = ("contacts", "joints", "turns", "frees", "gears", "cams", "springs", "oils", "aims", "units")
 
-    KEEP = ("cuts", "fuses", "minus", "props", "drv", "keys", "pivots", "want", "flex")
+    KEEP = ("cuts", "fuses", "minus", "crisp", "props", "drv", "keys", "pivots", "want", "flex")
 
     def snapshot(self):
         """目前內容的副本，包含既有零件上已套用的加工與驅動（失敗的模組可能已經改過別人的零件）。"""
@@ -329,9 +330,12 @@ class Asm:
         out.update(plain(self.cases))
         return out
 
-    def fuse(self, item, *solids):
-        """在鑄件上加長凸台、肋或耳座（世界座標、正常位置）；與本體一起長出鑄造圓角。目標可以是別的模組的零件。"""
-        self._work(item, "fuse", solids)
+    def fuse(self, item, *solids, crisp=False):
+        """在鑄件上加長凸台、肋或耳座（世界座標、正常位置）；與本體一起長出鑄造圓角。目標可以是別的模組的零件。
+
+        crisp：圓角長完才接上，邊保持清楚。高出鑄面不到 .1 吋的號牌座、銘牌座與加工過的方座用；一般凸台不要用。
+        """
+        self._work(item, "crisp" if crisp else "fuse", solids)
 
     def pad(self, item, p, n, r, depth, over=0.06, clear=0.0, sides=None):
         """在鑄件上做一個加工過的平座：p 為完成面中心、n 為朝外法向。
@@ -669,8 +673,8 @@ class Asm:
 
     @staticmethod
     def _driven(it):
-        """自己有運動：位置、轉角或形狀鍵受驅動（只在拆裝時才用到的 open 形狀沒有驅動，不算）。"""
-        return any(c in ("x", "y", "z", "rx", "ry", "rz") or c.startswith("key:") for c in it.drv)
+        """自己有運動：位置、轉角或形狀鍵受驅動（只在拆裝時才用到的 open 形狀不算）。"""
+        return any(c in ("x", "y", "z", "rx", "ry", "rz") or c.startswith("key:") and d[0] != "disasm" for c, d in it.drv.items())
 
     def moving(self):
         """受任何驅動影響的物件集合。"""
@@ -719,14 +723,14 @@ class Asm:
         for it in self.items.values():
             if it.empty:
                 continue
-            loc, fus, mns = ([g.Mesh((c.v - it.t) @ it.R, c.f, [0] * len(c.f)) for c in q]
-                             for q in (it.cuts, it.fuses, it.minus))
+            loc, fus, mns, crs = ([g.Mesh((c.v - it.t) @ it.R, c.f, [0] * len(c.f)) for c in q]
+                                  for q in (it.cuts, it.fuses, it.minus, it.crisp))
             tag = repr((len(loc), len(fus), len(mns), it.bevel, bool(it.keys),
-                        sorted(it.cast.items()) if it.cast else None, "v7"))
-            src = [it.mesh, *fus, *mns, *loc]
+                        sorted(it.cast.items()) if it.cast else None, "v7")) + (f" crisp {len(crs)}" if crs else "")
+            src = [it.mesh, *fus, *mns, *loc, *crs]
             k = hashlib.sha256((tag + "".join(g.mesh_hash(x) for x in src)).encode()).hexdigest()
 
-            def make(it=it, loc=loc, fus=fus, mns=mns):
+            def make(it=it, loc=loc, fus=fus, mns=mns, crs=crs):
                 m = g.weld(it.mesh, 1e-6)
                 if fus:
                     m = g.union(m, *fus)
@@ -734,6 +738,8 @@ class Asm:
                     m = g.cut(m, *mns)
                 if it.cast:
                     m = g.casting(m, **it.cast)
+                if crs:
+                    m = g.union(m, *crs)
                 if loc:
                     m = g.boolean(m, loc)
                 if it.bevel and not it.keys and not it.cast:

@@ -1,0 +1,285 @@
+{
+ "stage": 7,
+ "round": 2,
+ "mechanism": "11",
+ "date": "2026-12-24",
+ "by": "主控",
+ "pairs": [
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機 Model 31 No. 62558 正面（CM-B）",
+   "crop": [
+    560,
+    1500,
+    1560,
+    2120
+   ],
+   "view": "photo_front:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_01.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機 Model 31 No. 62558 左側（CM-B）",
+   "crop": [
+    240,
+    1400,
+    1140,
+    2550
+   ],
+   "view": "photo_left:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_02.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機 Model 31 No. 62558 右側（CM-B）",
+   "crop": [
+    560,
+    1800,
+    1360,
+    2650
+   ],
+   "view": "photo_right:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1",
+   "crop": [
+    230,
+    700,
+    1830,
+    2270
+   ],
+   "view": "photo_h1:11",
+   "state": "cam=0",
+   "hide": [
+    "FR_Step",
+    "FR_StepBar",
+    "FR_StepBolt"
+   ],
+   "render": "verification/compare/img/s7_r2_11_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p010.jpg",
+   "source": "EP31 Fig. 2",
+   "crop": [
+    220,
+    650,
+    1720,
+    2050
+   ],
+   "view": "photo_h2:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9",
+   "crop": [
+    170,
+    1000,
+    1870,
+    2270
+   ],
+   "view": "photo_h9:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_06.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11",
+   "crop": [
+    240,
+    700,
+    1850,
+    2150
+   ],
+   "view": "photo_h11:11.12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_07.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7",
+   "crop": [
+    150,
+    160,
+    2280,
+    1810
+   ],
+   "view": "photo_h7:11.10.12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_08.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10",
+   "crop": [
+    400,
+    400,
+    1600,
+    1860
+   ],
+   "view": "photo_h10:11.12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_09.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6",
+   "crop": [
+    300,
+    900,
+    1720,
+    2160
+   ],
+   "view": "photo_h6:11.12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_10.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5",
+   "crop": [
+    180,
+    230,
+    1860,
+    2200
+   ],
+   "view": "photo_h5:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_11.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "The Linotype Line 1949，Model 31 正面",
+   "crop": [
+    330,
+    900,
+    1750,
+    2000
+   ],
+   "view": "photo_h49:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r2_11_12.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s7r2-11-01",
+   "severity": "minor",
+   "text": "大型鑄件的圓角：照片反光是一條平順的亮帶；模型的亮帶起伏成波浪，底座、立柱、支架都有",
+   "status": "fixed",
+   "resolution": "原因是匯出時的面積加權法線，鑄件改用一般平滑法線；底座、立柱、拱架、支架並提高網格密度（偏差 .1 mm 以內）"
+  },
+  {
+   "id": "s7r2-11-02",
+   "severity": "minor",
+   "text": "底座右臂下緣：實機正面照與 1949 型錄是一條由圓筒平順揚起的弧；模型是幾段折線",
+   "status": "fixed",
+   "resolution": "LOW 改成通過讀點的曲線；兩張照片在 X 23–25 差約 .8 吋，取中間"
+  },
+  {
+   "id": "s7r2-11-03",
+   "severity": "minor",
+   "text": "拱形夾口臂上下緣：照片是連續圓弧；模型看得出折點",
+   "status": "fixed",
+   "resolution": "ARCH_UP、ARCH_LOW 改成平滑曲線"
+  },
+  {
+   "id": "s7r2-11-04",
+   "severity": "minor",
+   "text": "拱架左腿外側上方的長方形銘牌座：Fig. 10 邊緣清楚；模型被鑄造圓角磨成一團",
+   "status": "fixed",
+   "resolution": "銘牌座改在圓角之後接上（crisp），高 .06 吋、四角半徑 .17"
+  },
+  {
+   "id": "s7r2-11-05",
+   "severity": "minor",
+   "text": "左腿外側插座盒前下方有一塊機號座：Fig. 10 看得到刻號；模型沒有",
+   "status": "fixed",
+   "resolution": "加機號座與下方小條，寬 1.41、字高 .29、字距照照片；讀得出 6221、末碼被蛇皮管擋住，改刻實機參考照的 62558，C 級"
+  },
+  {
+   "id": "s7r2-11-06",
+   "severity": "minor",
+   "text": "左腿外側的圓座：Fig. 10 是一個凸出的圓；模型看不見",
+   "status": "fixed",
+   "resolution": "改用 crisp 接上，外徑 .92、高 .045 吋"
+  },
+  {
+   "id": "s7r2-11-07",
+   "severity": "minor",
+   "text": "插座盒：Fig. 10 的中心比模型低約 .25 吋、靠前 .10 吋",
+   "status": "fixed",
+   "resolution": "OUT_C 改成 (1.75, 50.22)，由蓋板四個邊緣的讀值平均"
+  },
+  {
+   "id": "s7r2-11-08",
+   "severity": "minor",
+   "text": "拱架右腿後緣：Figs. 6、11 是平順的 S 形；模型看得出每一段的折角",
+   "status": "fixed",
+   "resolution": "腿的前後緣改用通過讀點的單調三次曲線，斷面加密到每 .8 吋一層"
+  },
+  {
+   "id": "s7r2-11-09",
+   "severity": "minor",
+   "text": "右腿外側兩個方座：Fig. 6 是邊緣清楚、右上角小圓角的平面；模型的邊與腿糊在一起",
+   "status": "fixed",
+   "resolution": "兩個方座改用 crisp 接上，座面位置不變；下座圓角 .18"
+  },
+  {
+   "id": "s7r2-11-10",
+   "severity": "minor",
+   "text": "右腿外側中段有一個小孔（Fig. 6，換算 Y −.51、Z 49.35）；模型沒有",
+   "status": "fixed",
+   "resolution": "補直徑 .34 的孔；用途不明，像 3/8 螺孔，C 級"
+  },
+  {
+   "id": "s7r2-11-11",
+   "severity": "minor",
+   "text": "插座圓蓋：Fig. 10 的圓看起來寬 3.99、高 3.63；模型是正圓，顯得高約 10 %",
+   "status": "accepted",
+   "resolution": "圓蓋不可能是橢圓，是這張照片水平方向的壓縮，屬相機解算誤差"
+  },
+  {
+   "id": "s7r2-11-12",
+   "severity": "minor",
+   "text": "面板架右下的 L 形凸墊：Fig. 9 有明顯的深色輪廓；模型的邊界很淡",
+   "status": "accepted",
+   "resolution": "逐點對過外形與孔位相符，高低差 .12 吋看不出更多；深色是照片修版與積漆"
+  },
+  {
+   "id": "s7r2-11-13",
+   "severity": "minor",
+   "text": "馬達後腳的兩個耳座：Fig. 6 在右支架上；機架單獨看時沒有",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s7r2-11-14",
+   "severity": "minor",
+   "text": "左腿外側兩個與面齊平的圓形塞頭：Fig. 10 看得到，下面那個有起子槽；模型沒有",
+   "status": "fixed",
+   "resolution": "補在 (Y .06, Z 65.16)、(Y 2.09, Z 58.02)，直徑 .36，與面齊平；用途不明，C 級"
+  }
+ ],
+ "digest": {
+  "11": "8c2f2d146e5579c053d8"
+ },
+ "style": "clay"
+}

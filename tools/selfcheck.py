@@ -18,7 +18,8 @@ sys.path.insert(0, ROOT)
 import numpy as np  # noqa: E402
 
 LIMIT_ONE, LIMIT_MANY = 25000, 300      # 單件頂點上限；≥ 90 件的零件每件上限（算圖與檢視效能的預算，不是驗收門檻）
-LIMIT_PART = {"MG_Matrix": 1200}        # 字模身 ≤ 300，其餘是兩個字面凹字與側面印字；1,820 件共用 91 個網格，相異頂點共約 5.4 萬
+LIMIT_PART = {"MG_Matrix": 1200,        # 字模身 ≤ 300，其餘是兩個字面凹字與側面印字；1,820 件共用 91 個網格，相異頂點共約 5.4 萬
+              "FR_Base": 60000}         # 全機最大的鑄件（1.3 公尺）：點數不夠時大圓角的反光會起波浪，鑄造外形給 52,000，其餘留給各組的加工面
 
 
 def report(A, own, fast=False, say=print):

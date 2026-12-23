@@ -1,0 +1,360 @@
+{
+ "stage": 2,
+ "round": 2,
+ "mechanism": "00",
+ "date": "2026-12-24",
+ "by": "主控",
+ "pairs": [
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機 Model 31 No. 62558 正面（CM-B）",
+   "crop": [
+    60,
+    60,
+    1764,
+    2676
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r2_00_01.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機 Model 31 No. 62558 左側（CM-B）",
+   "crop": [
+    60,
+    60,
+    1764,
+    2676
+   ],
+   "view": "photo_left",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r2_00_02.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機 Model 31 No. 62558 右側（CM-B）",
+   "crop": [
+    60,
+    60,
+    1764,
+    2676
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r2_00_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6",
+   "crop": [
+    300,
+    230,
+    1720,
+    2160
+   ],
+   "view": "photo_h6",
+   "lift": 2,
+   "state": "cam=0",
+   "hide": [
+    "FR_PiBracket",
+    "FR_PiRail",
+    "FR_PiRailScrew",
+    "FR_PiCover",
+    "FR_PiCoverScrew",
+    "FR_PiChuteLong",
+    "FR_PiChuteShort",
+    "FR_PiChuteScrewLong",
+    "FR_PiChuteScrewShort",
+    "FR_PiGuide",
+    "FR_PiGuidePin",
+    "FR_PiGuideSpring",
+    "FR_PiStar",
+    "FR_PiStarShaft",
+    "FR_PiBushing",
+    "FR_PiFriction",
+    "FR_PiFrictionScrew",
+    "FR_PiFrictionSpring",
+    "FR_PiBelt",
+    "FR_PiPulley",
+    "FR_PiPulleyScrew",
+    "FR_PiDriveHead",
+    "FR_PiDrivePulley",
+    "FR_PiDriveShaft",
+    "FR_PiHeadPin",
+    "FR_PiJoint",
+    "FR_PiScrew",
+    "FR_PiTubeUpper",
+    "FR_PiTubeLower",
+    "FR_PiTubeEntrance",
+    "FR_PiTubeExtension",
+    "FR_PiTubeClamp",
+    "FR_PiTubeClampScrew",
+    "FR_PiTubeClampNut",
+    "FR_PiTubeLockNut",
+    "FR_PiTubeClipUpper",
+    "FR_PiTubeClipPlate",
+    "FR_PiTubeClipScrew",
+    "FR_PiTubeClipMid",
+    "FR_PiTubeClipLower",
+    "FR_PiTubeScrew",
+    "FR_SortsBox",
+    "FR_SortsBracket",
+    "FR_SortsScrew",
+    "FR_SortsPin",
+    "DI_Belt"
+   ],
+   "render": "verification/compare/img/s2_r2_00_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9",
+   "crop": [
+    170,
+    230,
+    1870,
+    2270
+   ],
+   "view": "photo_h9",
+   "state": "cam=0",
+   "hide": [
+    "AS_AssemblerCover",
+    "AS_FacePlateCover",
+    "AS_EntranceCover",
+    "AS_CoverSupport",
+    "AS_CoverFrame",
+    "AS_CoverBuffer",
+    "AS_EntrancePlateLower",
+    "AS_EntrancePlateUpper",
+    "AS_Guide",
+    "AS_GuideRodUpper",
+    "AS_GuideRodLower",
+    "AS_Belt",
+    "AS_BeltPlate",
+    "AS_IdlerPulley",
+    "AS_IdlerStud",
+    "AS_IdlerWasher",
+    "AS_IdlerNut",
+    "AS_TensionPulley",
+    "AS_TensionBracket",
+    "AS_TensionStud",
+    "AS_CoverLatch",
+    "AS_CoverPost",
+    "KB_CopyPan",
+    "KB_CopyTray",
+    "KB_CopyTrayArm",
+    "KB_CopyClip",
+    "KB_CopyClipWire",
+    "KB_CopyScrew"
+   ],
+   "render": "verification/compare/img/s2_r2_00_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11",
+   "crop": [
+    240,
+    230,
+    1850,
+    2150
+   ],
+   "view": "photo_h11",
+   "lift": 3,
+   "state": "cam=0",
+   "hide": [
+    "MG_PlateUpper",
+    "MG_PlateLower",
+    "MG_SideRail",
+    "MG_CrossBar",
+    "MG_EndBar",
+    "MG_PartitionLong",
+    "MG_PartitionShort",
+    "MG_BindingScrew",
+    "MG_PlateRivet",
+    "MG_LockingBar",
+    "MG_GuardStrip",
+    "MG_Matrix"
+   ],
+   "render": "verification/compare/img/s2_r2_00_06.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7",
+   "crop": [
+    150,
+    160,
+    2280,
+    1810
+   ],
+   "view": "photo_h7",
+   "lift": 3,
+   "state": "cam=0",
+   "hide": [
+    "MG_PlateUpper",
+    "MG_PlateLower",
+    "MG_SideRail",
+    "MG_CrossBar",
+    "MG_EndBar",
+    "MG_PartitionLong",
+    "MG_PartitionShort",
+    "MG_BindingScrew",
+    "MG_PlateRivet",
+    "MG_LockingBar",
+    "MG_GuardStrip",
+    "MG_Matrix",
+    "DI_MatrixTray",
+    "DI_MatrixTrayLeft",
+    "DI_MatrixTrayRight",
+    "DI_MatrixTraySupport"
+   ],
+   "render": "verification/compare/img/s2_r2_00_07.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10",
+   "crop": [
+    175,
+    200,
+    2320,
+    1860
+   ],
+   "view": "photo_h10",
+   "lift": 3,
+   "state": "cam=0",
+   "hide": [
+    "FR_SortsBox",
+    "FR_SortsBracket"
+   ],
+   "render": "verification/compare/img/s2_r2_00_08.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5",
+   "crop": [
+    180,
+    230,
+    1860,
+    2200
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [
+    "TR_Galley",
+    "TR_GalleyFinger",
+    "TR_GalleySlide",
+    "TR_GalleyAdjuster"
+   ],
+   "render": "verification/compare/img/s2_r2_00_09.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12",
+   "crop": [
+    225,
+    230,
+    1850,
+    2100
+   ],
+   "view": "photo_h12",
+   "state": "cam=0",
+   "hide": [
+    "AS_EntranceCover",
+    "AS_CoverFrame",
+    "AS_CoverFramePin",
+    "AS_CoverSupport",
+    "AS_CoverSupportWasher",
+    "AS_CoverBuffer",
+    "AS_CoverHinge",
+    "AS_CoverHingePin",
+    "AS_CoverHingePinLong",
+    "AS_CoverLatch",
+    "KB_CopyPan",
+    "KB_CopyTray",
+    "KB_CopyTrayArm",
+    "KB_CopyClip",
+    "KB_CopyClipWire",
+    "KB_CopyScrew"
+   ],
+   "render": "verification/compare/img/s2_r2_00_10.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1（立柱、後臂；主凸輪軸與馬達尚未裝上）",
+   "crop": [
+    230,
+    180,
+    1830,
+    2270
+   ],
+   "view": "photo_h1",
+   "state": "cam=0",
+   "hide": [
+    "FR_Step",
+    "FR_StepBar",
+    "FR_StepBolt"
+   ],
+   "render": "verification/compare/img/s2_r2_00_11.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "The Linotype Line 1949，Model 31 正面",
+   "crop": [
+    330,
+    100,
+    1750,
+    2000
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r2_00_12.jpg"
+  }
+ ],
+ "diffs": [
+  {"id": "s2r2-00-01", "severity": "major", "text": "拱架腿頂與上梁（實機三張照片、Fig. 10）：照片的腿頂前緣是半徑約 4.2 吋的大弧，上梁前壁下緣 Z 74.8 有大圓角，正面直接接到腿；模型的腿頂是方的，正面與腿之間有大斜面，腿後緣在 Z 73 以上往後張開", "status": "fixed", "resolution": "m11：LEG_ARC 4.20、BEAM_Z0 74.78、TOP_IN、腿後緣直上到頂、右腿外側凸墊；P.ARCH_BACK 依 EP5 步驟 40 的螺栓長度改為 2.95（build/n12 並排確認）"},
+  {"id": "s2r2-00-02", "severity": "major", "text": "拱架兩腿之間的橫樑（Figs. 7、11）：照片是約 45 度的斜板，後緣收成圓唇，唇邊前面就看得到長鍵桿；模型是 3.8 吋寬的水平板加直腹板，由後上方看把鍵桿遮住", "status": "fixed", "resolution": "m11：CROSS 斷面改成斜板、唇邊、下端直板，中段讓開升降滑柱（build/n13、n14 由 Figs. 7、11 視角並排確認）"},
+  {"id": "s2r2-00-03", "severity": "major", "text": "拱架腿的內側（Figs. 7、11）：照片的前翼板在 Z 58 以下往後下方斜，接到橫樑唇邊，腿的後面是開口的；模型的前翼板直到底，左腿另有一片後翼板（第 1 輪 #03 誤讀 Fig. 7 的亮面）", "status": "fixed", "resolution": "m11：刪掉後翼板，兩腿加斜翼板（由 (−1.06, 58.3) 斜到 (3.43, 50.4)），左腿前緣厚塊內緣在下段改 X 7.10（build/n14 並排確認）"},
+  {"id": "s2r2-00-04", "severity": "major", "text": "分配器梁（實機三張照片、Fig. 11）：照片正面看不到一排六角螺絲頭，長孔下方還有約 .9 吋高的平面才接到往前凸的圓緣，後面是兩條長圓管狀的加強肋；模型正面 8 顆、後面 8–9 顆螺絲頭外露，下圓緣把長孔下緣遮住", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-05", "severity": "major", "text": "鍵盤上蓋（Figs. 9、12）：照片在鍵盤與面板架之間有一片橫過全寬的淺色蓋板，刻有齒狀標尺、附兩個可滑動的夾子、兩端用大螺絲鎖住，下面再接一片深色斜板蓋到最上排鍵帽後面；模型沒有這兩片，凸輪架、膠輥與鍵桿全部外露", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-06", "severity": "major", "text": "庫框後橫樑（Fig. 7，庫框升到最高的姿態）：照片每一框的後橫樑是深而往下拱的鑄件，兩端高約 1.2 吋、中央約 2.1 吋，中央有一道直槽，兩條斜撐由下面穿過；模型是高約 .6 吋的細條", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-07", "severity": "major", "text": "組字入口導片（Fig. 12）：照片約 28 片薄片由庫口正下方開始、上段直、下段一起往左下彎，一直到皮帶上緣，片與片之間看不到後面；模型只露出 22 片直的窄條，下端離皮帶還有一段，後面是空的", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-08", "severity": "major", "text": "組字器護蓋（Fig. 12）：照片是斜放的多邊形薄板，上緣折起、右角圓、左側有鑰匙孔形的線與孔，上方露出星輪側的皮帶輪與旋鈕；模型是一塊正方的箱形板，把皮帶輪整個蓋住", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-09", "severity": "minor", "text": "組字滑座（Figs. 9、12）：照片是短標尺加兩個可調擋塊，右端有一片用兩顆螺絲鎖住的斜角小板，面板架下緣是階梯形；模型是橫過全寬的方滑軌加兩個大方塊", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-10", "severity": "minor", "text": "升降架手柄 AS_ElevHandle（實機右側照、LINE49、Fig. 12）：照片短而粗、表面光亮，軸端是方形夾塊；模型細長", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-11", "severity": "minor", "text": "主驅動輪與馬達端蓋（Fig. 6）：照片的輪面是平的深色圓板加淺色寬輪緣，馬達端蓋是往外鼓的圓頂；模型的輪面凹成碗形，端蓋是平的", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-12", "severity": "minor", "text": "字模庫入口板（Fig. 11）：照片有四道長槽，下緣捲成圓唇，兩側往外延伸，下面連著一片直的擋板；模型三道短槽、下緣是平板，兩端露出白色空隙", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-13", "severity": "minor", "text": "分配螺桿後下方（Fig. 11）：照片是五支月牙形臂往外伸、下端各有小頭，上面兩排梳狀齒；模型是七道肋夾著一片淺色圓弧板", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-14", "severity": "minor", "text": "左前導引托架的長把手（實機左側照、LINE49）：照片的桿身直立、貼在拱架左腿正前方，下段往左折再直下；模型整支往右傾約 25 度，把手偏到左腿右邊", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-15", "severity": "minor", "text": "左入口托架（Fig. 10 的 8 號）：照片是一整片厚板，上面有四個花形旋鈕直接貼在板緣、三塊亮的方座；模型的板有大多邊形窗，旋鈕裝在板外的細條上", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-16", "severity": "minor", "text": "升降滑柱（Fig. 7）：照片滑柱背面是寬約 1.55 吋的光亮平面，兩顆螺絲並排，中心約在 X 21.5；模型亮面偏在左側、螺絲單列，中心 X 20.5", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-17", "severity": "minor", "text": "彈簧筒（Fig. 7 的 4、5 號）：照片在鍵桿左右兩側各看得到一個深色大圓筒與它前面的長方形側板；模型由同一視角只看得到右側的一小部分", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-18", "severity": "minor", "text": "組字入口護蓋的百葉窗（LINE49）：照片是三條橫葉片的百葉窗；模型是 4×5 的方格孔（依博物館機台的護蓋）", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-19", "severity": "minor", "text": "鍵帽（LINE49、Fig. 12）：照片的鍵帽較大，前緣削成盾形，相鄰兩排幾乎相接；模型的鍵帽較小、是長方塊", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-20", "severity": "minor", "text": "起子孔與接頭（Fig. 6）：照片的長棘輪桿在馬達前下方斜過，機座後臂旁有兩支往下的皮帶護罩；模型的位置相符，但護罩較短，桿的上端露出一個大圓頭", "status": "open", "resolution": ""},
+  {"id": "s2r2-00-21", "severity": "minor", "text": "右前導引托架（第 1 輪 #04，Fig. 6 的 24 號）：圓角罩、D 形窗、下方兩個方形加工座與後端連桿", "status": "fixed", "resolution": "m02 重做：罩緣、D 形窗與連桿和 Fig. 6 的輪廓重合（紅線疊合圖誤差約 .2 吋）"},
+  {"id": "s2r2-00-22", "severity": "minor", "text": "後臂下方的彈簧座、立柱後壁大圓角窗、踏板圓桿、左腿插座盒與蛇皮管、右腳油脂杯（第 1 輪 #15、#16、#18、#24）", "status": "fixed", "resolution": "m11、m13、m10 已做：Figs. 1、6、10 並排確認位置與外形"},
+  {"id": "s2r2-00-23", "severity": "minor", "text": "第一升降滑座與夾口架（第 1 輪 #10、#11，Fig. 5）：長滑座含凹槽與窗、左側開放、刀座、彈簧、操作桿", "status": "fixed", "resolution": "m04、m05 重做：Fig. 5 並排確認滑座全長、凹槽與窗的位置、左右把手與彈簧；刀座細節留在第 5 階段的比對"},
+  {"id": "s2r2-00-24", "severity": "minor", "text": "金屬盤（LINE49、Fig. 5 左下的長方盒，EP31 稱 Metal Pan）沒有做（第 1 輪 #12）", "status": "fixed", "resolution": "m13 已做：Fig. 5、LINE49 並排確認位置與大小，誤差約 .3 吋；材厚與固定方式沒有資料（C，S059）"},
+  {"id": "s2r2-00-25", "severity": "minor", "text": "曲柄（第 1 輪 #19，Figs. 9、12）：錐形殼、圓頂轂、S 形細臂、橢圓把手往下垂", "status": "fixed", "resolution": "m02 重做：Fig. 12、LINE49 並排確認方向與大小"},
+  {"id": "s2r2-00-26", "severity": "minor", "text": "圖 10 的上面兩座庫比下面兩座平緩（斜度 .54 比 .75）：拍攝時把上面的庫框掀開準備換庫；模型四座平行", "status": "accepted", "resolution": "姿態不同：示範行不換庫，庫框掀開的動作沒有做，列入 known_issues；連桿 1–3 號的長度與孔位仍照照片"},
+  {"id": "s2r2-00-27", "severity": "major", "text": "噴口溫控盒（EP31 Fig. 6 的 13 號，標籤 Micro-Therm）位置錯：Figs. 6、12 與 LINE49 都在鍵盤右下方，夾在底座右臂前下緣（X 29.1–33.3、Y −15.9…−12.2、Z 17.1–20.6），刻度面朝前上斜 45 度，兩條軟管沿底座前面往左；模型裝在底座左梁外側（X −18.2…−15.6）", "status": "open", "resolution": ""}
+ ],
+ "digest": {
+  "01": "5e8561cd07b8834e35b5",
+  "02": "6b8cf2fd31a7434c7ef4",
+  "03": "03100f591f93f7dd0bc9",
+  "04": "c90a12c24d7e1686d855",
+  "05": "ef12b5c4008242a1e0a3",
+  "06": "b1ac6748c6067c84609d",
+  "07": "aaa2abdbb5c7fd720d83",
+  "08": "59337f9b255cc2d2d8f2",
+  "09": "1c2c372cefee7665bca2",
+  "10": "e90a6eec0b72ea2ec52f",
+  "11": "086630cee57cd1d82570",
+  "99": "33fa02f19624d40b025d"
+ },
+ "style": "clay"
+}

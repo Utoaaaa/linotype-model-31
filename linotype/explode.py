@@ -32,15 +32,15 @@ def unit(v):
 
 
 def frame(d):
-    """以 d 為第三軸的正交基底（欄向量 e1、e2、d）。"""
-    d = unit(d)
+    """以 d 為第三軸的正交基底（欄向量 e1、e2、d）。只由 key(d) 決定：快取以 key 為索引，浮點雜訊不可以讓側向軸換一組。"""
+    d = unit(key(d))
     a = np.eye(3)[int(np.argmin(np.abs(d)))]
     e1 = unit(np.cross(a, d))
     return np.stack([e1, np.cross(d, e1), d], 1)
 
 
 def key(d):
-    return tuple(int(round(c * 1e4)) for c in d)
+    return tuple(int(round(float(c) * 1e6)) for c in d)
 
 
 def cloud(v, f, step=.45):
@@ -102,67 +102,108 @@ def normals(v, f):
 
 
 class Geo:
-    """全部物件在正常位置的世界座標（吋），內縮後的網格、取樣點與射線樹。"""
+    """全部物件在正常位置的世界座標（吋），內縮後的網格、取樣點與射線樹。
 
-    def __init__(self, M, names, home=None):
+    strict：和驗收（checks/teardown.py）同一套規則——只有宣告過接觸的一對才用 SHR／SOFT 內縮，
+    沒有宣告的一對只內縮 collide.EPS。closed：彈性夾用彈回的形狀（用來判斷要不要先撐開）。"""
+
+    def __init__(self, M, names, home=None, strict=False, closed=False):
         from . import collide
-        self.M, self.names = M, list(names)
+        self.M, self.names, self.strict = M, list(names), strict
         W = collide.World(M, set(names))
+        self.decl = W.decl
         st = home or {}
         pose = M.fk(st)
-        self.v, self.f, self.pts, self._t, self.R = {}, {}, {}, {}, {}
+        self.v, self.w, self.f, self.pts, self._t, self.R = {}, {}, {}, {}, {}, {}
         self.no = {n: i for i, n in enumerate(self.names)}
         for n in self.names:
             R, t = pose[n]
             it = M.items[n]
             soft = any(w in " ".join(it.mats) for w in ("Rubber", "Leather", "Belt", "Felt"))
-            e, co = SOFT if soft else SHR, it.keys.get("open")
+            co = None if closed else it.keys.get("open")
             # 彈性夾（asm.snap）拆裝時是撐開的，用撐開的形狀判斷擋不擋得住
-            self.v[n] = (W.small(n, st, e) if co is None else W.solid(n).shrink(np.asarray(co, float), e)) @ R.T + t
+            small = lambda e: (W.small(n, st, e) if co is None else W.solid(n).shrink(np.asarray(co, float), e)) @ R.T + t
+            self.v[n] = small(SOFT if soft else SHR)
+            self.w[n] = small(collide.EPS) if strict else self.v[n]
             self.f[n] = W.solid(n).f
             self.pts[n] = cloud(self.v[n], self.f[n])
             self.R[n] = R
-        self.lo = np.array([self.v[n].min(0) for n in self.names])
-        self.hi = np.array([self.v[n].max(0) for n in self.names])
-        self._box, self._front, self._dir = {}, {}, {}
+        self.lo = np.array([self.w[n].min(0) for n in self.names])
+        self.hi = np.array([self.w[n].max(0) for n in self.names])
+        self._box, self._loose, self._front, self._dir, self._fine = {}, {}, {}, {}, {}
 
-    def tree(self, n):
-        if n not in self._t:
+    def fine(self, a, b):
+        """這一對要不要用細的內縮（沒有宣告過接觸）。"""
+        if not self.strict:
+            return False
+        p, q = self.M.items[a].part, self.M.items[b].part
+        return not any(frozenset(k) in self.decl for k in ((a, b), (p, q), (p, b), (a, q)))
+
+    def cloud(self, n, fine=False):
+        if not fine:
+            return self.pts[n]
+        if n not in self._fine:
+            self._fine[n] = cloud(self.w[n], self.f[n])
+        return self._fine[n]
+
+    def tree(self, n, fine=False):
+        if (n, fine) not in self._t:
             from .collide import _tree
-            self._t[n] = _tree(self.v[n], self.f[n])
-        return self._t[n]
+            self._t[n, fine] = _tree((self.w if fine else self.v)[n], self.f[n])
+        return self._t[n, fine]
 
     def size(self, n):
         i = self.no[n]
         return float(np.prod(np.maximum(self.hi[i] - self.lo[i], .05)))
 
-    def box(self, d):
-        """全部物件在 (e1, e2, d) 座標的包圍盒：(低 N×3, 高 N×3)。"""
+    def box(self, d, need=None):
+        """物件在 (e1, e2, d) 座標的包圍盒：(低 N×3, 高 N×3)。need：只保證這些列（編號）算過，其餘可能是 nan。"""
         k = key(d)
         if k not in self._box:
+            self._box[k] = np.full((len(self.names), 3), np.nan), np.full((len(self.names), 3), np.nan)
+        lo, hi = self._box[k]
+        need = np.arange(len(lo)) if need is None else np.asarray(need, int)
+        todo = need[np.isnan(lo[need, 0])]
+        if len(todo):
             B = frame(d)
-            q = [self.v[n] @ B for n in self.names]
-            self._box[k] = np.array([a.min(0) for a in q]), np.array([a.max(0) for a in q])
-        return self._box[k]
+            for i in todo.tolist():
+                q = self.w[self.names[i]] @ B
+                lo[i], hi[i] = q.min(0), q.max(0)
+        return lo, hi
 
-    def front(self, n, d):
+    def loose(self, d):
+        """由世界座標包圍盒換算的寬鬆包圍盒，用來先篩掉遠的物件，不必逐件投影。"""
+        k = key(d)
+        if k not in self._loose:
+            B = frame(d)
+            c, h = (self.lo + self.hi) / 2 @ B, (self.hi - self.lo) / 2 @ np.abs(B)
+            self._loose[k] = c - h, c + h
+        return self._loose[k]
+
+    def front(self, n, d, fine=False):
         """沿 d 移動時發出射線的點：側向每格只留最後面的一點（射線會穿過自己，前面的點不必重複）。"""
-        k = n, key(d)
+        k = n, key(d), fine
         r = self._front.get(k)
         if r is None:
             B = frame(d)
-            q = self.pts[n] @ B
+            p = self.cloud(n, fine)
+            q = p @ B
             c = CELL
             while True:
                 g = np.floor(q[:, :2] / c).astype(np.int64)
-                o = np.lexsort((q[:, 2], g[:, 1], g[:, 0]))
-                s = g[o]
-                keep = np.ones(len(o), bool)
-                keep[1:] = np.any(s[1:] != s[:-1], axis=1)
-                if keep.sum() <= 2500:
+                g -= g.min(0)
+                s = g[:, 0] * (int(g[:, 1].max()) + 1) + g[:, 1]
+                o = np.argsort(s, kind="stable")
+                s = s[o]
+                st = np.flatnonzero(np.concatenate([[True], s[1:] != s[:-1]]))
+                if len(st) <= 2500:
                     break
-                c *= 1.6
-            r = self._front[k] = self.pts[n][o[keep]], q[o[keep]]
+                c *= max(1.3, 1.05 * math.sqrt(len(st) / 2500))
+            z = q[o, 2]
+            low = np.repeat(np.minimum.reduceat(z, st), np.diff(np.append(st, len(z))))
+            i = np.flatnonzero(z == low)
+            i = o[i[np.concatenate([[True], s[i[1:]] != s[i[:-1]]])]]
+            r = self._front[k] = p[i], q[i]
         return r
 
     # ── 會不會被擋 ─────────────────────────────────────────
@@ -170,7 +211,7 @@ class Geo:
         """S（物件集合）由位移 off 出發沿 d 平移 limit，被 rest 裡的誰擋住。first：找到一個就回傳。"""
         from mathutils import Vector
         d = unit(d)
-        lo, hi = self.box(d)
+        far = self.loose(d)
         B = frame(d)
         off = np.zeros(3) if off is None else np.asarray(off, float)
         o = off @ B
@@ -179,31 +220,48 @@ class Geo:
         R = np.array([self.no[n] for n in rest if n not in S], int)
         if not len(R):
             return out
+
+        def close(L, H, Q, a, b):
+            return Q[(L[Q, 0] < b[0]) & (H[Q, 0] > a[0]) & (L[Q, 1] < b[1]) & (H[Q, 1] > a[1]) & (H[Q, 2] > a[2]) & (L[Q, 2] < b[2] + limit)]
         for m in S:
             i = self.no[m]
+            lo, hi = self.box(d, [i])
             a, b = lo[i] + o, hi[i] + o
-            near = R[(lo[R, 0] < b[0]) & (hi[R, 0] > a[0]) & (lo[R, 1] < b[1]) & (hi[R, 1] > a[1])
-                     & (hi[R, 2] > a[2]) & (lo[R, 2] < b[2] + limit)]
+            near = close(*far, R, a, b)
+            if len(near):
+                lo, hi = self.box(d, near)
+                near = close(lo, hi, near, a, b)
             if not len(near):
                 continue
-            P, Q = self.front(m, d)
-            Q = Q + o
+            short = limit < math.inf            # 只走一小段時，每格最後面的點射不到前面的面：改用全部的點
+            pq = {}
             for j in near:
                 n = self.names[j]
                 if n in out:
                     continue
+                fine = self.fine(m, n)
+                if fine not in pq:
+                    P = self.cloud(m, fine)
+                    P, Q = (P, P @ B) if short else self.front(m, d, fine)
+                    pq[fine] = P, Q + o
+                P, Q = pq[fine]
                 # 自己的表面往前射，碰到對方的正面
-                q = (Q[:, 0] > lo[j, 0]) & (Q[:, 0] < hi[j, 0]) & (Q[:, 1] > lo[j, 1]) & (Q[:, 1] < hi[j, 1]) & (Q[:, 2] < hi[j, 2])
-                if q.any() and self._shoot(self.tree(n), P[q] + off, dv, limit):
+                q = (Q[:, 0] > lo[j, 0]) & (Q[:, 0] < hi[j, 0]) & (Q[:, 1] > lo[j, 1]) & (Q[:, 1] < hi[j, 1]) & (Q[:, 2] < hi[j, 2]) & (Q[:, 2] > lo[j, 2] - limit)
+                if q.any() and self._shoot(self.tree(n, fine), P[q] + off, dv, limit):
                     out.add(n)
                     if first:
                         return out
                     continue
                 # 對方的表面往回射，碰到自己的正面
-                p, r = self.front(n, -d)
+                if short:
+                    s = np.sort(np.stack([np.zeros(3), d * limit]), axis=0)
+                    p = self.cloud(n, fine)
+                    p = p[np.all((p > self.lo[i] + off + s[0]) & (p < self.hi[i] + off + s[1]), axis=1)]
+                else:
+                    p = self.front(n, -d, fine)[0]
                 rb = p @ B
                 q = (rb[:, 0] > a[0]) & (rb[:, 0] < b[0]) & (rb[:, 1] > a[1]) & (rb[:, 1] < b[1]) & (rb[:, 2] > a[2])
-                if q.any() and self._shoot(self.tree(m), p[q] - off, back, limit):
+                if q.any() and self._shoot(self.tree(m, fine), p[q] - off, back, limit):
                     out.add(n)
                     if first:
                         return out
@@ -234,9 +292,9 @@ class Geo:
     def where(self, a, b, d):
         """診斷：a 沿 d 移動時最先碰到 b 的地方：(可走距離, 世界座標)；碰不到回傳 None。"""
         from mathutils import Vector
-        d = unit(d)
-        out = self._shoot(self.tree(b), self.front(a, d)[0], Vector(d), math.inf, True)
-        back = self._shoot(self.tree(a), self.front(b, -d)[0], Vector(-d), math.inf, True)
+        d, fine = unit(d), self.fine(a, b)
+        out = self._shoot(self.tree(b, fine), self.front(a, d, fine)[0], Vector(d), math.inf, True)
+        back = self._shoot(self.tree(a, fine), self.front(b, -d, fine)[0], Vector(-d), math.inf, True)
         out += [(s, tuple(np.array(p) + d * s)) for s, p in back]
         return min(out) if out else None
 
@@ -253,6 +311,46 @@ class Op:
         return sum((unit(d) * (self.L if L is None else L) for d, L in self.path), np.zeros(3))
 
 
+def ends(dep):
+    """有向圖 i → dep[i] 裡沒有往外連的強連通分量（Tarjan）；dep[i] 是 None 表示連到動不了的東西。"""
+    at, low, on, stack, out, k = {}, {}, set(), [], [], 0
+    for r in range(len(dep)):
+        if r in at:
+            continue
+        work = [(r, iter(dep[r] or ()))]
+        at[r] = low[r] = k
+        k += 1
+        stack.append(r)
+        on.add(r)
+        while work:
+            i, it = work[-1]
+            for j in it:
+                if j not in at:
+                    at[j] = low[j] = k
+                    k += 1
+                    stack.append(j)
+                    on.add(j)
+                    work.append((j, iter(dep[j] or ())))
+                    break
+                if j in on:
+                    low[i] = min(low[i], at[j])
+            else:
+                work.pop()
+                if work:
+                    low[work[-1][0]] = min(low[work[-1][0]], low[i])
+                if low[i] == at[i]:
+                    C = set()
+                    while True:
+                        j = stack.pop()
+                        on.discard(j)
+                        C.add(j)
+                        if j == i:
+                            break
+                    if all(dep[j] is not None and dep[j] <= C for j in C):
+                        out.append(C)
+    return out
+
+
 class Planner:
     """把一個單元（物件集合）拆到每件分開。base 留在原地。"""
 
@@ -261,7 +359,7 @@ class Planner:
         self.axis = {}
         for t in geo.M.turns:
             self.axis.setdefault(t["item"], unit(t["axis"]))
-        self.stuck = []
+        self.stuck, self.hold = [], {}
         kids = {}
         for n in geo.names:
             it = geo.M.items[n]
@@ -341,15 +439,26 @@ class Planner:
 
     def free(self, F, rest):
         """F 目前能走的最好方向；被擋住回傳 None。"""
-        S, best = set(F), None
+        S, best, seen = set(F), None, set()
+        if self.held("free", F, rest):
+            return None
         for i, d in enumerate(self.dirs(F)):
-            if not self.g.blockers(S, d, rest):
+            q = self.g.blockers(S, d, rest)
+            seen |= q
+            if not q:
                 if i == 0 and (FAST.search(self.g.M.items[F[0]].part) or "out" in self.g.M.items[F[0]].props):
                     return d
                 r = self.reach(S, d, rest)
                 if best is None or r < best[0] * .8:
                     best = r, d
+        if best is None:
+            self.hold["free", tuple(F)] = seen
         return None if best is None else best[1]
+
+    def held(self, what, F, rest):
+        """上次試過、每個方向都被擋，而且當時擋路的零件現在都還在：不必重算。"""
+        q = self.hold.get((what, tuple(F)))
+        return bool(q) and q <= rest
 
     def wait(self, F, rest):
         """F 是否還要等別的零件先拆走（asm.after）。"""
@@ -371,10 +480,26 @@ class Planner:
         return None
 
     def peel(self, names, base=None, depth=0, skip=frozenset()):
-        """回傳 [Op…]（依拆解先後）與留在原地的物件。skip：已經在拆的組合件名稱。"""
+        """回傳 [Op…]（依拆解先後）與留在原地的物件。skip：已經在拆的組合件名稱。
+
+        沒有指定底座就用最大件；小組合件（40 件以內）拆不開時依大小換一件當底座再試：
+        兩件分開只看相對移動，但候選方向是由「要走的那件」的形狀與宣告決定的，換邊就會不同。"""
         names = list(names)
-        if base is None:
-            base = {max(names, key=self.g.size)}
+        if base is not None:
+            return self._peel(names, base, depth, skip)
+        n0, best = len(self.stuck), None
+        for b in sorted(names, key=self.g.size, reverse=True)[:4 if len(names) <= 40 else 1]:
+            ops, got = self._peel(names, {b}, depth, skip)
+            bad, self.stuck = self.stuck[n0:], self.stuck[:n0]
+            left = sum(len(S) for S, _, _ in bad)
+            if best is None or left < best[0]:
+                best = left, ops, got, bad
+            if not left:
+                break
+        self.stuck += best[3]
+        return best[1], best[2]
+
+    def _peel(self, names, base, depth, skip):
         base = set(base)
         every = [F for F in self.families([n for n in names if n not in base])]
         rest, ops, wave = set(names), [], 0
@@ -428,14 +553,19 @@ class Planner:
             wave += 1
         return ops, base
 
-    def two(self, fam, rest):
-        """兩段路徑：先沿 d1 讓開一小段（或退出自己的全長，像淨空不夠的長螺栓），再沿 d2 抽出。"""
+    def two(self, fam, rest, one=False):
+        """兩段路徑：先沿 d1 讓開一小段（或退出自己的全長，像淨空不夠的長螺栓），再沿 d2 抽出。one：找到一個就停。"""
         out = []
         for F in fam:
+            if one and out:
+                break
             hint = self.route(F, rest)
             if hint:
                 out.append((F, hint))
                 continue
+            if self.held("two", F, rest):
+                continue
+            seen = set()
             S, D = set(F), self.dirs(F)
             D2 = D + [np.array(a, float) for a in AXES if key(a) not in {key(d) for d in D}]
             hit = None
@@ -445,16 +575,23 @@ class Planner:
                 lo, hi = self.g.box(d1)
                 own = max(float(hi[self.g.no[n], 2] - lo[self.g.no[n], 2]) for n in F)
                 for L1 in sorted({.1, .2, .4, .8, 1.6, round(own + .06, 2)}):
-                    if self.g.blockers(S, d1, rest, limit=L1):
+                    q = self.g.blockers(S, d1, rest, limit=L1)
+                    seen |= q
+                    if q:
                         break
                     for d2 in D2:
-                        if abs(float(np.dot(d1, d2))) < .9 and not self.g.blockers(S, d2, rest, off=d1 * L1):
-                            hit = [(d1, L1), (d2, None)]
-                            break
+                        if abs(float(np.dot(d1, d2))) < .9:
+                            q = self.g.blockers(S, d2, rest, off=d1 * L1)
+                            seen |= q
+                            if not q:
+                                hit = [(d1, L1), (d2, None)]
+                                break
                     if hit:
                         break
             if hit:
                 out.append((F, hit))
+            else:
+                self.hold["two", tuple(F)] = seen
         return out
 
     def route(self, F, rest):
@@ -478,7 +615,7 @@ class Planner:
         return out
 
     def group(self, fam, rest, base):
-        """必須一起移動的最小集合：沿 d 的阻擋關係取遞移閉包，不含底座件的最小者。"""
+        """必須一起移動的最小集合：沿 d「誰被誰擋住」畫成有向圖，沒有往外連、也不碰底座件的強連通分量裡最小的一個。"""
         who = {n: i for i, F in enumerate(fam) for n in F}
         dirs, seen = [], set()
         for F in fam:
@@ -490,19 +627,10 @@ class Planner:
         for d in dirs[:24]:
             dep = []
             for F in fam:
-                b = self.g.blockers(set(F), d, rest, first=False)
-                dep.append(None if b & base else {who[n] for n in b if n in who})
-            for i in range(len(fam)):
-                todo, got, ok = [i], {i}, True
-                while todo:
-                    q = dep[todo.pop()]
-                    if q is None:
-                        ok = False
-                        break
-                    for j in q - got:
-                        got.add(j)
-                        todo.append(j)
-                if ok and len(got) < len(fam) + bool(base) and (best is None or len(got) < best[0]):
+                b = {"@"} if self.g.blockers(set(F), d, base & rest) else self.g.blockers(set(F), d, rest, first=False)
+                dep.append(None if "@" in b or b & base else {who[n] for n in b if n in who})
+            for got in ends(dep):
+                if len(got) < len(fam) + bool(base) and (best is None or len(got) < best[0]):
                     best = len(got), [n for j in sorted(got) for n in fam[j]], d
         return best and (best[1], best[2])
 

@@ -121,9 +121,24 @@ def cycle_test():
     bpy.data.objects.remove(e)
 
 
+def crisp_test():
+    """薄凸墊：一般接法的邊角會被鑄造圓角圓掉，crisp 接法的角要留在原位；兩種都要封閉。"""
+    out = []
+    for crisp in (False, True):
+        A = Asm()
+        it = A.add("FR_Base", g.box(0, 4, 0, 3, 0, 1), (0, 0, 0), cast=dict(fillet=.2, round_=.1, voxel=.06))
+        A.fuse(it, g.box(1, 3, 1, 2, .9, 1.04), crisp=crisp)
+        bad = A.finalize()
+        out.append((len(bad), max(float(np.linalg.norm(it.final.v - c, axis=1).min()) for c in ((1, 1, 1.04), (3, 1, 1.04), (3, 2, 1.04), (1, 2, 1.04)))))
+    check("鑄件加薄凸墊後非封閉的網格", out[0][0] + out[1][0], 0)
+    check("crisp 凸墊四角的偏移（吋）", out[1][1], 1e-5)
+    check(f"對照：一般接法的角偏移 {out[0][1]:.3f} 吋，應大於 .01（不足的量）", max(0.0, .01 - out[0][1]), 0)
+
+
 def main():
     scene.reset()
     cycle_test()
+    crisp_test()
     A, crank, link, slide, pin, (p0, p1, p2) = toy()
     bad = A.finalize()
     check("非封閉網格", len(bad), 0)

@@ -821,12 +821,16 @@ def _dist(i):
     t0 = (j + 1) * demo.LIFT_DT
     e = P.ear_t(ch)
     pick = t0 + (P.X_SHOULDER - e - FLANK0) / SCREW_V           # 牙面碰到耳的左面
-    xd = matrix.drop_x(ch) + P.mat_w(ch)                        # 左面剛過槽道起點 → 齒全部失去支撐
+    w = P.mat_w(ch)
+    xd = matrix.release(P.teeth_of(ch), w, BAR_X0 + w)          # 留下的齒沿軌肋走，全部失去支撐的位置；落進哪一槽由這裡決定，不看槽號
+    to = None if xd is None else matrix.slot_at(xd - w)
+    if to is None:
+        raise ValueError(f"第 {ch} 槽字模的齒 {P.teeth_of(ch)} 在分類軌上找不到可以落下的槽道")
     td = pick + (xd - P.X_SHOULDER) / SCREW_V
-    d1 = slot_d(ch, P.MAG_PER_CH - 1)
+    d1 = slot_d(to, P.MAG_PER_CH - 1)
     s1 = float((IN.s[-1]) - (d1 - 12.0))
     mo = Motion(td, 0.0, 0.0).fall(IN, s1, side=guard, span=GUARD_F)
-    return dict(ch=ch, t0=t0, pick=pick, drop=td, xd=xd, land=mo.t, mo=mo, s1=s1)
+    return dict(ch=ch, to=to, t0=t0, pick=pick, drop=td, xd=xd, land=mo.t, mo=mo, s1=s1)
 
 
 def guard(s):
@@ -871,11 +875,12 @@ def dist_pose(i, t):
         return (x, P.Y_DIST, P.Z_BOX + z, 0.0, 0.0, 0.0)
     er = P.ear_t(ch)
     s = e["mo"](min(t, e["land"]))
-    xr = min(x - er / 2, top_x(ch))                     # 隔片把字模導到對準槽道的位置
+    to = e["to"]
+    xr = min(x - er / 2, top_x(to))                     # 隔片把字模導到對準槽道的位置
 
     def pt(q):
         p, _ = IN.at(q)
-        return np.array([ch_x(ch, P.MAG_L + IN_MOUTH - q) if q > IN_MOUTH - EXIT_UP[1] else xr, p[0], p[1]])
+        return np.array([ch_x(to, P.MAG_L + IN_MOUTH - q) if q > IN_MOUTH - EXIT_UP[1] else xr, p[0], p[1]])
     p, R = guided(pt, s, -er / 2)
     return pose_of(p + np.array([0, guard(s) - GUARD_DY, 0]), R)
 
@@ -959,7 +964,7 @@ def dist_knots(i, dt=1 / 240):
     for x in (0.03, 0.06, *(q - P.X_SHOULDER for q in RAMP)):
         xs.append(e["pick"] + x / SCREW_V)
     xs += [k[0] for k in e["mo"].k] + list(np.arange(e["drop"], e["land"], dt))
-    xs.append(e["pick"] + (top_x(e["ch"]) + P.ear_t(e["ch"]) / 2 - P.X_SHOULDER) / SCREW_V)
+    xs.append(e["pick"] + (top_x(e["to"]) + P.ear_t(e["ch"]) / 2 - P.X_SHOULDER) / SCREW_V)
     return np.unique(np.round([x for x in xs if 0 <= x], 9))
 
 

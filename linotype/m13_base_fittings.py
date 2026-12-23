@@ -1,4 +1,4 @@
-"""11 機架與護蓋（三）：後方操作踏板、油脂杯與油管。
+"""11 機架與護蓋（三）：後方操作踏板、金屬盤、油脂杯與油管、拱架左腿的插座盒。
 
 踏板：平面尺寸依 EP31 p.3 平面圖（A），踏面高度與花紋依 EP31 Fig. 6 右下角（B）；支桿是圓桿（平面圖的折斷線），與底座的接法照片看不到（C）。
 油脂杯 A-572、C-555，油杯 C-556，油管 A-599、C-204：外形依 C52 pp.128–142 單件圖。
@@ -67,8 +67,33 @@ def step(A):
     A.unit("操作踏板", [st.name], [(0, 1, 0)])                  # 鬆開兩支鎖底座的螺栓，連支桿往後抽出（EP5 步驟 40）
 
 
+# ── 金屬盤 ───────────────────────────────────────────────────────
+# EP31 步驟「Apply Metal Pan to left-hand side of Base」：貼在底座左大梁外側的開口長方盤。
+# 左、前、後、上、下緣由 Fig. 5 與 LINE49 兩張照片交會（兩張差 .3 吋以內，B）；板厚、圓角與鎖法照片看不到（C，S059）。
+PAN_X, PAN_Y, PAN_Z = (-20.24, -15.412), (-10.66, -.80), (13.65, 16.35)
+PAN_T, PAN_R = .075, .30
+
+
+def pan(A):
+    (x0, x1), (y0, y1), (z0, z1), t = PAN_X, PAN_Y, PAN_Z, PAN_T
+
+    def shell(e, zb, zt):
+        """四角與底邊都有圓角的盤形：e 是往內縮的量。"""
+        r = PAN_R - e
+        rows = [(e + r * (1 - math.sin(a)), zb + r * (1 - math.cos(a))) for a in np.linspace(0, math.pi / 2, 7)] + [(e, zt)]
+        corner = [(x1, y1, 1, 1), (x0, y1, -1, 1), (x0, y0, -1, -1), (x1, y0, 1, -1)]
+        ring = lambda d, z: [(x - sx * (PAN_R + .02) + (PAN_R + .02 - d) * math.cos(b), y - sy * (PAN_R + .02) + (PAN_R + .02 - d) * math.sin(b), z)
+                             for i, (x, y, sx, sy) in enumerate(corner) for b in np.linspace(i * math.pi / 2, (i + 1) * math.pi / 2, 8)]
+        return g.loft([ring(d, z) for d, z in rows])
+
+    p = A.add("FR_MetalPan", g.cut(shell(0, z0, z1), shell(t, z0 + t, z1 + .5)), ((x0 + x1) / 2, (y0 + y1) / 2, z0), parent="FR_Base", bevel=0)
+    for y in (-8.6, -3.2):                                      # 兩支圓頭螺絲由盤內穿過右壁，鎖進大梁左面
+        A.screw("FR_MetalPanScrew", .25, .625, (x1 - t, y, 16.02), (1, 0, 0), "round", through=[p], into="FR_Base", parent=p)
+    A.unit("金屬盤", [p.name], [(-1, 0, 0)])                     # 鬆開兩支螺絲，連螺絲往左拿開
+
+
 # ── 油脂杯、油管 ─────────────────────────────────────────────────
-R_TH = .2025                        # 1/8 管牙外徑 .405：C52 p.131 印「1/8" pipe」 A
+R_TH = .2025                       # 1/8 管牙外徑 .405：C52 p.131 印「1/8" pipe」 A
 H_CUP = 1.31                        # 杯座面到蓋頂：C52 p.128 圖，以螺紋外徑換算 B
 
 
@@ -145,7 +170,7 @@ def cups(A):
 # EP31 Fig. 10：圓盒鎖在拱架左腿外側，蛇皮管由盒的前側出來、貼著腿往下彎。插座面中心距 1.5、蓋板螺絲距 3.5、盒徑 4 吋
 # 都是美規標準件，和同圖的像素比例互相吻合（B）；位置以立柱頂的肋為高度基準，±.3 吋（B）。
 # 盒深由側壁露出的寬度推得 .5–.6；蛇皮管往下走到哪裡照片看不到，接到立柱頂板（C，S054）
-OUT_C = (1.85, 50.45)               # 盒中心（Y, Z）
+OUT_C = (1.75, 50.22)               # 盒中心（Y, Z）：蓋板四個邊緣的讀值平均
 OUT_R, OUT_H, OUT_W = 2.0, .58, .06                 # 盒外半徑、深、壁厚
 OUT_FACE = dict(y=.75, r=.67, w=.5625)              # 兩個插座面：離中心、圓半徑、削平後的半寬
 OUT_PIPE = dict(r=.27, x=.33, y=-2.72, bend=1.45)   # 蛇皮管外半徑、中心離腿面、直段的 Y、彎弧半徑
@@ -244,5 +269,6 @@ def outlet(A):
 
 def build(A):
     step(A)
+    pan(A)
     cups(A)
     outlet(A)

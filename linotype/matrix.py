@@ -134,6 +134,21 @@ def rail_spans(x0, x1):
     return out
 
 
+def release(keep, w, x0):
+    """留有 keep 這些齒、厚 w 的字模沿分類軌往右走，由右面 X＝x0 起，第一個「沒有任何一個齒還壓在軌肋上」的右面 X。
+
+    只看齒和肋的位置，不看槽號；一直有肋托著（走到末端的雜字滑槽）就回傳 None。
+    """
+    spans = [s for k, v in rail_spans(x0 - w, math.inf).items() if keep[k - 1] for s in v]
+    free = lambda x: not any(a < x - 1e-9 and b > x - w + 1e-9 for a, b in spans)
+    return next((x for x in sorted({x0} | {b + w for _, b in spans if b + w > x0}) if x < math.inf and free(x)), None)
+
+
+def slot_at(x):
+    """左面在 x 的字模對著第幾槽。"""
+    return next((ch for ch in range(P.CH_N) if abs(x - drop_x(ch)) < 1e-6), None)
+
+
 def _dedupe(pts):
     out = []
     for q in pts:

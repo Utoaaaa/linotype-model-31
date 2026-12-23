@@ -979,7 +979,7 @@ def deviation(a, b):
 
 def reduce(m, tol=0.008, most=16000):
     """二次誤差收縮減面：取 95 % 的偏差不超過 tol 的最少點數，最多 most 點。平面幾乎不留點，圓角才留。"""
-    for n in (1500, 3000, 6000, 10000, most):
+    for n in [k for k in (1500, 3000, 6000, 10000, 16000, 26000, 40000) if k < most] + [most]:
         if n >= len(m.v):
             return m
         d = weld(_eval_modifiers(m, [("DECIMATE", dict(decimate_type="COLLAPSE", ratio=n / len(m.v), use_collapse_triangulate=True))]), 1e-6)
@@ -987,18 +987,19 @@ def reduce(m, tol=0.008, most=16000):
             return d
 
 
-def casting(*ms, fillet=0.35, round_=0.10, voxel=0.10, adaptivity=0.03):
+def casting(*ms, fillet=0.35, round_=0.10, voxel=0.10, adaptivity=0.03, fine=False):
     """鑄件外形：先聯集，再用有號距離場長出鑄造圓角。
 
     凹角圓角半徑 fillet、凸角 round_；需要準確的加工面（軸孔、座面）一律在這之後用 cut() 切。
     距離場的實際體素是 voxel 的 .45 倍（圓角才不會起伏），再用 reduce() 減面，95 % 的偏差 ≤ .2 mm。
+    fine：大型鑄件用，偏差 ≤ .1 mm、最多六萬點（給整數就是點數上限）；一萬六千點攤在整座底座上，圓角的反光會起波浪。
     """
     def run():
         m = union(*ms)
         out = weld(_eval_modifiers(m, [("NODES", dict(node_group=_sdf_group(max(.03, voxel * .45), fillet, round_, adaptivity)))]), 1e-6)
-        out = reduce(out.flip() if signed_volume(out) < 0 else out)
+        out = reduce(out.flip() if signed_volume(out) < 0 else out, *((.004, 60000 if fine is True else fine) if fine else ()))
         return out.flip() if signed_volume(out) < 0 else out
-    return cached(f"cast3 {voxel} {fillet} {round_} {adaptivity}", ms, run)
+    return cached(f"cast3 {voxel} {fillet} {round_} {adaptivity}{'' if not fine else ' fine' if fine is True else f' fine{fine}'}", ms, run)
 
 
 _FONT_CACHE = {}

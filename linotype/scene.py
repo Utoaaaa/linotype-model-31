@@ -177,7 +177,7 @@ def export(A, materials):
                     me.materials.append(materials(m))
                 me.shade_smooth()
                 me.set_sharp_from_angle(angle=math.radians(it.smooth))
-                if not it.keys:
+                if not it.keys and not it.cast:         # 鑄件由距離場取面、大小不一；依面積加權會讓圓角的法向忽左忽右，反光起波浪
                     me = weighted_normals(me)
                 cache[key] = me
             ob = bpy.data.objects.new(it.name, me)
@@ -220,6 +220,9 @@ def export(A, materials):
             elif ch.startswith("key:") and new:
                 kb = ob.data.shape_keys.key_blocks[ch[4:]]
                 add_driver(ob.data.shape_keys, f'key_blocks["{kb.name}"].value', None, pr, c)
+        for k, c in enumerate(getattr(A, "dis", {}).get(it.name, ())):          # 拆解位移（linotype/whole.py），與運轉的位移分開放
+            if c is not None:
+                add_driver(ob, "delta_location", k, PROP["disasm"], c, MM)
     bpy.context.view_layer.update()
     return made
 
@@ -235,10 +238,14 @@ def set_state(**kw):
     bpy.context.view_layer.update()
 
 
-def timeline():
+TEARDOWN = (1.0, 90.0, 4.0, 50.0, 1.0)      # 拆解段（秒）：停、拆開、停、裝回、停
+
+
+def timeline(teardown=False):
     """示範流程的時間軸：整個檔案只有 MASTER 有時間關鍵影格，其他物件都由主控變數驅動。
 
     各主控對影片時間都是直線，只在起訖點打關鍵影格。第 1 格＝0 秒；區段名稱與格數記在場景屬性 segments。
+    teardown：示範流程之後接「拆開 → 裝回」與「裝回後再跑一遍同樣的流程」。
     """
     from . import demo
     s, sc, ob = demo.schedule(), bpy.context.scene, bpy.data.objects[MASTER]
@@ -247,10 +254,22 @@ def timeline():
             "cam_deg": [(s["cam0"], 0.0), (s["cam0"] + demo.CYCLE_S, 360.0)],
             "dist_s": [(s["dist0"], 0.0), (s["dist0"] + s["dist_end"], s["dist_end"])],
             "drive_s": [(0.0, 0.0), (s["end"], s["end"])]}
+    seg = {"cycle": [1, 1 + math.ceil(s["end"] * fps)]}
+    if teardown:
+        a, b, c, d, e = (round(q * fps) for q in TEARDOWN)
+        f0 = seg["cycle"][1] + 1
+        f1 = f0 + a + b + c + d + e
+        seg.update(teardown=[f0, f1], open=[f0 + a + b, f0 + a + b + c], again=[f1 + 1, f1 + seg["cycle"][1]])
+        sec = lambda f: (f - 1) / fps
+        keys["disasm"] = [(sec(f0 + a), 0.0), (sec(f0 + a + b), 1.0), (sec(f0 + a + b + c), 1.0), (sec(f0 + a + b + c + d), 0.0)]
+        for p in ("kbd_s", "cam_deg", "dist_s", "drive_s"):          # 第一遍的最後一格保持終值，下一格回到起點
+            q = keys[p]
+            keys[p] = q + [(sec(f0 - 1), q[-1][1]), (sec(f0), 0.0)] + [(t + sec(f1 + 1), v) for t, v in q]
     for p, pts in keys.items():
         for t, v in pts:
             ob[p] = float(v)
-            ob.keyframe_insert(f'["{p}"]', frame=1 + t * fps)
+            # 格數以單精度存放：對齊到 1/1024 格，第二遍（四千多格之後）的捨入才會和第一遍完全相同
+            ob.keyframe_insert(f'["{p}"]', frame=round((1 + t * fps) * 1024) / 1024)
     ac = ob.animation_data.action
     ac.name = "Timeline"
     for ly in ac.layers:
@@ -260,10 +279,13 @@ def timeline():
                     for kp in fc.keyframe_points:
                         kp.interpolation = "LINEAR"
                     fc.extrapolation = "CONSTANT"
-    last = 1 + math.ceil(s["end"] * fps)
+    last = max(b for _, b in seg.values())
     sc.frame_start, sc.frame_end = 1, last
     for t, name in ((demo.T_KBD0, "鍵盤組字"), (demo.T_KBD0 + s["del0"], "傳送"), (s["cam0"], "鑄造循環"), (s["dist0"], "分類歸位")):
         sc.timeline_markers.new(name, frame=round(1 + t * fps))
-    sc["segments"] = json.dumps({"cycle": [1, last]})
+    for k, name in (("teardown", "拆解"), ("open", "全部拆開"), ("again", "裝回後再運轉")):
+        if k in seg:
+            sc.timeline_markers.new(name, frame=seg[k][0])
+    sc["segments"] = json.dumps(seg)
     sc.frame_set(1)
     return last

@@ -90,12 +90,13 @@ VISE_STUD_R = (1.25, 33.60)         # 右夾口鎖柱軸心（柱本身屬模組
 LEG_F = [(-1.92, 40.0), (-1.80, 46.6), (-1.72, 51.0), (-1.60, 57.4), (-1.45, 62.9), (-1.20, 67.0), (-0.95, 71.6), (-0.92, 78.0)]
 LEG_R = [(0.70, 40.0), (0.80, 41.4), (0.95, 43.6), (1.27, 45.4), (1.66, 46.5), (2.36, 47.8), (3.03, 49.0), (3.48, 51.0), (3.59, 53.0),
          (3.52, 55.0), (3.28, 57.7), (2.98, 60.0), (2.86, 63.0), (2.80, 65.1), (2.62, 68.1), (2.50, 71.6), (2.45, 73.6),
-         (P.ARCH_BACK, 75.3), (P.ARCH_BACK, 78.0)]
+         (2.42, 75.3), (2.42, 78.0)]                    # 上段直到頂：Fig. 10 左視 2.30–2.43、實機左側照同一條直線
 LEG_R_L = [(3.15, 40.0), (3.15, 57.7)] + [p for p in LEG_R if p[1] >= 60]       # 左腿外板後緣：架板上下都直（Fig. 10 左視）；右腿才在下段收窄
 LEG_XO = (5.95, 33.95)              # 左、右腿外側面
 ARCH_X_IN = (7.75, 32.50)           # 左、右腿內面
 LEG_XR = [(32.60, 40.0), (32.60, 55.5), (32.03, 57.0), (32.05, 59.0), (32.21, 60.8), (32.34, 61.9), (32.50, 63.3), (32.50, 78.0)]
-ARCH_TOP = 77.40
+LEG_XL = [(7.10, 40.0), (7.10, 57.0), (7.75, 58.2), (7.75, 78.0)]        # 左腿前緣厚塊／翼板的內緣：實機正面照 Z 59.8 以下在 X 7.07 有一條分界線，以上直到頂都是 7.75
+ARCH_TOP = 77.30                    # 實機正面照上梁頂緣在 Y 2.05–2.5 讀到 77.2–77.3
 FOOT_Z = 40.35                      # 拱架右腳坐在 #12 頂面的高度
 
 
@@ -103,9 +104,19 @@ def _tab(t, z):
     return float(np.interp(z, [p[1] for p in t], [p[0] for p in t]))
 
 
+def _flow(t, z):
+    """通過表列各點的平滑曲線（單調三次，不會在兩點之間凸出去）：照片上腿的輪廓是圓順的，不是折線。"""
+    x, y = np.array([p[1] for p in t], float), np.array([p[0] for p in t], float)
+    h, s = np.diff(x), np.diff(y) / np.diff(x)
+    m = np.concatenate([s[:1], [0 if a * b <= 0 else 3 * (p + q) / ((2 * q + p) / a + (q + 2 * p) / b) for a, b, p, q in zip(s, s[1:], h, h[1:])], s[-1:]])
+    i = int(np.clip(np.searchsorted(x, z) - 1, 0, len(h) - 1))
+    u = (z - x[i]) / h[i]
+    return float(y[i] * (1 + 2 * u) * (1 - u) ** 2 + y[i + 1] * u * u * (3 - 2 * u) + h[i] * u * (1 - u) * (m[i] * (1 - u) - m[i + 1] * u))
+
+
 def arch_y(z):
     """拱架腿在高度 z 的前、後緣 Y。"""
-    return _tab(LEG_F, z), _tab(LEG_R, z)
+    return _flow(LEG_F, z), _flow(LEG_R, z)
 
 
 def _polar(k):
@@ -227,15 +238,20 @@ def _frame_base(A):
 
 # ── 立柱 ─────────────────────────────────────────────────────
 WING = (16.55, 39.95, 47.25)            # 右後翼：右緣 X、下緣 Z、上緣 Z（承接拱架左腳的右半）。右緣、下緣 EP31 Fig. 7（腳板缺口下露出的面）±.5 吋 C；上緣被遮住 C
+# 後壁的圓角窗：右壁（X 8.75–9.60）從窗中間穿過，後壁往右展寬到窗的右緣之外。
+# 下緣 Fig. 1 讀 35.4、Fig. 7 讀 35.1；右緣 11.9／12.8、左緣 5.1／7.5 取中間值 B（±.7）；上緣 Fig. 1 是 42.2，但那是另一種拱架腳板的鑄件，
+# 這裡的腳板螺栓與定位銷（Fig. 7，Z 40.6）要有料，開到腳板下緣以下 C；展寬部分的外緣 C
+REAR_WIN = (6.40, 12.40, 35.25, 39.15, 1.30)      # X0, X1, Z0, Z1, 圓角
+WING_LOW = (13.70, 33.75)                          # 展寬部分的右緣 X、下緣 Z
 COL_BOLT = [(10.32, -11.70, 2.0), (10.32, .30, 2.0), (3.95, -1.75, 2.0), (3.95, -10.55, 2.75)]     # X, Y, 長；左前角那支較長、有墊圈
 COL_PIN = [(10.32, -9.4), (10.32, -2.0)]
 # 新底座：鍵盤座方箱（X 9.0 起、Y −11.1…−9.95）緊貼立柱右前角，立柱這個角切斜：EP31 Fig. 5 讀得前面的右緣
 # X 8.7（Z 19.5）→ 7.9（21.8）→ 7.3（23.6 以上），往下漸寬 B；斜面往後到哪裡、上端高度為 C。
 # 凸緣右段由 COL_FY 起，右前那支螺栓與定位銷跟著後移（X、Y 為 C）
 COL_EDGE = [(18.3, 8.72, -11.95), (19.6, 8.66, -11.95), (20.7, 8.35, -11.75), (21.8, 7.90, -11.45), (22.8, 7.50, -11.2), (23.7, 7.30, -11.0), (26.0, 7.30, -11.0)]     # Z、前緣 X、斜面後緣 Y（在 X 8.78）
-COL_FY = -10.10
+COL_FY = -9.88          # 在方箱後面（Y −9.95）之後：立柱要能直直吊起，凸緣不可以伸到方箱底下
 if P.BASE2:
-    COL_BOLT = [(10.32, -9.25, 2.0)] + COL_BOLT[1:]
+    COL_BOLT = [(10.32, -9.13, 2.0)] + COL_BOLT[1:]
     COL_PIN = [(10.32, -7.80), (10.32, -2.0)]
 # 拱架左腳鎖立柱（X, Z）。右側兩支與定位銷：EP31 Figs. 7、11 交會（tools/photo_hi.py 的 h7），±.3 吋；左下那支只看得到一部分，±.5 吋；
 # 第四支在上肋板下面，照片看不到，數量依 EP5 步驟 23b。Fig. 1 的拱架架板高約 3.5 吋、左腳螺栓在肋板上方，是別的機型的鑄件，不採用
@@ -262,8 +278,12 @@ def column():
     s.append(g.box(x0 - .30, x0 + .1, -4.30, -3.35, 32.6, 42.2))
     # 右後翼與兩片三角肋：拱架左腳的右半鎖在它後面
     wx, wz0, wz1 = WING
-    s += [g.ex("y", g.fillet([(x1 - 1.6, wz0), (wx, wz0), (wx, wz1), (7.82, wz1), (7.82, z1 - .5), (x1 - 1.6, z1 - .5)], [0, .5, .5, .5, 0, 0]),
-               y1 - 1.15, y1 + .06)]                       # 左緣讓開拱架左腿的前翼板（內面 X 7.75）
+    lx1, lz0 = WING_LOW
+    s += [g.ex("y", g.fillet([(x1 - 1.6, lz0), (lx1, lz0), (lx1, wz0), (wx, wz0), (wx, wz1), (7.82, wz1), (7.82, z1 - .5), (x1 - 1.6, z1 - .5)],
+                             [0, 1.6, .6, .5, .5, .5, 0, 0]), y1 - 1.15, y1 + .06)]          # 上段左緣讓開拱架左腿的前翼板（內面 X 7.75）
+    a, b, c, d, r = REAR_WIN
+    rim = [g.ex("y", g.rrect(a - .45, c - .45, b + .45, d + .30, r + .4), y1 - 1.30, y1 - .02)]      # 窗的加厚邊
+    s += rim
     for z in (41.2, 44.0):
         s.append(g.ex("z", [(x1 - .5, -4.4), (x1, -4.4), (wx - .35, -1.0), (wx - .35, -.6), (x1 - .5, -.6)], z - .28, z + .28))
     for x, z in ARCH_BOLT_L:
@@ -282,7 +302,8 @@ def column():
     m = [lw([(-9.3, 38.7), (-4.5, 38.7), (-4.5, 42.0), (-5.2, 42.75), (-7.0, 42.4), (-8.9, 40.6), (-9.3, 40.0)], [.6, .5, .6, .5, .7, .7, .3]),
          lw([(-9.1, 33.2), (-4.4, 33.2), (-4.4, 36.2), (-9.1, 36.2)], .75),
          lw([(-9.7, 27.15), (-4.7, 27.15), (-4.7, 29.8), (-9.7, 29.8)], .5),                          # 模滑座兩滑道之間的窗
-         g.ex("x", g.fillet([(-10.6, 24.6), (-2.0, 24.6), (-2.0, 30.8), (-10.6, 30.8)], 1.0), x1 - 1.3, x1 + 1.0)]
+         g.ex("x", g.fillet([(-10.6, 24.6), (-2.0, 24.6), (-2.0, 30.8), (-10.6, 30.8)], 1.0), x1 - 1.3, x1 + 1.0),
+         g.ex("y", g.rrect(a, c, b, d, r), y1 - 1.5, y1 + .5)]
     if P.BASE2:
         sec = lambda xa, yb, d: [(xa - d, y0 - d), (8.78 - d, yb - .4 * d), (8.78 - d, -9.85), (x1 - .4 * d, -9.20 + .8 * d)]
         s.append(g.loft([[(*p, z) for p in [(xa - 1.0, y0 + .02), *sec(xa, yb, .04), (x1 - .9, -8.2), (7.80, -9.0), (7.80, yb + .6), (xa - .55, y0 + .86)]]
@@ -296,7 +317,7 @@ def _column(A):
     from . import kin as K
     assert (P_TR, P_DL, P_SB) == (K.TR.SHAFT, K.DL.SHAFT, K.TR.SB_SHAFT)
     s, m = column()
-    c = A.add("FR_Column", s, minus=m, cast=dict(fillet=.34, round_=.11, voxel=.12), parent="FR_Base")
+    c = A.add("FR_Column", s, minus=m, cast=dict(fillet=.34, round_=.11, voxel=.12, fine=True), parent="FR_Base")
     y0, y1, z1 = C["y0"], C["y1"], C["z1"]
     wx, wz0, wz1 = WING
     A.cut(c, g.box(C["x0"] + .85, C["x0"] + 1.65, -10.95, -4.15, 25.2, 31.6),     # 左壁內側的加工座面：推出片導座與選擇器鎖在這裡，上方環板開缺口
@@ -422,7 +443,7 @@ def dist_support():
 
 def _dist_support(A):
     s, m = dist_support()
-    it = A.add("FR_DistSupport", s, minus=m, cast=dict(fillet=.28, round_=.10, voxel=.10), parent="FR_Base")
+    it = A.add("FR_DistSupport", s, minus=m, cast=dict(fillet=.28, round_=.10, voxel=.10, fine=True), parent="FR_Base")
     iy, iz = P.INTER_AXIS
     ax, az = P.ASM_SHAFT
     A.cut(it, g.box(28, 33, -12, 0, ARM12 - .4, ARM12), g.box(29.0, 30.97, -3.40, -3.0, ARM12 - .1, BAR15[4] + .06),      # 只加工到肩梁右端：再過去是後腳，和主腹板相連
@@ -473,7 +494,7 @@ def face_plate():
          g.box(x0 - .2, SLOT_X[0], y0 - 1, y1 + 1, *SLOT_Z),                # 傳送滑座滑道
          g.box(SLOT_X[0] - .1, 24.0, y0 - 1, y0 + .35, *SLOT_Z),            # 滑道右端：不貫穿的凹槽，往右開口
          g.box(-10.6, 10.0, y0 - 1, y1 + 1, 46.62, 47.40),                  # 移轉滑座與間隔楔 pawl 的滑道
-         g.box(5.7, 10.7, y0 - 1, y1 + 1, 32.4, 39.3),                      # 組字升降架後方開口
+         g.box(5.7, 10.10, y0 - 1, y1 + 1, 32.4, 39.3), g.box(10.0, 10.7, y0 + .452, y1 + 1, 32.4, 39.3),       # 組字升降架後方開口；右緣前層留給右夾條鎖固
          through(g.circle(*CUT_O, CUT_R, 96)),
          through(g.fillet([(15.30, 35.90), (18.43, 35.87), (18.43, 38.78), (15.30, 37.65)], [.3, .6, .15, .3]))]        # 斜頂窗；左緣被組字器遮住，C
     t += [g.hole((x, y0 - 1, z), (x, y1 + 1, z), .085) for x, z, _ in SPOTS] + [g.hole((FP_BOSS[0], y0 - 1, FP_BOSS[1]), (FP_BOSS[0], y0 + .40, FP_BOSS[1]), .095)]
@@ -520,38 +541,41 @@ def arch():
     s = []
     for xo, q, z0 in ((LEG_XO[0], 1, C["z1"] - .06), (LEG_XO[1], -1, FOOT_Z - .06)):
         rings = []
-        for z in [z0] + [z for z in ([42.0, 43.6, 45.4] + levels) if z > z0 + .5]:
+        for z in [z0] + sorted({z for z in [42.0, 43.6, 45.4, *levels, *np.arange(41.4, 61.0, .8).round(2).tolist()] if z > z0 + .5}):
             f, r = arch_y(z)
             if q > 0:
                 r = _tab(LEG_R_L, z)
-            xi = ARCH_X_IN[0] if q > 0 else _tab(LEG_XR, z)
+            xi = _tab(LEG_XL if q > 0 else LEG_XR, z)
             a = xo + q * W
             rings.append([(xo, f, z), (xi, f, z), (xi, f + W, z), (a, f + W, z), (a, r, z), (xo, r, z)])
         s.append(g.loft(rings))
-        # 腿頂蓋板與上梁端部的斜面
+        # 腿頂：前緣以大圓弧往後彎到與上梁頂面齊平（弧形蓋板與腿同厚）；內側的牆接到上梁正面的端部
         f, r = arch_y(ARCH_TOP)
-        xi = ARCH_X_IN[0] if q > 0 else ARCH_X_IN[1]
+        xi, xt = (ARCH_X_IN[0], TOP_IN[0]) if q > 0 else (ARCH_X_IN[1], TOP_IN[1])
         lo, hi = sorted((xo, xi))
-        s.append(g.box(lo, hi, f, r, ARCH_TOP - .5, ARCH_TOP))
-        s.append(g.ex("z", [(xi - q * .3, f + .1), (xi, f + .3), (xi + q * 1.5, 2.05), (xi + q * 1.5, 2.6), (xi - q * .3, 2.6)], 74.9, ARCH_TOP))
+        cy, cz = f + LEG_ARC, ARCH_TOP - LEG_ARC
+        arc = [(cy - R * math.cos(t), cz + R * math.sin(t)) for R, ts in ((LEG_ARC - .01, np.linspace(-.05, math.pi / 2, 25)), (LEG_ARC - W, np.linspace(math.pi / 2, -.12, 25))) for t in ts]
+        s += [g.ex("x", arc, lo, hi), g.ex("z", [(xi - q * .6, f + .1), (xi, f + .1), (xt, 2.05), (xt, 2.6), (xi - q * .6, 2.6)], BEAM_Z0, ARCH_TOP)]
     lx, rx = LEG_XO
     bk = P.ARCH_BACK
-    # 左腿的後翼板：架板下緣以上，與架板後緣同一平面（EP31 Fig. 7：整片亮面，寬約 1.8 吋）；開口朝內
-    xi = ARCH_X_IN[0] - .05
-    s.append(g.loft([[(lx + .1, _tab(LEG_R_L, z) - .50, z), (xi, _tab(LEG_R_L, z) - .50, z), (xi, _tab(LEG_R_L, z), z), (lx + .1, _tab(LEG_R_L, z), z)]
-                     for z in [49.80, 57.7] + [z for z in levels if z > 58]]))
-    # 上梁：前、上、後三壁，下方開口；兩個水滴形凸台是分類器梁的螺栓座
-    s += [g.box(lx + .3, rx - .3, 2.05, 2.55, BEAM_Z0, ARCH_TOP), g.box(lx + .3, rx - .3, 2.05, bk, ARCH_TOP - .5, ARCH_TOP),
-          g.box(lx + .3, rx - .3, bk - .5, bk + .06, BEAM_Z0, ARCH_TOP)]
-    for x in BEAM_BOLT_X:
-        s += [g.ex("y", g.hull_circles([(x, BEAM_BOLT_Z, .62), (x, BEAM_BOLT_Z - .95, .32)]), BEAM_BOSS_Y - .04, 2.3), g.box(x - .55, x + .55, 2.3, bk, 75.4, ARCH_TOP - .2)]
-    # 右腿的兩個高座（庫框導軌與前導支架用）
-    s += [g.box(32.6, rx + .30, -1.55, 3.30, 54.3, 57.6), g.box(33.0, rx + .30, -1.75, .9, 43.5, 46.5)]
-    # 兩腿之間的橫板與橫腹板；中段讓開升降軸
-    s += [g.box(lx + .3, 17.4, -.5, 3.3, 50.1, 50.5), g.box(23.6, rx - .3, -.5, 3.3, 50.1, 50.5), g.box(17.0, 24.0, 2.65, 3.3, 50.1, 50.5),
-          g.ex("y", g.fillet([(lx + .3, 46.95), (26.80, 46.95), (26.80, FOOT_Z - .06), (rx - .3, FOOT_Z - .06), (rx - .3, 50.3),
-                              (23.7, 50.3), (23.5, 48.8), (17.5, 48.8), (17.3, 50.3), (lx + .3, 50.3)],
-                             [0, .8, .3, 0, 0, .3, .3, .3, .3, 0]), HORN_Y - .06, .10),          # 下緣 Z 46.95 平直（Figs. 7、11），以下只有左、右兩腳
+    # 兩腿內側的斜翼板：前翼板在 Z 58.3 以下往後斜，接到橫樑後緣的唇邊，讓開庫框導板。Figs. 7、11 交會：內緣轉折 (7.7, −.05…−.8, 57.8)、
+    # 中段 (7.75, 1.3, 54.3)、下端 (7.6, 3.4, 50.7)；Fig. 7 的整片亮面就是這個斜面，不是另一片後翼板。腿的後面因此是開口的
+    slope = [(-1.62, 58.95), (-1.06, 58.95), (-1.06, 58.30), (3.43, 50.42), (3.33, 50.08), (3.00, 50.08), (-1.47, 57.95), (-1.62, 57.98)]
+    s += [g.ex("x", slope, lx + W - .06, ARCH_X_IN[0] - .004), g.ex("x", slope, ARCH_X_IN[1] + .004, rx - W + .06)]
+    # 上梁：開口朝後的槽形（前壁、上翼、下翼），前壁下緣是大圓角；螺栓處實心到背面。前面的水滴形凸台在 _arch() 用 crisp 接上
+    lip = [(2.05 + BEAM_R - BEAM_R * math.cos(t), BEAM_Z0 + BEAM_R - BEAM_R * math.sin(t)) for t in np.linspace(0, math.pi / 2, 9)]
+    s.append(g.ex("x", [(2.05, ARCH_TOP)] + lip + [(bk - .02, BEAM_Z0), (bk - .02, BEAM_Z0 + .42), (2.50, BEAM_Z0 + .52), (2.50, ARCH_TOP - .50), (bk - .02, ARCH_TOP - .42), (bk - .02, ARCH_TOP)],
+                  lx + .9, rx - .9))
+    s += [g.box(x - .80, x + .80, 2.3, bk + .05, BEAM_Z0 + .1, ARCH_TOP - .1) for x in BEAM_BOLT_X]
+    # 右腿兩個高座（庫框導軌與前導支架用）裡面的實心；露在外側的方座在 _arch() 用 crisp 接上，邊才清楚
+    s += [g.box(32.6, rx - .05, -1.55, 3.30, 54.3, 57.6), g.box(33.0, rx - .05, -1.75, .9, 43.5, 46.5)]
+    # 兩腿之間的橫樑：約 45 度的斜板，下端接直板（下緣 Z 46.95 平直，以下只有左、右兩腳），往後上方斜到後緣收成圓唇。
+    # Fig. 7（由後上方約 42 度俯視）正好沿著板面看過去，所以唇邊前面就看得到長鍵桿；Fig. 11 唇邊下方的暗帶是它的底面
+    c, (w0, w1) = CROSS, CROSS_WIN
+    s += [g.ex("x", c["slab"], a, b) for a, b in ((lx + .3, w0), (w1, rx - .3))]
+    s += [g.ex("x", c["lip"], w0 - .5, w1 + .5),        # 中段讓開升降滑柱與停止爪，只留唇邊與下端一條
+          g.ex("x", c["foot"], w0 - .5, w1 + .5),
+          g.ex("y", g.fillet([(25.4, 46.96), (26.80, 46.96), (26.80, FOOT_Z - .06), (rx - .3, FOOT_Z - .06), (rx - .3, 47.22), (25.4, 47.22)], [0, .8, .3, 0, 0, 0]), HORN_Y - .05, .095),
           g.ex("x", [(HORN_Y - .06, FOOT_Z - .06), (.68, FOOT_Z - .06), (.68, 41.0), (.15, 41.75), (HORN_Y - .06, 41.75)], 26.80, rx - .3),       # 右腳底翼板：頂面往後斜下
           g.box(27.2, 33.0, HORN_Y - .06, .22, 41.6, 46.84)]
     # 左腳：貼在立柱後壁與右後翼背面的腳板（右下有缺口），兩片水平三角肋與中間一片直肋，接到腿外板與它後緣的直條
@@ -562,14 +586,10 @@ def arch():
     s += [g.ex("y", g.fillet([(lx, zb), (xn, zb), (xn, zn), (xr, zn), (xr, zt), (lx, zt)], [.4, .5, .7, .5, .3, 0]), y1 - .06, yf),
           g.ex("x", [(y1 - .06, zb), (y1 - .06, 45.0), (LEG_R_L[0][0], 45.0), (LEG_R_L[0][0], 42.0), (yf, 40.8), (yf, zb)], lx, lx + W),
           g.ex("x", g.fillet([(2.80, 41.3), (yb, 41.3), (yb, 46.95), (LEG_R_L[0][0] - .02, 47.65), (2.80, 47.65)], [0, .6, .25, 0, 0]), lx + .01, lx + W + .02),
-          g.box(9.2, 9.7, yf - .1, 2.75, FOOT_RIB["z"][0], FOOT_RIB["z"][1]), g.box(9.2, 9.7, 0.0, 2.75, FOOT_RIB["z"][1], 50.2)]
+          g.box(9.2, 9.7, yf - .1, 2.75, FOOT_RIB["z"][0], FOOT_RIB["z"][1]), g.ex("x", [(0, FOOT_RIB["z"][1]), (2.75, FOOT_RIB["z"][1]), (2.75, 49.93), (0, 47.0)], 9.2, 9.7)]        # 直肋頂到橫樑斜板的底面
     for z in FOOT_RIB["z"]:             # 肋的後端各加厚成一塊平的端面
         s += [g.ex("z", [(lx + .2, yf - .2), (lx + .2, yb - .25), (xb + .01, yb - .25), (FOOT_RIB["tip"], yf + .05), (FOOT_RIB["tip"], yf - .2)],
                    z - FOOT_RIB["t"] / 2, z + FOOT_RIB["t"] / 2), g.box(lx + .03, xb, yb - .50, yb - .01, z - .38, z + .42)]
-    # 左腿外側：長方形凸墊（實機上有鑄件號，照片讀不出，留白）與一個圓座
-    s += [g.box(lx - .13, lx + .1, -.37, 2.31, 69.25, 70.39), g.cyl((lx - .09, *LEG_HOLES[-1][0]), (lx + .1, *LEG_HOLES[-1][0]), .46)]
-    # 插座盒前下方的鑄件號牌（Fig. 10；號碼被蛇皮管擋住一部分，讀不全，留白）與它下面的一小條
-    s += [g.box(lx - .12, lx + .1, -1.66, -.84, 48.80, 49.46), g.box(lx - .12, lx + .1, -.98, -.82, 48.22, 48.70)]
     # 腹板下緣以圓弧接到左腳板右緣
     a = [(xr + 1.5 * (1 - math.cos(t)), 46.95 - 1.5 * (1 - math.sin(t))) for t in np.linspace(0, math.pi / 2, 9)]
     s.append(g.ex("y", a + [(xr + 1.5, 47.3), (xr - .3, 47.3), (xr - .3, 45.45)], y1 - .05, .09))
@@ -584,25 +604,41 @@ def arch():
         c = (xo + q * 1.2, ARCH_TOP - 1.2)
         p = [(c[0] - q * 1.2 * math.cos(t), c[1] + 1.2 * math.sin(t)) for t in np.linspace(0, math.pi / 2, 9)]
         m.append(g.ex("y", [(xo - q * .4, ARCH_TOP - 1.2)] + p + [(c[0], ARCH_TOP + .4), (xo - q * .4, ARCH_TOP + .4)], -3, 6))
+    f = arch_y(ARCH_TOP)[0]                             # 腿頂前緣大弧以外的部分
+    m.append(g.ex("x", [(f - .5, ARCH_TOP - LEG_ARC)] + [(f + LEG_ARC * (1 - math.cos(t)), ARCH_TOP - LEG_ARC * (1 - math.sin(t))) for t in np.linspace(0, math.pi / 2, 33)]
+                  + [(f + LEG_ARC, ARCH_TOP + .5), (f - .5, ARCH_TOP + .5)], lx - .5, rx + .5))
+    r = arch_y(ARCH_TOP)[1]                             # 腿頂後緣：直上，頂角圓弧 .5（實機左側照）
+    back = [(r, 73.5)] + [(r - .5 + .5 * math.cos(t), ARCH_TOP - .5 + .5 * math.sin(t)) for t in np.linspace(0, math.pi / 2, 9)] + [(r - .5, ARCH_TOP + .5), (r + 2, ARCH_TOP + .5), (r + 2, 73.5)]
+    m += [g.ex("x", back, lx - .5, lx + .88), g.ex("x", back, rx - .88, rx + .5)]
     return s, m
 
 
-BEAM_BOLT_X, BEAM_BOLT_Z = (10.84, 29.73), 76.34        # 分類器梁鎖在拱架上梁的兩支螺栓：兩張照片交會
+# 機號座：前後 Y、上下 Z、號碼、各字中心 Y（EP31 Fig. 10，±.1；前端被蛇皮管擋住 C）。照片讀得出 6221、末碼被擋住；刻實機參考照那一台的完整號碼
+SERIAL = (-2.26, -.85, 48.85, 49.43, "62558", (-1.04, -1.25, -1.57, -1.78, -2.04))
+LEG_PLUG = (((.06, 65.16), .18, False), ((2.09, 58.02), .18, True))      # 左腿外側兩個與面齊平的塞頭 (Y, Z)、半徑、有沒有起子槽：Fig. 10
+BEAM_BOLT_X, BEAM_BOLT_Z = (10.84, 29.73), 76.34       # 分類器梁鎖在拱架上梁的兩支螺栓：兩張照片交會
 BEAM_BOSS_Y = 1.90                      # 上梁前面兩個螺栓凸台的加工面
-BEAM_Z0 = 75.3                          # 上梁下緣：EP31 Fig. 6（由下方可看到分類器梁的一排長孔）
+# 橫樑斷面（Y, Z）：後緣唇邊在 Fig. 7 讀到 Y 3.35–3.48、Z 50.03–50.5，Fig. 11 讀到 Y 3.4、Z 50.3–50.5；下端直板 Z 46.95 B。斜板厚 .45 與中段開口寬 C
+_LIP = [(3.02, 50.07), (3.34, 50.07), (3.44, 50.18), (3.44, 50.40), (3.34, 50.50), (2.68, 50.50)]
+CROSS = dict(slab=[(-.56, 46.95), (.10, 46.95)] + _LIP + [(-.28, 47.34), (-.56, 47.30)], lip=[(2.36, 49.36)] + _LIP + [(1.62, 49.36)],
+             foot=[(-.56, 46.95), (.10, 46.95), (.45, 47.32), (-.28, 47.33), (-.56, 47.30)])
+CROSS_WIN = (18.30, 23.40)
+BEAM_Z0, BEAM_R = 74.78, .52           # 上梁前壁下緣與它的圓角：實機三張照片在 Y 2.3–2.6 讀到 74.7–74.9，圓角起點 75.2 B
+LEG_ARC = 4.20                          # 腿頂前緣大弧半徑：Fig. 10 左視擬合 4.56、實機左側照 3.99／4.45；正面、右側照的輪廓高度與 4.2 相差 ≤ .1 B
+TOP_IN = (8.10, 32.65)                  # 上梁正面在兩腿內側的端點 X：正面照 8.0／32.7、側面照 8.3／33.0
+TOP_PAD = (2.42, 71.50, 73.85, 34.42)   # 右腿外側上方凸墊的後緣 Y、下緣、上緣 Z、外面 X：實機正面、右側照；下緣另見 Fig. 6（71.8）。用途不明 C
 ARC_FOOT = 2.60                         # 右腳外板底部的彎弧半徑：EP31 Fig. 11
 
 
 def _arch(A):
     s, m = arch()
-    it = A.add("FR_Arch", s, minus=m, cast=dict(fillet=.38, round_=.12, voxel=.12), parent="FR_Column")
+    it = A.add("FR_Arch", s, minus=m, cast=dict(fillet=.38, round_=.12, voxel=.12, fine=True), parent="FR_Column")
     y1, z1 = C["y1"], C["z1"]
     bk = P.ARCH_BACK
     fx = FOOT_L["x"][1] + .4
     A.cut(it, g.box(5.4, 7.9, -2.4, y1, z1 - .4, z1), g.box(5.4, fx, -1.0, y1, 38.0, z1 + .02), g.box(6.62, WING[0] + .06, -.98, y1, z1, WING[2] + .06),
           g.box(24.8, 34.6, -2.4, 1.4, FOOT_Z - .4, FOOT_Z), g.box(27.0, 32.05, -3.0, HORN_Y, FOOT_Z - .1, 47.2),
           g.box(6.8, 33.1, bk, bk + .4, 74.4, ARCH_TOP + .3),
-          g.box(ARCH_X_IN[0] + .01, ARCH_X_IN[1] - .01, -1.25, -.52, 49.9, 50.7),      # 庫框導軌的座面
           g.box(19.40, 21.60, -.20, .4, 45.5, 49.0))                                   # 升降止動爪與靴塊的讓位
     for x, z in ARCH_BOLT_L:
         A.screw("FR_BoltLarge", .625, 2.5, (x, y1 + FOOT_L["t"] - .04, z), (0, -1, 0), "hex", through=[it.name], into="FR_Column", hh=.42, spot=.8)
@@ -611,10 +647,29 @@ def _arch(A):
         A.screw("FR_BoltLarge", .375, 1.25, (x, HORN_F, z), (0, 1, 0), "hex", through=["FR_DistSupport"], into=it.name, parent="FR_DistSupport", hh=.25, spot=.5)
     lx = LEG_XO[0]
     A.cut(it, *[g.hole((lx - .3, *q), (lx + .9, *q), d / 2, 20) for q, d in LEG_HOLES])
+    # 左腿外側（Fig. 10）：上方的長方形凸墊（鑄件號照片讀不出，留白）、一個圓座、插座盒前下方的機號座與它下面的一小條
+    slab = lambda y0, y1, z0, z1, h, r: g.ex("x", g.rrect(y0, z0, y1, z1, r), lx - h, lx + .12)
+    A.fuse(it, slab(-.38, 2.29, 69.18, 70.42, .06, .17), g.cyl((lx - .045, *LEG_HOLES[-1][0]), (lx + .12, *LEG_HOLES[-1][0]), .46, 40),
+           slab(*SERIAL[:4], .055, .08), slab(-.95, -.80, 48.26, 48.72, .055, .05), crisp=True)
+    # 右腿外側（Fig. 6）：上、下兩個方座，與中間一個用途不明的孔（像 3/8 螺孔）
+    rx = LEG_XO[1]
+    A.fuse(it, *[g.ex("x", g.rrect(a, z0, b, z1, r), rx - .12, rx + .30) for a, b, z0, z1, r in ((-1.55, 3.30, 54.3, 57.6, .06), (-1.75, .90, 43.5, 46.5, .18))], crisp=True)
+    A.cut(it, g.hole((rx + .3, -.51, 49.35), (rx - .9, -.51, 49.35), .17, 24))
+    yb, za, zb, xp = TOP_PAD                            # 右腿外側上方的凸墊：上緣是台階，下緣斜收回腿面
+    A.fuse(it, g.ex("y", g.fillet([(rx - .12, za), (rx, za), (xp, za + .40), (xp, zb), (rx - .12, zb)], [0, .3, .3, .10, 0]), arch_y(72.7)[0] + .03, yb), crisp=True)
+    for ch, yc in zip(SERIAL[4], SERIAL[5]):            # 機號：一字一字打上去，字距照照片
+        tx = g.text_mesh(ch, .40, .05).xf([[0, 0, -1], [-1, 0, 0], [0, 1, 0]])
+        c = [(tx.v[:, k].max() + tx.v[:, k].min()) / 2 for k in range(3)]
+        A.cut(it, tx.move(lx - .055 - c[0], yc - c[1], (SERIAL[2] + SERIAL[3]) / 2 - .02 - c[2]))
+    for (y, z), r, slot in LEG_PLUG:
+        A.cut(it, g.ex("x", g.circle(y, z, r, 40), lx - .1, lx + .03, [g.circle(y, z, r - .022, 40)]))
+        if slot:
+            A.cut(it, g.box(lx - .1, lx + .045, y - .02, y + .02, z - r + .03, z + r - .03))
     # 右前導引托架的兩個螺孔打通：Figs. 7、11 橫板背面看得到兩個暗孔（定位銷則打到和背面齊平）
     A.cut(it, *[g.hole((x, HORN_Y - .1, z), (x, .6, z), .150, 20) for x, z in BRK24["screws"]])
     for x in BEAM_BOLT_X:
-        A.cut(it, g.hole((x, 1.5, BEAM_BOLT_Z - .95), (x, bk + .3, BEAM_BOLT_Z - .95), .126, 20), g.box(x - .8, x + .8, 1.5, BEAM_BOSS_Y, 74.6, 77.2))
+        A.fuse(it, g.ex("y", g.hull_circles([(x, BEAM_BOLT_Z, .62), (x, BEAM_BOLT_Z - .92, .40)]), BEAM_BOSS_Y, 2.35), crisp=True)
+        A.cut(it, g.hole((x, 1.5, BEAM_BOLT_Z - .95), (x, bk + .3, BEAM_BOLT_Z - .95), .126, 20))
 
 
 # ── 主凸輪軸支架 ─────────────────────────────────────────────
@@ -663,7 +718,7 @@ def _brackets(A):
             out[name] = BASE.left_bracket(A, _dowel)
             continue
         s, m = BASE.right_solids(xw, xm, xj, xs, ft["bolt"]) if P.BASE2 else bracket(xw, xm, xj, xs, name.endswith("R"))
-        it = out[name] = A.add(name, s, minus=m, cast=dict(fillet=.32, round_=.10, voxel=.10), parent="FR_Base")
+        it = out[name] = A.add(name, s, minus=m, cast=dict(fillet=.32, round_=.10, voxel=.10, fine=True), parent="FR_Base")
         A.cut(it, g.box(xm[0] - 1, xm[1] + 1, 1, 20, TOP - 4, TOP),              # 斜腿伸到台面以下的部分全部切掉
               g.cyl((xm[0] - 1, y, z), (xm[1] + 1, y, z), rb, 64),
               g.cyl((xm[0] - 1, y, z), (xm[0], y, z), 2.9), g.cyl((xm[1], y, z), (xm[1] + 1, y, z), 2.9))
@@ -675,7 +730,7 @@ def _brackets(A):
         px = {-1: xm[0] + .36, 1: xm[1] - .38}                    # 離開腹板根部的圓角，上方才拔得出來
         for yy, L in ft["bolt"]:
             A.screw("FR_BoltLarge", .75, L, (xw[0] - BRK_BOLT if xw[0] < 0 else xw[1] + BRK_BOLT, yy, 19.75), (0, 0, -1), "hex", through=[name],
-                    into="FR_Base", hh=.48, spot=1.0)
+                    into="FR_Base", hh=.48, spot=L + 1.25)              # 上方清空到整支螺栓抽得出來
         for q, yy, L in ft["pin"]:
             zt = min(TOP + L / 2, 19.73)                          # 一半在底腳、一半在底座；底腳在銷的位置銑低
             _dowel(A, .3125, L, (px[q], yy, zt), (0, 0, -1), name, "FR_Base")
@@ -703,7 +758,7 @@ def _brackets(A):
     # 拉桿 A-14：長六角螺栓，由耳的後面穿過、往前旋入立柱後壁；上方一支 1/4-24×1/2 的小螺絲鎖住（EP5 步驟 10）
     yc, yb = C["y1"], y + .50
     A.add("FR_CapTieRod", g.union(g.cyl((xm, yc - .95, zt), (xm, yb + .06, zt), .25, 28, ch=.03),
-                                  g.ex("y", g.circle(xm, zt, .505, 6), yb, yb + .40, ch=.04)), (xm, 5.0, zt))
+                                  g.ex("y", g.circle(xm, zt, .505, 6), yb, yb + .40, ch=.04)), (xm, 5.0, zt)).props.update(kind="bolt", axis=(0.0, 1.0, 0.0))
     A.fuse("FR_Column", g.cyl((xm, yc - 1.2, zt), (xm, yc + .35, zt), .62))
     A.cut("FR_Column", g.hole((xm, yc - 1.1, zt), (xm, yc + 1.0, zt), .252, 28), g.box(xm - .8, xm + .8, yc + .30, yc + .7, zt - .8, zt + .8))
     A.cut("FR_CamBracketCap", g.hole((xm, y - 1.0, zt), (xm, y + 1.0, zt), .26, 28), g.box(xm - 1, xm + 1, yb, yb + .5, zt - .9, zt + 1.0),
@@ -742,12 +797,12 @@ def _bolts(A):
         inner = x < C["x1"]
         A.cut("FR_Column", g.cyl((x, y, zc), (x, y, 23.75 if inner else zc + L + .75), .72, 36))
         if inner:
-            legs = [(0, 0, 25.0 - (zc + t - L)), (0, 1.5 if y < -6 else -1.6, 0), (1, 0, 0)]
+            legs = [(0, 0, 25.0 - (zc + t - L)), (0, 2.7 if y < -6 else -1.6, 0), (1, 0, 0)]        # 前面那支要讓到右前斜角的補厚（Y −9.0）之後
             A.route(b, legs)
         if t:
             w = A.add("FR_BoltWasher", g.cyl((x, y, zc), (x, y, zc + t), .74, 36, ch=.015, bore=.39), (x, y, zc), parent="FR_Column", bevel=0)
             A.cut("FR_Column", g.cyl((x, y, zc), (x, y, 24.10), .78, 36))        # 連同環板上緣的鑄造圓角一起讓開
-            A.route(w, [(0, 0, 24.3 - zc), (0, 1.5, 0), (0, 0, 2.2), (1, 0, 0)])      # 在環板之上、傳送桿軸凸台之下先往後讓，再升到右壁大窗
+            A.route(w, [(0, 0, 24.3 - zc), (0, 2.7, 0), (0, 0, 2.2), (1, 0, 0)])      # 在環板之上、傳送桿軸凸台之下先往後讓，再升到右壁大窗
     for x, y in COL_PIN:
         _dowel(A, .375, 1.125, (x, y, zc - .02), (0, 0, -1), "FR_Column", "FR_Base")
 

@@ -7,6 +7,7 @@
   --out 檔案        輸出 .blend（正式輸出用 --out linotype.blend）
   --shots a,b       建完後直接算快速灰模圖（名稱見 tools/shots.py）
   --state cam=125   算圖前的主控狀態：kbd=秒、cam=度、dist=秒（其餘主控自動對上相位）
+  --plan 檔案       拆解計畫，預設 linotype/explode.json（tools/plan_whole.py 產生）；沒有這個檔就只有運轉、沒有拆解
 """
 import importlib
 import os
@@ -91,6 +92,12 @@ def main():
     t0 = time.time()
     scene.reset()
     A = assemble(lists(o, "only"), own=lists(o, "own"))
+    from linotype import whole
+    plan = o.get("plan", whole.FILE)
+    teardown = os.path.exists(plan) and (not o.get("only") or "plan" in o)       # 整機拆解要全部零件都在才有意義
+    if teardown:
+        gone, extra = whole.apply(A, whole.load(plan))
+        print(f"[build] 拆解計畫：{len(A.dis)} 件有自己的位移；計畫裡有、模型沒有 {len(gone)} 件 {gone[:8]}；模型有、計畫沒有 {len(extra)} 件 {extra[:8]}")
     scene.export(A, materials.get)
     miss = A.report()
     print(f"[build] 與 parts.csv 不符 {len(miss)} 項", miss[:12] if len(miss) < 80 else "")
@@ -106,7 +113,7 @@ def main():
                   A, out=os.path.join(base, "shots"))
         if st:
             scene.set_state(kbd=0, cam=0, dist=0, drive=0)
-    scene.timeline()
+    scene.timeline(teardown)
     for f in list(bpy.data.fonts):      # 文字都已轉成網格；留著會讓工程檔依賴系統字型
         if f.users == 0:
             bpy.data.fonts.remove(f)

@@ -13,9 +13,10 @@
 紀錄檔格式（一輪一檔，檔名 s<階段>_r<輪>_<機構兩碼>.json；整機寫 00）：
 {"stage": 3, "round": 1, "mechanism": "09", "date": "2026-12-23", "by": "E",
  "pairs": [{"photo": "research/refimg/ep31/fig_p026.jpg", "source": "EP31 Fig. 11", "crop": [x0, y0, x1, y1],
-            "view": "photo_f11 或 v:眼x,y,z:目標x,y,z:焦距mm[:機構.機構]", "state": "cam=0", "hide": ["要隱藏的零件名稱"]}],
+            "view": "photo_f11[:機構.機構] 或 v:眼x,y,z:目標x,y,z:焦距mm[:機構.機構]", "state": "cam=0", "hide": ["要隱藏的零件名稱"]}],
  "diffs": [{"id": "s3r1-09-01", "severity": "major|minor", "text": "…", "status": "fixed|open|accepted", "resolution": "…"}]}
 view 是 photo_* 時，crop 是照片的像素範圍，模型圖取同一個範圍。自訂視角時，模型圖的長寬比跟著 crop。state 可寫 "cam=148"、"kbd=3.2"、"dist=5"。
+pairs 另可寫 "lift": k，把字模庫升起 k 個庫距再算圖（照片拍的是用下面的庫的時候）。
 自訂視角怎麼找：先用 --only 序號 反覆改 view 再算那一組，對準照片的消失點與主要輪廓；座標單位是吋。
 """
 import datetime
@@ -51,6 +52,20 @@ def size_of(path):
 
 
 # ── 在 Blender 內：算圖 ──────────────────────────────────────────
+def lift(k):
+    """把字模庫升起 k 個庫距（只改記憶體裡的位置）。EP31 的 Figs. 6、7、10、11 拍攝時用的是下面的庫，示範行用最上面的庫。"""
+    import bpy
+    from math import radians
+    from mathutils import Matrix
+    from linotype import m02_magazine
+    for name, v in m02_magazine.shift(k).items():
+        ob = bpy.data.objects[name]
+        M = ob.matrix_world.copy()
+        p = Matrix.Translation(M.translation)
+        ob.matrix_world = Matrix.Translation([25.4 * v.get(c, 0) for c in "xyz"]) @ p @ Matrix.Rotation(radians(v.get("rx", 0)), 4, "X") @ p.inverted() @ M
+    bpy.context.view_layer.update()
+
+
 def render_all(jobs, style):
     import bpy
     from linotype import demo, materials, render, scene
@@ -58,14 +73,19 @@ def render_all(jobs, style):
     dig = digest.digest()["mechanism"]
     if style == "clay":
         materials.clay()
+    now = 0
     for j in jobs:
         ms, v = (j["state"] or "cam=0").split("=")
         scene.set_state(**demo.state(ms, float(v)))
+        if j["lift"] != now:
+            lift(j["lift"] - now)
+            now = j["lift"]
         render.studio()
         s = bpy.context.scene
         if j["view"].startswith("photo_"):
-            render.only(hide=j["hide"])
-            cam, res = render.photo_camera(j["view"])
+            name, _, g = j["view"].partition(":")
+            render.only(groups=g.split(".") if g else None, hide=j["hide"])
+            cam, res = render.photo_camera(name)
         else:
             p = j["view"].split(":")
             render.only(groups=p[4].split(".") if len(p) > 4 else None, hide=j["hide"])
@@ -122,7 +142,7 @@ def main(argv):
             photo = os.path.join(ROOT, p["photo"])
             crop = p.get("crop") or [0, 0, *size_of(photo)]
             out = os.path.join(ROOT, IMG, _name(rec, i))
-            jobs.append({"view": p["view"], "state": p.get("state", ""), "hide": p.get("hide", []), "out": out, "aspect": [crop[2] - crop[0], crop[3] - crop[1]]})
+            jobs.append({"view": p["view"], "state": p.get("state", ""), "hide": p.get("hide", []), "lift": p.get("lift", 0), "out": out, "aspect": [crop[2] - crop[0], crop[3] - crop[1]]})
             meta.append((rec, i, photo, crop, out, p["view"]))
     tmp = os.path.join(ROOT, "build", "compare", f"jobs_{os.getpid()}.json")
     with open(tmp, "w", encoding="utf-8") as f:
@@ -138,7 +158,7 @@ def main(argv):
     for rec, i, photo, crop, out, view in meta:
         comp = os.path.join(ROOT, "build", "compare", _name(rec, i))
         if view.startswith("photo_"):
-            overlay.run(view, out, comp, tuple(crop))
+            overlay.run(view.partition(":")[0], out, comp, tuple(crop))
         else:
             side(photo, crop, out, comp)
         print(comp)

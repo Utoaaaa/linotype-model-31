@@ -65,6 +65,8 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 - `A.add(零件名, 實體或[重疊實體…], at=原點, R=方向矩陣, parent=Item或名稱, mat=材質, bevel=倒角, cast=True|dict(fillet,round_,voxel), minus=[…])`。實體為世界座標、正常位置。
   鑄件用 `cast`（先聯集、再長鑄造圓角、最後切加工面）；機加工件用 `bevel`（預設 .012）。`parent` 省略＝用 BOM 的父零件；父零件還沒建立也可以先寫名稱。
   鑄件的距離場已改用較細的格距，做完會自動減面（95 % 的面離原形 ≤ .008 吋，見 `geom.reduce`）；不必自己調 `adaptivity`，也沒有 `keep` 參數了。
+  最長邊超過約 15 吋、照片看得到大片圓角的鑄件加 `fine=True`（偏差 ≤ .004 吋、最多六萬點）；小件不要加。
+  高出鑄面不到 .1 吋的銘牌座、號牌座、加工方座會被鑄造圓角磨掉，用 `A.fuse(零件, 實體…, crisp=True)`：圓角長完才接上，邊緣保持清楚。
 - `A.cut(零件, 刀具…)`、`A.fuse(零件, 實體…)`、`A.pad(零件, 完成面中心, 法向, 半徑或(寬,高), 深度)`：加工或加長**任何模組**的零件（含還沒建立的）。別的模組的鑄件只能用這三個動作加自己的凸台、座面與孔。
 - `A.screw(零件, 直徑, 長, 承面點, 鎖入方向, head=, through=[…], into=, spot=)`：自動鑽過孔、攻牙孔。`A.pin(零件, 直徑, p0, p1, through=[…], bore=)`。`A.oil(零件, 表面點, 外法向)` 鑽油孔。
 - `A.drive(item, 通道, 主控, 函數, 取樣點, extend=)`：通道 x y z（父座標位移，吋）、rx ry rz（繞自身軸，度）、`hide`。連續旋轉用 `extend=True` 並給兩個取樣點。
@@ -106,7 +108,7 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 - 組字器：面板架前方 Y −18.6…−16.2，X 11.3–28.3，Z 32.7–49.8；背面傳動在 Y −15.4…−14.0（X ≥ 11）。間隔楔盒 X 7.50–11.30（`m03.SBX`），Z 41.5–47.3；落道中心 `W.SB_LANE` 11.195，滑槽前後桿 X 10.95–11.30、下端 Z ≈ 36.5。組字升降架 X 5.20–10.87（`P.ELEV_X`）。依據 `research/notes/14`。
 - 字模庫：操作中的是最上層，下端上表面 `MAG_LO`（Y −14.66, Z 52.16），上端 `MAG_UP`（5.14, 67.91），傾角 38.5°；其餘三庫沿庫面法線往後下方每 2.5 吋一個。字模沿**傾斜的槽道方向**進出（`path.channel_walls`、`W.top_x`、`W.fall_x`）。
   **扇形是實測的，左右不對稱、槽距不相等**（`P.MAG_LO_X`、`research/notes/13`）：下端第 0 槽 X 11.58、第 90 槽 26.38，庫下緣 `P.MAG_EDGE_LO` 11.05–27.45、上緣 `P.MAG_EDGE_UP` 8.83–32.17；左緣斜 −5.2°、右緣 +12.0°。凡是用「等距」或「對稱」推算槽道位置的地方都要改成查表 `P.ch_x_lo(ch)`、`P.ch_x_up(ch)`。
-- 分類器：梁中心面 Y 6.80（`Y_DIST`）；分類箱 X 3.9–9.1；螺桿位置 `SCREW_*`；離合器軸 `DIST_KNOB`（39.49, 5.10, 71.43）。拱架背面 `ARCH_BACK` Y 3.90，右腿 X 32.5–33.95。
+- 分類器：梁中心面 Y 6.80（`Y_DIST`）；分類箱 X 3.9–9.1；螺桿位置 `SCREW_*`；離合器軸 `DIST_KNOB`（39.49, 5.10, 71.43）。拱架背面 `ARCH_BACK` Y 2.95，右腿 X 32.5–33.95。
 - 機架拆件（`m11_frame.py`，依 EP31 步驟）：底座台面 Z 18.8、右臂頂面 Z 22.80；FR_Column（左）、FR_ElevSupport（#15）、FR_ElevBracketSupport（#18）、FR_DistSupport（#12）、FR_Arch（#25）、FR_FacePlate 是分開的鑄件，互相以螺栓鎖住。每件的座面、孔位常數都從 `m11_frame` import，不可寫死。左右彈簧座 `SPRING_AT`、`SPRING_SEAT`，孔半徑 1.42。
 
 ## 6. 傳動鏈（轉速、轉向、皮帶面；數值在 `params.py`）
@@ -158,7 +160,7 @@ timeout 600 blender -b --factory-startup --python-exit-code 1 --python tools/sel
 | 12 | 人工起停：手柄 46（E-147）裝在立柱前面的托架 50（E-1112），肘節連桿 48 → 連接桿 66（DR_StartRod，E-152，扁桿，走立柱左外側）→ 叉桿端柱 45。示範流程中手柄停在中間位置不動 | A 全包。叉桿直立銷 `ST.FORK_PIN` 座在 FR_CamBracketR 前腳；轉角 `ST.fork(r)`、端柱 `ST.stud(r)`（r＝脫開量）；柱高出 E-406 頂面（Z 22.92）並有大頭 | 見 12b |
 | 12b | 安全停機連接桿 JU_VABar（E-406）× 端柱 45：兩支連接桿的後叉都套在端柱上，E-406 疊在 E-152 上面；叉口前緣在端柱接合位置前方約 .03，所以停機掣子讓端柱後退時桿子不動 | A：端柱半徑常數 `R_STUD`；另提供 `release(dy)`→端柱由接合位置往後 dy 時，叉桿、凸緣、離合器桿、摩擦靴的覆寫值 | C：桿在 X `ST.ROD_X`、Z `ST.VABAR_Z`，前端被搖桿 JU_VALever（E-201，孔位比 `ST.VA_RATIO`）往後推，**只接觸、不銷接**（夾口架要能翻下）；`safety("vise_open")` 用 A 的 `release` 接到離合器。不經過手柄 |
 | 13 | 夾口架上的定位座 CA_StudBlock*、抵擋塊 CA_BankingBlock* | C 的 JU_ViseFrame | B 用 A.pad／A.fuse／A.screw 自己加座 |
-| 14 | 鍋腳 × JU_ViseShaft（直徑 1.25，`P.VISE_SHAFT`） | C | B |
+| 14 | 鍋腳 × JU_ViseShaft（直徑 `P.SHAFT_D["vise"]` ＝ .875，軸心 `P.VISE_SHAFT`） | C | B |
 | 15 | 鍋、泵的支軸：CA_PotLeverShaft（`kin.POT.LEV_PIVOT`，裝在**鍋身**上，隨鍋擺動）；泵托架上軸 `kin.MS.PIVOT` (5.60, 41.00)、下軸 `kin.PUMP.PIVOT` (6.66, 37.96) 由立柱後上方伸出的托架支撐 | B 全包（托架用 A.fuse 加在 FR_Column，或加 BOM 零件） | — |
 | 16 | 泵安全停止桿 JU_PumpStop* × CA_PumpLever：齊行未完成時擋住泵桿下降 | C 全包（要在泵桿上加凸耳就用 A.fuse("CA_PumpLever", …)） | B 只需留出泵桿右側 X −3.9…−3.4 的空間 |
 | 17 | 模滑座上的背刀 TR_KnifeBack、擦拭片、JU_VADog | B 的 CA_MoldSlide（在模盤背面 Y −14.9 附近、X .3–2.2 留安裝面） | C 用 A.pad 加座 |

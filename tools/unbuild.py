@@ -1,8 +1,10 @@
 """拆解規劃的單元測試與診斷：對已建好的 .blend，把一個機構拆到每件分開，列出順序、方向與卡死的零件。
 
 用法：
-  timeout 1800 blender -b build/<tag>/work.blend --python-exit-code 1 --python tools/unbuild.py -- --own 06 [--out plan.json] [--only 名稱開頭,…]
+  timeout 1800 blender -b build/<tag>/work.blend --python-exit-code 1 --python tools/unbuild.py -- --own 06 [--out plan.json] [--only 名稱開頭,…] [--strict 0]
 
+和驗收 D02 同一套容許值：沒有宣告過接觸（A.touch）的一對只容許 .02 mm 的重疊，抽出時擦到就算擋住。
+--strict 0 改回寬鬆的舊規則（每件內縮 .055 mm），只用來診斷是不是「擦到」而不是「擋住」。
 卡死的零件＝在真機上也裝不進去（或少了可以分開的接縫），要改設計；不是改這支程式。
 """
 import json
@@ -25,9 +27,10 @@ def main():
     own = {q.zfill(2) for q in opt.get("--own", "").split(",") if q}
     only = tuple(q for q in opt.get("--only", "").split(",") if q)
     names = [n for n, it in M.items.items() if not it.empty and it.part and it.group[:2] in own
-             and it.part not in ("MG_Matrix",) and (not only or it.part.startswith(only)) and not M.hidden(n, {})]
+             and it.part not in ("MG_Matrix",) and (not only or it.part.startswith(only)) and not M.hidden(n, {})
+             and not it.props.get("schematic")]                 # 示意的熔鉛：拆解時隱藏（真機先舀乾），見 linotype/whole.py apply()
     print(f"[unbuild] {len(names)} 件，載入 {time.time() - t:.0f} 秒", flush=True)
-    g = X.Geo(M, names)
+    g = X.Geo(M, names, strict=opt.get("--strict", "1") != "0")
     P = X.Planner(g, lambda s: print("[unbuild]", s, flush=True))
     ops, base = P.peel(names)
     print(f"[unbuild] 剝除完成 {time.time() - t:.0f} 秒；留在原地：{'、'.join(base)}", flush=True)

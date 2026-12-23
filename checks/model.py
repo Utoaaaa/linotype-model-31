@@ -216,9 +216,9 @@ class Model:
         return {k: float(self._cv[k].evaluate(f)) if k in self._cv else 0.0 for k in PROP}
 
     def when(self, ms, v):
-        """主控 ms 第一次到達 v 的格（帶小數）；各主控的曲線都是單調的。"""
-        q = self._cv[ms].keyframe_points
-        a, b = q[0].co.x, q[-1].co.x
+        """主控 ms 在完整循環段內第一次到達 v 的格（帶小數）；段內各主控的曲線都是單調的。"""
+        q = [k.co.x for k in self._cv[ms].keyframe_points if k.co.x <= self.segments["cycle"][1] + .5]
+        a, b = q[0], q[1]                   # 循環段內每個主控只有起、訖兩個關鍵影格
         for _ in range(48):
             m = (a + b) / 2
             if self._cv[ms].evaluate(m) < v:
@@ -335,8 +335,8 @@ class Model:
         return m[:, :3, :3].transpose(0, 2, 1), m[:, 3, :3] / MM
 
     def _own(self, it):
-        """自己有運動；沒有驅動的形狀鍵（拆裝時才撐開的彈性夾）不算。"""
-        return any(c in MOVE or c.startswith("key:") for c in it.drv)
+        """自己有運動；拆解的位移與拆裝時才撐開的彈性夾不算。"""
+        return any(c in MOVE or c.startswith("key:") and d[0] != "disasm" for c, d in it.drv.items())
 
     def bodies(self):
         out = {}

@@ -90,6 +90,29 @@ def k07():
 
 
 # ── K08 ──────────────────────────────────────────────────────────
+def _hole(M, n, p, kids):
+    """連桿 n 在銷點 p（世界座標、正常位置）的孔：回傳 (measure.bore 的結果, 帶孔的零件)。
+
+    先看 n 自己的網格；附近 .5 吋內都沒有孔時，才往鎖死在 n 身上的零件找（連桿管端的眼螺栓）。
+    n 自己有孔但位置偏了，會照偏差回報，不會被子件蓋掉；銷、螺絲、彈簧、軸套不算帶孔的零件。"""
+    p = np.asarray(p, float)
+    look = lambda it, **kw: measure.bore(it.final.v, it.final.f, (p - it.t) @ it.R, **kw)
+    it = M.items[n]
+    r = look(it) or look(it, reach=1.1, shift=.5)
+    if r:
+        return r, n
+    todo, best = list(kids.get(n, ())), (None, n)
+    while todo:
+        c = M.items[todo.pop()]
+        todo += kids.get(c.name, ())
+        if c.empty or c.props.get("kind") in ("screw", "pin", "spring") or any(w in c.part for w in ("Pin", "Bushing", "Bearing")):
+            continue
+        r = look(c)
+        if r and (best[0] is None or r[0] < best[0][0]):
+            best = r, c.name
+    return best
+
+
 def k08():
     """每個銷接在兩件上的位置必須重合；同一支連桿的兩個銷接，由相鄰零件量到的孔距必須等於連桿本身的孔距。
 
@@ -115,15 +138,18 @@ def k08():
     links = {n: v for n, v in by.items() if len(v) > 1 and np.ptp(np.array([p for _, p in v]), axis=0).max() > .1}
     want = [p for p, r in bom().items() if r["零件名稱"].endswith("連桿") and r["運動方式"].startswith("平面運動")]
     miss += [f"{n}（連桿要有兩端的銷接點）" for p in want for n in (M.by_part.get(p) or [p]) if n not in links]
-    hole, hwho = 0.0, ""
+    hole, hwho, kids = 0.0, "", {}
+    aimed = {d["item"] for d in M.aims}
+    for it in M.items.values():
+        if it.parent and not it.drv and it.name not in aimed:             # 相對父零件不動的子件
+            kids.setdefault(it.parent, []).append(it.name)
     for n, v in links.items():
-        it = M.items[n]
         for m, p in v:
-            r = measure.bore(it.final.v, it.final.f, (np.asarray(p, float) - it.t) @ it.R)
+            r, by_kid = _hole(M, n, p, kids)
             if r is None:
                 miss.append(f"{n} 與 {m} 的銷接處，{n} 的網格上沒有孔或銷")
             elif r[0] * MM > hole:
-                hole, hwho = r[0] * MM, f"{n} 與 {m} 的銷接處"
+                hole, hwho = r[0] * MM, f"{n} 與 {m} 的銷接處" + (f"，孔在 {by_kid}" if by_kid != n else "")
     need = sorted({n for a, b, *_ in pairs for n in (a, b)})
     worst, who, longest, lwho = 0.0, "", 0.0, ""
     fr = frames()

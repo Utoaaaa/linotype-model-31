@@ -373,6 +373,7 @@ def _drive_train(A, br):
     A.cut(pu, g.hole(PUL + (0, 0, R_SH + .1875), PUL + (0, 0, 1.2), .088))
     rb = rp - R_BELT / math.sin(V_ANG * D2R) + V_BOT / math.tan(V_ANG * D2R)
     A.screw("FR_PiPulleyScrew", .164, .1875, ax + (0, 0, rb + .006), (0, 0, -1), "set", through=["DR_DistPulley"], into=dr, parent=dr)
+    A.cut(dr, g.hole(ax + (0, 0, rb), ax + (0, 0, ro + .2), .088))          # 螺絲由槽外旋入：孔要切開槽壁
     _belt(A, PUL[1:], RP_PUL, np.array(P.INTER_AXIS, float), rp)
 
 
@@ -430,6 +431,7 @@ def _belt(A, c1, r1, c2, r2):
         it = A.add("FR_PiBelt", g.sweep([tuple(v) for v in p], g.circle(0, 0, R_BELT, 14), ref=(1, 0, 0)), at=(XP, *(c + back * r)), bevel=0, parent="FR_PiBracket")
         A.snap(it, loosen(p, q, a))
         A.route(it, [(0, *back)])
+        A.unit("雜字皮帶" + ("疊字器端" if c is c1 else "中間軸端"), [it.name], [(0, *back)])    # 皮帶先脫開，兩個輪子才走得了
     A.touch("FR_PiBelt", "FR_PiPulley", "圓皮帶壓在 V 槽裡", .10)
     A.touch("FR_PiBelt", "FR_PiDrivePulley", "圓皮帶壓在 V 槽裡", .10)
 
@@ -591,9 +593,10 @@ def _tube(A, br):
     _clip_lower(A, br)
     _clip_mid(A, arch)
     _clip_upper(A, arch)
-    # 拆法：接合夾鬆開後，下節由撐開的下夾往前退出（開口撐開後略偏左）；上節連同上夾一起離開拱架，先順著管子退下來讓斗口離開滑槽，再由撐開的中夾往右退出
+    # 拆法：接合夾鬆開後，下節由撐開的下夾往前退出（開口撐開後略偏左）；上節穿在分類器皮帶的左邊，要等皮帶褪下，
+    # 再連同上夾、中夾一起離開拱架：先往下讓斗口離開滑槽，再往右退出（型錄把軟管歸在分類機構，所以排在第 3 組）
     A.unit("雜字軟管下節", [lo.name], [(-.15, -1, 0)])
-    A.unit("雜字軟管上節", [up.name, "FR_PiTubeClipUpper"], [(0, -.380, -.241), (1, 0, 0)])
+    A.unit("雜字軟管上節", [up.name, "FR_PiTubeClipUpper", "FR_PiTubeClipMid"], [(0, -.1, -.5), (1, 0, 0)])
 
 
 def _clip_lower(A, br):

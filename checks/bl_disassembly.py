@@ -1,0 +1,210 @@
+"""拆解檢查 D01–D06：全部由成品檔的位移曲線與求值後的姿態量測（量法見 checks/teardown.py），不讀拆解計畫。
+
+D01 每件的組別依 spec 第五節的八大項目，由 collection 與零件名稱決定（和規劃程式各寫各的）。
+    某件離開時，後面組別的機件（緊固件不算）已經有人先離開，就算違反順序。
+    緊固件，以及旋在機件上的油杯、油管等附件，跟著它所在的零件走：組別取自己的機構與父零件兩者較後面的。
+D02 沿拆解路徑每 5 mm 取一個位置，掃全部有相對位移的配對；彈性夾撐開、彈回的過程也掃。
+D03 disasm＝1 時每件都要離開原位，而且和其他每一件至少相距 1 mm；只有底座鑄件留在原位。
+D04 第一段拆出方向與「整機中心指向該件中心」的夾角小於 10 度的比例，用來排除整機從中心往外炸開的作法。
+D05 時間軸走到全部拆開、再走回來之後，和拆解前比對每件八個角點的位置。
+D06 裝回後再跑的那一遍，與第一遍同一格的姿態相比。
+"""
+import json
+import math
+import os
+import re
+import subprocess
+import tempfile
+import time
+from collections import Counter
+from functools import lru_cache
+
+import bpy
+import numpy as np
+
+from linotype import collide
+
+from .bl_collision import JOBS
+from .common import MM, ROOT, head, model, res, runner
+from .teardown import BASE, Teardown
+
+GROUP = {"11": 1, "02": 2, "09": 3, "01": 4, "03": 4, "04": 5, "08": 5, "05": 6, "06": 6, "07": 6, "10": 7}
+ORDER = ("外殼與固定件", "字模庫", "分類機構", "組字機構", "升降與傳送", "鑄造機構", "主凸輪軸", "機架")
+RACK = re.compile(r"FR_(Base|Column|Elev(Bracket)?Support|DistSupport|FacePlate|Arch|CamBracket(L|R|Cap)|CapTieRod|ShaftBearing|BoltLarge|BoltWasher|Dowel|TieRodScrew)$")
+FAST = re.compile(r"Screw|Bolt|Nut|Pin|Dowel|Cotter|Washer|Stud|Key$|Woodruff|Clip|Rivet|Ring$")
+# 旋在機件上的油杯、油管，與夾在分類器驅動輪上的疊字器驅動輪：是所在機件的附件，不是外殼，組別比照緊固件跟著它所在的機件
+FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley)$")
+# 疊字器軟管上節與上口：零件檔放在機架與外殼，但型錄（C51-2 pp.360–375）列在「分類機構」，實物也穿在分類器皮帶裡側
+PIPE = re.compile(r"FR_PiTube(Upper|Entrance)$")
+APART = 1.0 / MM
+
+
+@lru_cache(None)
+def tear():
+    return Teardown(model())
+
+
+def rank(it):
+    return 8 if RACK.match(it.part) else 3 if PIPE.match(it.part) else GROUP[it.group[:2]]
+
+
+def first():
+    """{物件: (離開時刻, 第一段方向)}。"""
+    return {n: (L[0][0], L[0][2] / np.linalg.norm(L[0][2])) for n, L in tear().legs.items() if L}
+
+
+def d01():
+    M, go = model(), first()
+    r = {}
+    for n in go:
+        it = M.items[n]
+        r[n] = rank(it)
+        if (FAST.search(it.part) or FITTED.match(it.part)) and it.parent:
+            p = M.items[it.parent]
+            while (p.empty or FITTED.match(p.part)) and p.parent:       # 油杯鎖在油管上，油管再鎖在機件上：看最後那個機件
+                p = M.items[p.parent]
+            if not p.empty:
+                r[n] = max(r[n], rank(p))
+    lead = {}
+    for n, (t, _) in go.items():
+        if not (FAST.search(M.items[n].part) or FITTED.match(M.items[n].part)):
+            lead[r[n]] = min(lead.get(r[n], (math.inf, "")), (t, n))
+    bad = []
+    for n, (t, _) in go.items():
+        early = min((lead[k] for k in lead if k > r[n]), default=(math.inf, ""))
+        if early[0] < t - 1e-7:
+            bad.append((n, early[1]))
+    c = Counter(M.items[n].part for n, _ in bad)
+    note = "；".join(f"{ORDER[k - 1]} {v[0]:.3f} 起（{v[1]}）" for k, v in sorted(lead.items()))
+    if len(lead) < 8:
+        return res(None, f"只有 {len(lead)} 組有零件被拆下：{note}")
+    return res(len(bad), (head([f"{p}×{k}" for p, k in c.most_common()], 12) + "，例如 " + "、".join(f"{a} 晚於 {b}" for a, b in bad[:4]) + "｜" if bad else "") + note)
+
+
+@lru_cache(None)
+def swept():
+    tmp, run_, t = tempfile.mkdtemp(prefix="tear_"), [], time.time()
+    for i in range(JOBS):
+        out, log = os.path.join(tmp, f"{i}.json"), open(os.path.join(tmp, f"{i}.log"), "w", encoding="utf-8")
+        cmd = [bpy.app.binary_path, "-t", "1", "-b", bpy.data.filepath, "--python-exit-code", "1", "--python", os.path.join(ROOT, "checks", "teardown_worker.py"),
+               "--", "--part", f"{i}/{JOBS}", "--out", out]
+        run_.append((subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT), out, log))
+    tot = {"samples": 0, "events": 0, "pairs": {}, "bad": [], "failed": []}
+    for p, out, log in run_:
+        rc = p.wait()
+        log.close()
+        if rc or not os.path.exists(out):
+            with open(log.name, encoding="utf-8") as f:
+                tot["failed"].append((f.read().strip().splitlines() or ["?"])[-1])
+            continue
+        with open(out, encoding="utf-8") as f:
+            r = json.load(f)
+        tot["samples"] += r["samples"]
+        tot["events"], tot["bad"] = r["events"], r["bad"]
+        for k, v in r["pairs"].items():
+            tot["pairs"].setdefault(k, []).extend(v)
+    tot["seconds"] = round(time.time() - t, 1)
+    os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
+    with open(os.path.join(ROOT, "build", "teardown.json"), "w", encoding="utf-8") as f:
+        json.dump(tot, f, ensure_ascii=False, indent=0)
+    return tot
+
+
+def d02():
+    T, r = tear(), swept()
+    if r["failed"] or T.bad or not r["events"]:
+        return res(None, f"掃描沒有完成：{head(r['failed'] + T.bad) or '檔案裡沒有拆解動作'}")
+    same = set(T.names) == {n for n, L in T.legs.items() if L} | {BASE}
+    back = max((np.abs(model().fk({**T.zero, "disasm": s})[n][1] - T.pose[n][1] - T.at(s)[T.no[n]]).max() for s in (.13, .37, .61, .88) for n in T.names[::23]), default=0) * MM
+    if back > .01:
+        return res(None, f"量到的位移曲線與 Blender 求值差 {back:.3f} mm")
+    bad = sorted(r["pairs"].items())
+    return res(len(bad), (head([f"{k.replace('|', '×')}（disasm {min(v):.4f}）" for k, v in bad], 10) + "｜" if bad else "")
+               + f"{len(T.names)} 件、{r['events']} 步、{r['samples']} 個取樣（每 5 mm），{r['seconds']} 秒" + ("" if same else "；有零件沒有動作，見 D03"))
+
+
+def d03():
+    T = tear()
+    P = T.at(1.0)
+    stay = [n for i, n in enumerate(T.names) if n != BASE and np.linalg.norm(P[i]) < APART]
+    e = -APART / 2
+    lo, hi = T.lo + P - APART / 2, T.hi + P + APART / 2
+    near = set()
+    for a, b in T.W._pairs(lo, hi, np.arange(len(T.names)), None):
+        A, B = T.names[a], T.names[b]
+        va, vb = T.verts(A, e) + P[a], T.verts(B, e) + P[b]
+        tr = [collide._tree(v, T.W.solid(n).f) for v, n in ((va, A), (vb, B))]
+        if T.W._hit(*tr, va, vb, va.min(0), va.max(0), vb.min(0), vb.max(0)):
+            near |= {A, B} - {BASE}
+    bad = sorted(set(stay) | near)
+    return res(len(bad), (f"沒有離開原位 {len(stay)} 件、與別件相距不到 1 mm {len(near)} 件：{head(bad, 12)}｜" if bad else "")
+               + f"{len(T.names)} 件中 {sum(bool(L) for L in T.legs.values())} 件有拆解動作，移動最遠 {np.linalg.norm(P, axis=1).max() * MM / 1000:.2f} m；留在原位：{BASE}"
+               + (f"；拆解時隱藏的示意熔鉛（不是零件）：{'、'.join(T.fluid)}" if T.fluid else ""))
+
+
+def d04():
+    T, go = tear(), first()
+    c = (T.lo.min(0) + T.hi.max(0)) / 2
+    m = {n: (T.lo[T.no[n]] + T.hi[T.no[n]]) / 2 - c for n in go}
+    hit = [n for n, (_, d) in go.items() if m[n] @ d > math.cos(math.radians(10)) * np.linalg.norm(m[n])]
+    axis = Counter("前後左右上下"[2 * [1, 0, 2].index(k) + (0 if (d[k] < 0) == (k != 2) else 1)] if abs(d[k]) > .999 else "斜"
+                   for _, d in go.values() for k in [int(np.argmax(np.abs(d)))])
+    if not go:
+        return res(None, "檔案裡沒有拆解動作")
+    return res(round(len(hit) / len(go), 4), f"{len(hit)}／{len(go)} 件；拆出方向：" + "、".join(f"{k} {v}" for k, v in axis.most_common()))
+
+
+def corners(state):
+    M, T = model(), tear()
+    C = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)])
+    if not hasattr(corners, "box"):
+        corners.box = [(it.final.v.min(0), np.ptp(it.final.v, axis=0)) for it in (M.items[n] for n in T.names)]
+    R, t = M.matrices(state, T.names)
+    B = np.array([lo + C * s for lo, s in corners.box])
+    return np.einsum("nij,nkj->nki", R, B) + t[:, None]
+
+
+def d05():
+    M, T = model(), tear()
+    if "teardown" not in M.segments:
+        return res(None, "時間軸沒有拆解段")
+    a, b = M.segments["teardown"]
+    top = max(M.frames[f]["disasm"] for f in range(a, b + 1))
+    p = corners(M.frames[a])
+    far = 0.0
+    for f in range(a, b + 1, max(1, (b - a) // 40)):
+        far = max(far, float(np.abs(corners(M.frames[f]) - p).max()))
+    q = corners(M.frames[b])
+    if top < 1 or far < 1:
+        return res(None, f"拆解段沒有走到全部拆開（disasm 最大 {top:.3f}）")
+    e = np.linalg.norm(q - p, axis=2).max(1) * MM
+    i = int(np.argmax(e))
+    return res(round(float(e[i]), 6), f"第 {a} 格與第 {b} 格相比，{len(T.names)} 件的八個角點；最大在 {T.names[i]}；中途移動最遠 {far * MM / 1000:.2f} m")
+
+
+def d06():
+    M, T = model(), tear()
+    if "again" not in M.segments:
+        return res(None, "時間軸沒有裝回後再運轉的一段")
+    (a, b), (c, d) = M.segments["cycle"], M.segments["again"]
+    if b - a != d - c:
+        return res(None, f"兩遍的長度不同：{b - a + 1}、{d - c + 1} 格")
+    worst, seen, hide = (0.0, "", 0), 0, []
+    vis = [n for n, it in M.items.items() if "hide" in it.drv]
+    span = [corners(M.frames[a])]
+    for f in range(a, b + 1, 5):
+        s, u = M.frames[f], M.frames[f - a + c]
+        p, q = corners(s), corners(u)
+        e = np.linalg.norm(q - p, axis=2).max(1) * MM
+        i = int(np.argmax(e))
+        worst = max(worst, (float(e[i]), T.names[i], f))
+        hide += [n for n in vis if M.hidden(n, s) != M.hidden(n, u)]
+        span.append(p) if f in (a + (b - a) // 5 * 2, b) else None
+        seen += 1
+    ran = max(float(np.abs(p - span[0]).max()) for p in span[1:]) if len(span) > 1 else float(np.abs(corners(M.frames[(a + b) // 2]) - span[0]).max())
+    if ran < 1 or hide:
+        return res(None, f"第二遍沒有真的運轉，或顯示狀態不同：{head(hide)}")
+    return res(round(worst[0], 6), f"逐格比對 {seen} 格、{len(T.names)} 件；最大在 {worst[1]}（第 {worst[2]} 格）")
+
+
+run = runner({"D01": d01, "D02": d02, "D03": d03, "D04": d04, "D05": d05, "D06": d06})

@@ -46,7 +46,7 @@ def link(M):
     q = np.array([(x - it.t) @ it.R for x in p])
     i, j = max(((a, b) for a in range(len(q)) for b in range(a)), key=lambda c: np.linalg.norm(q[c[0]] - q[c[1]]))
     u = (q[i] - q[j]) / np.linalg.norm(q[i] - q[j])
-    m = it.final.copy()
+    m = g.Mesh(it.final.v.copy(), it.final.f)
     far = (m.v - (q[i] + q[j]) / 2) @ u > 0
     m.v = m.v + far[:, None] * u * STRETCH / MM
     assert measure.bore(m.v, m.f, q[i])[0] * MM > 1.9, "孔沒有移動"
@@ -71,7 +71,7 @@ def push(M):
                 continue
             d = np.zeros(3)
             d[k] = (gap[k] + 4 / MM) * (1 if lo[b][k] > hi[a][k] else -1)
-            m = M.items[a].final.copy()
+            m = g.Mesh(M.items[a].final.v.copy(), M.items[a].final.f)
             if not collide._tree(V[a] + d, m.f).overlap(collide._tree(V[b], M.items[b].final.f)):
                 continue
             m.v = m.v + d @ pose[a][0]

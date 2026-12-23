@@ -79,7 +79,7 @@ def springs(A, states):
 
 
 def bore(v, f, p, reach=.7, shift=.12):
-    """網格上最靠近 p 的圓柱面（孔壁或銷身）：(軸心離 p 的垂直距離, 半徑, 法線涵蓋的角度)，長度單位同 v；找不到回傳 None。
+    """網格上最靠近 p 的圓柱面（孔壁優先，沒有孔才取銷身）：(軸心離 p 的垂直距離, 半徑, 法線涵蓋的角度)，長度單位同 v；找不到回傳 None。
 
     只看網格，不讀設計值：圓柱軸通過 p＋δ 時，每個側面滿足 ±(面上任一點 − p)·n ＝ r ± δ·n，用最小平方解 δ 與 r。
     軸的方向取附近相鄰側面共用的邊（圓柱母線）；法線涵蓋不到 150 度的弧面不算。
@@ -141,9 +141,9 @@ def bore(v, f, p, reach=.7, shift=.12):
                 a = np.sort(np.degrees(np.arctan2(X[q, 1], X[q, 0])))
                 cover = 360 - float(np.diff(np.r_[a, a[0] + 360]).max())
                 d = float(np.hypot(*x[:2]))
-                if cover >= 150 and d < shift and (best is None or d < best[0]):
-                    best = d, float(x[2]), cover
-    return best
+                if cover >= 150 and d < shift and (best is None or (sg > 0, d) < best[0]):       # 有孔壁就以孔為準，外圓（眼圈、銷身）只在沒有孔時才算
+                    best = (sg > 0, d), float(x[2]), cover
+    return best and (best[0][1], *best[1:])
 
 
 # ── 齒輪 ─────────────────────────────────────────────────────────

@@ -6,6 +6,76 @@
  "by": "主控",
  "pairs": [
   {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機 Model 31 No. 62558 正面（CM-B）",
+   "crop": [
+    560,
+    1500,
+    1560,
+    2120
+   ],
+   "view": "photo_front:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_01.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機 Model 31 No. 62558 左側（CM-B）",
+   "crop": [
+    240,
+    1400,
+    1140,
+    2550
+   ],
+   "view": "photo_left:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_02.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機 Model 31 No. 62558 右側（CM-B）",
+   "crop": [
+    560,
+    1800,
+    1360,
+    2650
+   ],
+   "view": "photo_right:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1",
+   "crop": [
+    230,
+    700,
+    1830,
+    2270
+   ],
+   "view": "photo_h1:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p010.jpg",
+   "source": "EP31 Fig. 2",
+   "crop": [
+    220,
+    650,
+    1720,
+    2050
+   ],
+   "view": "photo_h2:11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s7_r1_11_05.jpg"
+  },
+  {
    "photo": "research/refimg/ep31_hi/p022.jpg",
    "source": "EP31 Fig. 9",
    "crop": [
@@ -17,7 +87,7 @@
    "view": "photo_h9",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s7_r1_11_01.jpg"
+   "render": "verification/compare/img/s7_r1_11_06.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p026.jpg",
@@ -31,7 +101,7 @@
    "view": "photo_h11",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s7_r1_11_02.jpg"
+   "render": "verification/compare/img/s7_r1_11_07.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p018r.jpg",
@@ -45,7 +115,7 @@
    "view": "photo_h7",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s7_r1_11_03.jpg"
+   "render": "verification/compare/img/s7_r1_11_08.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p024r.jpg",
@@ -59,7 +129,7 @@
    "view": "photo_h10",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s7_r1_11_04.jpg"
+   "render": "verification/compare/img/s7_r1_11_09.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p016.jpg",
@@ -73,21 +143,7 @@
    "view": "photo_h6",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s7_r1_11_05.jpg"
-  },
-  {
-   "photo": "research/refimg/ep31_hi/p008.jpg",
-   "source": "EP31 Fig. 1",
-   "crop": [
-    230,
-    700,
-    1830,
-    2270
-   ],
-   "view": "photo_h1",
-   "state": "cam=0",
-   "hide": [],
-   "render": "verification/compare/img/s7_r1_11_06.jpg"
+   "render": "verification/compare/img/s7_r1_11_10.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p014.jpg",
@@ -101,7 +157,7 @@
    "view": "photo_h5",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s7_r1_11_07.jpg"
+   "render": "verification/compare/img/s7_r1_11_11.jpg"
   },
   {
    "photo": "research/refimg/line49_hi/p004.jpg",
@@ -115,12 +171,132 @@
    "view": "photo_h49",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s7_r1_11_08.jpg"
+   "render": "verification/compare/img/s7_r1_11_12.jpg"
   }
  ],
- "diffs": [],
+ "diffs": [
+  {
+   "id": "s7r1-11-01",
+   "severity": "major",
+   "text": "底座前面：照片是喇叭口圓筒接拱形夾口臂，前窗上方敞開；模型掛著一片沒有依據的舌板，前面是封閉的箱子",
+   "status": "fixed",
+   "resolution": "整件底座依平面圖與三張實機照片重做：圓筒、拱臂、前窗、右軸承塊；舌板刪除"
+  },
+  {
+   "id": "s7r1-11-02",
+   "severity": "major",
+   "text": "夾口架軸：照片在 Y −14.8、Z 14.85，軸承與底座一體；模型低約 2.4 吋，軸承是另外鎖上的",
+   "status": "fixed",
+   "resolution": "軸移到 (−14.80, 14.85)、直徑 7/8，左筒與右塊併入底座，刪除三列零件；鍋腳與夾口架在 2c 跟著改"
+  },
+  {
+   "id": "s7r1-11-03",
+   "severity": "major",
+   "text": "底座後方：照片是一支拱起的槽形橫樑、右端往下彎成後臂，彈簧座在接近腳的高度；模型是台面往後伸的平板，座在台面高度",
+   "status": "fixed",
+   "resolution": "後橫樑與左右後臂依 Fig. 1 重做，彈簧座降到 Z 2.10"
+  },
+  {
+   "id": "s7r1-11-04",
+   "severity": "major",
+   "text": "左側縱梁：照片側面是一道拱，前端托著夾口架軸承，內側是敞口的井；模型是直壁加封閉台面",
+   "status": "fixed",
+   "resolution": "左大梁照側面照片做成拱形，中央井開到圓筒底"
+  },
+  {
+   "id": "s7r1-11-05",
+   "severity": "major",
+   "text": "左主凸輪軸支架：照片前腿頂端是水平加工面，往前彎的側影，腹板有三角窗；模型是直立的對稱 A 形架，齒輪臂用水平螺絲鎖在前面",
+   "status": "fixed",
+   "resolution": "依 Fig. 2 與左側照重做，前腿頂面 Z 29.35，附兩支直立 3/4 螺孔與錐銷；齒輪臂的接法在 2c 由鑄造組改"
+  },
+  {
+   "id": "s7r1-11-06",
+   "severity": "major",
+   "text": "右主凸輪軸支架：Fig. 2 的後半是懸空的彎臂，齊行軸承在短耳上；模型有一支直立的後撐",
+   "status": "fixed",
+   "resolution": "刪除後撐，照 Fig. 2 做懸空彎臂與短耳"
+  },
+  {
+   "id": "s7r1-11-07",
+   "severity": "major",
+   "text": "鍵盤座：照片在立柱右前方有一個前面帶兩片肋的方箱，頂面與右臂同高；模型沒有這個箱子",
+   "status": "fixed",
+   "resolution": "加方箱 X 9.0–16.1、前面 Y −11.10、頂 Z 22.80 與兩片肋"
+  },
+  {
+   "id": "s7r1-11-08",
+   "severity": "major",
+   "text": "拱架左腳：Figs. 7、11 是有缺口的腳板加兩片水平三角肋；模型是一整塊厚腳",
+   "status": "fixed",
+   "resolution": "依兩圖交會重做腳板、三角肋與後翼板，螺栓與定位銷移到量得的位置"
+  },
+  {
+   "id": "s7r1-11-09",
+   "severity": "minor",
+   "text": "立柱右前角：Fig. 5 的前面右緣由下往上往左收，讓出鍵盤座；模型是直角",
+   "status": "fixed",
+   "resolution": "照讀值切斜，前面右緣 X 8.7（Z 19.6）到 7.3（Z 23.7 以上），裡面補足壁厚"
+  },
+  {
+   "id": "s7r1-11-10",
+   "severity": "minor",
+   "text": "立柱後壁：Figs. 1、7 有一個圓角大窗，後壁往右展寬；模型後壁是實的",
+   "status": "fixed",
+   "resolution": "開窗 X 6.40–12.40、Z 35.25–39.15，後壁展寬到 X 13.70；上緣因 Fig. 7 的定位銷位置比 Fig. 1 低"
+  },
+  {
+   "id": "s7r1-11-11",
+   "severity": "minor",
+   "text": "#12 支架的腳：Fig. 6 是兩層腳板，接縫上方有長條槽；模型是單層，螺栓大小相同",
+   "status": "fixed",
+   "resolution": "改兩層加讓槽，螺栓依 EP5 分成 1/2 與 3/8 兩種；前面補三個與面齊平的塞頭"
+  },
+  {
+   "id": "s7r1-11-12",
+   "severity": "minor",
+   "text": "後踏板的支桿：平面圖的折斷線是圓桿的畫法；模型是往上折的扁鋼，鎖在底座下面，拆不出來",
+   "status": "fixed",
+   "resolution": "改直徑 1 1/4 的圓桿，插入底座後端套座，螺栓由外側橫穿"
+  },
+  {
+   "id": "s7r1-11-13",
+   "severity": "minor",
+   "text": "底座四腳：照片只有素孔；模型裝了調平螺絲與腳墊",
+   "status": "fixed",
+   "resolution": "兩本安裝手冊都沒有提到，刪除兩列零件"
+  },
+  {
+   "id": "s7r1-11-14",
+   "severity": "minor",
+   "text": "#12 後板靠近疊字器處，照片有兩支六角螺栓，看不清鎖的是哪一件；模型沒有",
+   "status": "accepted",
+   "resolution": "用途查不到，不加沒有依據的零件；寫入已知問題"
+  },
+  {
+   "id": "s7r1-11-15",
+   "severity": "minor",
+   "text": "左支架兩腿之間，照片看得到一道內肋或凹盒；模型只有腹板與三角窗",
+   "status": "accepted",
+   "resolution": "只在側面照露出一小段陰影，形狀無法量；寫入已知問題"
+  },
+  {
+   "id": "s7r1-11-16",
+   "severity": "minor",
+   "text": "底座右臂下緣：正面照有兩三段折線；模型是平滑曲線",
+   "status": "accepted",
+   "resolution": "差距在 .2 吋以內，屬鑄件修整痕跡"
+  },
+  {
+   "id": "s7r1-11-17",
+   "severity": "minor",
+   "text": "馬達後腳的兩個耳座：Fig. 6 在右支架上；模型的機架沒有，由傳動組另外補凸台",
+   "status": "open",
+   "resolution": ""
+  }
+ ],
+ "style": "clay",
  "digest": {
-  "11": "25da76000be5e0eccf01"
- },
- "style": "clay"
+  "11": "1a1733102a52e44b86df"
+ }
 }
