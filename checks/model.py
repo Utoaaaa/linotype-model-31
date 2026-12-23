@@ -106,6 +106,7 @@ class Model:
         for n in ("joints", "turns", "gears", "cams", "springs", "oils", "frees"):
             setattr(self, n, [self._arrays(d) for d in self.meta.get(n, ())])
         self.aims = [{"item": n} for n in self.meta.get("aimed", ())]
+        self.units = self.meta.get("units", [])
         self._over = {}
         self._layers = OrderedDict({None: [bpy.context.view_layer, None]})      # 量測範圍 → [檢視層, 目前的主控值]
 
@@ -334,7 +335,8 @@ class Model:
         return m[:, :3, :3].transpose(0, 2, 1), m[:, 3, :3] / MM
 
     def _own(self, it):
-        return any(c in it.drv for c in MOVE) or bool(it.keys)
+        """自己有運動；沒有驅動的形狀鍵（拆裝時才撐開的彈性夾）不算。"""
+        return any(c in MOVE or c.startswith("key:") for c in it.drv)
 
     def bodies(self):
         out = {}

@@ -128,7 +128,64 @@ def workbench(res=(1100, 1400), cavity=True, bg=(0.93, 0.92, 0.89)):
     s.view_settings.view_transform = "Standard"
 
 
+def _sun(name, energy, angle):
+    ob = bpy.data.objects.get(name)
+    if ob is None:
+        ob = bpy.data.objects.new(name, bpy.data.lights.new(name, "SUN"))
+        col = bpy.data.collections.get("13_Lights")
+        if col is None:
+            col = bpy.data.collections.new("13_Lights")
+            bpy.context.scene.collection.children.link(col)
+        col.objects.link(ob)
+    ob.data.energy, ob.data.angle = energy, math.radians(angle)
+    ob.data.shadow_maximum_resolution = .5              # 場景單位是公釐；預設值細到會塞爆陰影圖
+    return ob
+
+
+def _aim(ob, d):
+    """平行光的方向：d 指向光源（世界座標）。"""
+    ob.rotation_mode = "QUATERNION"
+    ob.rotation_quaternion = Vector(d).to_track_quat("Z", "Y")
+
+
+STUDIO = (("StudioKey", 3.0, 8.0, (-.55, .75, .80)), ("StudioFill", .9, 40.0, (.95, .25, .35)), ("StudioRim", 1.1, 20.0, (.25, .60, -.75)))     # 名稱、強度、張角、方向（相機的右、上、後）
+
+
+def studio(res=(1100, 1400), samples=24, bg=(.93, .92, .89)):
+    """EEVEE 灰模光照。Workbench 的模板陰影在細縫上會漏光成斜紋，判讀形狀與比對照片都用這個；燈的方位在 shoot() 裡跟著相機走。"""
+    s = bpy.context.scene
+    s.render.engine = "BLENDER_EEVEE"
+    e = s.eevee
+    e.taa_render_samples = samples
+    e.use_shadows, e.shadow_pool_size, e.shadow_ray_count, e.shadow_step_count = True, "1024", 1, 6
+    e.use_raytracing, e.use_fast_gi, e.fast_gi_method, e.fast_gi_distance = True, True, "AMBIENT_OCCLUSION_ONLY", 250.0
+    for n, en, an, _ in STUDIO:
+        _sun(n, en, an)
+    w = s.world or bpy.data.worlds.new("World")
+    s.world = w
+    w.use_nodes = True
+    t = w.node_tree
+    t.nodes.clear()
+    out, mix, path = (t.nodes.new("ShaderNode" + k) for k in ("OutputWorld", "MixShader", "LightPath"))
+    amb, back = t.nodes.new("ShaderNodeBackground"), t.nodes.new("ShaderNodeBackground")
+    amb.inputs["Color"].default_value, amb.inputs["Strength"].default_value = (1, 1, 1, 1), .42
+    back.inputs["Color"].default_value = (*bg, 1)
+    t.links.new(path.outputs["Is Camera Ray"], mix.inputs[0])
+    t.links.new(amb.outputs[0], mix.inputs[1])
+    t.links.new(back.outputs[0], mix.inputs[2])
+    t.links.new(mix.outputs[0], out.inputs[0])
+    s.render.resolution_x, s.render.resolution_y = res
+    s.render.resolution_percentage = 100
+    s.render.film_transparent = False
+    s.view_settings.view_transform = "Standard"
+
+
 def shoot(cam, path, res=None, fmt="JPEG"):
+    bpy.context.view_layer.update()
+    R = np.array(cam.matrix_world.to_3x3().normalized())
+    for n, _, _, d in STUDIO:
+        if n in bpy.data.objects:
+            _aim(bpy.data.objects[n], R @ np.array(d))
     s = bpy.context.scene
     s.camera = cam
     if res:

@@ -28,7 +28,7 @@ name_en,part_no,mechanism,qty,dimensions,source,models,verified_on_page_image
 "Belt supporting plate bracket",J-115,matrix delivery belt,,,"Cat.51 Pt1 p205 (PDF 215)",5·31·32,yes
 "Matrix delivery belt idle pulley (oilite)",D-5410,matrix delivery belt,1,"直徑查不到","Cat.51 Pt1 p205 (PDF 215)",5·29·30·31·32,yes
 "Belt idle pulley stud",D-5411,matrix delivery belt,,,"Cat.51 Pt1 p205 (PDF 215)",5·29·30·31·32,yes
-"Belt idle pulley stud washer",D-107,matrix delivery belt,,,"Cat.51 Pt1 p205 (PDF 215)",29·30·31·32,yes
+"Matrix delivery belt idle pulley stud washer",D-107,matrix delivery belt,,"13/32"" x 3/4"" x 1/8""","Cat.51 Pt1 p205 (PDF 215); 尺寸 Cat.52 p163 Table 28",29·30·31·32,yes
 "Belt idle pulley stud nut",E-165,matrix delivery belt,,"3/8""-16 x 5/8""","Cat.51 Pt1 p205 (PDF 215)",5·29·30·31·32,yes
 "Belt tension pulley",D-5452,matrix delivery belt,,,"Cat.51 Pt1 p205 (PDF 215)",5·29·30·31·32,yes
 "Belt tension pulley arm",D-5453,matrix delivery belt,,,"Cat.51 Pt1 p205 (PDF 215)",5·29·30·31·32,yes
@@ -98,7 +98,7 @@ name_en,part_no,mechanism,qty,dimensions,source,models,verified_on_page_image
 "Assembler slide anti-friction roll",D-3073,assembler slide,,,"Cat.51 Pt2 p235 (PDF 2)",5·29·30·31·32,yes
 "Assembler slide brake trip",D-1966,assembler slide brake,,,"Cat.51 Pt2 p235 (PDF 2)",5·29·30·31·32,yes
 "Assembler slide brake operating lever",D-5727,assembler slide brake,1,,"Cat.51 Pt2 p235 (PDF 2)",5·29·30·31·32,yes
-"Brake operating lever adjusting screw",D-2172,assembler slide brake,,"13/16""","Cat.51 Pt2 p235 (PDF 2)",5·29·30·31·32,yes
+"Assembler slide brake operating lever adjusting screw",D-2172,assembler slide brake,,"13/16""","Cat.51 Pt2 p235 (PDF 2)",5·29·30·31·32,yes
 "Assembler slide brake, assembled (with fiber shoe)",D-4540,assembler slide brake,1,,"Cat.51 Pt2 p237 (PDF 4)",5·29·30·31·32,yes
 "Assembler slide brake",D-4390,assembler slide brake,,,"Cat.51 Pt2 p237 (PDF 4)",5·29·30·31·32,yes
 "Assembler slide brake facing (fiber)",D-5422,assembler slide brake,2,"可翻面使用 (LMP p92)","Cat.51 Pt2 p237 (PDF 4); 數量依 LMP Fig 1-7",5·29·30·31·32,yes
@@ -253,7 +253,7 @@ name_en,part_no,mechanism,qty,dimensions,source,models,verified_on_page_image
 "Delivery lever spring hook",B-35,delivery lever,1,,"Cat.51 Pt2 p259 (PDF 26)",5·29·30·31·32,yes
 "Delivery lever link, assembled, 30 em",D-4074,delivery lever,1,,"Cat.51 Pt2 p259 (PDF 26)",5·29·30·31·32,yes
 "Delivery lever link screw",D-1404,delivery lever,1,,"Cat.51 Pt2 p259 (PDF 26)",5·29·30·31·32,yes
-"Delivery lever clamping screw",B-295,delivery lever,2,"1/2""-12 x 1 1/2""","Cat.51 Pt2 p259 (PDF 26); 數量依 Harding p100",5·29·30·31·32,yes
+"Delivery lever cam roll arm clamping screw",B-295,delivery lever,2,"1/2""-12 x 1 1/2""","Cat.51 Pt2 p259 (PDF 26); 數量依 Harding p100",5·29·30·31·32,yes
 "Delivery lever pin",B-44,delivery lever,,".539"" x 2 5/16""","Cat.51 Pt2 p259 (PDF 26)",5·29·30·31·32,yes
 "Delivery air cushion cylinder and piston, assembled",D-4574,delivery air cushion,1,"缸徑與行程查不到","Cat.51 Pt2 p261 (PDF 28)",5·31·32,yes
 "Delivery air cushion cylinder",D-1888,delivery air cushion,1,,"Cat.51 Pt2 p261 (PDF 28)",5·29·30·31·32,yes

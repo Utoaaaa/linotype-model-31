@@ -27,13 +27,14 @@ M = np.stack([E1, E3, NF], 1)
 
 F_W, F_B = -.87, -1.17              # 槽壁前、後面
 F_C = -.062                         # 蓋板背面的座面
-COV, CREASE, LEAN = .06, 1.52, 17.5     # 蓋板厚、彎折線高、上段前傾角：C51-2 p.360，EP31 Figs. 9、12 兩個方向量得 B
+CREASE, LEAN = 1.52, 17.5           # 蓋板彎折線高、上段前傾角：C51-2 p.360，EP31 Figs. 9、12 兩個方向量得 B
 STAR = (.19, .365)                  # 星輪軸心
 R_STAR, W_STAR = .825, .475         # 星輪半長、半寬 C
 F_STAR = (-.60, -.30)
 T_J = 1.25                          # 蓋板前面到萬向接頭中心 B：D-2504 單件圖
 R_HEAD = .25                        # 叉頭外半徑：銷 D-2182 長 15/32 → 外徑 1/2 B
 E_HEAD = .573                       # 接頭中心到叉頭環圈末端；環圈長：星輪軸 .168、驅動軸 .247（單件圖比例） B
+BOSS_L = E_HEAD + .207              # 接頭中心到軸承座左端 C（背面看不到）
 H_RAIL = .075                       # 軌條頂面
 F_RAIL = (-1.15, -.20)
 
@@ -89,7 +90,7 @@ LOUT = ((-.47, .07), (-1.10, 3.50))     # 左壁外面
 RIN = ((.43, 2.05), (.08, 3.72))        # 右壁內面（D-3298）
 F_R = -.38                              # 右壁前緣
 FOOT = [(27.66, 43.0), (27.76, 44.11), (28.53, 44.18), (28.81, 44.26), (29.42, 44.78), (31.1, 44.70), (30.9, 44.0), (30.35, 42.2), (30.05, 41.55), (29.47, 41.70), (28.68, 41.69),
-        (28.18, 41.72), (27.72, 41.80)]
+        (28.18, 41.72), (27.72, 41.80)]                 # 腳的正面輪廓（X, Z），由照片量得；STACK_FIX 的兩個孔必須落在裡面
 Y_FOOT = (STACK_FIX[0][1] - .43, STACK_FIX[0][1] - .0015)
 PADS = ((2.86, 4.06, 2.25), (8.56, 9.78, 2.93))     # 雜字盒托架的兩個座：s 範圍、頂高
 F_PAD = -1.30
@@ -98,7 +99,8 @@ S_RAIL = (1.66, 10.26)
 # 雜字盒的座標 (u, v, n)：原點在盒口左下角，u 沿寬、v 沿長、n 朝盒口外。LINE49 與 EP31 Figs. 11、12 三個方向解出 B（±.2 吋）
 BOX0, BOX_W, BOX_L, BOX_D = np.array((2.95, 2.78, -.50)), 6.45, 7.45, 1.5
 BOX_A = g.rotm((0, 0, 1), 6.6)                      # (u, h', f')（與槽壁平行）→ (s, h, f)
-BOX_R = BOX_A @ g.rotm((1, 0, 0), -18.0)            # (u, v, n) → (s, h, f)；向後傾 18°
+BOX_TILT = -18.0                                    # 盒子向後傾 18°
+BOX_R = BOX_A @ g.rotm((1, 0, 0), BOX_TILT)         # (u, v, n) → (s, h, f)
 
 
 def _at(line, h):
@@ -109,12 +111,12 @@ def _at(line, h):
 def _bracket(A):
     left = [LOUT[0], LIN[0], LIN[1], LOUT[1]]
     foot = g.ex("y", FOOT, Y_FOOT[0] - .03, Y_FOOT[1] + .03)
-    # 皮帶輪軸的軸承座：由槽壁背面沿 +X 伸到皮帶輪左面，加一片肋
-    x0, x1 = J[0] + .66, XP - W_PUL / 2 - .035
+    # 皮帶輪軸的軸承座：由槽壁背面沿 +X 伸到皮帶輪左面，加一片肋。左端離叉頭 D-2505 .20 吋：叉頭要能往右退這麼多，十字塊的銷才脫得出來
+    x0, x1 = J[0] + BOSS_L, XP - W_PUL / 2 - .035
     boss = g.turned((x0 - .02, *J[1:]), X, [(0, .42), (.4, R_BOSS + .02), (x1 - x0 + .04, R_BOSS)], 40)
     ca = math.hypot(E1[0], E3[0])                   # X 軸在槽壁上的投影長
     u, sa = np.array((E1[0], E3[0])) / ca, -NF[0]
-    rib = g.extrude([(.35, F_B + .06), (2.02, F_B + .06), (2.0, -2.1), (1.72, -T_J - 2.45 * sa), (1.40, -T_J - 2.1 * sa), (.45, -T_J - .62 * sa)], -.17, .17)
+    rib = g.extrude([(.35, F_B + .06), (2.02, F_B + .06), (2.0, -2.1), (1.72, -T_J - 2.45 * sa), (1.40, -T_J - 2.1 * sa), (.55, -T_J - .76 * sa)], -.17, .17)
     Rr = np.array([[u[0], 0, u[1]], [u[1], 0, -u[0]], [0, 1, 0]], float)        # (a, f, 厚) → (s, h, f)
     rib = L(rib.xf(Rr, (*STAR, 0)))
     if g.signed_volume(rib) < 0:
@@ -150,12 +152,13 @@ def _bracket(A):
     A.cut(it, pl([(lx(.09), .09), (lx(4.0), 4.0), (rx(4.0), 4.0), (rx(2.04), 2.04), (.62, 1.86), (.80, 1.60), (.80, 1.00), (lx(.95) + .30, .95), (lx(.85) + .06, .85), (lx(.09) + .06, .09)], F_W, .4))
     A.cut(it, L(g.cyl((*HINGE, F_W - .001), (*HINGE, F_R + .1), .085, 32)))              # 導片捲耳與彈簧線圈轉動的空間
     # 後面讓出叉頭與接頭
-    A.cut(it, L(g.cyl((*STAR, F_B - .6), (*STAR, -.90), .53, 48)), g.cyl(J - X * .1, J + X * .655, .50, 48))
+    A.cut(it, L(g.cyl((*STAR, F_B - .6), (*STAR, -.90), .53, 48)), g.cyl(J - X * .1, J + X * (BOSS_L - .005), .50, 48))
     # 皮帶輪軸孔、油孔
     A.cut(it, g.hole((x0 - .3, *J[1:]), (x1 + .5, *J[1:]), R_SH + .0015), g.box(x1, x1 + .3, J[1] - .7, J[1] + .7, J[2] - .7, J[2] + .7))
     A.oil(it, (x0 + 1.35, J[1], J[2] + R_BOSS + .005), (0, 0, 1), d=.125, depth=R_BOSS - .06)
     for p in STACK_FIX:
         A.screw("FR_PiScrew", .25, .625, (p[0], Y_FOOT[0], p[2]), (0, 1, 0), "fil", through=[it.name], into="MG_FrontGuideBracketR", parent=it.name, seat=.18, spot=.3)
+    A.unit("疊字器", [it.name], [(0, -1, 0)])                                           # 兩支 D-142 鬆開後整組往前拿下
     return it
 
 
@@ -202,6 +205,7 @@ def _chute(A, br):
     bent = g.extrude(bent, -2, 2).xf(np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]], float))
     fl = g.common(bent, g.extrude(strip, -1.5, 1.5))
     lp = A.add("FR_PiChuteLong", L(g.union(g.cut(pm, sm), fl)), W(*(a + d * 1.8), -.4), parent=br.name, bevel=0)
+    A.out(lp, NF)                                                                   # 摺邊壓在左壁前緣上，只能往前拿
     hs = 3.22
     pf = lean(g.Mesh(np.array([[(_at(LIN, hs) + _at(LOUT, hs)) / 2 - .02, hs, F_C - .002]]), []), F_C - .002).v[0]         # 頭要避開蓋板左緣
     nf = M @ g.rotm((1, 0, 0), LEAN) @ np.array((0, 0, -1.0))
@@ -256,6 +260,7 @@ def _chute(A, br):
            [(.965, F_RAIL[1]), (.965, F_RAIL[1] - .10), (S_RAIL[0], F_RAIL[1] - .10)]
     rm = g.extrude([(s, -f) for s, f in rail], -.050, H_RAIL, ch=.012).xf(np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float))
     rl = A.add("FR_PiRail", L(rm), W(5.9, 0, -.7), parent=br.name, bevel=0)
+    A.route(rl, [E1 * .75, -E3])                    # 左前舌插在托座的槽裡：先往右抽出舌長，再往下拿
     for s in (1.95, 5.96, 9.96):
         A.screw("FR_PiRailScrew", .164, .375, W(s, -.05, -1.0), E3, "round", through=[rl.name], into=br.name, parent=rl.name)
 
@@ -270,6 +275,7 @@ def _chute(A, br):
     cl = g.strap([((s0 + s1) / 2, h, f) for f, h in path], .52, .030, ref=(1, 0, 0))
     ck = A.add("FR_PiFrictionSpring", L(cl), W((s0 + s1) / 2, .16, -.5), parent=fb.name, bevel=0)
     A.screw("FR_PiFrictionScrew", .112, .1875, W((s0 + s1) / 2, .145, -.62), E3, "flat", through=[ck.name], into=fb.name, parent=fb.name, hd=.165)      # 錐頭不可深過 .030 的彈簧片
+    A.unit("疊字器摩擦塊", [fb.name], [E1])                                          # 彈簧片勾著軌條前緣：整組沿軌條滑出右端，螺絲才轉得到
     return cv
 
 
@@ -319,11 +325,13 @@ def _drive_train(A, br):
     # 星輪軸 D-2504：叉頭（環圈轉在托座的孔裡）、方身（套星輪）、圓端（轉在蓋板的襯套裡）
     fz = lambda f: T_J + f                                  # f → 離接頭中心（往前）
     m = _fork(.168).xf(np.diag((1.0, -1.0, -1.0)))          # 桿往前＝局部 −Z
-    sq = g.box(-.125, .125, -.125, .125, -fz(-.205), -(E_HEAD - .01))
+    aq = math.degrees(math.atan2(E3 @ np.cross(A1, _p1), E3 @ _p1))         # 方身的方位：主控為 0 時星輪直立（型錄看不出方身與叉頭的夾角 C）
+    sq = g.box(-.125, .125, -.125, .125, -fz(-.205), -(E_HEAD - .01)).rot("z", aq)
     rd = g.cyl((0, 0, -fz(-.03)), (0, 0, -fz(-.215)), .0955, 28, ch=.015)
     ss = A.add("FR_PiStarShaft", g.union(m, sq, rd), J, R1, parent=br.name, local=True, bevel=0)
     A.drive(ss, "rz", "drive", star)
     A.turn(ss, A1)
+    A.route(ss, [A1 * 1.2, -E3])                            # 往後退出方孔與槽壁的孔，再往下拿
     # 星輪 D-3301：兩瓣的鏡片形，端面平頭
     aa = math.degrees(math.asin(R_STAR * 2 * W_STAR / (R_STAR ** 2 + W_STAR ** 2)))
     rr = (R_STAR ** 2 + W_STAR ** 2) / (2 * W_STAR)
@@ -331,8 +339,8 @@ def _drive_train(A, br):
     e_ = [(rr * math.cos(v) - (rr - W_STAR), rr * math.sin(v)) for v in q]
     lens = [p for p in e_ if abs(p[1]) < R_STAR - .055] + [(-p[0], -p[1]) for p in e_ if abs(p[1]) < R_STAR - .055]
     st = g.cut(g.extrude(lens, F_STAR[0], F_STAR[1], ch=.02), g.box(-.1265, .1265, -.1265, .1265, -1, 1))
-    ang = math.atan2(M[:, 1] @ _p1, M[:, 0] @ _p1)          # 方身的方向
-    A.add("FR_PiStar", L(st.rot("z", math.degrees(ang)).move(*STAR, 0)), W(*STAR, sum(F_STAR) / 2), parent=ss.name, bevel=0)
+    it = A.add("FR_PiStar", L(st.move(*STAR, 0)), W(*STAR, sum(F_STAR) / 2), parent=ss.name, bevel=0)
+    A.route(it, [E3 * .6, NF])                              # 軸退走之後，直立的星輪往上提過前橫條，再往前拿
 
     # 驅動軸 D-2512 ＋ 叉頭 D-2505，以銷 D-2182 固定
     xe = XP + W_PUL / 2 - J[0]
@@ -340,6 +348,7 @@ def _drive_train(A, br):
     A.drive(sh, "rz", "drive", lambda t: W_PI * t, [0, 1], extend=True)
     A.turn(sh, X)
     hd = A.add("FR_PiDriveHead", _fork(.247, R_SH + .001), J, R2, parent=sh.name, local=True, bevel=0)
+    A.route(hd, [X * .2, np.cross(X, _p2)])                 # 軸抽走後先往右退出十字塊的銷，再沿兩叉臂之間的開口方向拿走
     v = R2 @ np.array((0, 1.0, 0))
     c = J + X * (E_HEAD - .1235)
     A.pin("FR_PiHeadPin", .09375, c - v * .2344, c + v * .2344, through=[hd.name, sh.name], parent=hd.name, fit=.0005)
@@ -381,45 +390,53 @@ def _vee(A, part, c, hw, ro, rp, bore, parent):
 
 
 def _belt(A, c1, r1, c2, r2):
-    """交叉圓皮帶 D-4480：分成兩段（各包一個輪子的弧加一股直線），拆解時才脫得出 V 槽；兩股在交叉處沿 X 錯開。"""
+    """交叉圓皮帶 D-4480：兩股在交叉處沿 X 錯開。實機是一條、用鉤 C-476 接成圈；為了拆解動畫在交叉處分成兩段，各包住一個輪子。
+
+    拆的時候包住輪子的弧撐大到兩股平行（皮帶可撓，弧長不變），再背著對面的輪子抽出來，全程不碰 V 槽。"""
     r1, r2 = r1 + .002, r2 + .002
-    gm = math.log(.5) / math.log(r1 / (r1 + r2))            # 讓錯開量的峰值落在交叉點上
-    d = c2 - c1
-    D = float(np.hypot(*d))
-    u = d / D
-    n = np.array((-u[1], u[0]))
-    s = (r1 + r2) / D
-    mp, mm = u * s + n * math.sqrt(1 - s * s), u * s - n * math.sqrt(1 - s * s)
-
-    def arc(c, r, m0, mid, m1):
-        a0, am, a1 = (math.atan2(q[1], q[0]) for q in (m0, mid, m1))
-        d1 = (am - a0 + math.pi) % (2 * math.pi) - math.pi
-        d2 = (a1 - am + math.pi) % (2 * math.pi) - math.pi
-        return [(XP, c[0] + r * math.cos(a0 + d1 * t), c[1] + r * math.sin(a0 + d1 * t)) for t in np.linspace(0, 1, 28)] + \
-               [(XP, c[0] + r * math.cos(am + d2 * t), c[1] + r * math.sin(am + d2 * t)) for t in np.linspace(0, 1, 28)[1:]]
-
-    def run(p, q, off):
-        return [(XP + off * math.sin(math.pi * t ** gm) ** 2, *(p + (q - p) * t)) for t in np.linspace(0, 1, 26)[1:-1]]
+    D = float(np.hypot(*(c2 - c1)))
+    u, s = (c2 - c1) / D, (r1 + r2) / D
+    wrap, run = math.pi / 2 + math.asin(s), D * math.sqrt(1 - s * s)        # 由輪子背面到切點的張角、一股的長度
+    tc = r1 / (r1 + r2)                                     # 交叉點在一股上的位置（由疊字器端量）
+    gm = math.log(.5) / math.log(tc)                        # 讓錯開量的峰值落在交叉點上
     k0 = -(R_BELT + .012)                                   # 哪一股在左：照 Figs. 11、12 的股線（反過來時殘差大一倍）
-    pts = arc(c1, r1, mp, -u, mm) + run(c1 + mm * r1, c2 - mm * r2, k0) + arc(c2, r2, -mm, u, -mp) + run(c1 + mp * r1, c2 - mp * r2, -k0)[::-1]
-    na, nr, k = 55, 24, 4
-    up, dn = pts[k:na + nr + k + 1], pts[na + nr + k:] + pts[:k + 1]
-    v1, v2 = (c2 - mm * r2) - (c1 + mm * r1), (c1 + mp * r1) - (c2 - mp * r2)
-    v1, v2 = v1 / np.linalg.norm(v1), v2 / np.linalg.norm(v2)
-    a = 7 * D2R
-    v1, v2 = (np.array((q[0] * math.cos(a) - q[1] * math.sin(a), q[0] * math.sin(a) + q[1] * math.cos(a))) for q in (v1, v2))
-    for q, c, w in ((up, c1, -v1), (dn, c2, -v2)):
-        q = [np.array(p) for p in q]
-        for i, j in ((0, 1), (-1, -2)):
-            q[i] = q[i] + (q[j] - q[i]) * .006 / np.linalg.norm(q[j] - q[i])
-        A.route(A.add("FR_PiBelt", g.sweep([tuple(p) for p in q], g.circle(0, 0, R_BELT, 14), ref=(1, 0, 0)), at=(XP, *c), bevel=0, parent="FR_PiBracket"), [(0, *(w * 4))])
+    off = lambda t: k0 * math.sin(math.pi * t ** gm) ** 2
+    grow = wrap / (math.pi / 2)
+
+    def half(c, back, r, dc, tt):
+        """一段的中心線：(正常位置, 撐開的位置, 每點切線轉的角度)。dc：切點到交叉點的長度；tt：離切點的距離 → 股上的位置。"""
+        e2 = np.array((-back[1], back[0]))                  # X × back
+        out = []
+        legs = np.linspace(dc - .006, 0, 15)[:-1]
+        for side, ds in ((-1, legs), (0, np.linspace(-wrap, wrap, 45)), (1, legs[::-1])):
+            for q in ds:
+                a, d, x = (q, 0.0, 0.0) if side == 0 else (side * wrap, q, side * off(tt(q)))
+                row = []
+                for b, rr, kx in ((a, r, 1), (a / grow, r * grow, .3)):         # 撐開後兩股已分開，錯開量收回，才過得了輪槽
+                    p = c + back * (r - rr) + (back * math.cos(b) + e2 * math.sin(b)) * rr + (e2 * math.cos(b) - back * math.sin(b)) * d * (side or 1)
+                    row.append((XP + x * kx, *p))
+                out.append((*row, a / grow - a))
+        return np.array([o[0] for o in out]), np.array([o[1] for o in out]), np.array([o[2] for o in out])
+
+    def loosen(p, q, a):
+        """正常位置的頂點 → 撐開的位置：每個頂點屬於離它最近的那個截面。"""
+        def fn(w):
+            i = np.array([int(np.argmin(((p - v) ** 2).sum(1))) for v in w])
+            d, ca, sa = w - p[i], np.cos(a[i]), np.sin(a[i])
+            return q[i] + np.stack([d[:, 0], d[:, 1] * ca - d[:, 2] * sa, d[:, 1] * sa + d[:, 2] * ca], 1)
+        return fn
+    for c, back, r, dc, tt in ((c1, -u, r1, tc * run, lambda d: d / run), (c2, u, r2, (1 - tc) * run, lambda d: 1 - d / run)):
+        p, q, a = half(c, back, r, dc, tt)
+        it = A.add("FR_PiBelt", g.sweep([tuple(v) for v in p], g.circle(0, 0, R_BELT, 14), ref=(1, 0, 0)), at=(XP, *(c + back * r)), bevel=0, parent="FR_PiBracket")
+        A.snap(it, loosen(p, q, a))
+        A.route(it, [(0, *back)])
     A.touch("FR_PiBelt", "FR_PiPulley", "圓皮帶壓在 V 槽裡", .10)
     A.touch("FR_PiBelt", "FR_PiDrivePulley", "圓皮帶壓在 V 槽裡", .10)
 
 
 # ── 雜字軟管 D-4584 ──────────────────────────────────────────────
 # 中心線的三次 B 樣條控制點：四張照片的讀數（±.3 吋）加上型錄長度 29 7/8 吋一起擬合，最小彎曲半徑 6.4 吋 B
-# 中段再往右 .24 吋讓開分類器皮帶（右面 X 35.67），上端對正滑槽 J-1869 的出口
+# 中段再往右 .24 吋讓開分類器皮帶的惰輪（右面 X 35.67；皮帶右面 X 35.50），上端對正滑槽 J-1869 的出口
 HOSE_CP = np.array([(31.114, -15.262, 44.293), (31.485, -14.977, 46.832), (32.584, -12.821, 49.267), (34.757, -8.909, 52.84), (36.38, -3.90, 57.05), (36.42, 1.919, 60.316),
                     (35.60, 5.33, 63.60), (33.96, 5.34, 66.95)])
 Z_MOUTH = 66.85                                    # 上口（斗）頂緣，罩住滑槽出口 .15 吋
@@ -427,6 +444,7 @@ S_EXT = .47                                        # 下口末端
 S_HOSE, L_LOWER, L_UPPER = 1.15, 13.5, 16.375      # 軟管下端 B；下節 D-2743、上節 D-2965 的長度 A
 R_HOSE, RI_HOSE, HOSE_PITCH = .47, .405, .19       # 外、內半徑、螺旋節距 B：照片與 C51-2 p.374
 S_LOW, S_MID, S_UP = 2.02, 21.11, 29.3             # 下、中、上夾的弧長位置 B：照片
+SNAP = 1.15                                        # 彈性夾拆裝時撐開的倍率（最大應變約 .65 %，彈簧鋼片的彈性範圍內）
 
 
 class _Path:
@@ -506,15 +524,11 @@ def _strip(*secs):
     return m.flip() if g.signed_volume(m) < 0 else m
 
 
-def _ears(B, c, r, z0, z1, gap, t, ln, d):
-    """夾圈開口兩側的耳片（沿 u 伸出、互相平行），回傳 (網格, 孔心)。上下緣各退 .003，不和箍的端面共面（共面會切出碎邊）。"""
-    m, r0 = [], r + .004                                    # 根部只到箍的厚度裡，不伸進管子
-    for sg in (1, -1):
-        a, b = sorted((sg * gap / 2, sg * (gap / 2 + t)))
-        e = g.fillet([(r0, z0 + .003), (r + ln, z0 + .003), (r + ln, z1 - .003), (r0, z1 - .003)], [0, .06, .06, 0])
-        m.append(g.extrude(e, a, b).xf(np.stack([B[:, 0], B[:, 2], -B[:, 1]], 1), c))
-    h = c + B[:, 0] * (r + ln - .14) + B[:, 2] * (z0 + z1) / 2
-    return [q.flip() if g.signed_volume(q) < 0 else q for q in m], h
+def _wing(B, c, e, r, ln, w, gp, t, fr):
+    """半圓箍一側（e＝±1，沿 B 第二軸）的耳片：平行分模面、離分模面 gp、厚 t，伸到半徑 r + ln。根部只到箍的厚度裡，不伸進管子。"""
+    q = g.fillet([(r + .004, -w / 2), (r + ln, -w / 2), (r + ln, w / 2), (r + .004, w / 2)], [0, fr, fr, 0])
+    m = g.extrude(q, gp, gp + t).xf(np.stack([B[:, 1] * e, B[:, 2], B[:, 0]], 1), c)
+    return m.flip() if g.signed_volume(m) < 0 else m
 
 
 def _tube(A, br):
@@ -542,39 +556,44 @@ def _tube(A, br):
     rs = .3965                                              # 插入段外半徑：軟管內壁是 20 邊形，內切半徑 .400
     rg = [(S_EXT, .385, .52), (S_EXT + .34, .39, .47), (S_HOSE - .02, rs, rs), (S_HOSE + .40, rs, rs)]
     ex = g.cut(g.loft([oval(*q) for q in rg]), g.loft([oval(s + d, a - th, b - th) for (s, a, b), d in zip(rg, (-.1, 0, 0, .1))]))
-    A.add("FR_PiTubeExtension", ex, HOSE.at(S_HOSE - .3)[0], parent=lo.name, bevel=0)
+    A.out(A.add("FR_PiTubeExtension", ex, HOSE.at(S_HOSE - .3)[0], parent=lo.name, bevel=0), -HOSE.at(S_HOSE + .2)[1])
     rg = [(se - .45, rs, rs, 2.0), (se + .02, rs, rs, 2.0), (se + .60, .42, .50, 2.4), (se + 1.2, .455, .65, 3.4), (HOSE.L, .49, .78, 5.0), (HOSE.L + .5, .49, .80, 5.0)]
     fu = g.cut(g.loft([oval(s, a, b, e, swap=True) for s, a, b, e in rg]),
                g.loft([oval(s + d, a - th, b - th, e, swap=True) for (s, a, b, e), d in zip(rg, (-.1, 0, 0, 0, 0, .1))]), g.box(30, 38, 0, 10, Z_MOUTH, 70))
-    A.add("FR_PiTubeEntrance", fu, HOSE.at(se + .5)[0], parent=up.name, bevel=0)
+    A.out(A.add("FR_PiTubeEntrance", fu, HOSE.at(se + .5)[0], parent=up.name, bevel=0), HOSE.at(se - .2)[1])
 
-    # 接合夾 D-3281：兩道箍各夾一節管端，背面一片連板；兩支螺絲各帶一個方螺帽、一個鎖緊螺帽
+    # 接合夾 D-3281：兩片相同的半圓夾，各有兩道半圓箍（各夾一節管端）與一片連板；四支螺絲穿過兩側耳片把兩片夾緊，
+    # 各帶一個方螺帽、一個鎖緊螺帽（C51-2 pp.372、374 的圖）
     c, T, _, _ = HOSE.at(sj)
-    r0, t, gap, w, dz = R_HOSE + .003, .035, .08, .30, .33
-    ref = np.array((.55, -.75, .3))
-    a = math.degrees(math.asin((gap / 2 + t / 2) / r0))
-    ms, hs = [], []
-    for sg in (-1, 1):                                      # 管子在這裡是彎的：兩道箍各自對準所在位置的管軸
-        cb, Tb, _, _ = HOSE.at(sj + sg * dz)
-        sh, B = _shell(cb, Tb, ref, a, 360 - a, r0, r0 + t, -w / 2, w / 2, 60)
-        e, h = _ears(B, cb, r0, -w / 2, w / 2, gap, t, .32, .125)
-        ms += [sh] + e
-        hs.append((h, B))
-    ms.append(_shell(c, T, ref, 148, 212, r0 + .012, r0 + t - .004, -dz, dz)[0])          # 連板內外面都不和兩道箍共面（共面會切出碎邊）
-    cl = A.add("FR_PiTubeClamp", g.union(*ms), c, parent=up.name, bevel=0)
-    q = gap / 2 + t
+    r0, t, gp, w, dz = R_HOSE + .003, .035, .020, .35, .52
+    nc = np.array((-.39, -.505, .768))                      # 螺絲頭的朝向：EP31 Fig. 11
+    ae = 90 - math.degrees(math.asin((gp + .008) / r0))
+    cl, hs = [], []
+    for sg in (1, -1):
+        ms = [_shell(c, T, nc * sg, -28, 28, r0 + .006, r0 + t - .006, -dz, dz)[0]]         # 連板內外面都不和兩道箍共面（共面會切出碎邊）
+        for q in (-dz, dz):                                 # 管子在這裡是彎的：兩道箍各自對準所在位置的管軸
+            cb, Tb, _, _ = HOSE.at(sj + q)
+            sh, B = _shell(cb, Tb, nc * sg, -ae, ae, r0, r0 + t, -w / 2, w / 2, 40)
+            ms += [sh] + [_wing(B, cb, e, r0, .405, .33, gp, t, .07) for e in (1, -1)]
+            if sg > 0:
+                hs += [(cb + B[:, 1] * e * (r0 + .225), B) for e in (1, -1)]
+        cl.append(A.add("FR_PiTubeClamp", g.union(*ms), c + nc * sg * r0, parent=up.name, bevel=0).name)
+    q = gp + t
     for h, B in hs:
-        v = B[:, 1]
-        A.screw("FR_PiTubeClampScrew", .125, .375, h + v * q, -v, "round", through=[cl.name], parent=cl.name)
+        v = B[:, 0]
+        A.screw("FR_PiTubeClampScrew", .125, .375, h + v * q, -v, "round", through=cl, parent=cl[0])
         for part, z0, z1, af, k in (("FR_PiTubeClampNut", q + .001, q + .096, 7 / 64, 4), ("FR_PiTubeLockNut", q + .098, q + .1605, .125, 6)):
             R = np.stack([B[:, 2], np.cross(-v, B[:, 2]), -v], 1)
             hr = af / math.cos(math.pi / k)
             nt = g.cut(g.extrude([(hr * math.cos(2 * math.pi * (i + .5) / k), hr * math.sin(2 * math.pi * (i + .5) / k)) for i in range(k)], z0, z1, ch=.008), g.hole((0, 0, 0), (0, 0, .4), .0645, 20))
-            A.add(part, nt.xf(R, h), h - v * z0, parent=cl.name, bevel=0)
+            A.add(part, nt.xf(R, h), h - v * z0, parent=cl[1], bevel=0)
 
     _clip_lower(A, br)
     _clip_mid(A, arch)
     _clip_upper(A, arch)
+    # 拆法：接合夾鬆開後，下節由撐開的下夾往前退出（開口撐開後略偏左）；上節連同上夾一起離開拱架，先順著管子退下來讓斗口離開滑槽，再由撐開的中夾往右退出
+    A.unit("雜字軟管下節", [lo.name], [(-.15, -1, 0)])
+    A.unit("雜字軟管上節", [up.name, "FR_PiTubeClipUpper"], [(0, -.380, -.241), (1, 0, 0)])
 
 
 def _clip_lower(A, br):
@@ -612,6 +631,7 @@ def _clip_lower(A, br):
     lk = _strip((W(-.2925, 3.69, f1 - t / 2), E1 * .7125, NF * t / 2), (p1, E1 * .665, bis * t / 2), (p1 + (p3 - p1) * .82, (E1 + wv) / 2 * .21, n1 * t / 2),
                 (p3, wv * .19, -dr * t / 2 * .96), (c - T * .10 + dr * rm, wv * .17, -dr * t / 2 * .90))
     it = A.add("FR_PiTubeClipLower", g.union(foot, lk, sh), c, parent=br.name, bevel=0)
+    A.snap(it, g.spring_open(c, T, -o, rm, ((90 + dv) * D2R,) * 2, SNAP, t / 2 + .01, math.atan2(dr @ np.cross(T, -o), -(dr @ o))))      # 頸部接在夾圈側面，那裡不動
     for s in (-.69, .31):
         A.screw("FR_PiTubeScrew", .164, .25, W(s, 3.10, f1 - t), NF, "round", through=[it.name], into=br.name, parent=it.name)
 
@@ -632,8 +652,9 @@ def _clip_mid(A, arch):
     n = np.array((0, t / 2, 0))
     p1 = c + nx * (r0 + .025)
     lk = _strip(((x1 - .1, y1 - t / 2, z), (0, 0, .37), n), ((x1, y1 - t / 2, z), (0, 0, .37), n), ((x1 + .32, y1 - t / 2 + .10, z), np.array((0, .06, .29)), n * .95 + X * .010),
-                (p1 - B[:, 1] * 0 - np.array((0, 1.0, 0)) * .16 + nx * .03, T * .21, -B[:, 1] * 0 + nx * .025), (p1, T * .20, nx * .022))
+                (p1 - np.array((0, .16, 0)) + nx * .03, T * .21, nx * .025), (p1, T * .20, nx * .022))
     it = A.add("FR_PiTubeClipMid", g.union(pt, lk, sh), (x0 + .5, y1, z), parent=arch, bevel=0)
+    A.snap(it, g.spring_open(c, T, nx, r0 + .025, (125 * D2R,) * 2, SNAP, .035))
     for dz in (-.185, .185):
         A.screw("FR_PiTubeScrew", .164, .25, (x0 + .30, y1 - t, z + dz), (0, 1, 0), "round", through=[it.name], into=arch, parent=it.name)
 
@@ -648,13 +669,10 @@ def _clip_upper(A, arch):
     nd = nd / np.linalg.norm(nd)
     hs = []
     for sg, part in ((1, "FR_PiTubeClipUpper"), (-1, "FR_PiTubeClipPlate")):
-        sh, B = _shell(c, T, nd * sg, -88.5, 88.5, r0, r0 + t, -w / 2, w / 2, 30)
+        sh, B = _shell(c, T, nd * sg, -87.5, 87.5, r0, r0 + t, -w / 2, w / 2, 30)
         ms = [sh]
-        for e in (1, -1):                                   # 兩側耳片：平行分模面，離中心面 .012
-            q = g.fillet([(r0 - .01, -w / 2), (r0 + .36, -w / 2), (r0 + .36, w / 2), (r0 - .01, w / 2)], [0, .16, .16, 0])
-            m = g.extrude(q, .012, .012 + t).xf(np.stack([B[:, 1] * e, B[:, 2], np.cross(B[:, 1] * e, B[:, 2])], 1) if np.cross(B[:, 1] * e, B[:, 2]) @ (nd * sg) > 0 else
-                                               np.stack([B[:, 1] * e, B[:, 2], nd * sg], 1), c)
-            ms.append(m.flip() if g.signed_volume(m) < 0 else m)
+        for e in (1, -1):                                   # 兩側耳片：離中心面 .012
+            ms.append(_wing(B, c, e, r0, .36, w - .008, .012, t, .16))
             if sg < 0:
                 hs.append(c + B[:, 1] * e * (r0 + .19) + nd * sg * (.012 + t))
         if sg > 0:
@@ -668,12 +686,13 @@ def _clip_upper(A, arch):
             ms.append(_strip((a, wd * .315, n), (b, wd * .315, n), (b + d * .35 + X * .10, wd * .30, n), (top + nd * .32 - T * .12 - d * .30, wd * .22 + T * .06, n * .8 - nd * .01),
                              (top + nd * .02, T * .25, -nd * t * .45), (top - nd * .012, T * .24, -nd * t * .25)))
             it = A.add(part, g.union(*ms), b, parent=arch, bevel=0)
+            A.out(it, nd)                                   # 壓板拆掉後，托側往背面離開軟管
             for k in (.32, 1.62):
                 A.screw("FR_PiTubeScrew", .164, .25, a + d * k + X * t / 2, -X, "round", through=[it.name], into=arch, parent=it.name)
         else:
             pt = A.add(part, g.union(*ms), c + nd * sg * r0, parent=it.name, bevel=0)
     for h in hs:
-        A.screw("FR_PiTubeClipScrew", .138, .625, h, nd, "round", through=[pt.name], into=it.name, parent=pt.name)
+        A.after(A.screw("FR_PiTubeClipScrew", .138, .625, h, nd, "round", through=[pt.name], into=it.name, parent=pt.name), arch)      # 夾著軟管一起離開拱架之後才鬆
 
 
 # ── 雜字盒 J-3198 與托架 J-3550 ──────────────────────────────────
@@ -685,7 +704,7 @@ def _sorts(A, br):
     bx = lambda m: L(m.xf(BOX_R, BOX0))                         # (u, v, n) → 世界
     wl = lambda m: L(m.xf(BOX_A, BOX0))                         # (u, h', f') → 世界
     at = lambda *p: W(*(BOX0 + BOX_R @ np.array(p, float)))
-    cq, sq = math.cos(-18 * D2R), math.sin(-18 * D2R)
+    cq, sq = math.cos(BOX_TILT * D2R), math.sin(BOX_TILT * D2R)
     vn = lambda h, f: (h * cq + f * sq, f * cq - h * sq)        # (h', f') → (v, n)
 
     # 盒子：薄壁盒，五片斜隔片（上緣在盒口下 .6 吋、下緣到底），上面四層再用四片直隔片隔開，右端是一條窄欄

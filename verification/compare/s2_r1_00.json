@@ -1,34 +1,320 @@
 {
- "stage": 2, "round": 1, "mechanism": "00", "date": "2026-12-23", "by": "主控",
+ "stage": 2,
+ "round": 1,
+ "mechanism": "00",
+ "date": "2026-12-23",
+ "by": "主控",
  "pairs": [
-  {"photo": "research/refimg/ep31_hi/p016.jpg", "source": "EP31 Fig. 6（右側）", "crop": [300, 230, 1720, 2160], "view": "photo_h6", "state": "cam=0", "hide": []},
-  {"photo": "research/refimg/ep31_hi/p022.jpg", "source": "EP31 Fig. 9（右前）", "crop": [170, 230, 1870, 2270], "view": "photo_h9", "state": "cam=0", "hide": []},
-  {"photo": "research/refimg/ep31_hi/p026.jpg", "source": "EP31 Fig. 11（右後）", "crop": [240, 230, 1850, 2150], "view": "photo_h11", "state": "cam=0", "hide": []},
-  {"photo": "research/refimg/ep31_hi/p018r.jpg", "source": "EP31 Fig. 7（後上方）", "crop": [150, 160, 2280, 1810], "view": "photo_h7", "state": "cam=0", "hide": []},
-  {"photo": "research/refimg/ep31_hi/p024r.jpg", "source": "EP31 Fig. 10（左側，字模庫在換庫位置）", "crop": [175, 200, 2320, 1860], "view": "photo_h10", "state": "cam=0", "hide": []},
-  {"photo": "research/refimg/ep31_hi/p014.jpg", "source": "EP31 Fig. 5（正面左半）", "crop": [180, 230, 1860, 2200], "view": "photo_h5", "state": "cam=0", "hide": []},
-  {"photo": "research/refimg/ep31_hi/p028.jpg", "source": "EP31 Fig. 12（左前）", "crop": [225, 230, 1850, 2100], "view": "photo_h12", "state": "cam=0", "hide": []},
-  {"photo": "research/refimg/ep31_hi/p008.jpg", "source": "EP31 Fig. 1（後面，裝配中的機架）", "crop": [230, 180, 1830, 2270], "view": "photo_h1", "state": "cam=0", "hide": []},
-  {"photo": "research/refimg/line49_hi/p004.jpg", "source": "LINE49 p.4（整機正面）", "crop": [330, 100, 1750, 2000], "view": "photo_h49", "state": "cam=0", "hide": []}
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6（右側）",
+   "crop": [
+    300,
+    230,
+    1720,
+    2160
+   ],
+   "view": "photo_h6",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_01.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9（右前）",
+   "crop": [
+    170,
+    230,
+    1870,
+    2270
+   ],
+   "view": "photo_h9",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（右後）",
+   "crop": [
+    240,
+    230,
+    1850,
+    2150
+   ],
+   "view": "photo_h11",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7（後上方）",
+   "crop": [
+    150,
+    160,
+    2280,
+    1810
+   ],
+   "view": "photo_h7",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10（左側，字模庫在換庫位置）",
+   "crop": [
+    175,
+    200,
+    2320,
+    1860
+   ],
+   "view": "photo_h10",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（正面左半）",
+   "crop": [
+    180,
+    230,
+    1860,
+    2200
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_06.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（左前）",
+   "crop": [
+    225,
+    230,
+    1850,
+    2100
+   ],
+   "view": "photo_h12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_07.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1（後面，裝配中的機架）",
+   "crop": [
+    230,
+    180,
+    1830,
+    2270
+   ],
+   "view": "photo_h1",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_08.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 p.4（整機正面）",
+   "crop": [
+    330,
+    100,
+    1750,
+    2000
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r1_00_09.jpg"
+  }
  ],
  "diffs": [
-  {"id": "s2r1-00-01", "severity": "major", "text": "拱架左腳：照片（Figs. 7、11）是一塊右緣 X 16.5、上緣 Z 47.4、下緣 Z 39.8、右下有缺口的腳板，接兩片水平三角肋（Z 42.2、46.7，尖端 X 13）；模型是一整塊 X 14.2 為止、高到 Z 50.2 的平板，螺栓高了 2.5 吋", "status": "fixed", "resolution": "依 Figs. 7、11 交會重做腳板、兩片三角肋、一片直肋與腿外板後緣的突出；四支 5/8 螺栓與定位銷移到量得的位置，立柱右後翼跟著改到 X 16.55"},
-  {"id": "s2r1-00-02", "severity": "major", "text": "拱架橫腹板下緣：照片在 X 16.6–26.8 之間是 Z 46.95 的平直邊，以下是空的；模型在 X 23–27 往下斜到 Z 43.6，把右腳連成一片", "status": "fixed", "resolution": "下緣改平直，右腳底翼板由 X 26.8 開始，頂面往後斜下（41.75→41.0）"},
-  {"id": "s2r1-00-03", "severity": "major", "text": "拱架左腿後面：照片（Fig. 7）有一片與架板後緣同平面、寬約 1.8 吋的翼板，下段後緣直下；模型沒有後翼板，後緣在 Z 47 縮到 Y 1.9", "status": "fixed", "resolution": "加後翼板（X 6.05–7.70），左腿另用一份後緣表（Y 3.15 直下）；外側補上凸墊與四個孔（Fig. 10）"},
-  {"id": "s2r1-00-04", "severity": "major", "text": "右前導引托架（Fig. 6 的 24 號）：照片的側板外面在 X 31.25、罩面 X 32.2，前半是空心圓角罩，有 D 形窗與兩個方形加工座；模型在 X 31.9–32.25 是實心凸塊，位置偏右約 1 吋，後腳用兩支外露六角螺栓鎖在腿上", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-05", "severity": "major", "text": "字模庫升降機構（Figs. 6、7、11）：照片在升降軸左右各有一個直徑約 6 吋、有螺絲圓蓋的彈簧筒，中間是斜置的圓筒形軸殼與兩個圓角耳座；模型是外露的齒輪與齒條加兩個小卷筒，位置高約 5 吋", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-06", "severity": "major", "text": "庫框（Fig. 7 的 15 號）：照片是有深肋交叉成格的鑄鐵框；模型是平板加直條", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-07", "severity": "major", "text": "字模庫左側（Fig. 10）：升降連桿長、中、短三種（1–3 號）、短連桿安全托架（4 號）、下軸與手柄（6 號）、有弧形窗的左前導引托架（5 號）、字體指示托架與四個刻度盤（8 號）、指示桿（9 號）；模型缺指示托架與指示桿，連桿與托架形狀不同", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-08", "severity": "major", "text": "字模庫入口托架（Fig. 6 的 5 號）是一大片有圓孔的板，並帶分配螺桿護罩的三支操作桿（3、4、23 號）與連桿（6 號）；模型沒有這片板，操作桿缺或太小", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-09", "severity": "major", "text": "組字入口蓋（Fig. 12 的 10 號；LINE49 也看得到）是橫過庫口前面的寬長條，附掛鉤；模型沒有", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-10", "severity": "major", "text": "第一升降滑座（Fig. 5 的 13 號）：照片是由頭部一路延伸到夾口架下方的長鑄件，中段有長圓形凹槽、下段有窗；模型只有短短的頭部，到夾口架就結束", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-11", "severity": "major", "text": "夾口架（Fig. 5）：照片左側開放，看得到模盤齒圈、導座與桿件，右側是大型刀座（2 號，附刻度盤）與字條寬度調整件（3 號）；模型是封閉的開槽平板，刀座太小", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-12", "severity": "minor", "text": "左下的金屬盤（EP31 稱 Metal Pan；Fig. 5、LINE49 左下的暗色盒）模型沒有；出條盤的形狀也不同", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-13", "severity": "minor", "text": "鍵帽只佔照片鍵帽面積的一半左右；曲柄臂太粗，手把位置偏；Fig. 6 指出曲柄定位時應直立", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-14", "severity": "minor", "text": "傳送滑道與面板架中段（Fig. 5）：照片有弧形護片與鏤空的框；模型在同一處是平的封閉板；第二升降移轉護蓋（30 號）外形不同", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-15", "severity": "minor", "text": "Fig. 1 立柱後壁有一個圓角大窗，窗邊是傳送桿的空氣緩衝筒（29 號）；模型後壁是實的", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-16", "severity": "minor", "text": "底座後方兩個彈簧座在 Fig. 1 低得多（彈簧下端接近底座下緣）；模型的座在底座頂面附近", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-17", "severity": "minor", "text": "馬達（Fig. 11）的位置與外形要重新比對：照片在主驅動輪旁是一個有銘牌的深色圓筒", "status": "open", "resolution": ""},
-  {"id": "s2r1-00-18", "severity": "minor", "text": "整機缺小件：後踏板、工作燈與托架、冷卻水管、左腿外側的電源插座與軟管、右前罩頂的小燈泡", "status": "open", "resolution": ""}
- ]
+  {
+   "id": "s2r1-00-01",
+   "severity": "major",
+   "text": "拱架左腳：照片（Figs. 7、11）是一塊右緣 X 16.5、上緣 Z 47.4、下緣 Z 39.8、右下有缺口的腳板，接兩片水平三角肋（Z 42.2、46.7，尖端 X 13）；模型是一整塊 X 14.2 為止、高到 Z 50.2 的平板，螺栓高了 2.5 吋",
+   "status": "fixed",
+   "resolution": "依 Figs. 7、11 交會重做腳板、兩片三角肋、一片直肋與腿外板後緣的突出；四支 5/8 螺栓與定位銷移到量得的位置，立柱右後翼跟著改到 X 16.55"
+  },
+  {
+   "id": "s2r1-00-02",
+   "severity": "major",
+   "text": "拱架橫腹板下緣：照片在 X 16.6–26.8 之間是 Z 46.95 的平直邊，以下是空的；模型在 X 23–27 往下斜到 Z 43.6，把右腳連成一片",
+   "status": "fixed",
+   "resolution": "下緣改平直，右腳底翼板由 X 26.8 開始，頂面往後斜下（41.75→41.0）"
+  },
+  {
+   "id": "s2r1-00-03",
+   "severity": "major",
+   "text": "拱架左腿後面：照片（Fig. 7）有一片與架板後緣同平面、寬約 1.8 吋的翼板，下段後緣直下；模型沒有後翼板，後緣在 Z 47 縮到 Y 1.9",
+   "status": "fixed",
+   "resolution": "加後翼板（X 6.05–7.70），左腿另用一份後緣表（Y 3.15 直下）；外側補上凸墊與四個孔（Fig. 10）"
+  },
+  {
+   "id": "s2r1-00-04",
+   "severity": "major",
+   "text": "右前導引托架（Fig. 6 的 24 號）：照片的側板外面在 X 31.25、罩面 X 32.2，前半是空心圓角罩，有 D 形窗與兩個方形加工座；模型在 X 31.9–32.25 是實心凸塊，位置偏右約 1 吋，後腳用兩支外露六角螺栓鎖在腿上",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-05",
+   "severity": "major",
+   "text": "字模庫升降機構（Figs. 6、7、11）：照片在升降軸左右各有一個直徑約 6 吋、有螺絲圓蓋的彈簧筒，中間是斜置的圓筒形軸殼與兩個圓角耳座；模型是外露的齒輪與齒條加兩個小卷筒，位置高約 5 吋",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-06",
+   "severity": "major",
+   "text": "庫框（Fig. 7 的 15 號）：照片是有深肋交叉成格的鑄鐵框；模型是平板加直條",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-07",
+   "severity": "major",
+   "text": "字模庫左側（Fig. 10）：升降連桿長、中、短三種（1–3 號）、短連桿安全托架（4 號）、下軸與手柄（6 號）、有弧形窗的左前導引托架（5 號）、字體指示托架與四個刻度盤（8 號）、指示桿（9 號）；模型缺指示托架與指示桿，連桿與托架形狀不同",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-08",
+   "severity": "major",
+   "text": "字模庫入口托架（Fig. 6 的 5 號）是一大片有圓孔的板，並帶分配螺桿護罩的三支操作桿（3、4、23 號）與連桿（6 號）；模型沒有這片板，操作桿缺或太小",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-09",
+   "severity": "major",
+   "text": "組字入口蓋（Fig. 12 的 10 號；LINE49 也看得到）是橫過庫口前面的寬長條，附掛鉤；模型沒有",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-10",
+   "severity": "major",
+   "text": "第一升降滑座（Fig. 5 的 13 號）：照片是由頭部一路延伸到夾口架下方的長鑄件，中段有長圓形凹槽、下段有窗；模型只有短短的頭部，到夾口架就結束",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-11",
+   "severity": "major",
+   "text": "夾口架（Fig. 5）：照片左側開放，看得到模盤齒圈、導座與桿件，右側是大型刀座（2 號，附刻度盤）與字條寬度調整件（3 號）；模型是封閉的開槽平板，刀座太小",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-12",
+   "severity": "minor",
+   "text": "左下的金屬盤（EP31 稱 Metal Pan；Fig. 5、LINE49 左下的暗色盒）模型沒有；出條盤的形狀也不同",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-13",
+   "severity": "minor",
+   "text": "鍵帽只佔照片鍵帽面積的一半左右；曲柄臂太粗，手把位置偏；Fig. 6 指出曲柄定位時應直立",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-14",
+   "severity": "minor",
+   "text": "傳送滑道與面板架中段（Fig. 5）：照片有弧形護片與鏤空的框；模型在同一處是平的封閉板；第二升降移轉護蓋（30 號）外形不同",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-15",
+   "severity": "minor",
+   "text": "Fig. 1 立柱後壁有一個圓角大窗，窗邊是傳送桿的空氣緩衝筒（29 號）；模型後壁是實的",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-16",
+   "severity": "minor",
+   "text": "底座後方兩個彈簧座在 Fig. 1 低得多（彈簧下端接近底座下緣）；模型的座在底座頂面附近",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-17",
+   "severity": "minor",
+   "text": "馬達（Fig. 11）的位置與外形要重新比對：照片在主驅動輪旁是一個有銘牌的深色圓筒",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-18",
+   "severity": "minor",
+   "text": "整機缺小件：後踏板、工作燈與托架、冷卻水管、左腿外側的電源插座與軟管、右前罩頂的小燈泡",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-19",
+   "severity": "minor",
+   "text": "曲柄（Figs. 9、12）：照片由大型錐形殼末端的圓頂轂往下垂，細臂略成 S 形、球形手把在下端；模型的臂朝上、直而粗",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-20",
+   "severity": "minor",
+   "text": "分配螺桿與字模庫入口之間（Fig. 11）：照片有兩排梳狀齒與五支月牙形臂；模型是一片平滑的弧板加銅片",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-21",
+   "severity": "minor",
+   "text": "分配機構驅動端（Fig. 11）：照片是多道溝槽的階梯皮帶輪，下方有寬的水平托板；模型是一片開槽的薄皮帶輪",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-22",
+   "severity": "minor",
+   "text": "左夾口楔的彈簧（Fig. 5 的 16 號）：照片在最左側外露、長約 12.7 吋；模型被夾口架遮住",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-23",
+   "severity": "minor",
+   "text": "雜字軟管上端（Fig. 11）：照片是平滑的管插進一個帶法蘭螺絲的寬扁漏斗；模型的入口漏斗較窄，要近距離再比",
+   "status": "open",
+   "resolution": ""
+  },
+  {
+   "id": "s2r1-00-24",
+   "severity": "minor",
+   "text": "中間軸兩端的油脂杯（Fig. 6 的 19、20 號）與其他軸承的油脂杯、油管；模型沒有",
+   "status": "open",
+   "resolution": ""
+  }
+ ],
+ "digest": {
+  "01": "40ff4bbb72e0f9afdbf9",
+  "02": "66781653269c7597cc6d",
+  "03": "4fbe9d33a66a74e706fa",
+  "04": "d1ec918d7bd280238ea1",
+  "05": "6fe2c373e60459e06014",
+  "06": "026f9ae0a519dd533d64",
+  "07": "262c506fc79976fd3ef4",
+  "08": "77b37938c21aeb7dea03",
+  "09": "0a3f7710ca67298d66ad",
+  "10": "79f7912926733b09256b",
+  "11": "122e900f6a767a36c94c",
+  "99": "8342da9bd757f84e877f"
+ },
+ "style": "clay"
 }

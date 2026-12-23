@@ -116,7 +116,9 @@ class Geo:
             R, t = pose[n]
             it = M.items[n]
             soft = any(w in " ".join(it.mats) for w in ("Rubber", "Leather", "Belt", "Felt"))
-            self.v[n] = W.small(n, st, SOFT if soft else SHR) @ R.T + t
+            e, co = SOFT if soft else SHR, it.keys.get("open")
+            # 彈性夾（asm.snap）拆裝時是撐開的，用撐開的形狀判斷擋不擋得住
+            self.v[n] = (W.small(n, st, e) if co is None else W.solid(n).shrink(np.asarray(co, float), e)) @ R.T + t
             self.f[n] = W.solid(n).f
             self.pts[n] = cloud(self.v[n], self.f[n])
             self.R[n] = R
@@ -260,10 +262,26 @@ class Planner:
         for t in geo.M.turns:
             self.axis.setdefault(t["item"], unit(t["axis"]))
         self.stuck = []
+        kids = {}
+        for n in geo.names:
+            it = geo.M.items[n]
+            kids.setdefault(it.parent, []).append(n)
+            kids.setdefault(("part", it.part), []).append(n)
+        self.units = []         # [(名稱, 成員集合, 各段位移)]：asm.unit 宣告的組合件，成員含所有子零件
+        for u in getattr(geo.M, "units", ()):
+            todo = [n for r in u["roots"] for n in ([r] if r in geo.no else kids.get(("part", r), ()))]
+            S = set()
+            while todo:
+                n = todo.pop()
+                if n not in S:
+                    S.add(n)
+                    todo += kids.get(n, ())
+            if S:
+                self.units.append((u["name"], S, [np.array(q, float) for q in u["legs"]]))
 
     # ── 分組與候選方向 ─────────────────────────────────────
     def families(self, names):
-        """同一種零件一起動；螺絲與銷依所在的零件與方向分開。"""
+        """同一種零件一起動；螺絲與銷依所在的零件與方向分開，宣告了不同拆解路徑或順序的也分開。"""
         M, out = self.g.M, OrderedDict()
         for n in names:
             it = M.items[n]
@@ -272,6 +290,7 @@ class Planner:
                 k = (it.part, it.parent, key(self.g.R[n] @ it.R.T @ list(ax)) if ax is not None else 0)
             else:
                 k = (it.part,)
+            k += tuple(str(np.round(list(q), 3).tolist() if q is not None and not isinstance(q, str) else q) for q in (it.props.get(p) for p in ("route", "out", "after")))
             out.setdefault(k, []).append(n)
         return list(out.values())
 
@@ -332,48 +351,80 @@ class Planner:
                     best = r, d
         return None if best is None else best[1]
 
-    def peel(self, names, base=None, depth=0):
-        """回傳 [Op…]（依拆解先後）與留在原地的物件。"""
+    def wait(self, F, rest):
+        """F 是否還要等別的零件先拆走（asm.after）。"""
+        for n in F:
+            for q in filter(None, str(self.g.M.items[n].props.get("after", "")).split(",")):
+                if q in rest or any(self.g.M.items[m].part == q for m in rest):
+                    return True
+        return False
+
+    def unit(self, rest, base, skip):
+        """已經可以整組拿下來的組合件：(名稱, 還在原位的成員, 路徑)；沒有就回傳 None。"""
+        for name, S, legs in self.units:
+            S = S & rest
+            if name in skip or len(S) < 2 or S & base or S == rest:
+                continue
+            path = self.legs(S, legs, rest)
+            if path:
+                return name, [n for n in self.g.names if n in S], path
+        return None
+
+    def peel(self, names, base=None, depth=0, skip=frozenset()):
+        """回傳 [Op…]（依拆解先後）與留在原地的物件。skip：已經在拆的組合件名稱。"""
         names = list(names)
         if base is None:
             base = {max(names, key=self.g.size)}
         base = set(base)
-        fam = [F for F in self.families([n for n in names if n not in base])]
+        every = [F for F in self.families([n for n in names if n not in base])]
         rest, ops, wave = set(names), [], 0
-        while fam:
+        while every:
+            fam = [F for F in every if not self.wait(F, rest)]
+            hold = [F for F in every if self.wait(F, rest)]
+            if not fam:
+                self.log(f"{'  ' * depth}拆解順序互相等待：{'、'.join(n for F in hold for n in F)}")
+                fam, hold = hold, []
             ok = []
             for F in fam:
                 d = self.free(F, rest)
                 if d is not None:
                     ok.append((F, [(d, None)]))
             fast = [q for q in ok if FAST.search(self.g.M.items[q[0][0]].part)]
+            got = None if fast else self.unit(rest, base, skip)
+            if got:
+                op = Op(got[1], got[2], wave, f"組合件 {got[0]}：")
+                op.sub, _ = self.peel(got[1], None, depth + 1, skip | {got[0]})
+                ops.append(op)
+                rest -= set(got[1])
+                every = [G for F in every if (G := [n for n in F if n in rest])]
+                wave += 1
+                continue
             pick = fast or ok
             if not pick:
                 big = [F for F in fam if len(F) > 1]
                 if big:                                     # 整組動不了，拆成單件再試
-                    fam = [F for F in fam if len(F) == 1] + [[n] for F in big for n in F]
+                    every = [F for F in fam if len(F) == 1] + [[n] for F in big for n in F] + hold
                     continue
                 pick = self.two(fam, rest)
                 if not pick:
                     g = self.group(fam, rest, base)
                     if g is None:
-                        S = [n for F in fam for n in F]
+                        S = [n for F in every for n in F]
                         self.stuck.append((S, set(rest), base))
                         self.log(f"{'  ' * depth}卡死 {len(S)} 件（底座 {'、'.join(sorted(base))}）：{'、'.join(S[:12])}")
                         break
                     S, d = g
                     op = Op(S, [(d, None)], wave, "組合件")
-                    op.sub, _ = self.peel(S, None, depth + 1)
+                    op.sub, _ = self.peel(S, None, depth + 1, skip)
                     ops.append(op)
                     rest -= set(S)
-                    fam = [F for F in fam if F[0] in rest]
+                    every = [F for F in every if F[0] in rest]
                     wave += 1
                     continue
             for F, path in pick:
                 ops.append(Op(F, path, wave))
                 rest -= set(F)
-            done = {id(F) for F, _ in pick}
-            fam = [F for F in fam if id(F) not in done]
+            every = [F for F in every if F[0] in rest]
             wave += 1
         return ops, base
 
@@ -413,11 +464,14 @@ class Planner:
         if q is None:
             return None
         turn = self.g.R[F[0]] @ it.R.T
-        legs = [turn @ np.array(q[i:i + 3], float) for i in range(0, len(q), 3)]
+        return self.legs(set(F), [turn @ np.array(q[i:i + 3], float) for i in range(0, len(q), 3)], rest)
+
+    def legs(self, S, legs, rest):
+        """S 沿 legs 一段一段移開（最後一段一直走到底）；任何一段被擋就回傳 None。"""
         off, out = np.zeros(3), []
         for i, d in enumerate(legs):
             L = float(np.linalg.norm(d)) if i + 1 < len(legs) else None
-            if self.g.blockers(set(F), d, rest, off=off, limit=math.inf if L is None else L):
+            if self.g.blockers(S, d, rest, off=off, limit=math.inf if L is None else L):
                 return None
             out.append((unit(d), L))
             off = off + d

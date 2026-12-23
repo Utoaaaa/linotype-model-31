@@ -178,7 +178,7 @@ D-829,"Matrix delivery belt supporting plate, assembled",Cat.51 Pt1 p205 (PDF 21
 J-115,Belt supporting plate bracket,Cat.51 Pt1 p205 (PDF 215),5·31·32
 D-5410,Matrix delivery belt idle pulley (oilite),Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
 D-5411,Belt idle pulley stud,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
-D-107,Belt idle pulley stud washer,Cat.51 Pt1 p205 (PDF 215),29·30·31·32
+D-107,Matrix delivery belt idle pulley stud washer,Cat.51 Pt1 p205 (PDF 215); 尺寸 Cat.52 p163 Table 28,29·30·31·32
 E-165,Belt idle pulley stud nut,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
 D-5452,Belt tension pulley,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
 D-5453,Belt tension pulley arm,Cat.51 Pt1 p205 (PDF 215),5·29·30·31·32
@@ -248,7 +248,7 @@ D-1662,Assembler slide bracket pawl,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
 D-3073,Assembler slide anti-friction roll,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
 D-1966,Assembler slide brake trip,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
 D-5727,Assembler slide brake operating lever,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
-D-2172,Brake operating lever adjusting screw,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
+D-2172,Assembler slide brake operating lever adjusting screw,Cat.51 Pt2 p235 (PDF 2),5·29·30·31·32
 D-4540,"Assembler slide brake, assembled (with fiber shoe)",Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
 D-4390,Assembler slide brake,Cat.51 Pt2 p237 (PDF 4),5·29·30·31·32
 D-5422,Assembler slide brake facing (fiber),Cat.51 Pt2 p237 (PDF 4); 數量依 LMP Fig 1-7,5·29·30·31·32
@@ -394,7 +394,7 @@ B-827,"Delivery lever spring, 30 em","Cat.51 Pt2 p259 (PDF 26), p411 (PDF 178)",
 B-35,Delivery lever spring hook,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
 D-4074,"Delivery lever link, assembled, 30 em",Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
 D-1404,Delivery lever link screw,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
-B-295,Delivery lever clamping screw,Cat.51 Pt2 p259 (PDF 26); 數量依 Harding p100,5·29·30·31·32
+B-295,Delivery lever cam roll arm clamping screw,Cat.51 Pt2 p259 (PDF 26); 數量依 Harding p100,5·29·30·31·32
 B-44,Delivery lever pin,Cat.51 Pt2 p259 (PDF 26),5·29·30·31·32
 D-4574,"Delivery air cushion cylinder and piston, assembled",Cat.51 Pt2 p261 (PDF 28),5·31·32
 D-1888,Delivery air cushion cylinder,Cat.51 Pt2 p261 (PDF 28),5·29·30·31·32
@@ -922,6 +922,15 @@ D-4584,"Pi stacker tube, assembled (A 29 7/8"")",Catalog 51 Pt2 pp.374–375（P
 D-2965,"Pi stacker tube section, upper (16 3/8"")",Catalog 51 Pt2 pp.374–375（PDF 141–142）頁面影像,29·31
 D-2743,"Pi stacker tube section, lower (13 1/2"")",Catalog 51 Pt2 pp.374–375（PDF 141–142）頁面影像,31
 D-6013,"Pi stacker tube, assembled (A 29 29/32"")",Catalog 51 Pt2 pp.374–375（PDF 141–142）頁面影像,5·31
+D-2159,First elevator slide guide,Catalog 51 Pt2 p.263（PDF 30）頁面影像（沒有印尺寸）,5·29·30·31·32
+D-2332,Intermediate bar (30 em),Catalog 51 Pt2 p.263（PDF 30）頁面影像（沒有印尺寸）,5·29·30·31·32
+D-150,Intermediate bar pawl,Catalog 51 Pt2 p.263（PDF 30）頁面影像（沒有印尺寸）,5·29·30·31·32
+D-583,First elevator jaw duplex rail lever operating block,Catalog 51 Pt2 p.263（PDF 30）頁面影像（沒有印尺寸）,5·29·30·31·32
+D-2463,"Distributor shifter lever link spring washer (Table 28: A .3125, B 31/64, C 3/32)",Catalog 51 Pt2 p.279、409（PDF 46、176）頁面影像,31·32
+E-4455,First elevator jaw line stop transfer rod cover hinge pin,Catalog 51 Pt2 p.265（PDF 32）頁面影像（沒有印尺寸）,5·29·30·31·32
+E-4454,First elevator jaw line stop transfer rod guard (30 em),Catalog 51 Pt2 p.265（PDF 32）頁面影像（沒有印尺寸）,5·29·30·31·32
+I-2338,First elevator jaw line stop transfer rod cover screw,Catalog 51 Pt2 p.265（PDF 32）頁面影像（沒有印尺寸）,29·30·31·32
+F-2445,First elevator jaw line stop transfer rod guard screw lock washer,Catalog 51 Pt2 p.265（PDF 32）頁面影像（沒有印尺寸）,29·30·31·32
 A-735,Pot pump bracket (30 em),Catalog 52 p.103（PDF 121）頁面影像,5·29–36（30 em）
 A-133,"Pot pump bracket screw, upper (30 em) 3/4""-10 x 3 5/8""",Catalog 52 p.103（PDF 121）頁面影像,5·29–36（30 em）
 A-26,"Pot pump bracket screw, lower (30 em) 3/4""-10 x 2 1/4""",Catalog 52 p.103（PDF 121）頁面影像,5·29–36（30 em）
@@ -977,7 +986,6 @@ C-1502,"Table 23（頁面無品名）:bolt size 3/8, A 3/32, B 5/64",Catalog 52 
 E-1654,"Table 23（頁面無品名）:bolt size 1/4, A 1/16, B 3/64",Catalog 52 p.162（PDF 180）頁面影像,通用
 E-2335,"Table 23（頁面無品名）:bolt size 1/4, A 1/16, B 1/32",Catalog 52 p.162（PDF 180）頁面影像,通用
 F-2438,"Table 23（頁面無品名）:bolt size .255, A .109, B .062",Catalog 52 p.162（PDF 180）頁面影像,通用
-F-2445,"Table 23（頁面無品名）:bolt size .194, A .070, B .056",Catalog 52 p.162（PDF 180）頁面影像,通用
 F-7917,"Table 23（頁面無品名）:bolt size #8, A .078, B 1/16",Catalog 52 p.162（PDF 180）頁面影像,通用
 F-7449,"Table 25（頁面無品名）:bolt size A #10, B 3/8, C .021",Catalog 52 p.162（PDF 180）頁面影像,通用
 F-7847,"Table 25（頁面無品名）:bolt size A 1/4, B 15/32, C .025",Catalog 52 p.162（PDF 180）頁面影像,通用
@@ -1083,6 +1091,33 @@ B-786,Slug lever operating arm sliding piece,Catalog 52 p.79（PDF 97）頁面�
 D-532,Slug lever operating arm sliding piece screw,Catalog 52 p.79（PDF 97）頁面影像,5·29–36
 G-397,"Slug lever operating arm stop pin; sliding piece dowel 1/8"" x 11/32""",Catalog 52 p.79（PDF 97）頁面影像,5·29–36
 G-739,"Slug lever operating link arm set screw 8-32 x 3/16""",Catalog 52 p.79（PDF 97）頁面影像,5·29–36
+A-17,"Driving shaft bearing screw 5/8""-11 x 1 1/4""",Catalog 52 p.131（PDF 149）頁面影像；Table 1 p.155,5·29–36
+A-732,"Driving shaft bearing dowel 1/4"" x 3/4""",Catalog 52 p.131（PDF 149）頁面影像；Table 20 p.161,5·29–36
+D-141,"Driving shaft friction link collar fulcrum screw 1/4""-24 x 1""",Catalog 52 p.131（PDF 149）頁面影像（Table 8 p.158 印長 1 1/8，目錄自相矛盾）,5·29–36
+C-118,Driving shaft clutch rod collar pin,Catalog 52 p.129（PDF 147）頁面影像（沒有印尺寸）,5·29–36
+C-74,"Intermediate shaft driving pulley screw 3/8""-16 x 1 3/8""",Catalog 52 p.133（PDF 151）頁面影像；Table 5 p.157,5·29–36
+C-42,"Ejector cam screw 3/8""-16 x 7/8""",Catalog 52 p.137（PDF 155）頁面影像；Table 9 p.158,5·29–36
+C-455,"Mold cam shoe screw 10-32 x 7/8""",Catalog 52 p.137（PDF 155）頁面影像；Table 7 p.158,5·29–36
+C-1139,"Pot pump cam shoe screw 1/4""-24 x 1""",Catalog 52 p.137（PDF 155）頁面影像,5·29–36
+C-94,First elevator cam key,Catalog 52 p.137（PDF 155）頁面影像（沒有印尺寸）,5·29–36
+C-95,Pot pump cam key,Catalog 52 p.137（PDF 155）頁面影像（沒有印尺寸）,5·29–36
+C-96,Delivery and elevator transfer cam key,Catalog 52 p.137（PDF 155）頁面影像（沒有印尺寸）,5·29–36
+A-132,"Mold cam lever hinge pin set screw; mold cam lever shaft screw; intermediate distributor driving pulley set screw; assembler driving belt pulley set screw 1/4""-24 x 7/16""",Catalog 52 p.47、133（PDF 59、151）頁面影像,5·29–36
+A-56,"Pot pump spring lever set screw; keyboard driving pulley set screw 1/4""-24 x 5/8""",Catalog 52 p.101、133（PDF 119、151）頁面影像,5·29–36
+F-202,"Mold turning bevel pinion set screw; assembler driving belt gear set screw 1/4""-24 x 3/8""",Catalog 52 p.25、133（PDF 37、151）頁面影像,5·29–36
+F-719,"Mold driving pinion shaft friction clamp spring screw 1/4""-24 x 1 7/8""",Catalog 52 p.25（PDF 37）頁面影像；Table 1 p.155,5·29–36
+F-1693,"Mold disk plate screw (30 em) 3/8""-16 x 2 3/4""",Catalog 52 p.27（PDF 39）頁面影像,5·29–36（30 em）
+F-58,"Mold disk guide screw 1/2""-12 x 1""",Catalog 52 p.29（PDF 41）頁面影像；Table 1 p.155（p.153 印 7/8，目錄自相矛盾）,5·29–36
+F-7572,"Mold disk guide screw, upper (30 em)",Catalog 52 p.29（PDF 41）頁面影像（沒有印尺寸）,5·29–36（30 em）
+F-6220,Pot leg cap screw,Catalog 52 p.83（PDF 101）頁面影像（沒有印尺寸）,5·29–36
+B-65,"Pot return cam shoe screw 14-24 x 3/4""",Catalog 52 p.99（PDF 117）頁面影像；Table 7 p.158,5·29–36
+C-142,"Pot return cam screw (30 em) 3/8""-16 x 3/4""",Catalog 52 p.99、137（PDF 117、155）頁面影像；Table 9 p.158,5·29–36（30 em）
+F-31,"Pot lever shaft set screw 1/4""-20 x 1/2""",Catalog 52 p.99（PDF 117）頁面影像；Table 2 p.156,5·29–36
+C-496,"Pot pump lever spring adjusting hook bracket screw (30 em) 3/8""-16 x 2 3/8""",Catalog 52 p.101（PDF 119）頁面影像；Table 1 p.155,5·29–36（30 em）
+G-152,"Pot pump lever spring adjustment hook screw; pot pump lever support screw; pot pump lever stop lever bracket screw, upper 3/8""-16 x 1""",Catalog 52 p.101、109、135、147（PDF 119、127、153、165）頁面影像,5·29–36
+A-599,Driving shaft bearing oil tube,Catalog 52 p.131（PDF 149）頁面影像（沒有印尺寸）,5·29–36
+C-555,"Motor, geared, driving pulley grease cup",Catalog 52 p.129（PDF 147）頁面影像；p.128 圖印螺紋 1/2 吋,5·29–36
+C-556,Intermediate shaft driving belt idler pulley stud oil cup,Catalog 52 p.135（PDF 153）頁面影像（沒有印尺寸）,29–36
 B-99,"Automatic stopping lever, upper, mold safety slide control screw",Catalog 52 p.127（PDF 145）頁面影像,5·29–36
 B-290,"Automatic stop forked lever fulcrum pin set screw 3/8""-16 x 1/2""",Catalog 52 p.127（PDF 145）頁面影像,5·29–36
 BB-52,Vertical starting lever spring,Catalog 52 p.127（PDF 145）頁面影像,5·29–36
@@ -1100,7 +1135,6 @@ E-250,Starting and stopping lever connecting rod eccentric stud screw,Catalog 52
 E-1112,Starting and stopping lever bracket (30 em),Catalog 52 p.127（PDF 145）頁面影像,5·29–36
 E-2331,Automatic stopping lever spring,Catalog 52 p.127（PDF 145）頁面影像,5·29–36
 G-119,Automatic stopping lever spring screw,Catalog 52 p.127（PDF 145）頁面影像,5·29–36
-G-152,"Starting and stopping lever bracket screw 3/8""-16 x 1""",Catalog 52 p.127（PDF 145）頁面影像,5·29–36
 G-2790,Automatic stopping lever spring screw eye,Catalog 52 p.127（PDF 145）頁面影像,5·29–36
 I-186,"Starting and stopping lever connecting rod stud lock nut 3/8""-16 x 5/8""",Catalog 52 p.127（PDF 145）頁面影像,5·29–36
 I-667,"Starting and stopping lever bracket dowel 3/16"" x 7/8""",Catalog 52 p.127（PDF 145）頁面影像,5·29–36
@@ -1186,10 +1220,7 @@ E-82,Elevator transfer slide link hinge screw,Cat.51 Pt2 p265（PDF 32）頁面�
 E-3839,First elevator jaw line stop transfer rod (30 em),Cat.51 Pt2 p265（PDF 32）頁面影像,5·29·30·31·32
 E-3850,First elevator jaw line stop transfer rod guard (30 em),Cat.51 Pt2 p265（PDF 32）頁面影像,29·30·31·32
 E-4453,First elevator jaw line stop transfer rod cover (30 em),Cat.51 Pt2 p265（PDF 32）頁面影像,5·29·30·31·32
-E-4454,First elevator jaw line stop transfer rod guard (30 em),Cat.51 Pt2 p265（PDF 32）頁面影像,5·29·30·31·32
-E-4455,First elevator jaw line stop transfer rod cover hinge pin,Cat.51 Pt2 p265（PDF 32）頁面影像,5·29·30·31·32
 G-955,Elevator transfer slide banking screw,Cat.51 Pt2 p265（PDF 32）頁面影像,5·29·30·31·32
-I-2338,First elevator jaw line stop transfer rod cover screw,Cat.51 Pt2 p265（PDF 32）頁面影像,29·30·31·32
 J-1233,"First elevator jaw line stop transfer rod guard screw 10-32 x 1/2""",Cat.51 Pt2 p265（PDF 32）頁面影像,5·29·30·31·32
 A-112,"Spaceband lever pawl hinge bushing set screw (30 em) 8-32 x 3/8""",Cat.51 Pt2 p267（PDF 34）頁面影像,5·29·30·31·32
 B-85,"Spaceband lever set screw 3/8""-16 x 3/4""",Cat.51 Pt2 p267（PDF 34）頁面影像,5·29·30·31·32

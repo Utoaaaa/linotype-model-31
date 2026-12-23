@@ -519,6 +519,44 @@ def strap(path, w, t, bend=0.0, ref=None):
     return sweep(p, rect(-w / 2, -t / 2, w / 2, t / 2), ref)
 
 
+def spring_open(c, axis, back, r, ends, k, reach, fix=0.0):
+    """彈性夾撐開後的形狀（給 asm.snap）：圓弧部分的曲率均勻變成 1/k，弧長不變，固定點不動，弧端以外的直臂跟著轉。
+
+    c：圓弧中心；axis：夾住的管軸；back：中心指向夾圈正背面（開口的對面）的方向；r：板厚中面的半徑；
+    ends：由正背面往 (axis × back) 側、往另一側的弧張角（弧度），加上直臂後不可超過 π；
+    reach：離中面多遠以內才算夾圈（其他部分不動）；fix：固定點離正背面的角度（往 axis × back 側為正）。
+    """
+    c, T = np.asarray(c, float), np.asarray(axis, float) / np.linalg.norm(axis)
+    e1 = np.asarray(back, float) - T * float(np.dot(back, T))
+    e1 = e1 / np.linalg.norm(e1)
+    e2 = np.cross(T, e1)
+    R = r * k
+
+    def fn(w):
+        q = np.asarray(w, float) - c
+        x, y = q @ e1, q @ e2
+        sg = np.where(y >= 0, 1.0, -1.0)
+        end = np.where(y >= 0, ends[0], ends[1])
+        y = np.abs(y)
+        a = np.arctan2(y, x)
+        ce, se = np.cos(end), np.sin(end)
+        arm = a > end                                           # 直臂：沿弧端切線的長度與離中面的距離
+        s = np.where(arm, r * end + (x - r * ce) * -se + (y - r * se) * ce, r * a)
+        n = np.where(arm, (x - r * ce) * ce + (y - r * se) * se, np.hypot(x, y) - r)
+        t = np.minimum(s, r * end) / R
+        more = np.maximum(s - r * end, 0.0)
+        nx = (r - R) + (R + n) * np.cos(t) - np.sin(t) * more
+        ny = ((R + n) * np.sin(t) + np.cos(t) * more) * sg
+        if fix:                                                 # 整個夾圈再剛性轉回去，讓固定點的位置與方向不變
+            f0, d = fix / k, fix - fix / k
+            x0, y0 = nx - ((r - R) + R * math.cos(f0)), ny - R * math.sin(f0)
+            nx = r * math.cos(fix) + x0 * math.cos(d) - y0 * math.sin(d)
+            ny = r * math.sin(fix) + x0 * math.sin(d) + y0 * math.cos(d)
+        new = c + np.outer(nx, e1) + np.outer(ny, e2) + np.outer(q @ T, T)
+        return np.where((np.abs(n) <= reach)[:, None], new, np.asarray(w, float))
+    return fn
+
+
 WSEG = 7                # 彈簧線材截面的點數（asm.spring 依這個數把頂點分成一圈一圈）
 
 
@@ -889,7 +927,8 @@ def _sdf_group(voxel, fillet, round_, adaptivity):
     return ng
 
 
-CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build", "cache")
+# 網格快取；從頭重建的檢查（checks/py_rebuild.py）用 LINOTYPE_CACHE 指到空的資料夾
+CACHE = os.environ.get("LINOTYPE_CACHE") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build", "cache")
 
 
 def cached(tag, meshes, fn):

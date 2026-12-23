@@ -61,7 +61,7 @@ def main():
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
     if not a.material:
         materials.clay()
-    render.workbench()
+    render.studio(samples=10)
     render.only(groups=a.groups.split(",") if a.groups else None, parts=set(a.only.split(",")) if a.only else None, hide=set(a.hide.split(",")) if a.hide else ())
     cam = camera(a.view)
     w, h = map(int, a.res.split("x"))

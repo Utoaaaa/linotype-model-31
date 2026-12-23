@@ -61,7 +61,7 @@ def render_all(jobs, style):
     for j in jobs:
         ms, v = (j["state"] or "cam=0").split("=")
         scene.set_state(**demo.state(ms, float(v)))
-        render.workbench()
+        render.studio()
         s = bpy.context.scene
         if j["view"].startswith("photo_"):
             render.only(hide=j["hide"])

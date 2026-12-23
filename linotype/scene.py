@@ -195,6 +195,7 @@ def export(A, materials):
                     kb = ob.shape_key_add(name=k)
                     kb.data.foreach_set("co", (co * MM).ravel())
                     kb.slider_min, kb.slider_max = -10, 10
+                    kb.value = 0.0                      # 新形狀鍵的預設值是 1；沒有驅動的（拆裝時才撐開的）必須停在 0
         made[it.name] = ob
         if it.parent:
             p = A.items[it.parent]

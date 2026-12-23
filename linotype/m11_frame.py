@@ -180,6 +180,8 @@ def base():
                                 [1.8, 1.8, 3, 1.8, 1.8, 3]), 3.0, 9.0))
     for x, y in SPRING_AT:
         m.append(g.cyl((x, y, SPRING_SEAT), (x, y, 9.0), 1.50, 48))
+    # 右臂左後的直角改成斜角：惰輪軸端的油杯在這裡，要搆得到（C：照片被右臂前壁擋住）
+    m.append(g.ex("z", [(ax0 - .6, ay1 + .6), (ax0 - .6, ay1 - 1.5), (ax0 + 1.5, ay1 + .6)], TOP + .40, ARM + .5))
     return s, m
 
 
@@ -467,7 +469,7 @@ def _face_plate(A):
     it = A.add("FR_MoldDiskShield", sh, bevel=0, parent=fp.name)
     A.cut(it, *marks)
     for x in (-10.3, -6.4, -2.6):
-        A.screw("FR_Screw", .164, .5, (x, t1, 39.85), (0, -1, 0), "fil", through=[it.name], into=fp.name, parent=it.name)
+        A.screw("FR_ShieldScrew", .164, .375, (x, t1, 39.85), (0, -1, 0), "fil", through=[it.name], into=fp.name, parent=it.name)
 
 
 # ── 拱架 ─────────────────────────────────────────────────────
@@ -525,6 +527,8 @@ def arch():
                    z - FOOT_RIB["t"] / 2, z + FOOT_RIB["t"] / 2), g.box(lx + .03, xb, yb - .50, yb - .01, z - .38, z + .42)]
     # 左腿外側：長方形凸墊（實機上有鑄件號，照片讀不出，留白）與一個圓座
     s += [g.box(lx - .13, lx + .1, -.37, 2.31, 69.25, 70.39), g.cyl((lx - .09, *LEG_HOLES[-1][0]), (lx + .1, *LEG_HOLES[-1][0]), .46)]
+    # 插座盒前下方的鑄件號牌（Fig. 10；號碼被蛇皮管擋住一部分，讀不全，留白）與它下面的一小條
+    s += [g.box(lx - .12, lx + .1, -1.66, -.84, 48.80, 49.46), g.box(lx - .12, lx + .1, -.98, -.82, 48.22, 48.70)]
     # 腹板下緣以圓弧接到左腳板右緣
     a = [(xr + 1.5 * (1 - math.cos(t)), 46.95 - 1.5 * (1 - math.sin(t))) for t in np.linspace(0, math.pi / 2, 9)]
     s.append(g.ex("y", a + [(xr + 1.5, 47.3), (xr - .3, 47.3), (xr - .3, 45.45)], y1 - .05, .09))
@@ -598,10 +602,11 @@ def bracket(xw, x_main, x_just, x_se, cap):
     return s, m
 
 
-# 各支架底腳的螺栓（Y、長；X 在腹板外緣再往外 BRK_BOLT）與定位銷（在主軸承哪一側、Y、長）：EP5 步驟 3
+# 各支架底腳的螺栓（Y、長；X 在腹板外緣再往外 BRK_BOLT）與定位銷（在主軸承哪一側、Y、長）：EP5 步驟 3。
+# 位置推定（C）。右支架後面那支放在馬達後腳的凸台（Y 14.9 以後）前方，長螺栓才有往上抽出的淨空
 BRK_BOLT = .70
 BRK_FIX_L = dict(bolt=[(3.95, 2.75), (15.5, 2.75)], pin=[(1, 5.3, .875), (1, 14.7, .875)])
-BRK_FIX_R = dict(bolt=[(3.95, 2.25), (15.5, 2.75)], pin=[(-1, 4.6, .875), (-1, 15.3, 1.25)])
+BRK_FIX_R = dict(bolt=[(3.95, 2.25), (14.2, 2.75)], pin=[(-1, 4.6, .875), (-1, 15.3, 1.25)])
 
 
 def _brackets(A):
@@ -657,7 +662,7 @@ def _brackets(A):
     A.cut("FR_Column", g.hole((xm, yc - 1.1, zt), (xm, yc + 1.0, zt), .252, 28), g.box(xm - .8, xm + .8, yc + .30, yc + .7, zt - .8, zt + .8))
     A.cut("FR_CamBracketCap", g.hole((xm, y - 1.0, zt), (xm, y + 1.0, zt), .26, 28), g.box(xm - 1, xm + 1, yb, yb + .5, zt - .9, zt + 1.0),
           g.box(xm - 1, xm + 1, y - 1, y + 1, zt + .76, zt + 1.2))
-    A.screw("FR_Screw", .25, .5, (xm, y, zt + .76), (0, 0, -1), "round", into="FR_CamBracketCap", parent="FR_CamBracketCap")
+    A.screw("FR_TieRodScrew", .242, .5, (xm, y, zt + .76), (0, 0, -1), "round", into="FR_CamBracketCap", parent="FR_CamBracketCap")      # A-130：14-24
 
 
 # ── 軸承座、螺栓、護蓋 ───────────────────────────────────────
@@ -695,8 +700,8 @@ def _bolts(A):
             A.route(b, legs)
         if t:
             w = A.add("FR_BoltWasher", g.cyl((x, y, zc), (x, y, zc + t), .74, 36, ch=.015, bore=.39), (x, y, zc), parent="FR_Column", bevel=0)
-            A.cut("FR_Column", g.cyl((x, y, zc), (x, y, 23.75), .78, 36))
-            A.route(w, [(0, 0, 26.5 - zc), *legs[1:]])
+            A.cut("FR_Column", g.cyl((x, y, zc), (x, y, 24.10), .78, 36))        # 連同環板上緣的鑄造圓角一起讓開
+            A.route(w, [(0, 0, 24.3 - zc), (0, 1.5, 0), (0, 0, 2.2), (1, 0, 0)])      # 在環板之上、傳送桿軸凸台之下先往後讓，再升到右壁大窗
     for x, y in COL_PIN:
         _dowel(A, .375, 1.125, (x, y, zc - .02), (0, 0, -1), "FR_Column", "FR_Base")
 
@@ -714,7 +719,7 @@ def _covers(A):
     np_ = add("FR_Nameplate", g.union(pl, rim, tx), bevel=0, mat="NamePlate")
     A.cut("FR_Arch", g.box(xa - .06, xb + .06, yf - .4, yf, za - .06, zb + .06))         # 銘牌座面
     for x in (xa + .75, xb - .75):
-        A.screw("FR_Screw", .164, .5, (x, yf - .13, (za + zb) / 2), (0, 1, 0), "flat", through=[np_.name], into="FR_Arch", parent=np_.name)
+        A.screw("FR_NameplateScrew", .164, .25, (x, yf - .13, (za + zb) / 2), (0, 1, 0), "flat", through=[np_.name], into="FR_Arch", parent=np_.name)
     # 銘板與鑄模名牌（A-826）：左半廠名、右半 MOLD 1–4 與兩條夾片。版面由實機照片 DSC05534（縮成 1500 px 寬）的
     # 像素位置換算；機號欄留白，不抄實機的號碼
     xa, xb, za, zb = -11.05, -1.88, 41.80, 45.75
@@ -752,13 +757,11 @@ def _covers(A):
     cp = add("FR_CoverUpperLeft", g.union(*parts), at=((xa + xb) / 2, y, 43.8), bevel=0, mat="NamePlate")
     for x in (xa + .125, xb - .125):
         for z in (za + .147, zb - .147):
-            A.screw("FR_Screw", .112, .30, (x, y - .08, z), (0, 1, 0), "fil", through=[cp.name], into="FR_FacePlate", parent=cp.name, hh=.05, hd=.17)
-    # 第一升降夾口行止動移轉桿護罩（EP31 Fig. 5 #30）：薄殼
-    o = g.fillet([(-17.2, 47.35), (-13.0, 46.70), (-8.55, 46.70), (-8.55, 49.25), (-13.0, 49.25), (-17.2, 48.95)],
-                 [.4, .5, .2, .2, .5, .4])
-    shell = g.cut(g.ex("y", o, -18.6, y), g.ex("y", g.inset(o, .12).tolist(), -18.48, y + 1),
-                  g.box(-8.75, -8.3, -18.45, y + 1, 46.85, 49.1))
-    add("FR_CoverSlide", shell, bevel=.02, mat="SteelPaint")
+            # 圓頭鉚釘 A-785：打進面板架的盲孔
+            add("FR_PlateRivet", g.turned((x, y - .135, z), (0, 1, 0), [(0, .03), (.012, .062), (.034, .086), (.055, .093), (.0551, .056), (.345, .056), (.355, .046)], 24),
+                (x, y, z), parent=cp.name, bevel=0, kind="pin", axis=(0.0, 1.0, 0.0))
+            A.cut(cp, g.hole((x, y - .2, z), (x, y + .1, z), .057, 20))
+            A.cut("FR_FacePlate", g.hole((x, y - .02, z), (x, y + .26, z), .057, 20))
 
 
 def build(A):

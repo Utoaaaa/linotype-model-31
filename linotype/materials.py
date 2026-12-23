@@ -59,3 +59,7 @@ def clay():
             elif BASE[m.name][1] > .5:
                 m.diffuse_color = (min(1, c[0] / k * .78), min(1, c[1] / k * .78), min(1, c[2] / k * .78), 1)
             m.metallic = 0
+            b = m.node_tree.nodes.get("Principled BSDF") if m.node_tree else None
+            if b:                       # EEVEE 灰模（render.studio）讀節點，不讀上面的檢視色；檢視色是顯示值，換成線性
+                b.inputs["Base Color"].default_value = (*(.75 * x ** 2.2 for x in m.diffuse_color[:3]), 1)
+                b.inputs["Metallic"].default_value, b.inputs["Roughness"].default_value = 0, .5

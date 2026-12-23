@@ -1,0 +1,98 @@
+group,part_no,printed_page,name_as_printed,size_as_printed,models_as_printed,registered,verdict,note
+1,E-231,C52 p.11,"Vise locking stud pin, r.h.; Vise locking stud pin, l.h.","1/8"" x 3/8""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,登記把 r.h./l.h. 兩列合併；Table 18（p.161）.125 x 3/8 相符
+1,BB-68,C52 p.15,"Vise jaw, l.h., wedge hinge pin, assembled (30 em)","1/4"" x 1 1/4""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,E-703,C52 p.15,"Vise jaw, l.h., wedge spring screw",未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,E-1898,C52 p.15,"Vise jaw, l.h., em scale screw","4-48 x 5/32""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,E-9,C52 p.17,"Vise jaw, r.h., screw","1/4""-24 x 7/8""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,"同頁另列 First elevator jaw, back, guard screw（該列螺紋印成 1-4""-24）；p.35 也有；Table 9（p.158）相符"
+1,G-777,C52 p.17,"Vise jaw, l.h., screw","1/4""-24 x 1 1/4""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 9（p.158）相符
+1,A-110,C52 p.19,Vise closing lever set screw (30 em),"3/8""-16 x 1""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 2（p.156）相符
+1,BB-625,C52 p.19; p.21,Vise closing cam roll pin plate screw; Justification cam roll pin plate screw (30 em),"8-32 x 5/16""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 7（p.158）相符
+1,BB-632,C52 p.19,"Vise closing cam roll pin, assembled (30 em)(use with BB-630)",未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,E-74,C52 p.19,"Vise justification rod, second, collar",未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,E-75,C52 p.19,"Vise justification rod, first, collar pin; Vise justification rod, second, collar pin","1/4"" x 1 5/8""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,登記把 first/second 兩列合併
+1,E-78,C52 p.19,"Vise justification rod, first, cap; Vise justification rod, second, cap",未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,登記把 first/second 兩列合併
+1,E-84,C52 p.19,"Vise justification rod, first, cap pin; Vise justification rod, second, cap pin","3/16"" x 1 3/16""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,登記把 first/second 兩列合併
+1,BB-622,C52 p.21,"Justification cam roll pin, assembled (30 em)",未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,C-297,C52 p.27,"Knife, back, adjusting screw nut","5/16""-18 x 1/2""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,C51-2 Table 27（p.409）：5/16x18，B 1/4，C 1/2
+1,F-4604,C52 p.27,"Knife, back, screw","14-24 x 1""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 1（p.155）相符
+1,B-236,C52 p.51,Ejector lever adjustable pawl adjusting screw,"1/4""-24 x 1 1/4""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,"p.63 另作 Knife, r.h., slide gib, inside, set screw，尺寸相同"
+1,BB-109,C52 p.51,Ejector lever adjustable pawl screw,未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,C-299,C52 p.51,Ejector lever adjustable pawl screw nut,"1/2""-12 x 7/8""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,p.135 另作惰輪柱與惰輪支架柱螺帽，尺寸相同
+1,E-98,C52 p.51,Ejector lever shoe screw,"5/16""-24 x 7/8""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 8（p.158）相符
+1,D-978,C52 p.53,"Ejector blade guide screw, long","10-32 x 3/4""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 6（p.157）相符
+1,D-131,C52 p.55,Ejector blade controller lever bracket screw,"3/8""-16 x 1 1/8""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 8（p.158）相符
+1,F-64,C52 p.55,Ejector blade controller link lift guide screw,"1/4""-24 x 23/32""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 8（p.158）相符
+1,D-713,C52 p.65,"Knife, r.h., point scale screw","4-48 x 5/32""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 6（p.157）相符
+1,E-974,C52 p.65,"Knife, r.h., block screw","1/2""-12 x 2""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 1（p.155）相符
+1,E-53,C52 p.63,"Knife, l.h., screw",未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,p.31 另作 Mold disk locking stud block 的螺絲，也沒印尺寸；C52 尺寸表 pp.155–163 查無此料號
+1,E-1836,C52 p.63,"Knife, r.h., screw","3/8""-16 x 7/8""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,E-662,C52 p.77,"Galley bracket screw, lower (30 em)","5/16""-24 x 1 1/4""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,p.5、p.11 也有，相同
+1,B-786,C52 p.79,Slug lever operating arm sliding piece,未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,
+1,D-532,C52 p.79,Slug lever operating arm sliding piece screw,未印尺寸,5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,尺寸在 Table 12（p.159）：8x32，B 9/32，C 9/32，D .245，E .197，F 3/8，G 1/16
+1,G-397,C52 p.79,Slug lever operating arm stop pin; Slug lever operating arm sliding piece dowel,"1/8"" x 11/32""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 18（p.161）.125 x 11/32 相符
+1,G-739,C52 p.79,Slug lever operating link arm set screw,"8-32 x 3/16""",5-29-30-31-32-33-34-35-36,pn_checked_c52.csv,same,Table 3（p.156）相符
+2,G-119,C52 p.127,Automatic stopping lever spring screw,本頁未印尺寸,5-29-30-31-32-33-34-35-36,"pn_verified.csv；parts.csv 10-112（尺寸推定）",same,"名稱相符。其他有印尺寸的頁都是 6-48 x 1/4""；Table 6（p.157）：6x48，B 1/4，C 1/4，頭徑 D 1/4，頭高 E 3/32"
+2,G-119,C52 p.83,"Pot, electric, crucible drip guard screw","6-48 x 1/4""",5-29-30-31-32-33-34-35-36,"parts.csv 06-082、06-101 備註（6-48×1/4）",same,p.85（42 em）相同；p.115 煤氣鍋列有品名但沒印尺寸
+2,G-119,C52 p.93,"Pot, crucible drip guard screw","6-48 x 1/4""",5-29-30-31-32-33-34-35-36,"parts.csv 06-101 備註（6-48×1/4）",same,"同頁 G-119 還有一列 Pot, micro-therm, crucible bellows screw 6-48 x 1/4""。同頁另列 D-5588 Pot, micro-therm, crucible drip guard screw (30 em) 4-48 x 5/16""（Table 6 印長 1/4），30 em 滴油護板用哪一支，目錄寫法不一"
+2,G-119,C52 p.143,,,,,not_found,"p.143 名稱清單整頁沒有 G-119（G 開頭只有 G-113 與 G-3999）。其他出現頁 p.51、55、79、97 都印 6-48 x 1/4"""
+2,B-295,C51-2 p.259,Delivery lever cam roll arm clamping screw,"1/2""-12 x 1 1/2""",5·29·30·31·32,"pn_verified.csv：Delivery lever clamping screw；parts.csv 04-036：1/2-12×1 1/2",differs,"尺寸相符，名稱不同：登記漏了 cam roll arm。Table 1（C52 p.155）：1/2x12，B 1 1/2，C 1 1/4，D 3/8，E 3/4。C52 p.135、p.147 另有他用，尺寸相同"
+2,G-716,C52 p.3,First elevator jaw screw,"3/8""-16 x 1""",5-29-30-31-32-33-34-35-36,"pn_verified.csv；parts.csv 04-057：3/8-16×1",same,Table 9（p.158）：3/8x16，B 1，C 5/8，頭徑 D 1/2，頭高 E 1/4
+2,BB-175,C52 p.5,"First elevator slide stop adjusting screw, lower","3/8""-16 x 1 1/2""",5-29-30-31-32-33-34-35-36,"pn_verified.csv；parts.csv 04-062",same,Table 2（p.156）：3/8x16，B 1 1/2，C 1 1/2，方頭 D 3/8，E 3/8
+2,BB-175,C52 p.127,Vertical starting lever stop screw,"3/8""-16 x 1 1/2""",5-29-30-31-32-33-34-35-36,parts.csv 10-041：3/8-16×1 1/2,same,"目錄自相矛盾：p.135 惰輪支架調整螺絲（29–36）也用它，但該列印 3/8""-16 x 1/2""；p.5、p.127 與兩冊的 Table 2 都是 1 1/2"
+2,E-88,C52 p.5,"First elevator lever link hinge pin, upper","3/8"" x 1 5/16""",5-29-30-31-32-33-34-35-36,"pn_verified.csv；parts.csv 04-067：3/8×1 5/16",same,Table 21（p.162）相符
+2,C-93,C51-2 p.253,Delivery slide stop adjusting screw check nut,"3/8""-16 x 1/2""",5·29·30·31·32,parts.csv 04-026：3/8-16,same,Table 27（C52 p.163）：3/8x16，B 1/8，C 1/2。C52 與 C51-2（p.409）的 Table 27 圖上 B、C 標示相反；C51-2 圖是 B＝厚、C＝對邊，即厚 1/8、對邊 1/2
+2,C-93,C52 p.143,Automatic safety pawl adjusting screw nut; Automatic safety pawl stop screw nut; Automatic safety pawl buffer adjusting screw nut; Automatic stopping pawl adjusting screw nut,"3/8""-16 x 1/2""",5-29-30-31-32-33-34-35-36,"pn_verified.csv、pn_checked_c52.csv；parts.csv 05-077、10-083",same,登記的是四列中的第一列；p.5、23、83、85、115、117、135、137、139 尺寸都相同
+2,G-190,C51-2 p.275,Second elevator bar delivery pawl spring pin,"1/16"" x 9/32""",5·29·30·31·32,"pn_verified.csv：1/16"" x 9/32""；parts.csv 08-065：直徑約 .05 吋（圖版比例）",differs,"pn_verified.csv 正確；parts.csv 08-065 的尺寸與目錄不符，應為直徑 1/16（.0625）、長 9/32"
+2,D-107,C51-1 p.205,Matrix delivery belt idle pulley stud washer,本頁未印尺寸,29·30·31·32,"pn_verified.csv：Belt idle pulley stud washer；parts.csv 03-015：直徑約 .72 吋",differs,名稱漏了 Matrix delivery；尺寸見下兩列，外徑是 3/4，不是約 .72
+2,D-107,C52 p.163（Table 28）,（表格無品名）,"A 13/32, B 3/4, C 1/8",未印,"pn_checked_c52.csv；parts.csv 05-083、07-009",same,"C51-2 Table 28（p.409）數值相同；C52 p.151 直接印 Adjusting screw washer 13/32"" x 3/4"" x 1/8"""
+2,D-107,C52 p.63; p.107,"Knife, l.h., screw washer; Pot pump safety stop lever, long, stud washer",本頁未印尺寸,5-29-30-31-32-33-34-35-36,"parts.csv 07-009、05-083",same,用途相符
+2,G-1135,C52 p.163（Table 28）,"（表格無品名）；p.63、p.75：Knife, r.h., screw washer","A 3/8, B 5/8, C 1/16",5-29-30-31-32-33-34-35-36（p.63）,"pn_verified.csv、pn_checked_c52.csv；parts.csv 07-011",same,p.111 另作 Thermostat valve plunger return spring washer；C51-2 p.409 數值相同
+2,G-3999,C52 p.162（Table 25）,（表格無品名）,"Bolt size A 3/8, B 11/16, C .035",未印,"pn_verified.csv、pn_checked_c52.csv；parts.csv 05-071、07-012、07-062、10-114",same,"名稱頁 p.15、55、63、127、143 都寫 … screw lock washer 一類，沒印尺寸；內齒鎖緊墊圈（圖）"
+3,A-17,C52 p.131,Driving shaft bearing screw,"5/8""-11 x 1 1/4""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註,new,"Table 1（p.155）：5/8x11，B 1 1/4，C 1 1/4，D 15/32，E 7/8。C51-2 p.309 另作 Distributor beam screw, long（僅 32）"
+3,D-141,C52 p.131,Driving shaft friction link collar fulcrum screw,"1/4""-24 x 1""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註,new,"目錄自相矛盾：C52 Table 8（p.158）印長 1 1/8；C52 p.65（Knife, r.h., slide screw）、C51-2 p.269（Intermediate channel front plate screw, short）與 C51-2 Table 8（p.400）都是 1，多數為 1。同頁另有同名的 D-5666"
+3,C-42,C52 p.137; 139; 141,Ejector cam screw,"3/8""-16 x 7/8""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註,new,Table 9（p.158）：B 7/8，C 11/16，D 9/16，E 3/16。同頁另有同名的 C-2008
+3,C-455,C52 p.137; 139; 141,Mold cam shoe screw,"10-32 x 7/8""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註,new,Table 7（p.158）：沉頭，B 7/8，C 7/8，D 3/8
+3,C-1139,C52 p.137; 139; 141,Pot pump cam shoe screw,"1/4""-24 x 1""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註,new,"p.127 另作 Automatic stopping lever, upper, mold safety screw (A=1 1/32"")，長度標示與 1"" 略有出入"
+3,C-74,C52 p.133,Intermediate shaft driving pulley screw,"3/8""-16 x 1 3/8""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註,new,Table 5（p.157）：B 1 3/8，C 1 1/16
+3,A-132,C52 p.47,Mold cam lever hinge pin set screw; Mold cam lever shaft screw,"1/4""-24 x 7/16""",5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註：1/4-24×7/16,new,備註的尺寸相符；Table 5（p.157）B、C 都是 7/16
+3,A-132,C52 p.133,Intermediate distributor driving pulley set screw; Assembler driving belt pulley set screw,"1/4""-24 x 7/16""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註（×2）,new,
+3,A-56,C52 p.101; 103,Pot pump spring lever set screw,"1/4""-24 x 5/8""",5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註：1/4-24×5/8,new,備註的尺寸相符；p.55 另作 Ejector blade controller lever stud set screw；Table 5（p.157）相符
+3,A-56,C52 p.133,Keyboard driving pulley set screw,"1/4""-24 x 5/8""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註,new,
+3,F-202,C52 p.25,Mold turning bevel pinion set screw,"1/4""-24 x 3/8""",5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註：1/4-24×3/8,new,備註的尺寸相符；Table 5（p.157）相符
+3,F-202,C52 p.133,Assembler driving belt driven gear set screw; Assembler driving belt gear set screw,"1/4""-24 x 3/8""",5-29-30-31-32-33-34-35-36,parts.csv 10-100 備註（×2）,new,
+3,C-118,C52 p.129,Driving shaft clutch rod collar pin,未印尺寸,5-29-30-31-32-33-34-35-36,parts.csv 10-104：直徑約 1/8,new,C52 尺寸表 pp.155–163 查無此料號，直徑無法由目錄證實
+3,A-732,C52 p.131,Driving shaft bearing dowel,"1/4"" x 3/4""",5-29-30-31-32-33-34-35-36,parts.csv 10-107：1/4×3/4,new,尺寸相符；Table 20（p.161）.250 x 3/4
+3,C-94,C52 p.137; 139,First elevator cam key,未印尺寸,5-29-30-31-32-33-34-35-36,parts.csv 10-120（斷面推定）,new,C52 尺寸表 pp.155–163 查無此料號
+3,C-95,C52 p.137,Pot pump cam key,未印尺寸,5-29-30-31-32-33-34-35-36,parts.csv 10-120（斷面推定）,new,p.137 是 30 em；p.139（42 em）改列 C-1463；C52 尺寸表查無此料號
+3,C-96,C52 p.137; 139,Delivery and elevator transfer cam key,未印尺寸,5-29-30-31-32-33-34-35-36,parts.csv 10-120（斷面推定）,new,C52 尺寸表查無此料號
+3,F-1693,C52 p.27,Mold disk plate screw (30 em),"3/8""-16 x 2 3/4""",5-29-30-31-32-33-34-35-36,parts.csv 06-003、06-101 備註：3/8-16×2 3/4,new,備註的尺寸相符；尺寸表 pp.155–163 查無此料號
+3,C-496,C52 p.101,Pot pump lever spring adjusting hook bracket screw (30 em),"3/8""-16 x 2 3/8""",5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註：3/8-16×2 3/8,new,備註的尺寸相符；Table 1（p.155）：B 2 3/8，C 2 3/8，D 3/8，E 9/16
+3,F-6220,C52 p.83; 85; 115; 117,Pot leg cap screw,未印尺寸,5-29-30-31-32-33-34-35-36,parts.csv 06-100、06-101 備註（尺寸推定）,new,"C52 尺寸表查無此料號。參考：p.117 另列 D-341 Pot leg cap screw 14-24 x 5/8""（42 em 煤氣鍋）"
+3,F-7572,C52 p.29,"Mold disk guide screw, upper (30 em)",未印尺寸,5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註（無尺寸）,new,C52 尺寸表查無此料號
+3,F-58,C52 p.29,Mold disk guide screw,本頁未印尺寸,5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註（無尺寸）,new,"Table 1（p.155）：1/2x12，B（頭下全長）1，C（螺紋長）7/8，D 13/32，E 3/4；p.153（Step brace screw 等）印 1/2""-12 x 7/8""，與 Table 1 的全長 1 不一致"
+3,F-31,C52 p.99; 115; 117,Pot lever shaft set screw,"1/4""-20 x 1/2""",5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註：1/4-20×1/2,new,備註的尺寸相符；Table 2（p.156）方頭 D 1/4，E 1/4
+3,B-65,C52 p.99,Pot return cam shoe screw,"14-24 x 3/4""",5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註：14-24×3/4,new,備註的尺寸相符；Table 7（p.158）：沉頭，B 3/4，C 5/8，D 31/64。p.109 另作 Pot pump lever stop lever catch block screw (30 em)
+3,C-142,C52 p.99; 137; 141,Pot return cam screw (30 em),"3/8""-16 x 3/4""",5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註：3/8-16×3/4,new,備註的尺寸相符；p.137 名稱沒有 (30 em)；Table 9（p.158）：D 9/16，E 3/16。42 em 用 C-153
+3,F-719,C52 p.25; 35,Mold driving pinion shaft friction clamp spring screw,"1/4""-24 x 1 7/8""",5-29-30-31-32-33-34-35-36,parts.csv 06-101 備註：1/4-24，原件長 1 7/8（模型取 .90）,new,"備註所記原件長度相符。p.115、117 作 Pot jacket cover screw 1/4""-24 x 1 7/8""；p.83、85 作 Pot, electric, jacket cover screw 沒印尺寸。Table 1（p.155）：B 1 7/8，C 3/4，D 1/4，E 7/16"
+3,D-2159,C51-2 p.263,First elevator slide guide,未印尺寸,5·29·30·31·32,未登記,new,
+3,D-2332,C51-2 p.263,Intermediate bar (30 em),未印尺寸,5·29·30·31·32,未登記,new,
+3,D-150,C51-2 p.263,Intermediate bar pawl,未印尺寸,5·29·30·31·32,未登記,new,
+3,D-583,C51-2 p.263,First elevator jaw duplex rail lever operating block,未印尺寸,5·29·30·31·32,未登記,new,"同頁固定螺絲 D-584 1/4""-24 x 1/2"""
+3,D-2463,C51-2 p.279,Distributor shifter lever link spring washer,本頁未印尺寸,31·32,parts.csv 09-055：候選料號；外徑 15/32 吋（推定）,differs,"品名與用途相符，尺寸不同：C51-2 Table 28（p.409）A .3125，B 31/64，C 3/32，外徑是 31/64，不是 15/32"
+3,D-2172,C51-2 p.235,Assembler slide brake operating lever adjusting screw,"8-32 x 13/16""",5·29·30·31·32,pn_verified.csv：Brake operating lever adjusting screw,differs,登記名稱漏了開頭的 Assembler slide
+3,D-2172,C51-2 p.335,Channel entrance partition locking bar screw,"8-32 x 13/16""",5·31·32,parts.csv 09-087：8-32 級、目錄長 13/16,same,同頁另列 Channel entrance frame hinge bracket adjusting screw（僅 5，未印尺寸）；C51-2 Table 3（p.398）8x32，B 13/16
+4,E-100,C52 p.101,Pot pump lever latch cam screw,"3/8""-16 x 3/4""",5-29-30-31-32-33-34-35-36,parts.csv 10-122：3/8-16×3/4,same,用途相符；Table 8（p.158）：B 3/4，C 3/4，D 9/16，E 3/32
+4,E-100,C52 p.137; 139; 141,Pot pump lever latch cam screw,"3/8""-16 x 3/4""",5-29-30-31-32-33-34-35-36,parts.csv 10-122：3/8-16×3/4,same,
+4,E-100,C51-1 p.221,Delivery channel screw,"3/8""-16 x 3/4""",5·29·30·31·32,pn_verified.csv,same,範圍外，只為比對登記
+4,F-463,C52 p.101; 137; 139; 141,Pot pump lever latch cam dowel,"3/16"" x 5/8""",5-29-30-31-32-33-34-35-36,parts.csv 10-123：3/16×5/8,same,用途相符；Table 20（p.161）.1875 x 5/8
+4,F-463,C52 p.135,"Assembler driving belt gear guard dowel (Models 29, 30)",本頁未印尺寸,29; 30,無,new,另一用途，不適用 31
+4,C-87,C52 p.137; 139; 143,First elevator cam set screw; Delivery and elevator transfer cam set screw,"1/2""-12 x 1""",5-29-30-31-32-33-34-35-36,"pn_verified.csv、pn_checked_c52.csv；parts.csv 10-118：1/2-12×1",same,目錄自相矛盾：三個名稱頁都印長 1，Table 2（p.156）印 1/2x12，B 1 1/4，C 1 1/4，方頭 D 1/2，E 1/2
+4,D-31,C52 p.137,"Mold turning segment, long, screw, short; Mold turning segment, short, screw; Distributor shifter cam screw; Automatic stopping pawl adjusting plate screw","3/8""-16 x 3/4""",5-29-30-31-32-33-34-35-36,"pn_verified.csv；parts.csv 10-075、10-124：3/8-16×3/4",same,四列尺寸相同；Table 8（p.158）：B 3/4，C 3/4，D 9/16，E 1/8
+4,D-31,C52 p.139,"Mold turning segment, long, screw, short; Distributor shifter cam screw; Automatic stopping pawl adjusting plate screw","3/8""-16 x 3/4""",5-29-30-31-32-33-34-35-36,"parts.csv 10-075、10-124",same,42 em 頁
+4,D-31,C52 p.143,"Mold turning segment, short, screw; Mold turning segment, long, screw, short; Automatic stopping pawl adjusting plate screw","3/8""-16 x 3/4""",5-29-30-31-32-33-34-35-36,"pn_verified.csv、pn_checked_c52.csv；parts.csv 10-075",same,
+4,G-152,C52 p.101,"Pot pump lever spring adjustment hook screw; Pot pump lever support screw; Pot pump lever support and vertical mouthpiece wiper shaft bracket, screw, back (42 em)","3/8""-16 x 1""",5-29-30-31-32-33-34-35-36,無,new,這三個用途沒有登記；尺寸與其他頁相同
+4,G-152,C52 p.109,"Pot pump lever stop lever bracket screw, upper","3/8""-16 x 1""",5-29-30-31-32-33-34-35-36,無,new,這個用途沒有登記
+4,G-152,C52 p.127,Starting and stopping lever bracket screw,"3/8""-16 x 1""",5-29-30-31-32-33-34-35-36,"pn_verified.csv；parts.csv 10-043",same,Table 1（p.155）：六角頭，B 1，C 1，D 9/32，E 9/16
+4,G-152,C52 p.131,Driving shaft friction clutch arm key screw,"3/8""-16 x 1""",5-29-30-31-32-33-34-35-36,parts.csv 10-105：3/8-16×1,same,
+4,G-152,C52 p.135,"Intermediate shaft, driving belt, idler pulley support bracket screw","3/8""-16 x 1""","29, 30, 31, 32, 33, 34, 35, 36",無,new,這個用途沒有登記
+4,G-152,C52 p.147,"Motor, geared, driving pulley gear guard brace screw","3/8""-16 x 1""",5-29-30-31-32-33-34-35-36,無,new,這個用途沒有登記

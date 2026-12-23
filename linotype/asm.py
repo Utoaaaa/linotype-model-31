@@ -110,7 +110,7 @@ class Curve:
 
 class Item:
     __slots__ = ("name", "part", "mesh", "R", "t", "want", "parent", "mats", "group", "cuts", "bevel",
-                 "props", "drv", "keys", "final", "empty", "smooth", "cast", "fuses", "minus", "pivots")
+                 "props", "drv", "keys", "final", "empty", "smooth", "cast", "fuses", "minus", "pivots", "flex")
 
     def __init__(self, name, part, mesh, R, t, want, mats, group, bevel):
         self.name, self.part, self.mesh, self.want, self.parent = name, part, mesh, want, None
@@ -119,6 +119,7 @@ class Item:
         self.cuts, self.props, self.drv, self.keys = [], {}, {}, {}
         self.final, self.empty, self.smooth = None, mesh is None, 35.0
         self.cast, self.fuses, self.minus, self.pivots = None, [], [], {}
+        self.flex = None        # 拆裝時的彈性張開形狀：世界座標頂點 → 世界座標頂點
 
 
 class Asm:
@@ -136,6 +137,7 @@ class Asm:
         self.springs = []       # 彈簧兩端的接點
         self.oils = []          # 油孔
         self.aims = []          # 對準另一個零件上的點的連桿與彈簧
+        self.units = []         # 拆解時整組拿下來的組合件
         self.later = OrderedDict()      # 目標還沒建立的加工（模組順序無關）
         self.orphans = []       # 找不到父零件的物件（該模組還沒做）
         self.cases = {}         # 驗收用的情境（cases.collect()）：安全停機、逐鍵動作
@@ -284,9 +286,9 @@ class Asm:
         self.later.setdefault(name, []).append((kind, list(solids)))
         self.dirty = True
 
-    LISTS = ("contacts", "joints", "turns", "frees", "gears", "cams", "springs", "oils", "aims")
+    LISTS = ("contacts", "joints", "turns", "frees", "gears", "cams", "springs", "oils", "aims", "units")
 
-    KEEP = ("cuts", "fuses", "minus", "props", "drv", "keys", "pivots", "want")
+    KEEP = ("cuts", "fuses", "minus", "props", "drv", "keys", "pivots", "want", "flex")
 
     def snapshot(self):
         """目前內容的副本，包含既有零件上已套用的加工與驅動（失敗的模組可能已經改過別人的零件）。"""
@@ -436,8 +438,8 @@ class Asm:
 
     def out(self, items, d, step=0):
         """拆解方向：items（零件或物件名稱，可為清單）往世界方向 d 抽出；step 小的先拆（同一機構內）。"""
-        for q in ([items] if isinstance(items, str) else items):
-            hit = [i for i in self.items.values() if i.name == q or i.part == q]
+        for q in ([items] if isinstance(items, (str, Item)) else items):
+            hit = [q] if isinstance(q, Item) else [i for i in self.items.values() if i.name == q or i.part == q]
             if not hit:
                 raise KeyError(q)
             for i in hit:
@@ -448,6 +450,23 @@ class Asm:
         """拆解路徑：要轉彎才拿得出來的零件（例如箱形鑄件裡的螺栓）。legs＝[(dx, dy, dz)…]，世界座標、吋；
         最後一段只看方向，距離由規劃器決定。每一段會不會被擋仍由 explode.py 檢查。"""
         self.find(item).props["route"] = [float(c) for q in legs for c in q]
+
+    def unit(self, name, roots, legs):
+        """拆解時整組拿下來的組合件：roots（零件或物件名稱）與它們的子零件一起沿 legs 移開，移開之後再拆散。
+
+        已經先拆掉的成員（螺絲、壓板）自動略過；每一段會不會被擋仍由 explode.py 檢查。legs 的寫法同 route()。"""
+        roots = [roots] if isinstance(roots, (str, Item)) else roots
+        self.units.append(dict(name=name, roots=[self._ref(q) for q in roots], legs=[[float(c) for c in q] for q in legs]))
+
+    def after(self, item, *others):
+        """拆解順序：others（零件或物件名稱）全部拆走之後，才輪到 item（例如管夾的螺絲等軟管拿下來才鬆）。"""
+        self.find(item).props["after"] = ",".join(self._ref(q) for q in others)
+
+    def snap(self, item, fn):
+        """彈性夾：拆裝時要撐開才放得進、拿得出工件的薄鋼片。fn 把完成網格的世界座標頂點（N×3）映射到撐開的位置。
+
+        只在拆解動畫裡撐開（形狀鍵 open，由拆解規劃驅動），平常是 0；BOM 的運動方式要寫明「彈性」。"""
+        self.find(item).flex = fn
 
     # ── 緊固件與小零件 ────────────────────────────────────
     def screw(self, part, d, L, p, n, head="fil", through=(), into=None, parent="", hd=None, hh=None,
@@ -648,12 +667,17 @@ class Asm:
             solve(n)
         return out
 
+    @staticmethod
+    def _driven(it):
+        """自己有運動：位置、轉角或形狀鍵受驅動（只在拆裝時才用到的 open 形狀沒有驅動，不算）。"""
+        return any(c in ("x", "y", "z", "rx", "ry", "rz") or c.startswith("key:") for c in it.drv)
+
     def moving(self):
         """受任何驅動影響的物件集合。"""
         self.link()
         mv = set()
         for n, it in self.items.items():
-            if any(c in it.drv for c in ("x", "y", "z", "rx", "ry", "rz")) or it.keys or it.parent in mv:
+            if self._driven(it) or it.parent in mv:
                 mv.add(n)
         return mv
 
@@ -662,8 +686,7 @@ class Asm:
         self.link()
         out = {}
         for n, it in self.items.items():
-            own = any(c in it.drv for c in ("x", "y", "z", "rx", "ry", "rz")) or it.keys
-            out[n] = n if own else (out[it.parent] if it.parent else "GROUND")
+            out[n] = n if self._driven(it) else (out[it.parent] if it.parent else "GROUND")
         return out
 
     def verts(self, name, state):
@@ -719,6 +742,8 @@ class Asm:
             if k not in memo:
                 memo[k] = g.cached(tag, src, make)
             it.final = memo[k]
+            if it.flex:
+                it.keys["open"] = (np.asarray(it.flex(it.final.v @ it.R.T + it.t), float) - it.t) @ it.R
         seen = set()
         for it in self.items.values():
             if it.empty or id(it.final) in seen:

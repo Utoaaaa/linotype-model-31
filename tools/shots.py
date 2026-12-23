@@ -19,7 +19,7 @@ def run(names, A=None, out="build/shots", clay=True):
         materials.clay()
     done = []
     for n in names:
-        render.workbench()
+        render.studio()
         render.only()
         fn = os.path.join(ROOT, out, n.replace(":", "_").replace(",", "_") + ".jpg")
         if n.startswith("photo_") and ":" in n:         # photo_h2:11 或 photo_h2:FR_Column.TR_Lever

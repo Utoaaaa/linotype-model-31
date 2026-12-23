@@ -1,6 +1,6 @@
 # 第二段 b 工作單：照片比對三輪、可疑點查證、收尾
 
-2026-12-23。基準是主控的工作目錄（整機檔 `build/p5/work.blend`，互穿清單 `build/p5/collision.json`）。先讀第 0 節與自己那一節。
+2026-12-23。基準是提交 `ed6e39a`（整機檔 `build/p6/work.blend`）。先讀第 0 節與自己那一節。
 `docs/segment2.md` 0.2–0.4 的規矩仍然有效；本文件補充與更正，兩者不同時以本文件為準。
 
 ## 0. 共同
@@ -36,7 +36,7 @@ Model 31 原廠照片（EP31、LINE49）＞ 目錄圖版（C51、C52）＞ 博�
 - Fig. 2：1 立柱支承凸台、2 Justification Lever、3 Mold Gear Arm Support、4／5 控制電纜、6 彈簧、7 Pot、8 Pot Pump Safety Stop Rod、9 Pot Balancing Spring、10 柱、12 Mold Cam Lever、13 Pump Lever Stop Lever Bracket、14 Mold Cam Lever Handle、15 Pot Pump Lever、16 Stop Levers、17 Spaceband Lever、18 Elevator Transfer Lever、19 Stud Support、20 Pump Safety Stop Lever、21 Operating Lever、22 托架、23 Vise Locking Stud R.H.、24 Delivery Lever、25 Ejector Blade Controller、26 Link Lift、27 Link Rod、28 Lift Guide、29 Back Mold Wiper、30 Starting/Stopping Lever Bracket、31 該桿、32 Connecting Rod、33 Vise Automatic Stop Connecting Bar、34 Ejector Blade Controller Lever＋Bracket、35 Spring Hook、36 Vise、37 Pot Leg Bushings、38 Vise Balance Spring、39 Vise Closing Lever。
 - Fig. 3：1 Second Elevator Cam Roll、2 Cam Lever、3 Adjusting Spring/Bolt、4 Starting Spring/Bolt、5 Ejector Lever Link、6 Safety Pawl、7 Ejector Lever、8 Second Elevator Lever。Fig. 4：2 shoe、3 Pump Lever Retaining Rod、4 螺絲、5 螺帽、6 間隙 ⅛ 吋以下。
 - Fig. 5：1 Spaceband Buffer、2 Knife Block、3 Galley Slug Adjuster、4 Knife Wiper Bar Rod、5 Keyboard Stop、6／17 Galley Brackets、7 Ejector Blade Scale Bar、8 Ejector Controller Lever、9 Pump Spring Adjusting Hook、10 Slug Lever、11 Knife Wiper Bar Link、12 First Elevator Slide Link、13 First Elevator Slide、14 Slug Lever Operating Arm Shaft Bracket、15 Vise Closing Lever、16 L.H. Wedge Spring、18 下導座油杯、19／22 Mold Disk Guides 下／上、20 Mold Disk、21 Mold Disk Pinion、23 Wedge Bracket、24 gibs、25／27 Vise Locking Screws、26 First Elevator Slide Filling Piece、28 Knife Wiper Operating Lever、29 Elevator Transfer Slide、30 Line Stop Transfer Rod Cover、31 Finger、32 Quad Box、33 Spaceband Instruction Plate、34 Second Elevator Guide lower、35 Auxiliary Line Safety Rod、36 Electric Light Holder Bracket、38 夾口調整條。
-- Fig. 6：1 Distributor、2 Clutch Lever/Spring、3 Distributor Screw Guard Lever、4／23 其操作桿、5 Channel Entrance Brackets、6 Link、7 Intermediate Shaft、8 升降軸連接軸＋萬向接頭、9 Driving Pulley and Guard、10 Friction Clutch、11 Coupling、12 Distributor Bracket Support、13 Mouthpiece Temperature Control Box、14 鍵盤樞軸螺絲、15 Copy Hooks、16 Counterbalance Spring、17 Assembling Elevator Lever/Shaft、18 Crank Shaft Bracket、19／20 油脂杯、21 Handle（定位＝直立）、22 Intermediate Shaft Bushing Bracket、24 Front Guide Holder Bracket R.H.、25 Distributor Bracket（拱架）。
+- Fig. 6：1 Distributor、2 Clutch Lever/Spring、3 Distributor Screw Guard Lever、4／23 其操作桿、5 Channel Entrance Brackets、6 Link、7 Intermediate Shaft、8 升降軸連接軸＋萬向接頭、9 Driving Pulley and Guard、10 Friction Clutch、11 Coupling、12 Distributor Bracket Support、13 Mouthpiece Temperature Control Box、14 鍵盤樞軸螺絲、15 Copy Hooks、16 Counterbalance Spring、17 Assembling Elevator Lever/Shaft、18 Crank Shaft Bracket、19／20 油脂杯、21 Handle（定位＝垂直；Figs. 9、12 看到的是手把朝下）、22 Intermediate Shaft Bushing Bracket、24 Front Guide Holder Bracket R.H.、25 Distributor Bracket（拱架）。
 - Fig. 7：1 長鍵桿框架、2／11 Escapement Lever Locking Shaft Operating Links、3／8 Matrix Guard Levers、4／5 Spring Drums、6／7／14／16 Stop Pawl 機構、9 Stop Lever、10 Link Top Support、12／18 Matrix Guard Supports、13 Shaft、15 Magazine Frame (Lower)、17 Elevating Shaft。
 - Fig. 8：1 下庫框、2 側塊、3／22 導引托架、5 槽道入口托架、6 Stop Shoe、7 Stop Pawl、8 Rack、9 Elevating Shaft Bracket、10 Gear Segment、11 Gear Cover、14 Tie Rod/Turnbuckle、15 Support Bracket、16 導銷、17 調整螺絲、18 Support、19 Elevating Shaft、23 偏心滾輪、24 庫框導軌、25 調整銷與塊。
 - Fig. 9：1／7 Matrix Guard Supports、2／6 導引托架的支架、3 Pi Stacker、4 組字器皮帶齒輪與輪、5 Face Plate、8 Spaceband Key Lever and Bracket、9 Cover Clips、10 Escapement Lever Guide Support、11 Automatic Matrix Guard。
@@ -152,7 +152,7 @@ Model 31 原廠照片（EP31、LINE49）＞ 目錄圖版（C51、C52）＞ 博�
    先用 h7 × h11 × h6 把兩個筒的軸心、直徑、寬、軸殼的軸線解出來，再改；平衡彈簧、蝸輪、齒輪、齒條要能照樣傳動（`gear` 比值不變）。C51-1 印刷 p.118–133。
 **3. 庫框（major）**：Fig. 7 的 15 號是有深肋交叉成格的鑄鐵框；模型是平板加直條。
 **4. 左側（major）**：Fig. 10 的升降連桿 1–3、安全托架 4、下軸與手柄 6、有弧形窗的左前托架 5、字體指示托架 8（四個刻度盤）、指示桿 9；LINE49 在拱架左腿旁有一支長的彎手柄。已解出：圓鈕面 ≈ (5.7, −11.0, 53.2)、側板螺絲 ≈ (7.3, −15.8, 53.2)（換庫位置）。拱架左腿外側的孔與銷端 `FR.LEG_HOLES`、`FR.LEG_PLUGS` 就是承接件的鎖點，`MG_SupportArm` 的樞軸照它放。
-**5. 鍵盤**：鍵帽只有照片面積的一半左右；曲柄臂太粗、手把偏；曲柄定位＝直立（Fig. 6 的 21 號）；稿鉤 15、鍵盤鎖定螺絲（Fig. 12 的 6 號）、Keyboard Stop。
+**5. 鍵盤**：鍵帽只有照片面積的一半左右；曲柄臂太粗、手把偏；曲柄定位＝垂直向下（Fig. 6 的 21 號；Figs. 9、12）；稿鉤 15、鍵盤鎖定螺絲（Fig. 12 的 6 號）、Keyboard Stop。
 
 **可疑點**
 1. S038 只講庫框本體，卻被六列引用（bom 01:38、47、48；bom 02:32、57、58）→ 改用新的 S049；S017（bom 01:34）、S016（bom 02:38、41、44、45）、S014（bom 01:23、46）也請核對引用內容。
@@ -165,6 +165,13 @@ Model 31 原廠照片（EP31、LINE49）＞ 目錄圖版（C51、C52）＞ 博�
 1. **組字入口蓋（major；Fig. 12 的 10 號）**：橫過庫口前面的寬深色長條，LINE49 看得到附兩個掛鉤；模型沒有。蓋的支座在 9 號 Stationary Front Guide Holder 的左邊（EP31）。
 2. Fig. 12 的 1–9 逐一對照：惰輪、張力輪、皮帶、滑座回復彈簧與護蓋、滑座止擋、滑槽彈片、入口。
 3. Fig. 9：4 號組字器皮帶齒輪與輪、8 號間隔楔橫桿與支架。
+4. Fig. 5：4、1 號附近的 Spaceband Buffer、組字升降架手柄組；LINE49 的組字器正面。
+
+**未完成**
+- 間隔楔盒的扣片 D-192／193／194／239：C51-1 印刷 p.224 用原掃描放大（`zsh tools/scan.sh c51a 234 …`）應該看得清楚了；緩衝指 D-6389。
+- 驅動軸承的油孔。
+- 右導條背後懸空的那一段：我會把面板開口改小，改好通知你，在那之前先保留你的補肉。
+- 盒固定螺絲因 DL_Pawl 佔位由 (10.35, 41.56) 移到 (9.25, 43.55)：先查 LMP Fig. 1-6、C51-1 p.224 的盒背板孔位，若型錄位置明確就請 D 讓位（寫在回報裡），否則列為偏離。
 
 ---
 
