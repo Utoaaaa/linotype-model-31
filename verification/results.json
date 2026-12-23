@@ -1,64 +1,25 @@
 {
- "time": "2026-12-23T02:12:18",
- "commit": "8457035",
+ "time": "2026-12-23T15:30:03",
+ "commit": "ed6e39a",
  "args": [
   "--all",
   "--blend",
-  "build/all/work.blend"
+  "/Users/utoaaaa/Documents/Project/linotype-model-31/build/p6/work.blend",
+  "--json",
+  "/private/tmp/claude-501/s/576912091331/scratchpad/c/vp6.json"
  ],
- "passed": 19,
+ "passed": 60,
  "total": 89,
  "failed_ids": [
   "R08",
-  "M03",
-  "M05",
-  "M06",
-  "M08",
-  "M09",
-  "M10",
-  "M11",
-  "M12",
-  "M13",
-  "M15",
-  "M16",
-  "M17",
   "M18",
-  "M19",
-  "M20",
-  "K01",
-  "K02",
-  "K03",
-  "K04",
-  "K05",
-  "K06",
-  "K07",
-  "K08",
-  "K09",
-  "K10",
-  "K11",
-  "K12",
-  "K13",
-  "K14",
-  "K15",
-  "K16",
-  "K17",
-  "K18",
-  "G02",
-  "G04",
-  "G07",
   "D01",
   "D02",
   "D03",
   "D04",
   "D05",
   "D06",
-  "V01",
   "V02",
-  "V03",
-  "V04",
-  "V05",
-  "V06",
-  "V07",
   "V08",
   "V09",
   "V10",
@@ -94,7 +55,7 @@
    "pass": true
   },
   "R03": {
-   "value": 644,
+   "value": 943,
    "detail": "",
    "seconds": 0.0,
    "pass": true
@@ -119,7 +80,7 @@
   },
   "R07": {
    "value": 0,
-   "detail": "110 列、14 個凸輪變數",
+   "detail": "117 列、14 個凸輪變數",
    "seconds": 0.0,
    "pass": true
   },
@@ -142,387 +103,387 @@
    "pass": false
   },
   "R08": {
-   "value": 115,
-   "detail": "AS_Screw 場景 12／表 46；DL_Screw 場景 25／表 30；JU_ViseLockScrew 場景 0／表 2；JU_ViseLockStud 場景 0／表 2；JU_ViseBalanceSpring 場景 0／表 1；JU_PumpStopLong 場景 0／表 1…等 115 項",
-   "seconds": 3.8,
+   "value": 6,
+   "detail": "FR_SortsPin 場景 1／表 2；FR_Step 場景 0／表 1；FR_Lamp 場景 0／表 1；FR_AirPipe 場景 0／表 2；FR_OilCup 場景 0／表 14；FR_Screw 場景 10／表 40",
+   "seconds": 3.6,
    "pass": false
   },
   "M01": {
    "value": 90,
    "detail": "鍵帽 90、不同位置 90、各自的鍵桿 90",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "M02": {
    "value": 0,
    "detail": "",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "M04": {
    "value": 91,
    "detail": "8 片板、每片兩個截面，槽數與槽寬都逐槽量測",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "M07": {
    "value": 0,
    "detail": "",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "M14": {
    "value": 0,
    "detail": "分類軌 7 層；螺桿導程 0.502 吋、0.502 吋、0.502 吋",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "M15": {
-   "value": 16,
-   "detail": "DR_StopPawl 缺 1；DR_SafetyPawl 缺 1；DR_SafetyBuffer 缺 1；DR_StopLeverUpper 缺 1；DR_StopLeverLower 缺 1；DR_VerticalLever 缺 1…等 16 項",
-   "seconds": 3.8,
-   "pass": false
+   "value": 0,
+   "detail": "十個凸輪與從動臂齊全；會伸縮的彈簧 46 支",
+   "seconds": 3.6,
+   "pass": true
   },
   "M17": {
-   "value": 2,
-   "detail": "不足：pin 42／60；oil_hole 2／40；screw 414、bearing 42、pin 42、oil_hole 2、handle 11",
-   "seconds": 3.8,
-   "pass": false
+   "value": 0,
+   "detail": "screw 800、bearing 48、pin 139、oil_hole 67、handle 16；宣告了但量不到孔：MG_FrontGuideBracketR",
+   "seconds": 3.6,
+   "pass": true
   },
   "M18": {
-   "value": 110,
-   "detail": "JU_ViseLockScrew；JU_ViseLockStud；JU_ViseBalanceSpring；JU_PumpStopLong；JU_PumpStopShort；JU_PumpStopRod…等 110 項",
-   "seconds": 3.8,
+   "value": 4,
+   "detail": "FR_Step；FR_Lamp；FR_AirPipe；FR_OilCup",
+   "seconds": 3.6,
    "pass": false
   },
   "G01": {
    "value": 0,
    "detail": "字模高量得 31.750 mm（1.25 吋）",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "G03": {
    "value": 0,
    "detail": "",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "G04": {
-   "value": 3,
-   "detail": "DL_FEDuplexSpring_001＝DL_FEDuplexSpring_002；TR_BladeLink_004＝TR_BladeLink_012；TR_BladeLink_005＝TR_BladeLink_009",
-   "seconds": 3.8,
-   "pass": false
+   "value": 0,
+   "detail": "6730 個物件共用 1908 份網格",
+   "seconds": 3.6,
+   "pass": true
   },
   "G05": {
    "value": 0,
-   "detail": "1262 份網格都封閉、法向朝外",
-   "seconds": 3.8,
+   "detail": "1908 份網格都封閉、法向朝外",
+   "seconds": 3.6,
    "pass": true
   },
   "G06": {
    "value": 0,
    "detail": "1820 個字模、91 種齒形，逐一由網格量測並對照所在的槽",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "G07": {
-   "value": 1,
-   "detail": "CA_MoldDisk 用 Steel，零件表寫鑄鐵",
-   "seconds": 3.8,
-   "pass": false
+   "value": 0,
+   "detail": "",
+   "seconds": 3.6,
+   "pass": true
   },
   "G08": {
    "value": 0,
    "detail": "五類都有零件使用",
-   "seconds": 3.8,
+   "seconds": 3.6,
    "pass": true
   },
   "P05": {
    "value": 0,
-   "detail": "5850 個物件都在檔內、驅動全部有效",
-   "seconds": 3.8,
+   "detail": "6797 個物件都在檔內、驅動全部有效",
+   "seconds": 3.6,
    "pass": true
   },
   "M03": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
-   "pass": false
+   "value": 0,
+   "detail": "90 鍵逐一按下（e 鍵輪流兩槽，共 91 次）：動作鏈 11 個接點都頂住、沒有撞到別的零件，放出的字模都和鍵帽相同",
+   "seconds": 13.2,
+   "pass": true
   },
   "M05": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
-   "pass": false
+   "value": 0,
+   "detail": "91 槽各作動一次，前擋片退開時放出第一個、後擋片同時擋住第二個，每次剛好放出 1 個（例：鍵 20，第一個滑出 11.18 吋、第二個前進 1.255 吋（字模節距 1.251））",
+   "seconds": 13.2,
+   "pass": true
   },
   "M06": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
-   "pass": false
+   "value": 0,
+   "detail": "按鍵順序與組好的行都是「ETAOIN SHRDLU」（字模由齒形讀出槽號，再查鍵帽）",
+   "seconds": 13.2,
+   "pass": true
   },
   "M08": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0,
+   "detail": "12 個字模與 1 支間隔楔全部坐在夾板軌上（夾板 X -7.40–-1.80 吋）",
+   "seconds": 3.3,
+   "pass": true
   },
   "M09": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 5.222541868882269e-05,
+   "detail": "行寬 27.414 mm（設定 27.414），差 0.0000；整行 13 件之間與兩端的空隙合計最多 0.0001 mm",
+   "seconds": 3.3,
+   "pass": true
   },
   "M10": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0.010178736895322728,
+   "detail": "凸輪 160°：字模到鑄模最大 0.0000 mm（12 個，MG_Matrix_1441），噴口到鑄模背面最大 0.0102 mm（443 點），左、右夾口到鑄模 0.0065、0.0065 吋（原廠 0.003–0.008）",
+   "seconds": 3.3,
+   "pass": true
   },
   "M11": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0.010146086120665386,
+   "detail": "鉛條高 23.3172 mm（.918 吋＝23.3172）；216–229° 經過背刀，刀刃離底面 0.0101 mm",
+   "seconds": 3.3,
+   "pass": true
   },
   "M12": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0.030121320555917916,
+   "detail": "到盤底 0.0301 mm、到前緣擋條 0.0294 mm",
+   "seconds": 3.3,
+   "pass": true
   },
   "M13": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0,
+   "detail": "凸輪 291–327° 之間 12 個字模都由齒條托著上升；間隔楔回到盒軌上",
+   "seconds": 3.3,
+   "pass": true
   },
   "M19": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 1.2262833034379144,
+   "detail": "柱塞直徑 1.9380 吋、行程 1.713 吋（進料孔在 1.66 吋封住），排出 0.1570 立方吋；鉛條 0.1280 立方吋",
+   "seconds": 3.3,
+   "pass": true
   },
   "M20": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 1.3332690042111572e-05,
+   "detail": "設定 10 點＝3.5146 mm；鉛條厚 3.5146、兩刀刃間距 3.5146 mm",
+   "seconds": 3.3,
+   "pass": true
   },
   "K14": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 8.868841051848375e-06,
+   "detail": "斜度由網格量得 0.02444；長楔上升 25.73 mm，厚度 0.953→1.582 mm，與計算最多差 0.0000 mm（52°）",
+   "seconds": 3.3,
+   "pass": true
   },
   "V06": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0,
+   "detail": "循環前：字模庫 1820 個、間隔楔盒 12 支；循環後：1820 個、12 支；檔案中共 1820 個字模、12 支間隔楔",
+   "seconds": 3.3,
+   "pass": true
   },
   "V07": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0,
+   "detail": "1832 件全部在原有的格位上，最多差 0.0001 mm；示範行 12 個字模回到自己的槽、間隔楔回到盒內",
+   "seconds": 3.3,
+   "pass": true
   },
   "M16": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0,
+   "detail": "夾口沒有關好：104 件連動、5 個銷接點；JU_VADog–JU_VAPawl -0.000、JU_VAStopRod–JU_VALever 0.015、JU_VALever–JU_VABar 0.020、JU_VABar–DR_ForkedStud -0.006 mm｜行沒撐滿、鎖泵：59 件連動、2 個銷接點；JU_JawRightRoll–JU_PumpStopAdjust 0.010、JU_PumpStopLong–JU_PumpStopShort 0.010、JU_PumpStopShort–CA_PumpLever 0.000 mm｜移轉滑座沒有回位、第二升降臂擋住：25 件連動、2 個銷接點；RE_SELever–RE_SESafetyPawl 0.011 mm｜分類器螺桿卡住：10 件連動、0 個銷接點；DI_AutomaticUpper–DI_AutomaticLower 0.018、DI_StopBlockShaft–DI_StopBlockFlange 0.033 mm｜移轉沒有到底、主離合器脫開：86 件連動、6 個銷接點；DR_SafetyPawl–DR_StopLeverUpper 0.003、DR_StopLeverScrew–DR_StopLeverLower 0.000、DR_StopLeverLower–DR_ForkedLever 0.000、DR_ForkedLever–DR_ClutchFlange -0.000 mm",
+   "seconds": 20.7,
+   "pass": true
   },
   "K01": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0,
+   "detail": "6796 件都只由 MASTER 的主控屬性驅動",
+   "seconds": 12.0,
+   "pass": true
   },
   "K02": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0.0,
+   "detail": "50 個角度、6796 件；完全相同",
+   "seconds": 12.0,
+   "pass": true
   },
   "K03": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0,
+   "detail": "由主凸輪帶動：有機構相連的 5 件（DI_ShifterShaft；DI_ShifterRod；DI_ShifterSlide…等 5 項）、被移動中的字模頂著的 2 件（DI_Lift；DI_LiftSpring）",
+   "seconds": 12.0,
+   "pass": true
   },
   "K04": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0.00014,
+   "detail": "14 件工件、93 個存放位置；最大處 循環末端 字模槽 63 MG_Matrix_1261",
+   "seconds": 12.0,
+   "pass": true
   },
   "K05": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0.478,
+   "detail": "量了 47 段動作、5164 個角度。最大：safety_pawl_se 306.65–320.1°：實測 307.13–320.10°；safety_pawl_se 301.05–306.65°：實測 301.05–307.05°；pot 174–220°：實測 173.63–220.09°；pot 48–88°：實測 47.92–88.34°…等 48 項",
+   "seconds": 12.0,
+   "pass": true
   },
   "K13": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0,
+   "detail": "沒有縮放；變形只用在 122 件會伸縮或彎曲的零件",
+   "seconds": 12.0,
+   "pass": true
   },
   "K16": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0,
+   "detail": "各階段完成時刻：按鍵 0.83s、字模落下 1.00s、組行 6.46s、傳送 8.79s、齊行 10.46s、鑄造 12.83s、修整 16.96s、推出鉛條 17.83s、字模回收 18.17s、分類歸位 30.00s",
+   "seconds": 12.0,
+   "pass": true
   },
   "G02": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0.00018,
+   "detail": "179 個轉動件；最大 0.00018 mm（DI_ShifterRod）",
+   "seconds": 12.0,
+   "pass": true
   },
   "K06": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.3,
-   "pass": false
+   "value": 0.0325,
+   "detail": "10 個凸輪面 × 360 個角度；最大在凸輪 2 的 343°（間隙）；依機構離開凸輪的角度：凸輪 1 38°、凸輪 2 11°、凸輪 6 42°、凸輪 7 37°、凸輪 10 293°",
+   "seconds": 6.2,
+   "pass": true
   },
   "K07": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.3,
-   "pass": false
+   "value": 2.91e-07,
+   "detail": "15 對齒輪、25 個齒輪的齒數由網格數出；最大誤差在 DR_SegmentLong×CA_BevelPinion，193–265",
+   "seconds": 6.2,
+   "pass": true
   },
   "K08": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.3,
-   "pass": false
+   "value": 0.001,
+   "detail": "37 個銷接、16 支連桿 × 745 格；銷接最大錯開 0.0010 mm（十字塊銷—驅動軸叉頭 @第 723 格），孔距最大變化 0.0007 mm（FR_PiJoint @第 722 格）",
+   "seconds": 6.2,
+   "pass": true
   },
   "K09": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.3,
-   "pass": false
+   "value": 0,
+   "detail": "46 支彈簧，其中 26 支在循環中伸縮；端點最大誤差 0.0028 mm",
+   "seconds": 6.2,
+   "pass": true
   },
   "K10": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
-   "pass": false
+   "value": 0,
+   "detail": "13 件各跑兩次，雜湊全部相同（89718c0b57a29423）；檔案內的動作與模擬最多差 0.0013 mm",
+   "seconds": 202.5,
+   "pass": true
   },
   "K11": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
-   "pass": false
+   "value": 0,
+   "detail": "511 步都沒有超過；垂直段實測加速度為重力的 0.998 倍（103 步的中位數）",
+   "seconds": 202.5,
+   "pass": true
   },
   "K12": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
-   "pass": false
+   "value": 0,
+   "detail": "12 個字模、軌上 24503 個取樣點都有齒被托住，12 個都在齒全部失去支撐後才落下",
+   "seconds": 202.5,
+   "pass": true
   },
   "V04": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
-   "pass": false
+   "value": 100.0,
+   "detail": "91 種齒形由網格逐一沿分類軌走過，全部落在自己的槽；落點離槽中央最多 2.02 mm（槽寬 6.35）",
+   "seconds": 202.5,
+   "pass": true
   },
   "V05": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
-   "pass": false
+   "value": 100.0,
+   "detail": "91 種各拿掉一齒，全部落到別處；91 種 × 7 齒＝637 種改法的落點都和齒碼表推得的相同，其中 75 種走到軌的末端；仍落在原槽的 1 種（第 1 槽改第 2 齒）是原廠齒碼本身的性質：剩下的齒在該槽本來就全部放行",
+   "seconds": 202.5,
+   "pass": true
   },
   "K15": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 0.965,
+   "detail": "由字面點陣讀回「ETAOIN SHRDLU」，全部是鏡像（字頂朝下）；12 個字與字型輪廓的重疊率最低 0.9650",
+   "seconds": 56.3,
+   "pass": true
   },
   "K17": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 2,
+   "detail": "場景屬性：note_molten_metal；known_issues.md：- **熔鉛流動是示意**：只依柱塞位置顯示坩堝、喉管與噴口的熔鉛，沒有做流體模擬。凝固過程以鉛條出現表示。",
+   "seconds": 56.3,
+   "pass": true
   },
   "K18": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 0.9,
-   "pass": false
+   "value": 1.0921783685684203,
+   "detail": "5102 個取樣點，字面高出字肩最少 1.092 mm（字模凹字深 1.092 mm）",
+   "seconds": 56.3,
+   "pass": true
   },
   "D01": {
    "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
+   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/private/tmp/claude-501/s/576912091331/scratchpad/wtV/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
+   "seconds": 1.2,
    "pass": false
   },
   "D02": {
    "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
+   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/private/tmp/claude-501/s/576912091331/scratchpad/wtV/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
+   "seconds": 1.2,
    "pass": false
   },
   "D03": {
    "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
+   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/private/tmp/claude-501/s/576912091331/scratchpad/wtV/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
+   "seconds": 1.2,
    "pass": false
   },
   "D04": {
    "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
+   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/private/tmp/claude-501/s/576912091331/scratchpad/wtV/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
+   "seconds": 1.2,
    "pass": false
   },
   "D05": {
    "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
+   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/private/tmp/claude-501/s/576912091331/scratchpad/wtV/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
+   "seconds": 1.2,
    "pass": false
   },
   "D06": {
    "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.0,
+   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/private/tmp/claude-501/s/576912091331/scratchpad/wtV/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
+   "seconds": 1.2,
    "pass": false
   },
   "V01": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0,
+   "detail": "745 格全部檢查，加上兩格之間的細分共 14323 個姿態；每個姿態 6730／6730 個物件；2351 秒",
+   "seconds": 2357.4,
+   "pass": true
   },
   "V02": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
+   "value": 1,
+   "detail": "FR_PiTubeLower×MG_FrontGuideBracketR 16 mm 以上，第 1–745 格共 745 格，位置 [32.11, -13.6, 48.27]",
+   "seconds": 2357.4,
    "pass": false
   },
   "V03": {
-   "value": null,
-   "detail": "Blender 檢查失敗 rc=1: Error: script failed, file: '/Users/utoaaaa/Documents/Project/linotype-model-31/checks/blender_entry.py', exiting. / Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02) / Blender quit",
-   "seconds": 1.1,
-   "pass": false
+   "value": 0,
+   "detail": "白名單 141 對都有理由；循環中實際接觸而重疊超過 0.02 mm、但在宣告深度內的有 13 對",
+   "seconds": 2357.4,
+   "pass": true
   },
   "V08": {
-   "value": null,
-   "detail": "檢查程式錯誤：ModuleNotFoundError: No module named 'checks.py_compare'",
-   "seconds": 0.0,
+   "value": 49,
+   "detail": "階段 2 只有 1 輪；階段 3 只有 0 輪；階段 4 只有 0 輪；階段 6 只有 0 輪；階段 7 只有 0 輪；階段 8 只有 0 輪；機構 00 只有 1 輪；機構 01 只有 0 輪；機構 02 只有 0 輪；機構 03 只有 0 輪；機構 04 只有 0 輪；機構 05 只有 0 輪；機構 07 只有 0 輪；機構 08 只有 0 輪；機構 09 只有 0 輪；機構 10 只有 0 輪；機構 11 只有 0 輪",
+   "seconds": 7.3,
    "pass": false
   },
   "V09": {
-   "value": null,
-   "detail": "檢查程式錯誤：ModuleNotFoundError: No module named 'checks.py_compare'",
-   "seconds": 0.0,
+   "value": 18,
+   "detail": "s2_r1_00:s2r1-00-04；s2_r1_00:s2r1-00-05；s2_r1_00:s2r1-00-06；s2_r1_00:s2r1-00-07；s2_r1_00:s2r1-00-08；s2_r1_00:s2r1-00-09；s2_r1_00:s2r1-00-10；s2_r1_00:s2r1-00-11；機構 01 沒有比對過；機構 02 沒有比對過；機構 03 沒有比對過；機構 04 沒有比對過…等 18 項",
+   "seconds": 7.3,
    "pass": false
   },
   "V10": {
-   "value": null,
-   "detail": "檢查程式錯誤：ModuleNotFoundError: No module named 'checks.py_compare'",
-   "seconds": 0.0,
+   "value": 25,
+   "detail": "s2_r1_00 第 1 張缺；s2_r1_00 第 2 張缺；s2_r1_00 第 3 張缺；s2_r1_00 第 4 張缺；s2_r1_00 第 5 張缺；s2_r1_00 第 6 張缺；s2_r1_00 第 7 張缺；s2_r1_00 第 8 張缺；s2_r1_00 第 9 張缺；s5_r3_06 第 1 張還沒看過就沒簽…等 25 項",
+   "seconds": 7.3,
    "pass": false
   },
   "V11": {
