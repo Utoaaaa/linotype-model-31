@@ -3,7 +3,8 @@
 blender -b build/work.blend --python-exit-code 1 --python tools/shots.py -- front,iso_front [輸出資料夾]
 名稱：標準視角（render.STD）、photo_<鍵>（照片同視角，鍵名見 verification/photo3d.json 與 tools/overlay.py 檔頭；原掃描用 h1…h49）、g01..g11（單一機構）、
       v:ex,ey,ez:tx,ty,tz:lens[:群組.群組]（自訂相機，吋）
-photo_<鍵> 後面可以加 :11.FR_Column.TR_Lever，只畫這些機構（兩碼）與零件（名稱開頭）
+photo_<鍵> 後面可以加 :11.FR_Column.TR_Lever，只畫這些機構（兩碼）與零件（名稱開頭）；
+      開頭帶減號的是藏起來：photo_h1:-DR_Cam.-RE_SELever（只寫減號時，其他照常全畫）。檔名太長時改用 photo_h1=後面，檔名就是 photo_h1.jpg
 """
 import os
 import sys
@@ -21,14 +22,22 @@ def run(names, A=None, out="build/shots", clay=True):
     for n in names:
         render.studio()
         render.only()
-        fn = os.path.join(ROOT, out, n.replace(":", "_").replace(",", "_") + ".jpg")
+        fn = os.path.join(ROOT, out, n.split("=")[0].replace(":", "_").replace(",", "_") + ".jpg")
+        n = n.replace("=", ":", 1)
         if n.startswith("photo_") and ":" in n:         # photo_h2:11 或 photo_h2:FR_Column.TR_Lever
             n, pick = n.split(":")
             pick = pick.split(".")
-            names_ = tuple(p for p in pick if not p.isdigit())
+            drop = tuple(p[1:] for p in pick if p.startswith("-"))
+            names_ = tuple(p for p in pick if not p.isdigit() and not p.startswith("-"))
+            keep_all = not names_ and not any(p.isdigit() for p in pick)
             for ob in bpy.data.objects:
                 if ob.type == "MESH":
-                    ob.hide_render = not (any(c.name[:2] in pick for c in ob.users_collection) or (names_ and str(ob.get("part", "")).startswith(names_)))
+                    q = str(ob.get("part", ""))
+                    on = keep_all or any(c.name[:2] in pick for c in ob.users_collection) or bool(names_ and q.startswith(names_))
+                    if drop and q.startswith(drop) or not on:       # 開頭帶 - 的藏起來（照片拍的時候還沒裝）；原本就藏著的不要叫出來
+                        ob.hide_render = True
+                    elif not keep_all:
+                        ob.hide_render = False
         if n in render.PHOTO:
             cam, res = render.photo_camera(n)
         elif n in render.STD:
@@ -40,7 +49,11 @@ def run(names, A=None, out="build/shots", clay=True):
         elif n.startswith("v:"):
             p = n.split(":")
             if len(p) > 4:
-                render.only(groups=p[4].split("."))
+                pick = p[4].split(".")
+                names_ = tuple(q for q in pick if not q.isdigit())      # 群組兩碼或零件名稱開頭
+                for ob in bpy.data.objects:
+                    if ob.type == "MESH":
+                        ob.hide_render = not (any(c.name[:2] in pick for c in ob.users_collection) or (names_ and str(ob.get("part", "")).startswith(names_)))
             cam = render.look("custom", [float(x) for x in p[1].split(",")], [float(x) for x in p[2].split(",")],
                               float(p[3]))
             res = (1300, 1300)

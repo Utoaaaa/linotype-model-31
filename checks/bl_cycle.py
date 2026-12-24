@@ -260,17 +260,21 @@ def m20():
 
 
 def m12():
-    """循環結束時，鉛條到收集盤底面、到前緣擋條的距離，取較大者。方向取收集盤本身的座標軸。"""
+    """循環結束時，鉛條到收集盤底面、到前緣導條的距離，取較大者。方向取收集盤本身的座標軸。
+
+    前緣導條是鎖在盤上的獨立零件（C52 p.76），所以盤底只量收集盤、前緣只量導條；缺任何一件都算失敗。
+    """
     M, s = model(), st("cam", ends()["cam"])
     sl, gl = first("TR_Slug"), first("TR_Galley")
     if M.hidden(sl, s):
         return res(BAD, "循環結束時看不到鉛條")
     R = M.fk(s, [gl])[gl][0]
-    wall = tree(["TR_Galley"], s)
     v = world(sl, s)
     c = v.mean(0)
     out = []
-    for d in (-R[:, 2], -R[:, 1]):                          # 盤底、前緣擋條
+    for part, d in (("TR_Galley", -R[:, 2]), ("TR_GalleyRail", -R[:, 1])):
+        first(part)
+        wall = tree([part], s)
         q = [ray(wall, p + (c - p) * 1e-3, d) for p in v]
         q = [k for k in q if k is not None]
         out.append(min(q) if q else BAD / MM)

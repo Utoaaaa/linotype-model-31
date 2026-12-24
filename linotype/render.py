@@ -199,13 +199,14 @@ def shoot(cam, path, res=None, fmt="JPEG"):
 
 
 def only(groups=None, parts=None, hide=()):
-    """只顯示指定機構或零件（算圖用）。"""
+    """只顯示指定機構或零件（算圖用）。hide 的名稱以 * 結尾時比對字首（例如 DR_Cam*）。"""
+    pre, hide = tuple(h[:-1] for h in hide if h.endswith("*")) or ("\0",), {h for h in hide if not h.endswith("*")}
     for ob in bpy.data.objects:
         if ob.type != "MESH":
             continue
         g_ok = groups is None or any(c.name[:2] in groups for c in ob.users_collection)
         p_ok = parts is None or ob.get("part") in parts
-        ob.hide_render = not (g_ok and p_ok) or ob.get("part") in hide
+        ob.hide_render = not (g_ok and p_ok) or ob.get("part") in hide or str(ob.get("part") or "").startswith(pre)
 
 
 def bounds(names):

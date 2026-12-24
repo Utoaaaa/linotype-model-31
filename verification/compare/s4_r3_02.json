@@ -15,6 +15,7 @@
     1500
    ],
    "view": "photo_h6",
+   "lift": 1,
    "state": "cam=0",
    "hide": [],
    "render": "verification/compare/img/s4_r3_02_01.jpg"
@@ -29,22 +30,45 @@
     2300
    ],
    "view": "photo_h11",
+   "lift": 3,
    "state": "cam=0",
    "hide": [],
    "render": "verification/compare/img/s4_r3_02_02.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p018r.jpg",
-   "source": "EP31 Fig. 7（停止 pawl、軸殼上端）",
+   "source": "EP31 Fig. 7（庫框後橫樑、滑柱、停止 pawl、彈簧筒）",
    "crop": [
-    700,
-    1000,
-    1600,
-    1900
+    150,
+    160,
+    2280,
+    1810
    ],
    "view": "photo_h7",
+   "lift": 3,
    "state": "cam=0",
-   "hide": [],
+   "hide": [
+    "DI_MatrixTray",
+    "DI_MatrixTrayLeft",
+    "DI_MatrixTrayRight",
+    "DI_MatrixTraySupport",
+    "DI_TrayScrew",
+    "DI_TrayRivet",
+    "DI_TraySpring",
+    "DI_TraySpringRivet",
+    "MG_PlateUpper",
+    "MG_PlateLower",
+    "MG_SideRail",
+    "MG_CrossBar",
+    "MG_EndBar",
+    "MG_PartitionLong",
+    "MG_PartitionShort",
+    "MG_BindingScrew",
+    "MG_PlateRivet",
+    "MG_LockingBar",
+    "MG_GuardStrip",
+    "MG_Matrix"
+   ],
    "render": "verification/compare/img/s4_r3_02_03.jpg"
   },
   {
@@ -56,7 +80,8 @@
     2400,
     1900
    ],
-   "view": "v:-55,-4,60:20,-2,57:66:02.09.11",
+   "view": "photo_h10",
+   "lift": 2,
    "state": "cam=0",
    "hide": [],
    "render": "verification/compare/img/s4_r3_02_04.jpg"
@@ -104,9 +129,178 @@
    "render": "verification/compare/img/s4_r3_02_07.jpg"
   }
  ],
- "diffs": [],
+ "diffs": [
+  {
+   "id": "s4r3-02-01",
+   "severity": "minor",
+   "text": "承接臂支軸：Figs. 6、10 的頭是大平頭，C51-2 p.403 印肩徑 .686、頭徑 27/32；模型是直徑 .50 的直桿、頭徑 .62 與 .80。",
+   "status": "fixed",
+   "resolution": "改成有肩的支軸，臂孔跟著加大；左件空間不夠，肩長只做 1.02（目錄 1.609）。"
+  },
+  {
+   "id": "s4r3-02-02",
+   "severity": "minor",
+   "text": "承接臂把手軸：目錄肩徑 .372，1/4 是螺紋；模型整支 1/4，把手長度左右相同。",
+   "status": "fixed",
+   "resolution": "肩徑改 .372，把手長右 1.33、左 1.89。"
+  },
+  {
+   "id": "s4r3-02-03",
+   "severity": "minor",
+   "text": "軸殼上端的大頭螺絲：Fig. 7 的頭坐在切平的凹座裡；模型直接壓在圓面上。",
+   "status": "fixed",
+   "resolution": "軸殼切出直徑 .88 的平座。"
+  },
+  {
+   "id": "s4r3-02-04",
+   "severity": "minor",
+   "text": "停止 pawl 座：Fig. 7 是約 1.8×2.1 吋的平板，兩側各一個方耳（約 .36×.85）；模型是窄座加兩片直耳。",
+   "status": "fixed",
+   "resolution": "座改成寬 1.75、長約 2.4 的平板，兩側各加寬 .38 的方耳托住 pawl 軸。"
+  },
+  {
+   "id": "s4r3-02-05",
+   "severity": "minor",
+   "text": "扇形齒輪蓋：Fig. 7 的上緣比模型高約 1 吋，蓋面有凹框；模型是素面。",
+   "status": "fixed",
+   "resolution": "蓋的上緣往上加長，蓋面做出凹框（框寬約 .95），螺絲離中線 .76。下半在照片外，弧長是推定。"
+  },
+  {
+   "id": "s4r3-02-06",
+   "severity": "minor",
+   "text": "軸殼的窗：Fig. 7 從正後方看不到窗，Fig. 11 從右後方看得到，窗應在偏右側的面；模型最上面的窗開在正後方。",
+   "status": "fixed",
+   "resolution": "下段兩個方窗移到中線右側 .35–1.0 吋，和 Fig. 11 的位置相符。"
+  },
+  {
+   "id": "s4r3-02-07",
+   "severity": "minor",
+   "text": "軸殼下段：Fig. 11 兩側各有一個橢圓淺凸台（約 .5×1.3 吋）；模型沒有。",
+   "status": "fixed",
+   "resolution": "兩側各做一個 .5×1.3 的橢圓淺凸台；用途仍不明，只照外形做。"
+  },
+  {
+   "id": "s4r3-02-08",
+   "severity": "minor",
+   "text": "停止 pawl 彈簧：Fig. 7 的線圈長約 2.6 吋，上面接一段調整件；模型線圈直接掛在桿上，長約 3.9 吋。",
+   "status": "fixed",
+   "resolution": "線圈改成 2.6 吋。上面那段在照片上看不清楚，目錄也沒有單獨列出，做成彈簧自己的長鉤（推定，C 級）。"
+  },
+  {
+   "id": "s4r3-02-09",
+   "severity": "minor",
+   "text": "升降拉桿的斜度：Fig. 11 往左下約 35 度；模型約 15 度。",
+   "status": "fixed",
+   "resolution": "改用 I-7988（A = 6 吋），兩端是眼桿與翼形銷，上端接 I-7983 叉耳、下端接 I-4928 托架，托架鎖在 #15 的肋上。疊圖的粗細與斜度相符。"
+  },
+  {
+   "id": "s4r3-02-10",
+   "severity": "minor",
+   "text": "蝸輪箱托架（I-4929）：Fig. 11 與 C51-1 p.132 是帶彎弧、兩片肋、一端叉耳的長托架；模型是平板加兩片直肋。",
+   "status": "fixed",
+   "resolution": "照 C51-1 p.132 的 I-7983 重做：帶彎弧的臂、立板與叉耳。p.119 的附註說序號 61942 起用 I-7983，樣機 62558 在其後。"
+  },
+  {
+   "id": "s4r3-02-11",
+   "severity": "minor",
+   "text": "右承接臂把手：photo_right 量到的位置比模型低 8 個像素，約 .1 吋。",
+   "status": "accepted",
+   "resolution": "在相機誤差內；左把手差不到 6 個像素。"
+  },
+  {
+   "id": "s4r3-02-12",
+   "severity": "minor",
+   "text": "左前托架的操作鈕：photo_left 的鈕直徑約為模型的 1.2 倍，圓柱也較長；Fig. 10 的鈕則和模型相近。",
+   "status": "accepted",
+   "resolution": "原廠照片優先，照 Fig. 10。"
+  },
+  {
+   "id": "s4r3-02-13",
+   "severity": "minor",
+   "text": "換庫鎖定的小搖臂（Fig. 11 右上、軸殼上端旁邊的彎桿）沒有。",
+   "status": "fixed",
+   "resolution": "已加停止 pawl 的操作桿 9、14 與軸 13（I-5828、I-4926、I-905、I-8000）。C51-1 p.114–115 的定位塊組不做，寫在回報。"
+  },
+  {
+   "id": "s4r3-02-14",
+   "severity": "minor",
+   "text": "滑柱與頂座：Fig. 7 重解相機後，滑柱半寬 .84、頂座半寬 5.95、後面兩支六角頭離中線 5.4；模型是 .775、5.10、4.55。",
+   "status": "fixed",
+   "resolution": "三個尺寸都照新讀數改；第三次重看再把 V 形鑄件改大（深 4.1、斜邊到離中線 1.9）。照片的中線讀在 X 20.3–20.95，相機的 X 殘差約 .35，中線維持 20.5。"
+  },
+  {
+   "id": "s4r3-02-15",
+   "severity": "minor",
+   "text": "後主樑：Fig. 7 每一框是一整片寬亮的背面，約 1.8–2.2 吋高；模型看起來只有細細一條。",
+   "status": "fixed",
+   "resolution": "Fig. 7 的三道樑屬於同一個庫框（舊的看法是三框疊著，作廢）：側臂延長到 s 25.3，改成三道深樑與一對連續斜撐，樑有中央淺凹、圓底直槽。中央最低 n −2.42，比照片淺約 .3–.6 吋，因為下一庫的板面在 −2.5。"
+  },
+  {
+   "id": "s4r3-02-16",
+   "severity": "minor",
+   "text": "分框連桿與刻度盤：Fig. 10 重解相機後，分框軸在 s 10.2（模型 11.6），長連桿比模型陡，刻度盤低約 .65 吋。",
+   "status": "fixed",
+   "resolution": "分框軸、桿長、長連桿的上下銷與刻度盤都照 Figs. 6、10 重定；中、短連桿的形狀沒有重量。"
+  },
+  {
+   "id": "s4r3-02-17",
+   "severity": "minor",
+   "text": "停止片與 pawl：Fig. 7 的停止片與螺絲比模型高 1.2–1.6 吋，pawl 的樞軸在 pawl 上方；模型的樞軸在下方。",
+   "status": "fixed",
+   "resolution": "照片是升 3 格，舊記 2 格是誤判：改正後停止片上緣 m 12.0、螺絲 m 14.0，與 Fig. 8 的爪 m 13.3 一致。停止片上端延長到 m 12.12、上緣中央開槽。樞軸「在上方」也是舊相機的誤讀，Fig. 7 的軸在爪口下方約 .5 吋，與模型同側。"
+  },
+  {
+   "id": "s4r3-02-18",
+   "severity": "major",
+   "text": "升降曲柄：Fig. 9 與實機右側照的軸端是短圓筒、前面淺凹；臂是上寬下窄的寬扁鋼，下段往外折一次。模型的帽是圓球，臂太窄，折點也不同。",
+   "status": "fixed",
+   "resolution": "帽改成面板 I-5149 加淺凹圓盤螺帽 I-5152；臂寬上 .97、下 .72，出軸後 1.1–1.9 吋往外折。側面的固定螺絲在 C51-1 p.121 沒有列，沒有做。"
+  },
+  {
+   "id": "s4r3-02-19",
+   "severity": "major",
+   "text": "右前托架下段：實機右側照與 Fig. 12 是一整塊寬而平滑的鑄件，鉸鏈圓筒下有一條窄槽，往下收成頸部，頸部落在較寬的下段鑄件的台階上；模型在頸部下端是一個水平圓筒，下面只有側板。",
+   "status": "fixed",
+   "resolution": "加上下段前壁 X 28.95–31.25、Z 45.35–49.22，上緣是台階（兩張照片交會的台階左端 (28.99, −15.33, 49.20)，殘差 .04 吋）；槽底抬高到 Z 51.84。"
+  },
+  {
+   "id": "s4r3-02-20",
+   "severity": "major",
+   "text": "分框手柄與安全托架：實機的手柄桿是壓扁的鍛件，彎角粗而圓滑，下端捲進軸轂；安全托架是有弧度的刀形臂。模型用細圓桿和直的扁桿。",
+   "status": "fixed",
+   "resolution": "手柄 I-5825 改成 .50×.34 的壓扁截面、彎角半徑 .70，下端接進軸轂（C51-1 p.102）；安全托架 I-5902 的輪廓改用 Fig. 10 重解的相機量，13 個點。長連桿 I-5410 目錄圖是直的，沒有加弧度。"
+  },
+  {
+   "id": "s4r3-02-21",
+   "severity": "major",
+   "text": "軸殼下段護罩：Fig. 6 是平面盒形，右側一整片平面、前後直稜、下端斜切成平口，上端用兩支圓頭螺絲鎖在鑄件上；模型是整支圓柱狀。",
+   "status": "fixed",
+   "resolution": "照 C51-1 p.126 的 I-8068 與 Fig. 6 重做：圓角矩形、往下收窄、前上角斜切，套在鑄件下端的舌外面，每側兩支螺絲；端蓋 I-8072 改成 .9 吋高的杯。"
+  },
+  {
+   "id": "s4r3-02-22",
+   "severity": "minor",
+   "text": "蝸輪箱圓蓋：Fig. 6 是平凸緣加一整片外鼓的圓頂與中央小凸圓；模型的圓頂像平台。",
+   "status": "fixed",
+   "resolution": "圓頂改成連續弧面（中央比凸緣高約 .37 吋）加直徑 1.24 的低凸圓；高度由 Fig. 11 斜視量得。凸緣上是 4 支螺絲，另外看得到的兩支在後面彈簧筒的蓋上。"
+  },
+  {
+   "id": "s4r3-02-23",
+   "severity": "minor",
+   "text": "軸殼鑄件右側面的斜角加強板（Fig. 6，護罩上緣前方）與護罩側蓋 I-8077（C51-1 p.126 的橢圓孔）沒有做。",
+   "status": "open",
+   "resolution": "加強板只有 Fig. 6 一個角度，深度量不出來；側蓋在 Fig. 6 的右側看不到，應在左側，沒有照片可定位置。"
+  }
+ ],
  "digest": {
-  "02": "58eccd8cf5ae6b9f70ce"
+  "02": "a5a0390df5b0d41593b2"
  },
- "style": "clay"
+ "style": "clay",
+ "viewed": {
+  "digest": {
+   "02": "a5a0390df5b0d41593b2"
+  },
+  "by": "F",
+  "date": "2026-12-24"
+ }
 }

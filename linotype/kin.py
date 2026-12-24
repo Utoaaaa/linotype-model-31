@@ -204,18 +204,20 @@ class SE:
     """
     PIVOT = P.SE_PIVOT
     PIN_Z = 1.60                        # 鉸銷 111 在字模底上方的高度 C：上板 28 坐在通道頂（1.47）之上
-    LINK = (1.09, 2.07)                 # 上位時由鉸銷 111 到長桿端銷的向量（後、上） C：Fig. 11-17 與 C51-2 p.274 的比例
+    # 上位時由鉸銷 111 到長桿端銷的向量（後、上） C：LMP Fig. 11-17 上位時連桿框往後倒平（離水平約 20 度）、耳垂在框下面；
+    # 實機正面照的耳在齒條下緣以下、框頂在齒條上方約 1.5 吋；孔距由 Fig. 4-17 與 C51-2 p.274 的框寬比例推得
+    LINK = (2.36, .415)
     PIN = (P.Y_DIST, P.Z_BOX + PIN_Z)   # 鉸銷 111（上位）
     TOP = (PIN[0] + LINK[0], PIN[1] + LINK[1])      # 長桿端銷（上位）
     L = math.hypot(*LINK)               # 連桿兩銷孔距
     R = dist(TOP, PIVOT)
     H1, H2 = 1.55, 3.00                 # 齒條垂直上升到通道口的高度；連桿碰到止動銷時的高度 C
     SEAT = 6.0                          # 離上位這麼多度以內，上導板把連桿推回入座角 C
-    ARM = 4.30                          # 凸輪臂長 C：凸輪最大半徑 10.06，不碰本軸（軸距凸輪軸 11.04）；INT Fig. 170 為 9.77
-    ARM_UP = 54.0                       # 上位時凸輪臂仰角（由正面水平算起） C：與「支點→凸輪軸」連線的夾角維持 INT Fig. 170 的 79–82°
+    ARM = 7.20                          # 凸輪臂長 B：C51-2 p.272 照片以套管外徑 2.17 為比例量得 6.9（±.3）
+    ARM_UP = 53.5                       # 上位時凸輪臂仰角（由正面水平算起） C：凸輪最大半徑 9.74，不碰本軸的套管（軸距 10.87、套管半徑 1.085）
     ROLL_R = 1.0
     GAP = 0.05                          # 坐在移轉通道上時滾子離開凸輪（LMP p.242）
-    FREE = holds("second_elevator", 1.0)
+    FREE = [(a, b + 1.0) for a, b in holds("second_elevator", 1.0)]     # 上升的頭 1 度長臂只轉 .004°，滾子在這一度裡才被凸輪接住
     f = staticmethod(T("second_elevator"))
 
     @classmethod
@@ -289,6 +291,28 @@ class SE:
         p0 = rot((cls.PIVOT[0] - cls.ARM, cls.PIVOT[1]), -cls.ARM_UP, cls.PIVOT)
         extra = cls.GAP / cls.ARM / D * cls.free(t) if cam else 0.0
         return rot(p0, cls.lever(t) + extra, cls.PIVOT)
+
+    @classmethod
+    @lru_cache(None)
+    def outline(cls, n=2880):
+        """凸輪 6 的輪廓：滾子的真正包絡，回傳 n×2 個點（凸輪座標的 y、z，以主凸輪軸為原點），沿弧長等分、逆時針。
+
+        臂長 7.2 時上升面最陡處比徑向線多倒 3.4°，同一方位有兩個半徑，radial_profile() 會切掉約 1 mm；造形與接觸都用這一條。
+        """
+        m = 18000
+        t = np.arange(m) * 360.0 / m
+        c = np.array([cls.roll(float(x), cam=True) for x in t]) - np.array(P.CAM_AXIS)
+        z = (c[:, 0] + 1j * c[:, 1]) * np.exp(-1j * np.radians(t))
+        d = np.roll(z, -1) - np.roll(z, 1)
+        u = 1j * d / np.abs(d)
+        q = z - cls.ROLL_R * np.where((u * np.conj(z)).real > 0, u, -u)
+        q = q[[np.abs(z[::3] - p).min() > cls.ROLL_R - 1e-4 for p in q]]        # 被其他位置的滾子切掉的點不要
+        Q = np.append(q, q[0])
+        L = np.append(0.0, np.cumsum(np.abs(np.diff(Q))))
+        s = np.linspace(0.0, L[-1], n, endpoint=False)
+        o = np.column_stack([np.interp(s, L, Q.real), np.interp(s, L, Q.imag)])
+        area = np.sum(o[:, 0] * np.roll(o[:, 1], -1) - np.roll(o[:, 0], -1) * o[:, 1])
+        return o if area > 0 else o[::-1]
 
 
 SE.SWING = SE._k()[0]                   # 上→下的總轉角（正）
@@ -392,18 +416,26 @@ class PUMP:
 
 # ── 9 鑄模滑座（溝槽凸輪） ───────────────────────────────────────
 class MS:
-    PIVOT = (5.60, 41.00)               # 鑄模凸輪桿軸：泵托架上軸（EP31 #46–47） C
+    # 手柄 BB-249 套在泵托架的上軸，凸輪桿掛在手柄下方的鉸銷 BB-250 上（EP31：assemble Mold Cam Lever to Shaft in Mold Cam Lever Handle；C52 p.46）
+    SHAFT = (4.76, 40.05)               # 泵托架上軸：LMP Fig. 1-13 直接量；EP31 Fig. 1、實機左側照差 .15 內 B
+    PIVOT = (3.20, 39.30)               # 鉸銷（手柄鎖在上方時）：實機左側照端面 (3.13, 39.33)；BB-388 照片心距、Fig. 2 的高差相符（notes/15）。壓下手柄後兩軸同高，與 LMP Fig. 7-12 相符 B
+    HANDLE = 31.0                       # 手柄由上軸往後上方的角度：實機左側照 31°；柄根下緣剛好離開定位銷 B
+    STOP_PIN = (7.12, 40.85)            # 手柄定位銷 BB-146 的軸線：LMP Fig. 1-13 B
     ROLL0 = (AX[0] - 6.00, AX[1])       # 滾子中心（滑座在後方） C
     ROLL_R = 1.504 / 2                  # A
+    # 主桿 BB-612 與副桿 BB-611 的下鉸孔、副桿帶動滑座的短軸：C52 p.46 單件照以「套管到短軸」9.67 吋為比例，
+    # 主桿短軸對到 ROLL0；副桿的傾角由上端眼孔（EP31 Fig. 2：離主桿耳約 .6 吋）決定 C
+    LOWER = (3.28, 25.80)
+    NOSE = (3.05, 29.05)
     s = staticmethod(T("mold_slide"))
 
     @classmethod
     def lever(cls, t):
-        """滑座前進 s → 桿轉角（負＝下端往前）。"""
-        r = dist(cls.ROLL0, cls.PIVOT)
-        y = cls.ROLL0[0] - cls.s(t) - cls.PIVOT[0]
+        """滑座前進 s → 桿轉角（負＝下端往前）。帶動滑座的是短軸 NOSE，所以 s 量在它的水平位移上。"""
+        r = dist(cls.NOSE, cls.PIVOT)
+        y = cls.NOSE[0] - cls.s(t) - cls.PIVOT[0]
         a = -math.degrees(math.acos(y / r))
-        return wrap(a - ang(cls.ROLL0, cls.PIVOT))
+        return wrap(a - ang(cls.NOSE, cls.PIVOT))
 
     @classmethod
     def roll(cls, t, cam=False):
@@ -413,15 +445,16 @@ class MS:
 # ── 9／10 推出桿：由大齒輪緣凸塊帶著走，再被凸輪 10 凸耳推回 ────────
 class EJ:
     PIVOT = P.FE_SHAFT
-    NOSE0 = (9.50, 37.66)               # pawl 圓頭中心（後方） C：由 INT 角度與行程解出
-    NOSE_R = 0.25
+    # 掣子的工作面是一片朝後的鋼片 BB-129（LMP Fig. 2-14；C52 p.50 BB-165）：凸塊的尖端推鋼片，鋼片下緣升到尖端半徑以上就滑脫，桿停住
+    NOSE0 = (9.40, 37.431)              # 鋼片下緣圓角的中心（後方位置） C：凸輪 9 外壁半徑 7.70 以外、桿行程固定時咬合最深的位置
+    NOSE_R = 0.05                       # 鋼片下緣的圓角 C
     SHOE0 = (15.05, 22.75)              # 回位片圓頭中心（後方） C：凸耳尖端 7.83，不碰驅動軸（距凸輪軸 9.02）
     SHOE_R = 0.30
     PIN0 = (16.10, 33.00)               # 推出連桿銷（後方） B：LMP Fig. 2-14 約高於凸輪軸 2.7
     LINK = 15.10                        # 推出連桿孔距 B：LMP Fig. 2-14（以大齒輪外徑校正約 15）；中段隆起跨過主軸
     SLIDE_Z = 30.60                     # 推出滑座銷高度 B：LMP Fig. 2-14 約高於凸輪軸 .8
     STROKE = P.stroke("ejector")[1]
-    ON = moves("ejector")[0][0]         # 凸塊碰到圓頭
+    ON = moves("ejector")[0][0]         # 凸塊碰到鋼片
     BACK = moves("ejector")[1][0]       # 凸輪 10 的凸耳碰到回位片
 
     @classmethod
@@ -436,8 +469,21 @@ class EJ:
     def a_max(cls):
         return solve(lambda a: cls.slide_of(a) - cls.STROKE, 0, 20)
 
-    # 凸塊＝徑向面＋半徑 tip 的尖端。圓頭先被徑向面推，再滾過尖端；
-    # 圓頭正好騎在尖端上時桿速歸零，之後凸塊頂面從圓頭下方通過。
+    # 凸塊＝徑向面＋半徑 tip 的尖端。徑向面先貼住鋼片下緣，接著尖端推著鋼片的平面、沿平面往下緣滑，最後滾過下緣的圓角；
+    # 圓角正好騎在尖端上時桿速歸零，之後凸塊頂面從鋼片下方通過。
+    @classmethod
+    @lru_cache(None)
+    def face(cls):
+        """鋼片平面往外的方向（後方位置的世界方位角）：比剛碰到時的凸塊面多前傾 1 度，由下緣先接觸。"""
+        return cls._face(cls.NOSE0, cls.NOSE_R) + 1.0
+
+    @classmethod
+    def _plate(cls, a, az):
+        """桿轉 a 度時，鋼片平面到凸塊尖端（方位角 az）的間隙；尖端不在平面的範圍內則為無限大。"""
+        c, w = rot(cls.NOSE0, a, cls.PIVOT), (cls.face() + a) * D
+        y, z = AX[0] + cls.tip() * math.cos(az * D) - c[0], AX[1] + cls.tip() * math.sin(az * D) - c[1]
+        return y * math.sin(w) - z * math.cos(w) - cls.NOSE_R if y * math.cos(w) + z * math.sin(w) >= 0 else math.inf
+
     @classmethod
     @lru_cache(None)
     def tip(cls):
@@ -467,7 +513,7 @@ class EJ:
     @classmethod
     @lru_cache(None)
     def off(cls):
-        """圓頭騎上凸塊尖端、桿停住的凸輪角。"""
+        """鋼片下緣騎上凸塊尖端、桿停住的凸輪角。"""
         return (ang(rot(cls.NOSE0, cls.a_max(), cls.PIVOT), AX) - cls.lug()) % 360
 
     @classmethod
@@ -489,7 +535,7 @@ class EJ:
     def lever(cls, t):
         """正＝上端往前。
 
-        圓頭滾過凸塊尖端時，間隙對桿轉角不是單調的（一個角度區間內為負，兩側為正）：
+        鋼片下緣（或回位片圓頭）滾過凸塊尖端時，間隙對桿轉角不是單調的（一個角度區間內為負，兩側為正）：
         推出時桿在負區間的上緣（被推在前面），退回時在負區間的下緣，所以先掃描找出負區間，再解對應的那個根。
         """
         am = cls.a_max()
@@ -501,7 +547,8 @@ class EJ:
         c0, r, az, tip = (cls.NOSE0, cls.NOSE_R, cls.lug(), cls.tip()) if fwd else (cls.SHOE0, cls.SHOE_R, cls.lug_back(), cls.tip_back())
 
         def f(a):
-            return cls._clear(rot(c0, a, cls.PIVOT), r, az + t, tip)
+            c = cls._clear(rot(c0, a, cls.PIVOT), r, az + t, tip)
+            return min(c, cls._plate(a, az + t)) if fwd else c
         q = np.linspace(0.0, am, 241)
         neg = [i for i, a in enumerate(q) if f(float(a)) < 0]
         if fwd:
@@ -545,7 +592,7 @@ class TR:
     CAM_ARM = 3.20                      # 凸輪滾子臂 40 C：C51-2 p.264 約 3.0–4.2；取短臂，退回段的壓力角才 ≤ 45°
     CAM_ARM_DIR = -28.0                 # 正常位置時滾子臂偏離垂直向下的角度（負＝朝 −X） C
     ROLL_R = 0.625                      # C
-    ROLL_Y = 4.50                       # 滾子中心 Y（凸輪 10 內帶，前側）
+    ROLL_Y = 4.80                       # 滾子中心 Y（凸輪 10 內帶，前側）：接觸半徑 6.20，內帶外半徑 6.40（EP31 Fig. 3、C52 p.136）
     s = staticmethod(T("transfer"))
     STEP = [m[:2] for m in moves("transfer")]       # 四段動作的凸輪角：第一行程、部分退回、第二行程、拉回間隔楔
 
@@ -658,7 +705,7 @@ class DL:
     SHAFT = (5.60, 25.60)               # 傳送桿軸：立柱中孔 C
     LEVER = 15.10                       # 傳送長桿 C
     TRAVEL = P.DELIVERY_TRAVEL
-    LINK = 11.0                         # 傳送連桿 C
+    LINK = 9.88                         # 傳送連桿 C：由滑座左極限反推，滑座頭左緣要停在面板架左端止擋螺絲的端面 X −11.0（實機正面、左側照）
     Z_PIN = 40.67                       # 滑座頭銷高度
     TOP_X = SHAFT[0] + TRAVEL / 2       # 正常位置桿端 X
     CAM_ARM = 2.80
@@ -716,7 +763,8 @@ class DL:
         # 凸輪面：低段讓滾子可停在最左端而不受壓
         a = cls.angle_of(cls.TRAVEL * (1 - cls.f(t)))
         x, z = cls.roll_at(a)
-        g = 0.0 if 30 <= t <= 96 else cls.GAP * cyc(min(1.0, min(abs(t - 30), abs(t - 96)) / 6.0))
+        on, off = (m[0] for m in moves("delivery_return")[:2])          # 開始推、開始退開的凸輪角
+        g = 0.0 if on <= t <= off else cls.GAP * cyc(min(1.0, min(abs(t - on), abs(t - off)) / 6.0))
         return x - g, z
 
 
@@ -781,8 +829,9 @@ class ST:
 # ── 2 分類推桿（軸沿 Y） ─────────────────────────────────────────
 class SH:
     HUB = (-15.05, 34.50)               # 推桿轂軸：鑄模齒輪臂頂的立耳（EP31 #53） B：實機左側照×LINE49 (−15.24, 34.78)、左側照×前視照 (−14.62, 34.26)，±.35；原 −16.40 只有 Fig. 1 單張投影
-    LEVER = P.Z_DIST + 1.10 - HUB[1]    # 長扁桿 37.20 B：桿端到分類器推桿連桿的高度
-    STROKE = 10.40                      # 推桿滑座行程 C（S025；T17）；與照片中桿的傾角 7.4° 相符
+    TOP = (-9.29, 73.33)                # 推桿在右端時長桿上端銷 (X, Z) B：三張實機照交會（C51-2 p.304 的組裝圖同一位置）
+    LEVER = math.dist(HUB, TOP)         # 長扁桿兩端孔距 39.25
+    STROKE = 10.40                      # 推桿滑座行程 C（S025；T17）：滑座左端走到 X −6.15，導軌左端 −5.87；桿由右傾 8.4° 擺到左傾 6.8°
     NOSE = (-12.94, 35.95)              # rider 圓頭中心（推桿在右側）：擺動時左右移 .47 吋，對稱落在凸輪 2 的面寬內 C
     NOSE_R = 0.45
     NOSE_Y = 11.0
@@ -791,9 +840,9 @@ class SH:
     @classmethod
     @lru_cache(None)
     def _a(cls):
-        """右、左兩端的桿傾角：行程中點垂直。"""
-        h = math.degrees(math.asin(cls.STROKE / 2 / cls.LEVER))
-        return h, -h
+        """右、左兩端的桿傾角（往右為正）；兩端不對稱。"""
+        h = cls.TOP[0] - cls.HUB[0]
+        return tuple(math.degrees(math.asin(q / cls.LEVER)) for q in (h, h - cls.STROKE))
 
     THIN = 1 / 32                       # 推片右止點離軌肩的距離：剛好推到最薄的字模 A（LMP p.255）
     PUSH = moves("shifter")[1][0]       # 彈簧開始把整行推進分類箱的凸輪角
@@ -814,7 +863,7 @@ class SH:
     def angle_x(cls, x):
         """推片位移 x → 桿轉角（相對正常位置，負＝上端往左）。"""
         r, _ = cls._a()
-        return math.degrees(math.asin((cls.STROKE / 2 + x) / cls.LEVER)) - r
+        return math.degrees(math.asin((cls.TOP[0] - cls.HUB[0] + x) / cls.LEVER)) - r
 
     @classmethod
     def lever(cls, t, cam=False):
@@ -822,7 +871,8 @@ class SH:
 
     @classmethod
     def free(cls, t):
-        return float(cls.x(t) < cls.x(t, True) - 1e-9)
+        """圓頭離開凸輪 2 的角度：推桿在最右端時由滑座右端的止動螺絲擋住（LMP p.245；凸輪 2 是小板，只在推桿往左的那段有輪廓），或整行頂到軌肩之後。"""
+        return float(cls.f(t) <= 0 or cls.x(t) < cls.x(t, True) - 1e-9)
 
     @classmethod
     def top(cls, t):
@@ -983,6 +1033,9 @@ def contact_error(k, n=1440, step=1.0):
     if kind == "axial":
         rho = AX[0] - (DL if k == 10 else TR).ROLL_Y
         b, p = axial_profile(f, r, rho, n)
+    elif k == 6:                                          # 回升面比徑向線還倒，同一方位有兩個半徑：直接用包絡線的多邊形
+        o = SE.outline()
+        b, p = np.degrees(np.arctan2(o[:, 1], o[:, 0])), np.hypot(o[:, 0], o[:, 1])
     else:
         b, p = radial_profile(f, r, n)
     for t in np.arange(0, 360, step):

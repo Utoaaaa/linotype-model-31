@@ -1,0 +1,561 @@
+{
+ "stage": 2,
+ "round": 3,
+ "mechanism": "00",
+ "date": "2026-12-24",
+ "by": "主控",
+ "pairs": [
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機 Model 31 No. 62558 正面（CM-B）",
+   "crop": [
+    60,
+    60,
+    1764,
+    2676
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r3_00_01.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機 Model 31 No. 62558 左側（CM-B）",
+   "crop": [
+    60,
+    60,
+    1764,
+    2676
+   ],
+   "view": "photo_left",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r3_00_02.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機 Model 31 No. 62558 右側（CM-B）",
+   "crop": [
+    60,
+    60,
+    1764,
+    2676
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r3_00_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6",
+   "crop": [
+    300,
+    230,
+    1720,
+    2160
+   ],
+   "view": "photo_h6",
+   "lift": 1,
+   "state": "cam=0",
+   "hide": [
+    "FR_PiBracket",
+    "FR_PiRail",
+    "FR_PiRailScrew",
+    "FR_PiCover",
+    "FR_PiCoverScrew",
+    "FR_PiChuteLong",
+    "FR_PiChuteShort",
+    "FR_PiChuteScrewLong",
+    "FR_PiChuteScrewShort",
+    "FR_PiGuide",
+    "FR_PiGuidePin",
+    "FR_PiGuideSpring",
+    "FR_PiStar",
+    "FR_PiStarShaft",
+    "FR_PiBushing",
+    "FR_PiFriction",
+    "FR_PiFrictionScrew",
+    "FR_PiFrictionSpring",
+    "FR_PiBelt",
+    "FR_PiPulley",
+    "FR_PiPulleyScrew",
+    "FR_PiDriveHead",
+    "FR_PiDrivePulley",
+    "FR_PiDriveShaft",
+    "FR_PiHeadPin",
+    "FR_PiJoint",
+    "FR_PiScrew",
+    "FR_PiTubeUpper",
+    "FR_PiTubeLower",
+    "FR_PiTubeEntrance",
+    "FR_PiTubeExtension",
+    "FR_PiTubeClamp",
+    "FR_PiTubeClampScrew",
+    "FR_PiTubeClampNut",
+    "FR_PiTubeLockNut",
+    "FR_PiTubeClipUpper",
+    "FR_PiTubeClipPlate",
+    "FR_PiTubeClipScrew",
+    "FR_PiTubeClipMid",
+    "FR_PiTubeClipLower",
+    "FR_PiTubeScrew",
+    "FR_SortsBox",
+    "FR_SortsBracket",
+    "FR_SortsScrew",
+    "FR_SortsPin",
+    "DI_Belt*",
+    "DR_DistPulley",
+    "DR_Motor*"
+   ],
+   "render": "verification/compare/img/s2_r3_00_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9",
+   "crop": [
+    170,
+    230,
+    1870,
+    2270
+   ],
+   "view": "photo_h9",
+   "state": "cam=0",
+   "hide": [
+    "AS_FacePlateCover",
+    "AS_EntranceCover",
+    "AS_CoverSupport",
+    "AS_CoverFrame",
+    "AS_CoverBuffer",
+    "AS_EntrancePlateLower",
+    "AS_EntrancePlateUpper",
+    "AS_Guide",
+    "AS_GuideRodUpper",
+    "AS_GuideRodLower",
+    "AS_Belt",
+    "AS_BeltPlate",
+    "AS_IdlerPulley",
+    "AS_IdlerStud",
+    "AS_IdlerWasher",
+    "AS_IdlerNut",
+    "AS_TensionPulley",
+    "AS_TensionBracket",
+    "AS_TensionStud",
+    "AS_CoverLatch",
+    "AS_CoverPost",
+    "AS_FontStrip",
+    "AS_BufferBar",
+    "AS_BufferStrip",
+    "KB_CopyTray",
+    "KB_CopyTrayArm",
+    "KB_CopyClip",
+    "KB_CopyClipWire",
+    "KB_CopyScrew"
+   ],
+   "render": "verification/compare/img/s2_r3_00_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11",
+   "crop": [
+    240,
+    230,
+    1850,
+    2150
+   ],
+   "view": "photo_h11",
+   "lift": 2,
+   "state": "cam=0",
+   "hide": [
+    "MG_PlateUpper",
+    "MG_PlateLower",
+    "MG_SideRail",
+    "MG_CrossBar",
+    "MG_EndBar",
+    "MG_PartitionLong",
+    "MG_PartitionShort",
+    "MG_BindingScrew",
+    "MG_PlateRivet",
+    "MG_LockingBar",
+    "MG_GuardStrip",
+    "MG_Matrix"
+   ],
+   "render": "verification/compare/img/s2_r3_00_06.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7",
+   "crop": [
+    150,
+    160,
+    2280,
+    1810
+   ],
+   "view": "photo_h7",
+   "lift": 3,
+   "state": "cam=0",
+   "hide": [
+    "MG_PlateUpper",
+    "MG_PlateLower",
+    "MG_SideRail",
+    "MG_CrossBar",
+    "MG_EndBar",
+    "MG_PartitionLong",
+    "MG_PartitionShort",
+    "MG_BindingScrew",
+    "MG_PlateRivet",
+    "MG_LockingBar",
+    "MG_GuardStrip",
+    "MG_Matrix",
+    "DI_MatrixTray",
+    "DI_MatrixTrayLeft",
+    "DI_MatrixTrayRight",
+    "DI_MatrixTraySupport"
+   ],
+   "render": "verification/compare/img/s2_r3_00_07.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10",
+   "crop": [
+    175,
+    200,
+    2320,
+    1860
+   ],
+   "view": "photo_h10",
+   "lift": 2,
+   "state": "cam=0",
+   "hide": [
+    "FR_SortsBox",
+    "FR_SortsBracket"
+   ],
+   "render": "verification/compare/img/s2_r3_00_08.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5",
+   "crop": [
+    180,
+    230,
+    1860,
+    2200
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [
+    "TR_Galley",
+    "TR_GalleyFinger",
+    "TR_GalleySlide",
+    "TR_GalleyAdjuster"
+   ],
+   "render": "verification/compare/img/s2_r3_00_09.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12",
+   "crop": [
+    225,
+    230,
+    1850,
+    2100
+   ],
+   "view": "photo_h12",
+   "state": "cam=0",
+   "hide": [
+    "AS_EntranceCover",
+    "AS_CoverFrame",
+    "AS_CoverFramePin",
+    "AS_CoverSupport",
+    "AS_CoverSupportWasher",
+    "AS_CoverBuffer",
+    "AS_CoverHinge",
+    "AS_CoverHingePin",
+    "AS_CoverHingePinLong",
+    "AS_CoverLatch",
+    "AS_BufferBar",
+    "AS_BufferStrip",
+    "AS_FontStrip",
+    "KB_CopyTray",
+    "KB_CopyTrayArm",
+    "KB_CopyClip",
+    "KB_CopyClipWire",
+    "KB_CopyScrew"
+   ],
+   "render": "verification/compare/img/s2_r3_00_10.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1",
+   "crop": [
+    230,
+    180,
+    1830,
+    2270
+   ],
+   "view": "photo_h1",
+   "state": "cam=0",
+   "hide": [
+    "FR_Step*",
+    "DR_Cam*",
+    "DR_Motor*",
+    "DR_Pulley*",
+    "DR_Pawl*",
+    "DR_StopPawl",
+    "DR_Safety*",
+    "DR_Segment*",
+    "DR_SquareShoe",
+    "DR_MoldShoe*",
+    "DR_Ejector*",
+    "DR_Pot*",
+    "DR_Pump*",
+    "DR_ShifterCamScrew",
+    "DR_Clutch*",
+    "DR_Friction*",
+    "DR_BufferScrew",
+    "DR_FlangeScrewCotter",
+    "DR_Link*",
+    "DR_CapScrew",
+    "DR_Screw",
+    "DR_DriveShaft",
+    "DR_InterBelt",
+    "RE_SELever",
+    "RE_SECam*",
+    "RE_SEShaft*",
+    "RE_SEBolt*",
+    "RE_SECushionSpring",
+    "RE_SEStart*",
+    "RE_SESafety*",
+    "FR_CamBracketCap",
+    "FR_CapTieRod",
+    "MG_Plate*",
+    "MG_SideRail",
+    "MG_Matrix"
+   ],
+   "render": "verification/compare/img/s2_r3_00_11.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "LINE49 廠方照片",
+   "crop": [
+    330,
+    100,
+    1750,
+    2000
+   ],
+   "view": "photo_h49",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s2_r3_00_12.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s2r3-00-01",
+   "severity": "major",
+   "text": "分類器左端（實機正面、左側、右側照，C51-2 pp.304–305）：照片在分類箱左邊有一條開口朝前的 C 形導軌、短滑座與它往下伸到箱前的臂、走在導軌槽裡的連桿；模型的連桿與長桿走在下方，導軌與滑座外形不對",
+   "status": "fixed",
+   "resolution": "m09 重做 C 形導軌、短滑座、往下的臂與槽內連桿；整合版 n49 用實機正面、左側照 1:1 並排確認位置與外形相符"
+  },
+  {
+   "id": "s2r3-00-02",
+   "severity": "major",
+   "text": "分類器梁的左臂（實機三張照片，C51-2 p.305 後視）：照片的梁往左延伸成一隻彎臂，導軌與第二升降上導座鎖在它上面；模型沒有這隻臂",
+   "status": "fixed",
+   "resolution": "m09 的梁往左延伸成彎臂，導軌與上導座鎖在上面；n49 正面、左側照並排確認。右端另有一項高度差，記在 s3r3-09-26"
+  },
+  {
+   "id": "s2r3-00-03",
+   "severity": "major",
+   "text": "庫框後橫樑（第 2 輪 #06，Fig. 7）：照片的後橫樑是深而往下拱的鑄件；模型是細條。重解相機後確認：照片是升 3 格，三道深橫樑（s 約 10、17、25）屬於同一個庫框，由一對連續的斜撐相連；模型的庫框只到 s 17.9、少了後兩道樑",
+   "status": "open"
+  },
+  {
+   "id": "s2r3-00-04",
+   "severity": "major",
+   "text": "組字入口導片（第 2 輪 #07，Fig. 12）：照片約 28 片薄片往左下彎到皮帶上緣，看不到後面；模型片數少、下端離皮帶還有一段",
+   "status": "fixed",
+   "resolution": "m03 補足導片，下端照各槽落點往左下彎到皮帶上緣；n49 與 Fig. 12、實機正面照並排，片數、彎向與密度相符"
+  },
+  {
+   "id": "s2r3-00-05",
+   "severity": "major",
+   "text": "組字器護蓋（第 2 輪 #08，Fig. 12）：照片是斜放的多邊形薄板；模型是方正的箱形板",
+   "status": "open"
+  },
+  {
+   "id": "s2r3-00-06",
+   "severity": "major",
+   "text": "分類器梁（第 2 輪 #04，實機三張照片、Fig. 11）：照片正面看不到一排六角頭，長孔下方還有一段平面才接到凸緣",
+   "status": "fixed",
+   "resolution": "m09 重做：正面只留四個螺絲座，長孔下緣與凸緣之間留平面，後面兩條長圓肋；實機正面與 Fig. 11 並排確認"
+  },
+  {
+   "id": "s2r3-00-07",
+   "severity": "major",
+   "text": "鍵盤上蓋（第 2 輪 #05，Figs. 9、12）：照片有橫過全寬、刻齒狀標尺的蓋板與兩個夾子；模型原本沒有",
+   "status": "fixed",
+   "resolution": "m01 已做標尺蓋板、兩個夾子與下面的斜板；Figs. 9、12 並排確認位置與寬度"
+  },
+  {
+   "id": "s2r3-00-08",
+   "severity": "major",
+   "text": "噴口溫控盒（第 2 輪 #27，Figs. 6、12、LINE49）：位置在鍵盤右下方，刻度面朝前上",
+   "status": "fixed",
+   "resolution": "m06 移到底座右臂前緣，蛇皮管分兩條由下面接入；Fig. 6 與實機右側照並排確認"
+  },
+  {
+   "id": "s2r3-00-09",
+   "severity": "major",
+   "text": "收鉛條盤（實機正面、左側照交會，LINE49）：照片的盤長約 14.85 吋、坡度約 20 度、左右幾乎水平，後緣在 Y −24.6；模型長 16.6、坡度 31 度、左右斜 4.5 度，整個偏後約 2.6 吋。前緣導條的立邊與折唇合計約 .9 吋寬，模型只露出約 .25 吋的細邊",
+   "status": "open"
+  },
+  {
+   "id": "s2r3-00-28",
+   "severity": "major",
+   "text": "收鉛條盤左托架 E-1796（Fig. 5、實機正面與左側照、LINE49、C52 p.76）：照片是圓頂長鐵條鎖在夾口架左腿前面，往下在盤後方彎成帶三角腹板的斜臂，前端勾住盤前緣；模型是一條貼腿的直條，沒有斜臂與鉤",
+   "status": "open"
+  },
+  {
+   "id": "s2r3-00-10",
+   "severity": "minor",
+   "text": "第二升降長桿的根部（Fig. 3）：照片由管軸左段順著大圓弧往後上方彎，截面是中間薄、兩緣圓厚；模型根部像折線",
+   "status": "fixed",
+   "resolution": "m08 根部改成一段大圓弧、截面兩緣加厚；n49 左側照並排，根部弧線與照片重合"
+  },
+  {
+   "id": "s2r3-00-11",
+   "severity": "minor",
+   "text": "拱架左腳板（Figs. 7、11）：照片兩片三角肋之間是一塊凹區，直肋後緣往下斜收，肋薄、稜線清楚；模型整片同厚，肋圓鈍",
+   "status": "fixed",
+   "resolution": "m11：凹區 X 7.60–10.05、Z 43.45 以上，直肋後緣依兩張照片由 Y 1.10 斜到 3.00，肋另用小圓角長成後接上；Figs. 7、11 並排重合"
+  },
+  {
+   "id": "s2r3-00-12",
+   "severity": "minor",
+   "text": "拱架左腳的上螺栓（Fig. 1）：照片在上肋的上方，兩支上下相距約 8 吋；模型（依 Figs. 7、11）在兩片肋之間，相距 4.8 吋",
+   "status": "accepted",
+   "resolution": "Fig. 1 與 Figs. 7、11 拍的是兩種拱架鑄件；兩張一致的照片才同時看得到四個庫的升降軸，採用後者"
+  },
+  {
+   "id": "s2r3-00-13",
+   "severity": "minor",
+   "text": "字模庫入口板與分配螺桿後下方（第 2 輪 #12、#13，Fig. 11）：長槽的數目與長度、下緣捲唇、兩側端塊",
+   "status": "fixed",
+   "resolution": "m09 重做入口板與端塊；Fig. 11 並排，三道長槽、捲唇與端塊的位置相符"
+  },
+  {
+   "id": "s2r3-00-14",
+   "severity": "major",
+   "text": "鍵帽（第 2 輪 #19 重讀；實機右側照、LINE49）：照片是方形平板（寬約 .7、厚約 .2 吋）下接約 .4 吋寬的窄頸，成 T 形；模型依第 2 輪的讀法做成往下收窄的盾形實心塊",
+   "status": "fixed",
+   "resolution": "m01 改成 T 形鍵帽；n49 實機右側照 1:1 並排，大小、間距與黑藍白分區都相符。Fig. 12 的鍵帽較大、前緣成盾形，是另一種供貨版本，不採用"
+  },
+  {
+   "id": "s2r3-00-19",
+   "severity": "major",
+   "text": "齊頂刀座的刻度輪與把手（實機右側照、LINE49）：照片是整圈的刻度輪、有定位爪與按鈕的轂、光滑凹心的圓環把手；模型是半片扇形加黑色滾花旋鈕",
+   "status": "fixed",
+   "resolution": "m07 重做整圈刻度輪、定位爪、按鈕轂與圓環把手；n49 實機右側照 1:1 並排相符，刻度數字留到材質階段"
+  },
+  {
+   "id": "s2r3-00-15",
+   "severity": "minor",
+   "text": "實機照的底座右臂旁有給錠機與鏈條、夾口架前下方有自動齊行附件（紅色方盒、軟管、立式馬達）；模型沒有",
+   "status": "accepted",
+   "resolution": "都是選購或後加的附件，EP31 與 LINE49 的標準機上沒有，本專案做標準機"
+  },
+  {
+   "id": "s2r3-00-16",
+   "severity": "minor",
+   "text": "組字入口護蓋（第 2 輪 #18）：LINE49 是三條橫葉片，實機照是兩個貼標籤的框；模型是方格",
+   "status": "accepted",
+   "resolution": "三份來源各不相同，是不同批次的護蓋；模型採 EP31 Fig. 12（31 型安裝說明）的四列標籤框，護蓋的外框、位置與鉸接方式三者一致"
+  },
+  {
+   "id": "s2r3-00-17",
+   "severity": "major",
+   "text": "第二升降長桿的頂端（實機正面、左側照、Fig. 10）：照片的桿頭在齒條背後加寬成約 1.75 吋的 T 形，頂端只到 Z 73.3 左右，左側有厚的鉤狀凸耳；模型是高出齒條約 2 吋的框形連桿、細長直銷與長彈簧",
+   "status": "fixed",
+   "resolution": "m08 桿頭改成齒條背後的 T 形座，連桿壓低，左側做鉤狀凸耳；n49 正面、左側照並排相符，細部留在 s5r3-08-26"
+  },
+  {
+   "id": "s2r3-00-18",
+   "severity": "minor",
+   "text": "分類螺桿右端的齒輪（Fig. 11）：照片被圓護罩蓋住，看不到齒輪；模型整個露出（C51-2 pp.308、310 有前、後兩件護罩）",
+   "status": "fixed",
+   "resolution": "m09 補上 G-1566、G-1567 兩件護罩，圓環中心高與 Fig. 11 差 .03 吋；實機右側照的同一處本來就露出一小段齒面"
+  },
+  {
+   "id": "s2r3-00-20",
+   "severity": "major",
+   "text": "面板架左端與模盤護罩（實機正面、左側照、Fig. 5）：照片左端是一個 D 形匣，滑道在這裡開口，止擋的圓頭與調整螺絲由匣口伸出，護罩是貼在前面的整片鋼板；模型是平板端面、角形塊，護罩藏在背面",
+   "status": "fixed",
+   "resolution": "m11、m04 重做，三個視角 1:1 並排確認匣形、螺絲與護罩左右緣；護罩外形取 C52 p.30 單件照"
+  },
+  {
+   "id": "s2r3-00-21",
+   "severity": "major",
+   "text": "第一升降臂頂端（實機右前方原圖、C52 p.2）：照片的前夾板往左伸出滑座約 4 吋、有兩支沉頭螺絲與短腿，滑座頂部是圓順的隆起罩；模型的夾板只到滑座左緣，滑座頂有一片寬平板",
+   "status": "fixed",
+   "resolution": "m04 重做滑座頂與左伸的前夾板（兩支沉頭螺絲、短腿）；n49 正面、右側照並排相符"
+  },
+  {
+   "id": "s2r3-00-22",
+   "severity": "minor",
+   "text": "夾口架左右鎖柄與夾口蓋左端旋鈕（LINE49、實機左側照）：照片的鎖柄是帶圓球端的彎柄；模型是直桿",
+   "status": "accepted",
+   "resolution": "放大重看，LINE49 左右兩支與實機右邊那支都是由圓柱頭伸出的直桿、端部略粗，和模型相同，原本讀錯；手柄停的角度各機不同，實機左端裝了自動齊行附件沒有手柄"
+  },
+  {
+   "id": "s2r3-00-23",
+   "severity": "minor",
+   "text": "後踏板右端與噴口溫控盒（實機右側照）：實機的踏板較短、溫控盒裝在別處；模型依 EP31 平面圖與 LINE49",
+   "status": "accepted",
+   "resolution": "EP31 與 LINE49 兩份廠方資料一致，實機屬後來改裝或不同批次"
+  },
+  {
+   "id": "s2r3-00-24",
+   "severity": "minor",
+   "text": "金屬盤與收鉛條盤的高低（Fig. 5、LINE49）：LINE49 的金屬盤較靠前、收鉛條盤下方看得到支架；模型的盤位置依 Fig. 5",
+   "status": "accepted",
+   "resolution": "金屬盤用兩支螺絲掛在左大梁外面，Fig. 5 與 LINE49 各拍到不同高低；採 Fig. 5（EP31 是 31 型的安裝說明），差異寫在 docs/modules/11.md 的 FR_MetalPan。收鉛條盤的位置另記在 09"
+  },
+  {
+   "id": "s2r3-00-25",
+   "severity": "minor",
+   "text": "鍵盤下方兩條蛇皮管（LINE49）：由溫控盒往左上升，到 X 16 附近被鍵盤前橫桿擋住（Fig. 12 相同）；模型往下垂、橫過底座前面，整段都看得到。實機照沒有這兩條",
+   "status": "open"
+  },
+  {
+   "id": "s2r3-00-26",
+   "severity": "major",
+   "text": "第一升降長桿穿過底座的走法（實機左側、右側、正面照交會）：照片的長桿在前窗處偏右（X 約 −3.4…−3.6，Y −10…−12.5），往前彎到連桿處 X 約 −4.7，整支由前後窗穿過；模型是平直的桿（X −4.8），撞到圓筒左壁，底座因此被切出四道方形凹槽",
+   "status": "fixed",
+   "resolution": "m04 長桿改成照片的折彎走向，由底座前後窗穿過，四道凹槽已拿掉；左、右兩張實機照 1:1 並排確認，整圈掃描沒有互穿"
+  },
+  {
+   "id": "s2r3-00-27",
+   "severity": "minor",
+   "text": "泵托架頂面等緩彎的鑄件（上方近照）：減面後的大三角形各自反光，看起來像皺紙；真的鑄件是平順的曲面",
+   "status": "fixed",
+   "resolution": "scene.flat_normals 加判別：周界三成以上和另一片寬面以小角度相接的不算加工平面；同角度重算確認已平順，加工面仍平整"
+  }
+ ],
+ "digest": {
+  "01": "e17bab286e8f02b0f333",
+  "02": "8112b103ccc5e597e6f5",
+  "03": "03100f591f93f7dd0bc9",
+  "04": "bb21780b14ad2b8ce0df",
+  "05": "a5e42b3b1ee4179f5ea9",
+  "06": "2b1db58754afddd1f212",
+  "07": "f1f9c69ea820559b6a1f",
+  "08": "0a2d07d8e415baf0f24e",
+  "09": "880d2d56d560cefeb333",
+  "10": "1e892c0959b80a507db7",
+  "11": "3264a077522f6487c4a0",
+  "99": "1791f608f510cec9a7e0"
+ },
+ "style": "clay"
+}

@@ -1,7 +1,9 @@
 """拆解規劃的單元測試與診斷：對已建好的 .blend，把一個機構拆到每件分開，列出順序、方向與卡死的零件。
 
 用法：
-  timeout 1800 blender -b build/<tag>/work.blend --python-exit-code 1 --python tools/unbuild.py -- --own 06 [--out plan.json] [--only 名稱開頭,…] [--strict 0]
+  timeout 1800 blender -b build/<tag>/work.blend --python-exit-code 1 --python tools/unbuild.py -- --own 06 [--out plan.json] [--only 名稱開頭,…] [--strict 0] [--base 物件名,…]
+
+離開碼：0 全部拆得開、3 有零件卡死、1 程式出錯。--base 指定留在原地的底座（預設是最大的一件；整機裡實際固定在機架上的那件才對，例如 02 用 MG_ElevatingBracket）。
 
 和驗收 D02 同一套容許值：沒有宣告過接觸（A.touch）的一對只容許 .02 mm 的重疊，抽出時擦到就算擋住。
 --strict 0 改回寬鬆的舊規則（每件內縮 .055 mm），只用來診斷是不是「擦到」而不是「擋住」。
@@ -32,7 +34,10 @@ def main():
     print(f"[unbuild] {len(names)} 件，載入 {time.time() - t:.0f} 秒", flush=True)
     g = X.Geo(M, names, strict=opt.get("--strict", "1") != "0")
     P = X.Planner(g, lambda s: print("[unbuild]", s, flush=True))
-    ops, base = P.peel(names)
+    base = {q for q in opt.get("--base", "").split(",") if q}
+    if base - set(names):
+        sys.exit(f"[unbuild] 底座不在這個機構裡：{'、'.join(sorted(base - set(names)))}")
+    ops, base = P.peel(names, base or None)
     print(f"[unbuild] 剝除完成 {time.time() - t:.0f} 秒；留在原地：{'、'.join(base)}", flush=True)
     at = P.park(ops, base)
     for dep, o in X.flat(ops):
@@ -57,6 +62,9 @@ def main():
     if "--out" in opt:
         with open(opt["--out"], "w", encoding="utf-8") as f:
             json.dump({n: [round(float(c), 4) for c in o] for n, o in at.items()}, f, ensure_ascii=False, indent=0)
+    return 3 if left else 0
 
 
-main()
+r = main()
+sys.stdout.flush()
+os._exit(r)                                                     # 有卡死就回 3；Blender 對腳本裡的 sys.exit 不一定照給離開碼

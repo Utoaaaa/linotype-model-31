@@ -6,6 +6,26 @@
  "by": "F",
  "pairs": [
   {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9（鍵盤上緣的鉸接條、彈簧條與鎖扣）",
+   "crop": [
+    170,
+    1200,
+    1870,
+    2270
+   ],
+   "view": "photo_h9",
+   "state": "kbd=0",
+   "hide": [
+    "KB_CopyTray",
+    "KB_CopyTrayArm",
+    "KB_CopyClip",
+    "KB_CopyClipWire",
+    "KB_CopyScrew"
+   ],
+   "render": "verification/compare/img/s4_r3_01_01.jpg"
+  },
+  {
    "photo": "research/refimg/commons/wp_front.jpg",
    "source": "CM-B DSC05526（Model 31 No. 62558，正面：鍵盤）",
    "crop": [
@@ -17,7 +37,7 @@
    "view": "photo_front",
    "state": "kbd=0",
    "hide": [],
-   "render": "verification/compare/img/s4_r3_01_01.jpg"
+   "render": "verification/compare/img/s4_r3_01_02.jpg"
   },
   {
    "photo": "research/refimg/commons/wp_right.jpg",
@@ -31,7 +51,7 @@
    "view": "photo_right",
    "state": "kbd=0",
    "hide": [],
-   "render": "verification/compare/img/s4_r3_01_02.jpg"
+   "render": "verification/compare/img/s4_r3_01_03.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p016.jpg",
@@ -45,7 +65,7 @@
    "view": "photo_h6",
    "state": "kbd=0",
    "hide": [],
-   "render": "verification/compare/img/s4_r3_01_03.jpg"
+   "render": "verification/compare/img/s4_r3_01_04.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p028.jpg",
@@ -59,7 +79,7 @@
    "view": "photo_h12",
    "state": "kbd=0",
    "hide": [],
-   "render": "verification/compare/img/s4_r3_01_04.jpg"
+   "render": "verification/compare/img/s4_r3_01_05.jpg"
   },
   {
    "photo": "research/refimg/line49_hi/p004.jpg",
@@ -73,12 +93,153 @@
    "view": "photo_h49",
    "state": "kbd=0",
    "hide": [],
-   "render": "verification/compare/img/s4_r3_01_05.jpg"
+   "render": "verification/compare/img/s4_r3_01_06.jpg"
   }
  ],
- "diffs": [],
+ "diffs": [
+  {
+   "id": "s4r3-01-01",
+   "severity": "minor",
+   "text": "稿架托板太短：photo_front 與 photo_right 的上緣交會在 Z 31.4–31.6，沿斜面長約 5.8 吋；模型 4.0。",
+   "status": "fixed",
+   "resolution": "加長到 5.0 吋，壓筋中心跟著移；上緣再高會碰到支臂。"
+  },
+  {
+   "id": "s4r3-01-02",
+   "severity": "minor",
+   "text": "滾筒齒輪護罩太深：模型 2.4 吋深，把側板到齒輪之間整個包住；照片在齒輪旁只有薄薄一片，後面看得到軸承轂。",
+   "status": "fixed",
+   "resolution": "護罩改成 .52 吋深的淺框，用 4 支螺絲鎖在側板。"
+  },
+  {
+   "id": "s4r3-01-03",
+   "severity": "minor",
+   "text": "間隔楔鍵：Fig. 12 與 LINE49 的鍵在面板左緣外面；模型的面板把鍵包在裡面。",
+   "status": "fixed",
+   "resolution": "面板左緣開缺口，整支鍵露出來。"
+  },
+  {
+   "id": "s4r3-01-04",
+   "severity": "minor",
+   "text": "右端滾筒軸承：照片是和機身同色的鑄件轂，直徑約 1.3–1.4 吋；模型露出黃銅圓柱。",
+   "status": "fixed",
+   "resolution": "側板加兩個直徑 1.40 的轂，黃銅只留在孔內當襯套；轂長是推定。"
+  },
+  {
+   "id": "s4r3-01-05",
+   "severity": "minor",
+   "text": "樞軸彈簧太細：Fig. 6 與兩張彩照的線粗、外徑約 1.6 吋；模型線徑 .19、外徑 1.41 吋。",
+   "status": "fixed",
+   "resolution": "照 C51-2 p.410 改成外徑 1 19/32、9/32 方線、5 1/2 圈，加上、下墊圈。"
+  },
+  {
+   "id": "s4r3-01-06",
+   "severity": "minor",
+   "text": "樞軸彈簧圈距：照片圈與圈之間有明顯的暗縫；模型壓到 2.2 吋、兩端併圈，看起來幾乎貼死。",
+   "status": "open",
+   "resolution": "圈數與線徑照目錄；要加大圈距就得降低托架，和 2c 的樞軸位置一起改。"
+  },
+  {
+   "id": "s4r3-01-07",
+   "severity": "minor",
+   "text": "稿架底盤的斜度：Fig. 6 的底盤近乎水平，前後約 2.4 吋、往後只升高約 .5 吋；模型貼著托板斜面，前後只有約 1 吋。",
+   "status": "fixed",
+   "resolution": "底盤其實是鍵盤托盤 H-3225（C51-1 pp.4–5）：改成鍵盤後上方緩斜的全寬淺盤，用左、右托架鎖在側板頂面。"
+  },
+  {
+   "id": "s4r3-01-08",
+   "severity": "minor",
+   "text": "稿夾位置：實機的夾片跨在托板左緣，約一半在板外；模型大半在板內，也比較小。",
+   "status": "fixed",
+   "resolution": "夾片移到托板左緣，約一半在板外；料號 J-617／618 與 J-616。"
+  },
+  {
+   "id": "s4r3-01-09",
+   "severity": "minor",
+   "text": "托板正面四顆螺絲頭：照片都看不到；模型有兩顆固定支臂、兩顆固定底盤。",
+   "status": "fixed",
+   "resolution": "托板背面加兩個帶螺紋的凸座，螺絲由支臂後面往前鎖，正面不露頭；底盤早已改成鍵盤托盤，不鎖在托板上。支臂本身仍是 J-4787 總成的簡化件。"
+  },
+  {
+   "id": "s4r3-01-10",
+   "severity": "minor",
+   "text": "托板四周：LINE49 與彩照有寬約 .3 吋的框邊；模型只有下緣折起。LINE49 的指桿水平橫過全寬，模型是彎的（照彩照）。",
+   "status": "fixed",
+   "resolution": "托板四邊與 X 形都改成寬 .25、高 .05 吋的圓角壓凸筋（實機左、右側照），原本是細溝；指桿可以轉動，兩種照片都成立，照彩照的姿態。"
+  },
+  {
+   "id": "s4r3-01-11",
+   "severity": "minor",
+   "text": "右側板下緣：Fig. 6 前段有橫向凸緣，下面接兩塊方鐵；模型是一片平板。",
+   "status": "open",
+   "resolution": "方鐵的用途與料號沒有查到。"
+  },
+  {
+   "id": "s4r3-01-12",
+   "severity": "minor",
+   "text": "後滾筒皮帶輪：Fig. 6 的圓盤比後面的齒輪小，看得到一圈齒，半徑約為模型的 .86 倍；模型的圓盤幾乎把齒輪遮住。",
+   "status": "fixed",
+   "resolution": "主控把 P.KB_PULLEY_D 改成 (2.963, 2.54)，滾筒端外徑由 3.12 變 2.66（Fig. 6 量 2.65–2.69），轉速比不變。"
+  },
+  {
+   "id": "s4r3-01-13",
+   "severity": "minor",
+   "text": "前滾筒齒輪的輻板：Fig. 6 是 5 個圓角開孔；模型是 4 個方角開孔。",
+   "status": "fixed",
+   "resolution": "改成 5 個圓角開孔（Fig. 6 疊圖）。"
+  },
+  {
+   "id": "s4r3-01-14",
+   "severity": "minor",
+   "text": "鎖定螺絲手把在 Fig. 12 的位置：照片在模型左邊約 .7 吋、低約 .5 吋；photo_front 則差不到 .1 吋。",
+   "status": "open",
+   "resolution": "螺絲跟著底座橫臂移位，Fig. 12 仍差約左 .5 吋、低 .4 吋；兩張照片互相矛盾，取 photo_front。"
+  },
+  {
+   "id": "s4r3-01-15",
+   "severity": "major",
+   "text": "鍵帽外形：實機照（photo_right）與 LINE49 都是方形平板，前面正中往下接一段窄頸，正面看成 T 形；模型是往下收窄的盾形實心塊，90 個都一樣。",
+   "status": "fixed",
+   "resolution": "改成方帽 .57×.54、厚 .18，頸寬 .27→.22、露出 .18，用 right 相機量最前排藍鍵；標字、框線與三色分區保留。"
+  },
+  {
+   "id": "s4r3-01-16",
+   "severity": "major",
+   "text": "滾筒齒輪護罩：實機右側照與 Fig. 9 的護罩外緣把兩顆齒輪的齒寬整個蓋住，側面是光滑的外圈；模型的護罩太淺，齒露在外面。",
+   "status": "fixed",
+   "resolution": "照 C51-1 p.12 的 H-2478 改成「8」字形外圈，寬 1.08 吋（X 28.94–30.02），蓋滿齒寬；外面往內翻一圈窄邊，沒有背板，頂上的耳用兩支螺絲鎖在右側板。取代 -02 的淺框。實機的圈由正面照量只寬約 .65 吋，因為齒輪齒寬 .86，仍以蓋住齒寬為準。"
+  },
+  {
+   "id": "s4r3-01-17",
+   "severity": "minor",
+   "text": "後滾筒皮帶輪的輪面：模型是 .72 吋厚的平盤；實機照看起來是較小的雙槽輪，有輪輻、輪轂和軸端螺帽。",
+   "status": "open",
+   "resolution": "照 C51-1 p.12 的 H-1586 改成寬 3/8 吋、單槽、外側有輪轂，圓孔與弧槽照 Fig. 6。雙槽與輪輻和原廠圖不符，沒有照做；直徑已隨 -12 改成外徑 2.66。"
+  },
+  {
+   "id": "s4r3-01-18",
+   "severity": "major",
+   "text": "鍵盤前橫桿（升降架槓桿軸）右端：實機正面、右側照的桿端收在一個大圓凸台，手柄的輪轂直接貼著它；模型是細桿穿過小夾座，手柄離開一段，軸端還伸出去。",
+   "status": "open",
+   "resolution": "軸、襯套、手柄與接到鍵盤本體的座都在 m03 建，本模組沒有改。量得凸台 X 26.74–27.85、直徑約 1.6（中心 Z 24.4），手柄輪轂由 X 27.85 起、外端約 29.0。"
+  },
+  {
+   "id": "s4r3-01-19",
+   "severity": "major",
+   "text": "稿架：實機正面照的托板比模型偏左約 1.7 吋；稿夾是左端圓的上、下兩葉，模型是長方板。",
+   "status": "open",
+   "resolution": "稿夾已改成上、下兩葉，左端圓、右端方，上葉張開約 20°。托板位置沒有改：LINE49 的托板左右緣與模型在同一位置（並排圖差不到 .3 吋），支架是可調的，實機是另一個調整位置。"
+  }
+ ],
  "digest": {
-  "01": "74d43c5d2aa7733973bf"
+  "01": "917038fb8567e10bd0c4"
  },
- "style": "material"
+ "style": "material",
+ "viewed": {
+  "digest": {
+   "01": "917038fb8567e10bd0c4"
+  },
+  "by": "F",
+  "date": "2026-12-24"
+ }
 }

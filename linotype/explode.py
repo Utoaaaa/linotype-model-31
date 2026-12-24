@@ -109,7 +109,12 @@ class Geo:
     """全部物件在正常位置的世界座標（吋），內縮後的網格、取樣點與射線樹。
 
     strict：和驗收（checks/teardown.py）同一套規則——只有宣告過接觸的一對才用 SHR／SOFT 內縮，
-    沒有宣告的一對只內縮 collide.EPS。closed：彈性夾用彈回的形狀（用來判斷要不要先撐開）。"""
+    沒有宣告的一對只內縮 collide.EPS。closed：彈性夾用彈回的形狀（用來判斷要不要先撐開）。
+
+    彈性夾（asm.snap）只有從夾住的零件上脫開的那一步才撐開（whole.snaps 也是這樣記）：對宣告接觸或夾著的零件一律用撐開的形狀，
+    對其他零件則是留在原位、或和夾住的零件一起移動時用原形，自己脫開時才用撐開的形狀。"""
+
+    HUG = .03                   # 彈性夾的原形離對方這麼近（吋）就算夾著它。全機 17 件量過：掛著、套著的都在 .0264 以內，不相干的都在 .048 以上（只有撥帶叉 .0288）
 
     def __init__(self, M, names, home=None, strict=False, closed=False):
         from . import collide
@@ -120,19 +125,22 @@ class Geo:
         pose = M.fk(st)
         self.v, self.w, self.f, self._t, self.R, self._cloud, self._topo = {}, {}, {}, {}, {}, {}, {}
         self.no = {n: i for i, n in enumerate(self.names)}
+        self.c, self._hug = {}, {}                      # 彈性夾的原形；它夾著的零件
         for n in self.names:
             R, t = pose[n]
             it = M.items[n]
             soft = any(w in " ".join(it.mats) for w in ("Rubber", "Leather", "Belt", "Felt"))
             co = None if closed else it.keys.get("open")
-            # 彈性夾（asm.snap）拆裝時是撐開的，用撐開的形狀判斷擋不擋得住
             small = lambda e: (W.small(n, st, e) if co is None else W.solid(n).shrink(np.asarray(co, float), e)) @ R.T + t
             self.v[n] = small(SOFT if soft else SHR)
             self.w[n] = small(collide.EPS) if strict else self.v[n]
+            if strict and co is not None:
+                self.c[n] = W.small(n, st, collide.EPS) @ R.T + t
             self.f[n] = W.solid(n).f
             self.R[n] = R
-        self.lo = np.array([self.w[n].min(0) for n in self.names])
-        self.hi = np.array([self.w[n].max(0) for n in self.names])
+        both = lambda n: np.concatenate([self.w[n], self.c[n]]) if n in self.c else self.w[n]
+        self.lo = np.array([both(n).min(0) for n in self.names])
+        self.hi = np.array([both(n).max(0) for n in self.names])
         self._box, self._loose, self._front, self._dir, self._sort = {}, {}, {}, {}, {}
 
     def within(self, n, fine, a, b):
@@ -154,6 +162,23 @@ class Geo:
         p, q = self.M.items[a].part, self.M.items[b].part
         return not any(frozenset(k) in self.decl for k in ((a, b), (p, q), (p, b), (a, q)))
 
+    def hug(self, n):
+        """彈性夾 n 夾著的零件：原形離它不到 HUG（掛在柱上的彈簧鉤有間隙，沒有宣告接觸也算）。兩邊的取樣點都量，粗的一邊才不會漏。"""
+        if n not in self._hug:
+            i, near = self.no[n], set()
+            a, b = self.lo[i] - self.HUG, self.hi[i] + self.HUG
+            hit = lambda t, p: any(t.find_nearest(q, self.HUG)[0] is not None for q in map(tuple, p.tolist()))
+            for j in np.flatnonzero(np.all((self.lo < b) & (self.hi > a), axis=1)).tolist():
+                q = self.names[j]
+                if q != n and (hit(self.tree(q, True), self.cloud(n, "原形")) or hit(self.tree(n, "原形"), self.within(q, True, a, b))):
+                    near.add(q)
+            self._hug[n] = near
+        return self._hug[n]
+
+    def mesh(self, n, fine):
+        """fine：False 宣告接觸的內縮；True 只內縮 EPS；「原形」同 True，但彈性夾用彈回的形狀。"""
+        return (self.c if fine == "原形" and n in self.c else self.w if fine else self.v)[n]
+
     def cloud(self, n, fine=False):
         """取樣點，用到才算；同一個網格的多個零件共用邊與三角形的編號。"""
         r = self._cloud.get((n, fine))
@@ -161,13 +186,13 @@ class Geo:
             f = self.f[n]
             if id(f) not in self._topo:
                 self._topo[id(f)] = topology(f)
-            r = self._cloud[n, fine] = cloud((self.w if fine else self.v)[n], f, topo=self._topo[id(f)])
+            r = self._cloud[n, fine] = cloud(self.mesh(n, fine), f, topo=self._topo[id(f)])
         return r
 
     def tree(self, n, fine=False):
         if (n, fine) not in self._t:
             from .collide import _tree
-            self._t[n, fine] = _tree((self.w if fine else self.v)[n], self.f[n])
+            self._t[n, fine] = _tree(self.mesh(n, fine), self.f[n])
         return self._t[n, fine]
 
     def size(self, n):
@@ -185,7 +210,8 @@ class Geo:
         if len(todo):
             B = frame(d)
             for i in todo.tolist():
-                q = self.w[self.names[i]] @ B
+                n = self.names[i]
+                q = (np.concatenate([self.w[n], self.c[n]]) if n in self.c else self.w[n]) @ B
                 lo[i], hi[i] = q.min(0), q.max(0)
         return lo, hi
 
@@ -253,16 +279,20 @@ class Geo:
                 continue
             short = limit < math.inf            # 只走一小段時，每格最後面的點射不到前面的面：改用全部的點
             pq = {}
+            free = m in self.c and not any(q in rest and q not in S for q in self.hug(m))       # 彈性夾沒有要從誰身上脫開：維持原形
             for j in near:
                 n = self.names[j]
                 if n in out:
                     continue
                 fine = self.fine(m, n)
-                if fine not in pq:
-                    P = self.cloud(m, fine)
-                    P, Q = (P, P @ B) if short else self.front(m, d, fine)
-                    pq[fine] = P, Q + o
-                P, Q = pq[fine]
+                mine = "原形" if fine and free else fine
+                if fine and n in self.c and m not in self.hug(n):        # 還在原位的彈性夾只為夾著的零件撐開
+                    fine = "原形"
+                if mine not in pq:
+                    P = self.cloud(m, mine)
+                    P, Q = (P, P @ B) if short else self.front(m, d, mine)
+                    pq[mine] = P, Q + o
+                P, Q = pq[mine]
                 # 自己的表面往前射，碰到對方的正面
                 q = (Q[:, 0] > lo[j, 0]) & (Q[:, 0] < hi[j, 0]) & (Q[:, 1] > lo[j, 1]) & (Q[:, 1] < hi[j, 1]) & (Q[:, 2] < hi[j, 2]) & (Q[:, 2] > lo[j, 2] - limit)
                 if q.any() and self._shoot(self.tree(n, fine), P[q] + off, dv, limit):
@@ -278,7 +308,7 @@ class Geo:
                     p = self.front(n, -d, fine)[0]
                 rb = p @ B
                 q = (rb[:, 0] > a[0]) & (rb[:, 0] < b[0]) & (rb[:, 1] > a[1]) & (rb[:, 1] < b[1]) & (rb[:, 2] > a[2])
-                if q.any() and self._shoot(self.tree(m, fine), p[q] - off, back, limit):
+                if q.any() and self._shoot(self.tree(m, mine), p[q] - off, back, limit):
                     out.add(n)
                     if first:
                         return out
@@ -310,8 +340,9 @@ class Geo:
         """診斷：a 沿 d 移動時最先碰到 b 的地方：(可走距離, 世界座標)；碰不到回傳 None。"""
         from mathutils import Vector
         d, fine = unit(d), self.fine(a, b)
-        out = self._shoot(self.tree(b, fine), self.front(a, d, fine)[0], Vector(d), math.inf, True)
-        back = self._shoot(self.tree(a, fine), self.front(b, -d, fine)[0], Vector(-d), math.inf, True)
+        stay = "原形" if fine and b in self.c and a not in self.hug(b) else fine
+        out = self._shoot(self.tree(b, stay), self.front(a, d, fine)[0], Vector(d), math.inf, True)
+        back = self._shoot(self.tree(a, fine), self.front(b, -d, stay)[0], Vector(-d), math.inf, True)
         out += [(s, tuple(np.array(p) + d * s)) for s, p in back]
         return min(out) if out else None
 
@@ -380,7 +411,10 @@ class Planner:
         kids = {}
         for n in geo.names:
             it = geo.M.items[n]
-            kids.setdefault(it.parent, []).append(n)
+            up = it.parent
+            while up and geo.M.items[up].empty:         # 會動的零件與母件之間隔著動畫用的空物件（TRK_…），要跳過去找真正的母件
+                up = geo.M.items[up].parent
+            kids.setdefault(up, []).append(n)
             kids.setdefault(("part", it.part), []).append(n)
         self.units = []         # [(名稱, 成員集合, 各段位移)]：asm.unit 宣告的組合件，成員含所有子零件
         for u in getattr(geo.M, "units", ()):
@@ -571,15 +605,16 @@ class Planner:
         return ops, base
 
     def two(self, fam, rest, one=False):
-        """兩段路徑：先沿 d1 讓開一小段（或退出自己的全長，像淨空不夠的長螺栓），再沿 d2 抽出。one：找到一個就停。"""
-        out = []
+        """兩段路徑：先沿 d1 讓開一小段（或退出自己的全長，像淨空不夠的長螺栓），再沿 d2 抽出。one：找到一個就停。
+
+        先試宣告過路徑的零件，有走得掉的就先走：少一件只會讓別件更好走，結果不變，但省下很慢的逐向搜尋。
+        """
+        out = [(F, p) for F in fam if (p := self.route(F, rest))]
+        if out:
+            return out[:1] if one else out
         for F in fam:
             if one and out:
                 break
-            hint = self.route(F, rest)
-            if hint:
-                out.append((F, hint))
-                continue
             if self.held("two", F, rest):
                 continue
             seen = set()

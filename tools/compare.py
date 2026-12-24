@@ -13,7 +13,7 @@
 紀錄檔格式（一輪一檔，檔名 s<階段>_r<輪>_<機構兩碼>.json；整機寫 00）：
 {"stage": 3, "round": 1, "mechanism": "09", "date": "2026-12-23", "by": "E",
  "pairs": [{"photo": "research/refimg/ep31/fig_p026.jpg", "source": "EP31 Fig. 11", "crop": [x0, y0, x1, y1],
-            "view": "photo_f11[:機構.機構] 或 v:眼x,y,z:目標x,y,z:焦距mm[:機構.機構]", "state": "cam=0", "hide": ["要隱藏的零件名稱"]}],
+            "view": "photo_f11[:機構.機構] 或 v:眼x,y,z:目標x,y,z:焦距mm[:機構.機構]", "state": "cam=0", "hide": ["要隱藏的零件名稱，* 結尾＝字首"]}],
  "diffs": [{"id": "s3r1-09-01", "severity": "major|minor", "text": "…", "status": "fixed|open|accepted", "resolution": "…"}]}
 view 是 photo_* 時，crop 是照片的像素範圍，模型圖取同一個範圍。自訂視角時，模型圖的長寬比跟著 crop。state 可寫 "cam=148"、"kbd=3.2"、"dist=5"。
 pairs 另可寫 "lift": k，把字模庫升起 k 個庫距再算圖（照片拍的是用下面的庫的時候）。

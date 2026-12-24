@@ -31,7 +31,8 @@ SLOPE, TILT = 31.0, 4.5             # 收集盤往前傾、往左下傾
 TS, CS = math.tan(math.radians(SLOPE)), math.cos(math.radians(SLOPE))
 SS = math.sin(math.radians(SLOPE))
 XC = (X0 + XT) / 2
-TAIL = (.36, .47, .14)              # pawl 尾端：樞軸前方、上方、半徑；推到底時離泵下軸（P.PUMP_PIVOT，半徑 .50）.06
+SEL = (-4.86, -4.67)                # 選擇器伸進滑座長槽那一段的 Y（滑座在後方位置）；前面離連接片尾端 .044
+ROD_X, ROD_Z = 1.345, 20.20         # 選片圓桿 F-1298 的軸線
 
 
 ej_lever = EJ.lever                 # 推出桿轉角（度）
@@ -41,7 +42,7 @@ def slide(t):
     return EJ.slide_of(ej_lever(t))
 
 
-KE = sorted(set(K.knots("ejector", step=.5)) | set(np.arange(283, 306, .25)) | {EJ.off(), EJ.home()} | set(np.arange(333, 345, .25)))
+KE = sorted(set(K.knots("ejector", step=.5)) | set(np.arange(283, 306, .25)) | set(np.arange(EJ.off() - 1.2, EJ.off(), .05)) | {EJ.off(), EJ.home()} | set(np.arange(333, 345, .25)))
 
 
 def ex(poly, a, b, holes=(), **kw):
@@ -49,57 +50,110 @@ def ex(poly, a, b, holes=(), **kw):
 
 
 # ── 推出桿、pawl、回位片、連桿 ───────────────────────────────
+def _handle(xc, qy, qz):
+    """推出桿上端的手柄：由扁的桿身漸變成粗圓柄，Z 39 附近往後折，頂端圓頭在 Z 41.7。
+
+    中心線與粗細由實機左側照 wp_left 量得（桿的中面 X −.675，±.3）：頂端圓柄粗約 .81、折彎以下寬約 1.1。
+    Z 36.3–37.6 的後緣留在 Y 17.3 以前：後面是第二升降的緩衝螺栓 RE_SEBolt（最前到 Y 17.39）。每段：(Y, Z, 半厚, 半寬, 截面方圓指數)。
+    C52 p.50 BB-420 依比例頂端約 Z 44.6、LMP Fig. 2-14 約 Z 40，三者不合，以 Model 31 實機為準。"""
+    path = [(qy, qz + .6, .195, .56, 6), (qy + .24, qz + 2.2, .195, .57, 6), (qy + .48, qz + 3.6, .20, .56, 5), (qy + .64, qz + 4.6, .235, .48, 4),
+            (qy + 1.32, qz + 5.6, .32, .48, 2.6), (qy + 2.75, qz + 6.35, .39, .43, 2.1), (qy + 3.70, qz + 6.75, .40, .42, 2), (qy + 4.25, qz + 7.40, .40, .40, 2), (qy + 4.32, qz + 8.28, .405, .405, 2)]
+    path = np.array(path)
+    k = 8
+    c = np.array(g.spline(path[:, :2].tolist(), k))
+    at = np.arange(len(c)) / k
+    q = np.stack([np.interp(at, np.arange(len(path)), path[:, i]) for i in (2, 3, 4)], 1)
+    t = np.gradient(c, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None]
+    e = np.radians(np.arange(15, 90, 15))                   # 頂端的半球
+    c = np.vstack([c, c[-1] + t[-1] * (q[-1, 0] * np.sin(e))[:, None]])
+    q = np.vstack([q, np.stack([q[-1, 0] * np.cos(e), q[-1, 1] * np.cos(e), np.full(len(e), 2.0)], 1)])
+    t = np.vstack([t, np.repeat(t[-1:], len(e), 0)])
+    n, v = 32, []
+    w = np.arange(n) * 2 * math.pi / n
+    for (y, z), (ty, tz), (a, b, p) in zip(c, t, q):
+        cx, sx = (np.sign(f) * np.abs(f) ** (2 / p) for f in (np.cos(w), np.sin(w)))
+        v.append(np.stack([xc + a * cx, y + b * sx * tz, z - b * sx * ty], 1))
+    m = len(c)
+    f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(m - 1) for j in range(n)]
+    return g.Mesh(np.concatenate(v), f + [tuple(range(n))[::-1], tuple((m - 1) * n + j for j in range(n))])
+
+
 def _lever(A):
     (py, pz), (ny, nz), (qy, qz), (sy, sz) = EJ.PIVOT, EJ.NOSE0, EJ.PIN0, EJ.SHOE0
     x0, x1 = -.88, -.47                             # 凸塊（X ≤ −.925）掃過的半徑內只用這一段厚度
-    piv = (ny + 1.0, nz + 1.05)                     # pawl 樞軸
-    up = (qy + .55, qz + 5.2)                       # 上端手柄
-    body = ex(g.thick([(py, pz), (py - .55, pz + 6.5), (sy + .75, sz), (qy, qz - 3.0), (qy, qz)], [1.9, 1.5, 1.35, 1.25, 1.15], 3), x0, x1)
-    arm = ex(g.thick([(qy, qz), (qy - 1.1, qz + 3.6), (piv[0] + 2.0, piv[1] + .55), piv], [1.15, 1.10, .95, .80], 3), x0, x1)
-    s = [body, arm, g.cyl((-1.55, py, pz), (-.18, py, pz), 1.06, 48), ex(g.hull_circles([(qy, qz, .62)]), x0, x1),
-         ex(g.hull_circles([(*piv, .45), (piv[0] + .8, piv[1] + .25, .45)]), x0, x1),
-         ex(g.thick([(qy, qz + .3), (qy + .35, qz + 2.4), up], [.8, .55, .45]), x0 + .05, x1 - .05),
-         g.cyl(((x0 + x1) / 2, *up), ((x0 + x1) / 2, up[0] + .12, up[1] + 1.6), .24, 24, ch=.08),
+    xp, xe, xn = (-.885, -.39), (-.385, -.02), -.185        # 掣子、前臂叉端的 X 道（都在凸輪 9 右面 −.905 以右）；叉端的螺帽座面（螺帽、螺絲尾端在凸輪 10 的凸耳 X .29 以左）
+    w = math.radians(EJ.face())
+    U, F = np.array((math.cos(w), math.sin(w))), np.array((-math.sin(w), math.cos(w)))          # 沿鋼片往外、往前
+    at = lambda u, f: tuple(np.array((ny, nz)) + U * u + F * f)
+    piv = at(-.65, .25)                             # 掣子樞軸：在下方，大齒輪緣以內（LMP Fig. 2-14）
+    # 外形依 C52 p.50 BB-420（以軸、銷、pawl 的高度為比例尺）：桿身直，在連桿銷上方分成 Y 形，前臂承 pawl、後臂是手柄；
+    # 手柄見 _handle。桿身與前臂是中間腹板、兩側圓緣
+    bp, bw = [(py + (qy - py) * k, pz + (qz - pz) * k) for k in (0, .28, .56, .87, 1.0, 1.07)], [1.9, 1.5, 1.35, 1.25, 1.15, 1.05]
+    # 前臂分三段：後段與桿身同一道，前段移到右邊一道承掣子的樞軸，中段兩道都佔、把前後接起來
+    # 右邊一道在連桿的正上方，所以前臂往上拱：連桿往上提 2 吋多才碰得到，拆得下來
+    fork = (((qy, qz + .5), (15.0, 35.25), (13.3, 36.42)), (1.10, 1.06, 1.0), x0, x1), (((13.3, 36.42), (12.8, 36.62), (12.35, 36.74)), (1.0, .99, .98), x0, xe[1]), \
+           (((13.2, 36.46), (12.35, 36.74), (10.8, 36.88), piv), (.99, .98, .96, .92), *xe)
+    # 調整螺絲的軸線（u, f 平面）：由掣子前緣的座面往前下方斜 8 度；前端頂住叉端的耳
+    t8 = math.radians(8)
+    q0, dq, nq = np.array((-.06, .52)), np.array((-math.sin(t8), math.cos(t8))), np.array((math.cos(t8), math.sin(t8)))
+    on = lambda s, h=0.0: at(*(q0 + dq * s + nq * h))                               # 沿軸線 s、往外 h
+    ear = [on(.4508, -.50), on(.64, -.50), on(.64, .06), on(.60, .125), on(.4508, .125)]
+    solid = g.union(ex(g.bow(bp, bw), x0, x1), *[ex(g.bow(p, q), a, b) for p, q, a, b in fork],
+                    ex(g.ccw(ear), -.80, xe[1]), ex(g.hull_circles([(*piv, .48), (*on(.545, -.42), .09)]), *xe))
+    solid = g.cut(solid, *[ex(g.bow(bp, np.array(bw) - .44), a, b) for a, b in ((x0 - 1, x0 + .10), (x1 - .10, x1 + 1))],
+                  ex(g.bow(fork[2][0][:3], [.56, .54, .50]), xe[1] - .09, xe[1] + 1))
+    hub = (-1.55, 3.20)                             # 轂往右伸（C52 p.50），再過去是隔套 BB-744
+    s = [solid, g.cyl((hub[0], py, pz), (hub[1], py, pz), 1.06, 48), ex(g.hull_circles([(qy, qz, .62)]), x0, x1),
+         g.ex("y", g.ccw([(x1 - .2, pz + .9), (1.8, pz + .9), (x1 + .45, pz + 1.25), (x1 + .15, pz + 1.7), (x1 - .2, pz + 3.0)]), py - .45, py - .05),      # 轂與桿身之間的三角筋
+         _handle((x0 + x1) / 2, qy, qz),
          g.cyl((x0, qy, qz), (.262, qy, qz), .3125, 28),
-         g.box(-1.36, -.52, piv[0] + .66, piv[0] + .94, piv[1] + .24, piv[1] + .74),        # 調整螺絲的耳
          ex(g.hull_circles([(sy, sz + .05, .44), (sy + .7, sz - .2, .62)]), x0, x1),
          g.cyl((x0, sy + .42, sz), (-.06, sy + .42, sz), .30, 28)]
-    lev = A.add("TR_EjectorLever", g.cut(g.union(*s), g.hole((-2, py, pz), (1, py, pz), P.SHAFT_D["fe"] / 2 + .003, 48)),
+    lev = A.add("TR_EjectorLever", g.cut(g.union(*s), g.hole((-2, py, pz), (4, py, pz), P.SHAFT_D["fe"] / 2 + .003, 48)),
                 (-.7, py, pz), parent="FR_Base", bevel=.04, mat="CastIronPaint")     # 空套在會轉的第一升降軸上
+    # 拆：軸抽掉、連桿拿走後，連掣子整支往上提到轂高過齊行軸，再往後（掣子的樞軸螺絲往左抽，機上有大齒輪擋著）
+    A.route(lev, [(0, 0, 13.2), (0, 1, 0)])
+    A.unit("推出桿組", [lev], [(0, 0, 13.2), (0, 1, 0)])
+    # 隔套 BB-744：套在軸上，把桿留在左邊；右端離第一升降桿的軸承 .03（C52 p.50–51；長度依同圖比例約 4 1/2 吋，由軸位的空間決定）
+    A.add("TR_EjectorLeverSpacer", g.cut(g.cyl((hub[1] + .02, py, pz), (7.85, py, pz), .80, 40, ch=.03), g.hole((0, py, pz), (9, py, pz), P.SHAFT_D["fe"] / 2 + .003, 48)),
+          ((hub[1] + 7.85) / 2, py, pz), parent="FR_Base", bevel=0)
     A.drive(lev, "rx", "cam", ej_lever, KE)
     A.turn(lev, (1, 0, 0))
     A.oil(lev, (-1.20, py, pz + 1.06), (0, 0, 1), depth=.45)            # 轂的油孔（A-901，C52 p.51）
-    # pawl：圓頭在下，樞軸在凸塊尖端半徑之外，彈簧把它拉在止擋上
-    neck = ((ny + piv[0]) / 2 - .07, (nz + piv[1]) / 2 + .05)           # 頸部：一側讓出凸塊尖角，另一側在推到底時離泵下軸中心 ≥ .529
-    pw = g.cut(g.union(ex(g.circle(*piv, .36, 36), -1.32, x0 - .004), ex(g.circle(ny, nz, EJ.NOSE_R, 36), -1.32, x0 - .004),
-                       ex(g.thick([piv, neck, (ny, nz)], [.68, .32, .40], 3), -1.32, x0 - .004), ex(g.hull_circles([(*piv, .30), (piv[0] - TAIL[0], piv[1] + TAIL[1], TAIL[2])]), -1.32, x0 - .004)),
-               g.hole((-2, *piv), (0, *piv), .2515, 28))
-    pw = A.add("TR_EjectorPawl", pw, (-1.1, *piv), parent=lev, bevel=0)
-    # 樞軸螺絲（BB-109）由左側穿過 pawl 與桿，右側鎖螺帽（C-299 1/2-12×7/8）；彈簧與調整螺絲都在外面，拆下螺絲 pawl 就能拿出來
-    ps = g.cut(g.turned((-1.465, *piv), (1, 0, 0), [(0, .30), (.02, .34), (.141, .34), (.141, .25), (.99, .25), (.995, .245), (1.45, .245), (1.48, .22)], 32), g.box(-2, -1.41, piv[0] - .03, piv[0] + .03, piv[1] - 1, piv[1] + 1))
-    A.cut(lev, g.hole((x0 - .1, *piv), (x1 + .1, *piv), .252, 28))
-    ps = A.add("TR_EjectorPawlScrew", ps, (-1.324, *piv), parent=lev, bevel=0, kind="screw", axis=(-1, 0, 0))
-    # 推到底時泵下軸的中心在樞軸正前方 .979：螺帽用平邊朝向它，間隙最大
-    w = math.radians(5.715)
-    v = np.subtract(P.PUMP_PIVOT, (py, pz))
-    v = np.array((v[0] * math.cos(w) + v[1] * math.sin(w), v[1] * math.cos(w) - v[0] * math.sin(w))) + (py, pz) - piv
-    nut(A, "TR_EjectorPawlNut", .5, (x1 + .001, *piv), (1, 0, 0), .4375, .875, ps, flat=(0, *v))
-    # 調整螺絲（B-236＋B-237）：鎖在桿的耳上，前端頂住 pawl 尾端，決定 pawl 的位置
-    zt, xt = piv[1] + TAIL[1], -1.14
-    yt = piv[0] - TAIL[0] + TAIL[2] + .0008
-    A.cut(pw, g.box(-2, 0, yt - .0008, yt + .5, piv[1] + .325, piv[1] + 1))        # 尾端背面銑平，讓螺絲頂著平面
-    adj = A.screw("TR_EjectorPawlAdjust", .25, 1.25, (xt, yt + 1.25, zt), (0, -1, 0), "set", into=lev, parent=lev)
-    A.route(adj, [(0, -.55, 0), (0, 0, 1)])           # 後面是桿身：pawl 拿走後往前旋出耳座，再往上
-    nut(A, "TR_EjectorPawlAdjustNut", .25, (xt, piv[0] + .659, zt), (0, -1, 0), .25, .50, adj, flat=(1, 0, 0))
-    A.touch("TR_EjectorPawl", "DR_EjectorCam", "推出凸輪推 pawl 圓頭", .05)
-    a, b = (piv[0] + 1.7, piv[1] + .80), (piv[0] - TAIL[0], piv[1] + TAIL[1])
-    xs = -1.62                                      # 彈簧在 pawl 左側；鉤平面含 X，掛銷垂直於彈簧、從第一圈離得遠的一側伸入
-    u = np.array((b[0] - a[0], b[1] - a[1]))
-    u /= np.linalg.norm(u)
-    n = np.array((-u[1], u[0]))
-    # 兩支掛銷都由下方伸進鉤裡，彈簧往上就能脫開；線徑 .031、外徑 1/4（C52 p.163）
-    up_ = n if n[1] < 0 else -n
-    for q, it, xa, s in ((np.array(a), lev, x0 + .05, 1), (np.array(b), pw, -1.0, -1)):
+    # 掣子 BB-165（LMP Fig. 2-14；C52 p.50）：圓環套在樞軸螺絲上，從樞軸往外伸出方頭；方頭往左伸到大齒輪側面的上方，背面貼一片鋼片。
+    # 圓環在凸輪 9 右面以右，凸輪外壁（半徑 7.70）與凸塊都從它左邊通過；方頭下緣在凸塊尖端半徑以外
+    head = [at(-.05, .08), at(.38, .08), at(.38, .10), at(.335, .30), at(.285, .52), at(-.05, .52)]
+    pw = g.union(ex(g.circle(*piv, .48, 48), *xp), ex(g.ccw(head), -1.36, xp[1]), ex(g.ccw([at(-.62, -.21), at(-.04, .08), at(-.04, .52), at(-.40, .52), at(-.62, .60)]), *xp))
+    pw = g.cut(pw, g.hole((-2, *piv), (0, *piv), .2515, 32), g.hole((-2, *piv), (-.73, *piv), .355, 40),
+               g.cyl((-.64, *on(0)), (-.64, *on(.6)), .294, 32))                    # 樞軸孔、螺絲頭的沉孔（在左面）、調整螺帽的座面
+    pw = A.add("TR_EjectorPawl", pw, (-.63, *piv), parent=lev, bevel=0)
+    A.oil(pw, (-.50, *at(-.65, -.23)), (0, *-F), depth=.27)                          # 圓環側面的油孔（C52 p.50 BB-165）
+    # 鋼片 BB-129：兩支銷 D-218 釘在方頭背面，被推出凸輪推的就是這一面
+    r = EJ.NOSE_R
+    pl = g.union(ex(g.circle(ny, nz, r, 32), -1.36, -.905), ex(g.ccw([at(0, -r), at(.38, -r), at(.38, .0785), at(-r, .0785), at(-r, 0)]), -1.36, -.905))
+    pl = A.add("TR_EjectorPawlPlate", pl, (-1.13, *at(.17, 0)), parent=pw, bevel=0)
+    for h in (.07, .235):
+        A.pin("TR_EjectorPawlPin", .125, (-1.13, *at(h, .002 - r)), (-1.13, *at(h, .452)), through=[pl, pw], parent=pw, fit=.0005)
+    # 樞軸螺絲（BB-109）由左側穿過掣子與桿，頭沉在掣子的沉孔裡，右側鎖螺帽（C-299 1/2-12×7/8）
+    ps = g.cut(g.turned((-.871, *piv), (1, 0, 0), [(0, .30), (.02, .34), (.141, .34), (.141, .25), (.68, .25), (.685, .245), (1.116, .245), (1.146, .22)], 32), g.box(-2, -.816, piv[0] - .03, piv[0] + .03, piv[1] - 1, piv[1] + 1))
+    A.cut(lev, g.hole((-.5, *piv), (0, *piv), .252, 32), g.cyl((xn, *piv), (.5, *piv), .53, 40))
+    ps = A.add("TR_EjectorPawlScrew", ps, (-.73, *piv), parent=lev, bevel=0, kind="screw", axis=(-1, 0, 0))
+    nut(A, "TR_EjectorPawlNut", .5, (xn + .001, *piv), (1, 0, 0), .4375, .875, ps, flat=(0, *F))
+    # 調整螺絲（B-236＋B-237）：鎖在掣子頂部的前緣，前端頂住前臂叉端的耳。旋出則掣子往後抬高、行程變短；旋入則放低、行程變長（LMP p.214）
+    adj = A.screw("TR_EjectorPawlAdjust", .25, 1.25, (-.64, *on(-.80)), (0, *(np.array(on(1)) - on(0))), "set", into=pw, parent=pw)
+    nut(A, "TR_EjectorPawlAdjustNut", .25, (-.64, *on(.0005)), (0, *(np.array(on(1)) - on(0))), .25, .50, adj, flat=(1, 0, 0))
+    A.unit("推出掣子", [pw], [(-1.5, 0, 0), (0, 0, 1)])             # 旋下樞軸螺絲、脫開彈簧後，連鋼片與調整螺絲一起往左拿
+    A.touch("TR_EjectorPawlPlate", "DR_EjectorCam", "推出凸輪推掣子的鋼片", .05)
+    # 彈簧在圓環下方、前臂左側：把圓環的下緣往後拉，掣子的頂部就往前貼住調整螺絲
+    a5 = math.radians(-8)
+    u, n = np.array((-math.cos(a5), math.sin(a5))), np.array((math.sin(a5), math.cos(a5)))
+    b = np.array(piv) - n * .64
+    a = b - u * 2.086
+    xs = -.66                                       # 鉤平面含 X，掛銷垂直於彈簧、從第一圈離得遠的一側伸入
+    # 兩支掛銷都由上方伸進鉤裡，彈簧往下就能脫開；線徑 .031、外徑 1/4（C52 p.163）
+    up_ = n
+    for q, it, xa, s in ((np.array(a), lev, xe[0] + .05, 1), (np.array(b), pw, xs, -1)):
         c = q + u * s * .0535
         A.fuse(it, g.cyl((xs, *(c - up_ * .055)), (xs, *(c + up_ * .18)), .037, 14), g.cyl((xs - .045, *(c + up_ * .173)), (xa, *(c + up_ * .173)), .042, 14))
     A.spring("TR_EjectorPawlSpring", lev, (xs, *a), pw, (xs, *b), .219, .031, 44, {}, ends="hook")
@@ -115,26 +169,31 @@ def _slide(A, lev):
     (qy, qz), z = EJ.PIN0, EJ.SLIDE_Z
     ys = qy - math.sqrt(EJ.LINK ** 2 - (qz - z) ** 2)       # 滑座銷（後方位置）
     s = g.union(g.box(X0 - .18, X0 + .40, ys - 3.6, ys + .26, z - 2.0, z + .45), g.cyl((-.44, ys, z), (X0 - .1, ys, z), .25, 28),
-                g.cyl((.27, ys, z), (X0 - .1, ys, z), .38, 32), g.box(X0 + .115, X0 + .165, Y_HOME + 10.05, ys - 3.4, ZE - .10, ZE + 5.05))
-    s = g.cut(s, g.box(X0, X0 + .3, Y_HOME + 10.14, Y_HOME + 10.26, ZE - .02, ZE + 4.99))        # 連接片尾端卡進的長縫
+                g.cyl((.27, ys, z), (X0 - .1, ys, z), .38, 32), g.box(X0 + .115, X0 + .165, Y_HOME + 9.694, ys - 3.4, ZE - .10, ZE + 5.35))
+    # 橫過連接片尾端的長槽：前緣把選到的連接片拉回，選擇器在槽裡上下、由後面推（Swan p.105；LMP p.215）。下端開口，選擇器才能往下抽
+    s = g.cut(s, g.box(X0, X0 + .3, Y_HOME + 10.14, SEL[1] + .03, ZE - 1, ZE + 5.05))
     sl = A.add("TR_EjectorSlide", s, (0, ys, z), parent="FR_Column", bevel=.02)
     A.drive(sl, "y", "cam", lambda t: -slide(t), KE)
     # 連桿：中段隆起跨過主凸輪軸
     ya, za = P.CAM_AXIS
     mid = (ya, max(za + P.CAM_SHAFT_D / 2 + .62, z + (qz - z) * (ya - ys) / (qy - ys)))
-    lk = ex(g.thick([(qy, qz), (ya + 2.4, mid[1] + .12), (ya, mid[1] + .22), (ya - 2.8, mid[1] - .12), (ys, z)], [.80, .72, .72, .72, .70], 3), -.34, .20)
+    # 平滑的弓形（C52 p.50 BB-384）；後段先沿直線走，鎖鉤貼在那一段
+    q, p = np.array((qy, qz)), np.array((ya + 2.4, mid[1] + .72))
+    bow = [tuple(q), tuple(q + (p - q) * .5), tuple(p), (ya, mid[1] + .38), (ya - 2.8, mid[1] - .12), (ya - 6.2, z + .66), (ys, z)]
+    lk = ex(g.bow(bow, [.80, .76, .72, .72, .72, .72, .70]), -.34, .20)
     lk = g.cut(g.union(lk, ex(g.circle(qy, qz, .60, 40), -.38, .19)), g.box(.19, 1, ya + 2.6, qy + 2, qz - 2, qz + 2))          # 右面讓出鎖鉤的厚度：再過去是凸輪 10 的凸耳（X .29）
     lk = g.union(lk, ex(g.circle(ys, z, .50, 40), -.38, .23))
     # 後端是開口朝下的鉤，掛在推出桿的銷上（C52 p.50 BB-384；EP31 p.12「hooking on Ejector Lever」）：扳開鎖鉤就能往上提起
     lk = A.add("TR_EjectorLink", g.cut(lk, g.hole((-1, qy, qz), (1, qy, qz), .3145, 32), g.box(-1, 1, qy - .3145, qy + .3145, qz - 1, qz), g.hole((-1, ys, z), (1, ys, z), .254, 32), g.box(-1, 1, ys - .254, ys + .254, z - 1, z)),
                (0, qy, qz), parent=lev, bevel=.02)        # 前端也開口朝下，連桿才能直直提起：原機是滑座的缺口朝後、連桿斜著插入（C52 p.52 F-2606），開口方向是簡化
     A.aim(lk, sl, (0, ys, z), {"cam": KE})
+    A.route(lk, [(0, 0, 2.5), (0, 9.5, 0), (0, 0, 1.2), (0, 1, 0)])       # 提離兩端的銷後從推出桿前臂下面往後退；正上方有鑄模凸輪桿與泵桿
     A.route(sl, [(.045, 0, 0), (0, .35, 0), (-1, 0, 0)])              # 先往右讓長縫脫開連接片尾端
-    _latch(A, lk, np.array((qy, qz)), np.array((ya + 2.4, mid[1] + .12)))
+    _latch(A, lk, q, p, np.array(g.spline(bow, 12)))
     return sl
 
 
-def _latch(A, lk, q, p):
+def _latch(A, lk, q, p, line):
     """連桿鎖鉤 BB-385（C52 p.50–51）：鋼片貼在連桿右面，以銷 D-331 為軸，下顎由下面兜住推出桿的銷；頂上的彈簧 D-994 把上臂往前拉，下顎就往上貼緊。"""
     u = (p - q) / np.linalg.norm(p - q)             # 沿連桿往前
     n = np.array((u[1], -u[0]))                     # 連桿頂面的法向（朝上）
@@ -144,7 +203,7 @@ def _latch(A, lk, q, p):
     pv, lug = q + u * 1.0 - n * .10, top(1.0) + n * .155
     # 彈簧 D-994（外徑 1/4、線徑 .032、圈長 1 7/8，C52 p.163）：後鉤套上臂的掛柱，前鉤套螺絲 G-119 的頸，先旋下螺絲，彈簧才往上拿得走
     sb = top(1.0) + u * 2.24
-    sb = np.array((sb[0], p[1] + .355 + (p[0] - sb[0]) / 2.4 * .10))        # 連桿中段頂面（往前微升）
+    sb = np.array((sb[0], np.interp(sb[0], line[::-1, 0], line[::-1, 1]) + .385))        # 連桿中段頂面（line：連桿中心線）
     v = sb + (0, .135) - lug
     v /= np.linalg.norm(v)
     w = np.array((v[1], -v[0]))
@@ -173,7 +232,6 @@ def _blades(A, sl):
     yb = Y_HOME + 10.15
     # 導座：鎖在模滑座右壁內側的窄道裡（C52 p.52–53 F-2328：上、下緣各三支螺絲），夾住整疊推出片；隨模滑座前後移動，推出片在槽裡滑
     y0, y1 = Y_HOME + 4.75, Y_HOME + 6.75
-    xw = P.COL["x0"] + .85
     gd = g.cut(g.box(X0 - .18, X0 + .458, y0, y1, ZE - .39, ZE + 5.435), g.box(X0 - .0015, X0 + BT + .0015, y0 - 1, y1 + 1, ZE - .003, ZE + 4.995))
     gd = A.add("TR_BladeGuide", gd, (X0 + .3, (y0 + y1) / 2, P.DISK_Z), parent="CA_MoldSlide", bevel=.02)
     for y in (y0 + .30, (y0 + y1) / 2, y1 - .30):       # D-978 10-32×3/4
@@ -186,83 +244,111 @@ def _blades(A, sl):
     for i in range(14):
         h = (4 if i == 0 else 2) * EM - .0006
         sel = i < n_sel
-        b = A.add("TR_BladeWide" if i == 0 else "TR_Blade", narrow if i else g.box(0, BT, 0, yb - Y_HOME, 0, h), (X0, Y_HOME, z), parent=sl if sel else "TR_BladeController", bevel=0, local=True)
+        b = A.add("TR_BladeWide" if i == 0 else "TR_Blade", narrow if i else g.box(0, BT, 0, yb - Y_HOME, 0, h), (X0, Y_HOME, z), parent=sl if sel else "FR_Column", bevel=0, local=True)
         R = g.rotm("z", -2.5) if sel else None           # 選到的片：連接片尾端撥出，卡進滑座的長縫
         A.add("TR_BladeLink", lk, (X0 + BT + .0005 + (.006 if sel else 0), yh, z + h / 2), R, parent=b, bevel=0, local=True)
         A.unit(f"推出片 {i + 1}", [b], [(0, 7.0, 0), (-.36, 0, 0), (0, 0, 1)])          # 連桿、滑座拿走後，由後面抽離導座
         z += (4 if i == 0 else 2) * EM
-    # 選擇器 F-2111：擋住沒選到的連接片尾端的直桿；臂穿過模滑座與立柱左壁的窗（m11：Y −9.7…−4.7、Z 27.15…29.8），在壁內往下折，掛在圓桿 F-1298 上
-    y0, y1 = yb - 1.25, yb - .72
-    c = g.union(g.box(X0 + .20, X0 + .40, y0, y1, ZE - .12, ZE + 5.0), g.box(X0 + .3, xw + .34, y0 + .05, y1 - .05, P.DISK_Z - .7, P.DISK_Z + .7),
-                g.box(xw + .05, xw + .34, y0 + .05, y1 - .05, 26.79, P.DISK_Z))
-    A.add("TR_BladeController", c, (X0 + .3, y0, P.DISK_Z), parent="FR_Column", bevel=.02)
-    A.route("TR_BladeController", [(0, 0, .43), (-2.75, 0, 0), (0, 0, 1)])        # 圓桿抽掉後，提高讓下折段過窗的下緣，再往左、往上
+    # 選擇器 F-2111：直立的扁條，插在推出滑座的長槽裡、連接片尾端的後面，隨滑座前後走；它的高度決定推得到幾片（Swan p.105；LMP pp.215–216）。
+    # 頂端的銷 F-1296 往左伸到最上面一片選到的連接片後面；下端扭轉 90 度，圓桿 F-1298 由孔裡穿過，滑座前後走時它沿圓桿滑
+    zt = ZE + (4 + 2 * (n_sel - 1)) * EM                # 選到的最上面一片的上緣
+    x0, x1 = X0 + .222, X0 + .345                       # 左面離右鍋腳（X 1.20）.02
+    c = g.union(g.box(x0, x1, SEL[0], SEL[0] + .44, ROD_Z + .90, zt - .04), g.box(X0 + .10, x0 + .01, *SEL, ZE - .09, zt - .24),
+                g.box(x0, x1, SEL[0] + .11, SEL[0] + .29, ROD_Z, ROD_Z + 1.0), g.ex("y", g.circle(ROD_X, ROD_Z, .150, 32), SEL[0] + .11, SEL[0] + .29))
+    sel = A.add("TR_BladeController", g.cut(c, g.hole((ROD_X, -6, ROD_Z), (ROD_X, -3, ROD_Z), .0965, 24), g.box(.5, x0, -6, -3, ROD_Z - 1, ROD_Z + .9)), (x0, SEL[0], zt), parent=sl, bevel=.01)
+    pn = A.pin("TR_ControllerPin", .17, (X0 - .03, SEL[0] + .08, zt - .105), (x1 - .001, SEL[0] + .08, zt - .105), through=[sel], parent=sel, fit=.0003)
+    A.cut("CA_MoldSlide", g.box(X0 - .40, X0 + .495, SEL[0] - EJ.STROKE - .14, SEL[0] + 1.26, 24.2, 25.93))        # 下滑條讓開：選擇器往下伸到圓桿，跟著滑座走 2.35 吋
+    A.unit("選片選擇器", [sel, pn], [(0, 0, -1)])       # 圓桿抽掉就能往下抽（LMP p.216）
 
 
 def _controller(A):
-    """選片手柄（C52 p.54–55；LMP p.215、Fig. 2-14 左下）：前端手柄鎖在扇形齒板，後端叉口托著升降桿的滾輪，
-    升降桿上端的圓桿穿過選擇器。整組停在目前行長的位置。"""
-    col, wall = "FR_Column", P.COL["x0"]
-    xa, xb = 1.80, 2.10                             # 桿的厚度範圍：立柱左外側、起停連接桿（Z ≥ 22.41）下方
-    pv = (-11.6, 21.62)                             # 柱銷（Y, Z）
-    ro = (-4.85, 21.92)                             # 升降桿滾輪
-    ft = (-16.3, 19.75)                             # 手柄接頭
-    # 托架：鎖在立柱左壁的銑平面，往前伸出承扇形齒板的臂
-    A.cut(col, g.box(1.6, wall - .010, pv[0] - .75, pv[0] + 1.30, 20.15, 22.40))
-    a0 = math.atan2(ft[1] - pv[1], ft[0] - pv[0])
-    r1, dr = 4.55, .10
-    da = .155 / r1
-    pt = lambda r, a: (pv[0] + r * math.cos(a), pv[1] + r * math.sin(a))
-    x0, x1 = xb + .03, wall - .012
-    br = g.union(ex(g.hull_circles([(*pv, .40), (pv[0] + .02, 20.70, .42), (pv[0] + .78, 20.70, .42)]), x0, x1), ex(g.thick([pv, pt(2.0, a0 + .16), pt(r1 - .62, a0)], [.75, .55, .60], 1), x0, x1))
-    br = A.add("TR_ControllerBracket", br, (x0, *pv), parent=col, bevel=.015)
-    for y in (pv[0] + .02, pv[0] + .78):                # D-131 3/8-16×1 1/8，墊圈 G-3999；前面有起停托架的螺絲尾端，所以偏後
-        washer(A, "TR_ControllerBracketWasher", .375, (x0 - .001, y, 20.70), (-1, 0, 0), .6875, .035, br)
-        A.screw("TR_ControllerBracketScrew", .375, 1.125, (x0 - .037, y, 20.70), (1, 0, 0), "fil", through=[br], into=col, parent=br)
-    tooth = []                                      # 齒頂平、齒底平的梯形齒；手柄現在卡在正中的齒槽
-    for k in range(-10, 11):
-        a = a0 + k * da
-        tooth += [pt(r1, a - .5 * da + .003), pt(r1 - dr, a - .004), pt(r1 - dr, a + .004), pt(r1, a + .5 * da - .003)]
-    sg = tooth + [pt(r1 - .85, a0 + q * da) for q in np.linspace(10.5, -10.5, 12)]
-    sg = ex(g.ccw(sg), x0 - .20, x0 - .002)
-    sg = A.add("TR_ControllerSegment", sg, (x0 - .1, *pt(r1 - .4, a0)), parent=br, bevel=0)
-    for q in (-.045, .045):                             # A-130 1/4-24×1/2，無頭：不突出齒板，手柄才掃得過去
-        A.screw("TR_ControllerSegmentScrew", .25, .50, (x0 - .195, *pt(r1 - .56, a0 + q)), (1, 0, 0), "set", through=[], into=br, parent=br)
-        A.cut(sg, g.hole((x0 - 1, *pt(r1 - .56, a0 + q)), (x0 + .01, *pt(r1 - .56, a0 + q)), .127, 20))
-    # 桿：後段水平、中間往下折、前端接手柄；厚度讓在齒板左側
-    xs = x0 - .205
-    fk = (ro[0] - .55, ro[1] - .01)
-    # 下折近乎垂直、緊接在樞軸前方（C52 p.54 F-4679 單件圖）；起停手柄推到「停」時，連桿 E-149 的後端到 Y −12.65，下折要在它後面
-    yd = pv[0] - .76
-    s = [ex(g.thick([fk, (-9.6, 21.86), pv, (yd, pv[1] - .06), (yd, pv[1] - 1.55), ft], [.40, .42, .62, .50, .46, .38], .35), xa - .14, xs),
-         ex(g.hull_circles([(*pv, .42)]), xa - .16, x0 - .004), ex(g.rrect(fk[0] - .15, ro[1] - .32, ro[0] + .22, ro[1] + .32, .10), xa - .14, xs),
-         ex(g.hull_circles([(*ft, .30)]), xa - .20, xs), ex(g.thick([ft, (ft[0] - 1.2, ft[1] - .05), (ft[0] - 3.3, ft[1] + .15)], [.42, .40, .30], .5), xa - .10, xs - .04),
-         ex(g.hull_circles([(ft[0] - 3.3, ft[1] + .15, .20)]), xa - .16, xs)]
-    q = [(r1 + .30, -.50), (r1 + .02, -.50), (r1 + .02, -.30), (r1 - dr + .012, 0.0), (r1 + .02, .30), (r1 + .02, .50), (r1 + .30, .50)]
-    s.append(ex(g.ccw([pt(r, a0 + k * da) for r, k in q]), xs - .05, x0 - .02))          # 掣子：尖端落在齒槽
-    lev = g.cut(g.union(*s), g.hole((0, *pv), (4, *pv), .1885, 28), g.box(1, 3, ro[0] - .1885, ro[0] + 1, ro[1] - .1885, ro[1] + .1885))
-    A.add("TR_ControllerLever", lev, (xa, *pv), parent=br, bevel=.01, handle=1)
-    A.pin("TR_ControllerStud", .375, (xa - .18, *pv), (xa - .18 + 1.4375, *pv), through=[br, col], parent=col, fit=.0005)
-    # 升降桿與導座：在立柱左壁內側，滾輪穿過壁上的長槽
-    xi, xm = wall + .83, wall + .83 + .19            # 座面比選擇器的座面（m11）再深 .02，避免共面
-    A.cut(col, g.box(xi, xi + .75, ro[0] - .50, ro[0] + .74, 21.0, 28.2), g.ex("x", g.rrect(ro[0] - .22, 21.05, ro[0] + .22, 23.6, .2), 2.0, xi + .1))
-    gd = g.cut(g.box(xi + .002, xi + .62, ro[0] - .46, ro[0] + .70, 22.6, 26.2), g.box(xi - .1, xi + .375, ro[0] - .2515, ro[0] + .2515, 20, 30),
-               *[g.ex("x", g.rrect(ro[0] - .10, a, ro[0] + .10, a + 1.2, .09), xi, xi + 1) for a in (22.95, 24.55)])
-    gd = A.add("TR_ControllerLiftGuide", gd, (xi, ro[0], 22.6), parent=col, bevel=.01)
-    for z in (23.0, 25.8):                              # F-64 1/4-24×23/32
-        A.screw("TR_ControllerGuideScrew", .25, .71875, (xi + .32, ro[0] + .475, z), (-1, 0, 0), "fil", through=[gd], into=col, parent=gd, spot=.5)
-    zr = 27.0
-    lf = g.union(g.box(xi + .012, xi + .368, ro[0] - .25, ro[0] + .25, 21.62, zr), g.cyl((xm, ro[0] - .25, zr), (xm, ro[0] + .25, zr), .178, 28))
-    lf = A.add("TR_ControllerLift", g.cut(lf, g.hole((xm, -8, zr), (xm, 0, zr), .1010, 24), g.hole((1, *ro), (4, *ro), .1255, 24)), (xi + .1, *ro), parent=col, bevel=0)
-    A.add("TR_ControllerRoll", g.turned((xa - .20, *ro), (1, 0, 0), [(0, .25), (.05, .27), (.055, .1875), (.52, .1875), (.52, .125), (xi + .368 - xa + .20, .125)], 32), (xa, *ro), parent=lf, bevel=0)
-    A.add("TR_ControllerRod", g.cyl((xm, -7.75, zr), (xm, -2.25, zr), .100, 24, ch=.02), (xm, ro[0], zr), parent=lf, bevel=0)
-    A.cut("TR_BladeController", g.hole((xm, -8, zr), (xm, 0, zr), .1030, 24))
-    A.cut(col, g.hole((xm, P.COL["y0"] - .5, zr), (xm, -8, zr), .125, 24))              # 圓桿往前抽的通道：擦過左前角的內圓角
+    """選片手柄（C52 p.54–55；LMP p.215、Fig. 2-14 左下；EP31 193–199：導座與托架都裝在底座上）：
+    前端手柄卡在扇形齒板，後臂的叉口托著升降桿的滾子，升降桿上端旋著圓桿，圓桿穿過選擇器。整組停在目前行長的位置。"""
+    base = "FR_Base"
+    n_sel = max(1, 1 + int((P.MEASURE / EM - 4 + 1e-6) // 2))
+    ro = (-.17, ROD_Z - 2.75)                       # 滾子中心（Y, Z）
+    # ── 升降桿的座：底座井的右壁往內加一塊平台，導座與兩個腳耳坐在上面；台面左緣切出後臂與升降桿走的槽
+    zb = 17.0
+    A.fuse(base, g.box(.15, 1.47, -2.0, 1.25, 15.9, zb + .04))
+    A.cut(base, g.box(.0, 1.46, -2.2, 1.36, zb, 18.9), g.box(.985, 1.72, -13.0, .60, 16.72, 18.9))
+    # 導座 F-1690：開口朝右的槽形立柱，腹板有兩段長窗，前後各一個腳耳，用 F-64 往下鎖
+    y0, y1 = ro[0] - .30, ro[0] + .30               # 槽內壁
+    gd = g.union(g.box(.83, .973, y0 - .14, y1 + .14, zb, 24.1), *[g.box(.83, 1.235, a, b, zb, 24.1) for a, b in ((y0 - .14, y0 - .0015), (y1 + .0015, y1 + .14))],
+                 *[g.ex("z", g.ccw(g.fillet([(.30, a), (.975, a), (.975, b), (.30, b)], [.18 if a < -1 else 0, 0, 0, .18 if b > 1 else 0])), zb, zb + .30) for a, b in ((-1.75, y0 - .10), (y1 + .10, 1.20))],
+                 *[g.ex("x", g.ccw([(q, zb + .28), (q + s * .62, zb + .28), (q, zb + 1.15)]), .835, .972) for q, s in ((y0 - .13, -1), (y1 + .13, 1))])
+    gd = g.cut(gd, *[g.ex("x", g.rrect(ro[0] - .21, a, ro[0] + .21, b, .20), 0, 1.1) for a, b in ((zb + .20, 18.90), (19.40, 23.40))])
+    gd = A.add("TR_ControllerLiftGuide", gd, (.9, ro[0], zb), parent=base, bevel=.01, mat="CastIronPaint")
+    for k, y in enumerate((-1.36, .86)):
+        A.screw("TR_ControllerGuideScrew", .25, .71875, (.56, y, zb + .30), (0, 0, -1), "fil", through=[gd], into=base, parent=gd)
+        q = y + (-.12 if y < 0 else .12)
+        A.pin("TR_ControllerGuideDowel", .1875, (.84, q, zb + .30), (.84, q, zb + .30 - .625), through=[gd, base], parent=base, fit=.0003)
+    # 升降桿 F-1689：扁條，頂端右側是圓桿的轂，下端孔裝滾子螺絲 E-403
+    hb = g.cut(g.cyl((ROD_X, y0 - .19, ROD_Z), (ROD_X, y1 - .02, ROD_Z), .150, 32), g.box(.9, 1.245, y0 - 1, y0 + .001, ROD_Z - 1, ROD_Z + 1))
+    lf = g.cut(g.union(g.box(.985, 1.225, y0, y1, ro[1] - .35, ROD_Z + .17), hb), g.hole((0, *ro), (2, *ro), .1255, 24), g.turned((.985, *ro), (1, 0, 0), [(-.2, .20), (.09, .20), (.0901, .1255)], 28),
+               g.hole((ROD_X, -2, ROD_Z), (ROD_X, y1 - .06, ROD_Z), .0945, 24))
+    lf = A.add("TR_ControllerLift", lf, (1.1, *ro), parent=base, bevel=0)
+    rs = g.cut(g.turned((.988, *ro), (1, 0, 0), [(0, .19), (.085, .19), (.085, .125), (.50, .125), (.515, .11)], 28), g.box(.9, 1.025, ro[0] - .018, ro[0] + .018, ro[1] - 1, ro[1] + 1))
+    rs = A.add("TR_ControllerRollScrew", rs, (.988, *ro), parent=lf, bevel=0, kind="screw", axis=(-1, 0, 0))
+    A.add("TR_ControllerRoll", g.cut(g.cyl((1.232, *ro), (1.495, *ro), .1875, 36, ch=.015), g.hole((1, *ro), (2, *ro), .1255, 24)), (1.36, *ro), parent=rs, bevel=0)
+    # 圓桿 F-1298：前端起子槽的頭，尾端旋進升降桿的轂
+    rd = g.cut(g.turned((ROD_X, -8.04, ROD_Z), (0, 1, 0), [(0, .14), (.02, .155), (.13, .155), (.13, .0935), (8.04 + y1 - .09, .0935), (8.04 + y1 - .07, .08)], 28), g.box(1, 2, -9, -7.99, ROD_Z - .018, ROD_Z + .018))
+    A.add("TR_ControllerRod", rd, (ROD_X, -8.04, ROD_Z), parent=lf, bevel=0, kind="screw", axis=(0, -1, 0))
     A.route("TR_ControllerRod", [(0, -1, 0)])
-    A.route(gd, [(1.0, 0, 0), (0, 0, 2.3), (8.0, 0, 0), (0, -1, 0)])
-    A.route(lf, [(1.0, 0, 0), (0, 0, 3.1), (8.0, 0, 0), (0, -1, 0)])
-    A.route("TR_ControllerGuideScrew_001", [(1.6, 0, 0), (0, 0, 2.8), (7.4, 0, 0), (0, -1, 0)])         # 都由立柱右壁的大窗拿出去
-    A.route("TR_ControllerGuideScrew_002", [(9, 0, 0), (0, -1, 0)])
+    A.route(gd, [(0, 0, 1)])
+    A.route(lf, [(0, 0, 1)])
+    # ── 手柄桿 F-4679：樞軸在底座拱臂前上方；橫桿往左走在台面唇下，後臂沿井右緣往後
+    pv = (-13.0, 16.72)                             # 樞軸（Y, Z）
+    step = .02511                                   # 每檔 2 em（.332 吋）的轉角：後臂長 12.83，14 檔各擺一次，滾輪高度最多差 .037
+    r1, dr = 3.70, .075
+    pt = lambda r, a: (pv[0] - r * math.cos(a), pv[1] + r * math.sin(a))      # a：手柄在水平以上的角度
+    a1 = (6.5 - (n_sel - 1)) * step                 # 手柄現在的角度：往下＝多選（LMP p.215）
+    x0, x1 = 4.02, 4.42                             # 前段的厚度
+    hx = (ROD_X - .08, ROD_X + .14)                 # 後臂
+    rear = [(-12.55, 16.74), (-12.0, 17.30), (-11.2, 17.98), (-10.2, 18.25), (-7.5, 18.36), (-3.0, 18.18), (-1.3, 17.75), (ro[0] - .34, ro[1])]
+    s = [ex(g.hull_circles([(*pv, .37), (-12.55, 16.725, .22)]), x0, x1), ex(g.circle(*pv, .37, 48), x0, 4.62),
+         ex(g.rrect(-12.76, 16.505, -12.34, 16.945, .12), hx[0], x1 - .1),
+         ex(g.bow(rear, [.42, .40, .38, .38, .42, .40, .38, .50]), *hx), ex(g.rrect(ro[0] - .55, ro[1] - .32, ro[0] + .24, ro[1] + .32, .10), *hx),
+         ex(g.bow([pv, pt(1.3, a1), pt(2.6, a1), pt(r1 + .20, a1), pt(4.55, a1 + .02), pt(5.0, a1 + .05)], [.62, .50, .44, .42, .36, .30]), x0 + .06, x1 - .06),
+         ex(g.circle(*pt(5.0, a1 + .05), .20, 28), x0 + .04, x1 - .04)]
+    da = step                                       # 齒距＝一檔
+    q = [(r1 + .24, -.50), (r1 + .015, -.50), (r1 + .015, -.30), (r1 - dr + .012, 0.0), (r1 + .015, .30), (r1 + .015, .50), (r1 + .24, .50)]
+    s.append(ex(g.ccw([pt(r, a1 + k * da) for r, k in q]), x1 - .10, 4.62))            # 掣子：尖端落在齒槽
+    lev = g.cut(g.union(*s), g.hole((3, *pv), (6, *pv), .1885, 28), g.box(1, 2, ro[0] - .26, ro[0] + 1, ro[1] - .1885, ro[1] + .1885))      # 槽底留 .07：手柄轉到兩端時叉口前後移
+    # ── 托架 F-2265：腳板用兩支 D-131 鎖在底座拱臂前面（h5 的 (4.77, −12.31, 14.79)、(6.21, −12.27, 14.17)），臂往上彎到樞軸轂，另一臂往前承齒板（推定）
+    sc = ((4.77, 14.79), (6.21, 14.17))
+    yf = -12.04                                     # 拱臂前面銑平的座
+    foot = lambda r, a, b: g.ex("y", g.hull_circles([(*p, r) for p in sc]), a, b)
+    A.fuse(base, foot(.52, yf - .04, yf + .9))
+    A.cut(base, foot(.60, yf - 1.2, yf))
+    bx = (4.645, 5.27)
+    ang = np.linspace(9.0, -8.0, 9) * da            # 承齒板那一段弧
+    br = g.union(foot(.44, yf - .34, yf - .001), ex(g.circle(*pv, .37, 48), *bx),
+                 ex(g.bow([(yf - .171, 14.80), (yf - .171, 15.12), (yf - .25, 15.60), (-12.60, 16.10), pv], [.32, .32, .42, .56, .66]), *bx),
+                 ex(g.bow([pv, pt(1.4, -.02), pt(r1 - .50, .02)], [.66, .50, .62]), bx[0], bx[0] + .30),
+                 ex(g.ccw([pt(r1 - .28, a) for a in ang] + [pt(r1 - .74, a) for a in ang[::-1]]), bx[0], bx[0] + .30))
+    br = A.add("TR_ControllerBracket", br, (5.0, *pv), parent=base, bevel=.02, mat="CastIronPaint")
+    for x, z in sc:
+        washer(A, "TR_ControllerBracketWasher", .375, (x, yf - .341, z), (0, -1, 0), .6875, .035, br)
+        A.screw("TR_ControllerBracketScrew", .375, 1.125, (x, yf - .377, z), (0, 1, 0), "fil", through=[br], into=base, parent=br)
+    e = np.subtract(sc[1], sc[0])
+    for k in (.38, .62):                                # A-114 1/4×13/16
+        p = np.array(sc[0]) + e * k
+        A.pin("TR_ControllerBracketDowel", .25, (p[0], yf - .34, p[1]), (p[0], yf - .34 + .8125, p[1]), through=[br, base], parent=base, fit=.0003)
+    # 扇形齒板 F-1472：21 齒（同頁圖），齒頂、齒底平；一檔一齒
+    tooth = []
+    for k in range(-10, 11):
+        a = (k + .5) * da
+        tooth += [pt(r1, a - .5 * da + .003), pt(r1 - dr, a - .004), pt(r1 - dr, a + .004), pt(r1, a + .5 * da - .003)]
+    sg = tooth + [pt(r1 - .85, q * da) for q in np.linspace(11.0, -10.0, 12)]
+    sg = A.add("TR_ControllerSegment", ex(g.ccw(sg), 4.445, bx[0] - .001), (4.54, *pt(r1 - .4, 0)), parent=br, bevel=0)
+    for a in (6.5 * da, -5.5 * da):                     # A-130 1/4-24×1/2，頭沉在板內：手柄才掃得過去
+        A.screw("TR_ControllerSegmentScrew", .25, .50, (4.450, *pt(r1 - .52, a)), (1, 0, 0), "set", through=[], into=br, parent=br)
+        A.cut(sg, g.hole((4, *pt(r1 - .52, a)), (4.66, *pt(r1 - .52, a)), .127, 20))
+    lev = A.add("TR_ControllerLever", lev, (4.2, *pv), parent=br, bevel=.01, handle=1)
+    st = A.pin("TR_ControllerStud", .375, (3.93, *pv), (3.93 + 1.4375, *pv), through=[br], parent=br, fit=.0005)
+    ss = A.screw("TR_ControllerStudSetScrew", .25, .625, (4.96, pv[0], pv[1] + .1885 + .625), (0, 0, -1), "set", into=br, parent=br)      # A-56 1/4-24×5/8
+    A.fuse(br, g.cyl((4.96, pv[0], pv[1] + .2), (4.96, pv[0], pv[1] + .50), .24, 28))
+    A.unit("選片手柄與托架", [br], [(0, -2.5, 0), (0, 0, .5), (0, -1, 0)])
 
 
 # ── 修刀 ─────────────────────────────────────────────────────
@@ -294,18 +380,18 @@ def _knives(A):
     # 耳是厚塊、有攻牙孔；方頭螺絲 E-53 由夾口架前面穿過間隙孔旋進來（LMP p.219、Fig. 1-15 的 2）
     KW, WR = .10, .12                               # 立邊寬、右腹板厚
     xl, zl2 = -.45, (ZE + 1.10, ZE + 4.10)
-    # 耳的後面、螺絲座面。右腿前面這一段是凹的（EP31 Fig. 5：E-53 的方頭陷在腿面後方），凹面到夾口架後面 YB 還有 .64 厚，螺絲孔周圍另加耳座到 .95
-    ye0, ys = Y_KE + .55, -18.30
+    # 耳的後面、螺絲座面。右腿前面這一段是凹的（EP31 Fig. 5：E-53 的方頭陷在腿面後方），凹面到夾口架後面 YB 還有 1.29 厚，由 E-53 的長度決定；螺絲孔周圍後面另加耳座
+    ye0, ys = Y_KE + .55, -18.955
     ears = [(ZE + .27, ZE + 1.70), (ZE + 3.30, ZE + 4.73)]
     A.fuse(f, *[g.box(-.80, -.10, yb - .2, Y_KE + .05, z - .50, z + .50) for z in zl2])
     A.cut(f, g.box(-.90, 0, Y_KE - .001, -10, ZE - .2, ZE + 5.2), g.box(LEG_R[0] - .05, .85, -23, ys, 26.40, 31.15))
     kl = g.union(g.box(X0 - KW, X0, Y_KE, Y_KN, ZE - .75, ZE + 5.45), g.box(X0 - .37, X0 - .01, Y_KE, Y_KE + .10, zk0, zk1), *[g.box(-.72, X0 - .02, Y_KE, ye0, *q) for q in ears])
     kl = g.cut(kl, g.ex("z", [(X0 + .001, Y_KN + .001), (X0 - .06, Y_KN + .001), (X0 + .001, Y_KN - .10)], ZE - 1, ZE + 6))
     kl = A.add("TR_KnifeLeft", kl, (X0, Y_KE, ZE), parent=f, bevel=0)
-    for z in zl2:                                       # E-53 3/8-16（目錄沒印長度，依圖與 E-1836 的比例取 1 5/8）；墊圈 D-107、G-3999
+    for z in zl2:                                       # E-53 3/8-16（目錄沒印長度；C52 p.62 以它自己的螺紋徑 3/8 為比例尺，頭下 2.28。同頁各零件縮尺不同，不能拿 E-1836 比）；墊圈 D-107、G-3999
         washer(A, "TR_KnifeLeftWasher", .375, (xl, ys - .001, z), dn, .75, .125, f)
         washer(A, "TR_KnifeLockWasher", .375, (xl, ys - .127, z), dn, .6875, .035, f)
-        it = A.screw("TR_KnifeLeftScrew", .375, 1.625, (xl, ys - .163, z), up, "sq", through=[f], into=kl, parent=kl, hd=.42, hh=.56)
+        it = A.screw("TR_KnifeLeftScrew", .375, 2.28,(xl, ys - .163, z), up, "sq", through=[f], into=kl, parent=kl, hd=.42, hh=.56)
         A.fuse(it, g.cyl((xl, ys - .1635, z), (xl, ys - .30, z), .295, 36))       # 方頭根部的圓凸緣（C52 p.62：頭連凸緣高 .56、凸緣徑 .59）
 
     # ── 刀座本體 E-2346：左半是滑座的導槽，上下兩臂往右繞過選擇盤，右端是後半圓的盤面（C52 p.64；LMP Figs. 1-15、2-15）
@@ -377,10 +463,11 @@ def _knives(A):
         A.add("TR_KnifeAdjustScrew", tb, (XT + .911, yk, z), parent=kh, bevel=0, kind="screw", axis=(1, 0, 0))
         A.cut(kh, g.hole((XT + .8, yk, z), (XT + 2, yk, z), .122, 24))
         nut(A, "TR_KnifeAdjustNut", .25, (xs + .002, yk, z), (1, 0, 0), .14, .375, kh, flat=(0, 1, 0))
-    # 左刀調整螺絲 E-952 ×2：由刀座的上下凸台往左伸，頂住左刀立邊的兩端；螺帽 E-539
+    # 左刀調整螺絲 E-952 ×2：由刀座的上下凸台往左伸，頂住左刀立邊的兩端；螺帽 E-539。
+    # C52 p.62 以螺紋徑 3/8 為比例尺：全長 3.9、右端是對角 .46、長 .61 的開槽六角頭（p.61 背視圖）、頭下有退刀槽；螺紋往左加長到刀座凸台（圖約 1 吋，模型 1.37）
     for z in (ZE + 5.32, ZE - .60):                     # 上下都讓開刀擦片的行程
         y = Y_KE + .25
-        A.add("TR_KnifeLeftAdjust", g.cut(g.turned((X0 + .001, y, z), (1, 0, 0), [(0, .11), (.02, .12), (1.80, .155), (1.84, .1875), (2.62, .1875), (2.62, .14), (2.86, .14)], 28), g.box(X0 + 2.76, X0 + 4, y - .02, y + .02, z - 1, z + 1)), (X0, y, z), parent=kb, bevel=0, kind="screw", axis=(1, 0, 0))
+        A.add("TR_KnifeLeftAdjust", g.cut(g.union(g.turned((X0 + .001, y, z), (1, 0, 0), [(0, .11), (.02, .12), (1.80, .155), (1.84, .1875), (3.21, .1875), (3.21, .15), (3.31, .15)], 28), g.ex("x", g.circle(y, z, .23, 6), X0 + 3.291, X0 + 3.901)),g.box(X0 + 3.78, X0 + 5, y - .02, y + .02, z - 1, z + 1)), (X0, y, z), parent=kb, bevel=0, kind="screw", axis=(1, 0, 0))
         A.cut(kb, g.hole((2.7, y, z), (3.6, y, z), .1895, 24))
         nut(A, "TR_KnifeLeftAdjustNut", .375, (3.302, y, z), (1, 0, 0), .16, .50, kb, flat=(0, 1, 0))
     for z in zr2:                                       # E-1836 3/8-16×7/8；墊圈 G-1135、G-3999
@@ -427,19 +514,35 @@ def _knives(A):
     for s in (-1, 1):                                   # D-3067 8-32×7/16 平頭
         q = ring(1.60, [math.radians(62 * s)])[0]
         A.screw("TR_KnifeFacingScrew", .164, .4375, (DX1 + .012, *q), (1, 0, 0), "flat", through=[fc], into=kb, parent=fc, seat=.016)
-    # 旋鈕 E-2344：左端凸肩穿過刀座的孔，以兩支 I-883 銷帶動選擇盤；中心的桿 E-2348 由盤的左面穿過，右端用 E-2349 拉緊。緣套 F-7049（h49：X 6.64–7.34、直徑 3.09）
-    kn = g.turned((DX1 + .002, *SEC), (1, 0, 0), [(0, .88), (.02, .90), (.474, .90), (.474, 1.15), (.848, 1.15), (.868, .82), (1.988, .82), (2.008, 1.417), (2.668, 1.417), (2.688, 1.39)], 64)
-    kn = A.add("TR_KnifeKnob", g.cut(kn, g.hole((6.66, *SEC), (8, *SEC), .74, 48)), (6.7, *SEC), parent=disk, bevel=0, handle=1)      # 端面中央的大凹孔（LMP Figs. 1-15、2-15：約外徑的一半）
-    co = A.add("TR_KnifeCollar", g.turned((6.661, *SEC), (1, 0, 0), [(0, .53), (.02, .55), (.12, .55), (.14, .45), (.36, .45), (.38, .55), (.48, .55), (.50, .53)], 40), (7.2, *SEC), parent=kn, bevel=0)
-    rd = A.add("TR_KnifePusherRod", g.turned((3.858, *SEC), (1, 0, 0), [(0, .40), (.02, .42), (.10, .42), (.10, .30), (3.26, .30), (3.28, .28)], 40), (4, *SEC), parent=disk, bevel=0)
-    for it in (disk, kn, co):
+    # 旋鈕 E-2344：左端凸肩穿過刀座的孔，以兩支 I-883 銷帶動選擇盤；中心的桿 E-2348 由盤的左面穿過，右端用 E-2349 拉緊。
+    # 右端是光滑的圓環形把手，中央凹成圓孔（實機右側照、l49：X 6.64–7.34、直徑 3.09）；兩張照片都沒有裝緣套 F-7049。輪轂前面有一塊方形凸墊（實機右側照）
+    q = np.linspace(-math.pi / 2, 0, 9)
+    kn = g.turned((DX1 + .002, *SEC), (1, 0, 0), [(0, .88), (.02, .90), (.474, .90), (.474, 1.15), (.848, 1.15), (.868, .82), (1.99, .82)]
+                  + [(2.29 + .30 * math.sin(k), 1.245 + .30 * math.cos(k)) for k in q] + [(2.388 + .30 * math.sin(k + math.pi / 2), 1.245 + .30 * math.cos(k + math.pi / 2)) for k in q], 72)
+    pad = g.cut(g.box(5.68, 6.16, SEC[0] - .90, SEC[0] - .60, SEC[1] - .42, SEC[1] + .06), g.box(5.76, 6.08, SEC[0] - .91, SEC[0] - .87, SEC[1] - .34, SEC[1] - .31))
+    kn = A.add("TR_KnifeKnob", g.cut(g.union(kn, pad), g.hole((6.66, *SEC), (8, *SEC), .60, 48)), (6.7, *SEC), parent=disk, bevel=0, handle=1)
+    rd = A.add("TR_KnifePusherRod", g.turned((3.858, *SEC), (1, 0, 0), [(0, .40), (.02, .42), (.10, .42), (.10, .30), (2.76, .30), (2.78, .28)], 40), (4, *SEC), parent=disk, bevel=0)
+    for it in (disk, kn):
         A.cut(it, g.hole((3.5, *SEC), (8, *SEC), .3015, 40))
-    A.screw("TR_KnifeKnobScrew", .375, .50, (7.162, *SEC), (-1, 0, 0), "fil", into=rd, parent=rd, hd=.84, hh=.16)      # E-2349 3/8-16×1/2
+    A.screw("TR_KnifeKnobScrew", .375, .50, (6.662, *SEC), (-1, 0, 0), "fil", into=rd, parent=rd, hd=.84, hh=.16)      # E-2349 3/8-16×1/2，頭沉在凹孔底
     for s in (-1, 1):                                   # I-883 3/16×1 1/8
         A.pin("TR_KnifeDrivePin", .1875, (4.0, SEC[0], SEC[1] + s * .62), (5.125, SEC[0], SEC[1] + s * .62), through=[disk, kn], parent=disk, fit=.0005)
-    n = 60
-    rim = g.ex("x", [(SEC[0] + r * math.cos(q), SEC[1] + r * math.sin(q)) for k in range(n) for r, q in ((1.545, 2 * math.pi * k / n), (1.515, 2 * math.pi * (k + .5) / n))], 6.665, 7.315)
-    A.add("TR_KnifeKnobEdge", g.cut(rim, g.hole((6, *SEC), (8, *SEC), 1.4185, 64)), (7, *SEC), parent=kn, bevel=0)
+    # 旋鈕定位爪 E-4066：繞在輪轂前面的弧形塊，下端是帶方窗的 L 形爪；兩支 I-3207 與兩支 D-218 銷。下方是釋放軸環 E-4064，套在軸肩螺絲 E-4065 上
+    # （C52 pp.60、64；角度由實機右側照量，鎖在選擇盤上為推定）
+    dg = lambda a, b, n=24: np.radians(np.linspace(a, b, n))
+    sect = lambda r0, r1, a, b, xa, xb: g.ex("x", g.ccw(ring(r1, dg(a, b)) + ring(r0, dg(a, b)[::-1])), xa, xb)
+    lk = g.cut(g.union(sect(1.20, 1.64, 118, 226, DX1 + .002, 5.02), sect(1.20, 1.64, 196, 226, 5.0, 5.42)), sect(1.34, 1.9, 205, 217, 5.02, 5.26))
+    lk = A.add("TR_KnifeLock", lk, (4.9, *ring(1.42, dg(172, 173))[0]), parent=disk, bevel=.012)
+    for a in (138, 172):                                # I-3207 1/4-24×5/8，頭沉在板內
+        A.screw("TR_KnifeLockScrew", .25, .625, (5.02, *ring(1.42, dg(a, a + 1))[0]), (-1, 0, 0), "fil", through=[lk], into=disk, parent=lk, hd=.36, hh=.12, seat=.13)
+    for a in (125, 186):                                # D-218 1/8×1/2
+        c = ring(1.42, dg(a, a + 1))[0]
+        A.pin("TR_KnifeLockDowel", .125, (4.42, *c), (4.92, *c), through=[lk, disk], parent=lk, fit=.0005)
+    c = ring(1.62, dg(243, 244))[0]
+    co = A.add("TR_KnifeCollar", g.cut(g.turned((4.67, *c), (1, 0, 0), [(0, .33), (.02, .35), (.14, .35), (.16, .28), (.36, .28), (.38, .40), (.68, .40), (.71, .37)], 40), g.hole((4, *c), (6, *c), .127, 24), g.hole((5.25, *c), (6, *c), .20, 28)), (5.0, *c), parent=disk, bevel=0)
+    st = g.cut(g.turned((4.30, *c), (1, 0, 0), [(0, .08), (.02, .095), (.352, .095), (.352, .125), (.952, .125), (.952, .185), (1.06, .185)], 28), g.box(5.31, 6, c[0] - .02, c[0] + .02, c[1] - 1, c[1] + 1))
+    A.add("TR_KnifeCollarStud", st, (5.0, *c), parent=disk, bevel=0, kind="screw", axis=(1, 0, 0))
+    A.cut(disk, g.hole((4.28, *c), (4.70, *c), .0965, 24))
     # 刻度 E-3284 貼在盤的周緣，指針 E-2329 在上臂前面：轉到刀座後方（0 度）的字級，數字正好在頂上（90 度）
     a0, a1 = (math.radians(90 + STEP * q) for q in (-6.05, 15.05))
     q = np.linspace(a0, a1, 80)
@@ -637,12 +740,24 @@ def _galley(A):
     A.add("TR_SlugChute", c, (x0, yb, zl), parent=f, bevel=0)
     xl, xr = -16.2, .43                             # 盤面座標的左右端
     t = .075
-    m = g.union(g.box(xl, xr, -GL - t, 0, -t, 0), g.box(xl, xr, -GL - t, -GL, -t, .50), g.box(xl, xl + t, -GL, 0, -t, .75),
-                g.box(xl, -.45, -t, 0, -t, .45))
+    # 盤 E-2051 是平板，後緣沒有立邊、左端沒有端板（C52 p.76、實機左側照）
+    m = g.box(xl, xr, -GL + .002, 0, -t, 0)
     nt = RG.T @ (np.array((WR_X - .10, WR_Y + .45, OG[2])) - OG)
     m = g.cut(m, g.box(-.58, .46, -3.52, -2.92, -1, .3),         # 推鉛條桿穿過的缺口
-              g.cyl((nt[0], nt[1], -1), (nt[0], nt[1], 2), .95, 48))      # 後緣的半圓缺口，刀擦滑桿由這裡通過（C52 p.76 E-2051 右上的缺口）
+              g.cyl((nt[0], nt[1], -1), (nt[0], nt[1], 2), .95, 48),      # 後緣的半圓缺口，刀擦滑桿由這裡通過（C52 p.76 E-2051 右上的缺口）
+              g.cyl((-9.9, -.9, -1), (-9.9, -.9, 1), .07, 20),           # 後緣中段的小孔，與兩個鑰匙孔形長孔：位置依同圖比例
+              *[g.union(g.cyl((x, y, -1), (x, y, 1), .19, 32), g.ex("z", g.hull_circles([(x, y, .10), (x + dx, y + dy, .10)]), -1, 1)) for x, y, dx, dy in ((-15.3, -2.35, 0, -.42), (-1.62, -2.6, .42, 0))])
     gal = A.add("TR_Galley", m.xf(RG, OG), OG, RG, parent="TR_GalleyBracketL", bevel=.012)
+    # 前緣導條 E-1279：底邊貼在盤底，立邊低、上緣外翻（實機左側照）；兩端各一顆導條鈕 E-859 鉚在盤上，頭在下面
+    tr, zb = .06, -t - .002
+    sec = [(-GL + .55, zb), (-GL + .55, zb - tr), (-GL - tr, zb - tr), (-GL - tr, .30), (-GL - .17, .39), (-GL - .13, .43), (-GL, .325), (-GL, zb)]
+    rail = A.add("TR_GalleyRail", g.ex("x", g.ccw(sec), xl, xr).xf(RG, OG), OG + RG @ np.array((xl, -GL, 0)), RG, parent=gal, bevel=0)
+    for x in (xl + .65, xr - .95):
+        p = lambda z: OG + RG @ np.array((x, -GL + .32, z))
+        A.cut(gal, g.hole(p(-.2), p(.1), .0905, 24))
+        A.cut(rail, g.hole(p(-.3), p(-.05), .1125, 24))
+        A.add("TR_GalleyRailButton", g.turned(p(-.001), -RG[:, 2], [(0, .09), (t - .001, .09), (t - .001, .11), (t + tr + .004, .11), (t + tr + .004, .19), (t + tr + .064, .19), (t + tr + .084, .17)], 32), p(0), parent=gal, bevel=0, kind="pin", axis=tuple(-RG[:, 2]))
+    A.touch("TR_Slug", "TR_GalleyRail", "鉛條下緣靠在前緣導條", .05)
     A.touch("TR_Slug", "TR_Galley", "鉛條落在收集盤", .05)
     A.touch("TR_Slug", "TR_SlugChute", "鉛條沿滑道下滑", .05)
     # 可調手指 E-861：開長孔的扁條沿坡面放，內緣立起當鉛條端的擋邊；以 D-1386 鎖在盤底
@@ -664,8 +779,18 @@ def _galley(A):
     le = A.add("TR_AdjusterLeather", g.box(x - .30, x + .30, -21.499, -21.42, 27.0, 30.3), (x, -21.5, 28.6), parent=pl, bevel=0)
     for z, into in ((27.25, le), (30.05, le), (31.0, lf), (31.45, lf)):      # D-398 鉚釘
         A.pin("TR_AdjusterRivet", .094, (x, -21.575, z), (x, -21.425, z), through=[pl, into], parent=pl, fit=.0005)
-    gs = g.cut(g.box(-6.3, -5.55, -GL - t - .12, -2.6, .003, .95), g.box(-7, -5.63, -9, 0, .09, 2), g.box(-7, -5, -GL - t - .002, -GL + .002, -1, .505))
-    A.add("TR_GalleySlide", gs.xf(RG, OG), OG + RG @ np.array((-5.9, -3, 0)), RG, parent=gal, bevel=0)
+    # 收集盤滑塊 E-865（C52 p.76；大小以盤長為比例尺量實機正面照）：平放的薄片，左上緣是四分之一圓的內凹；右緣立起來擋鉛條，中間有缺口；
+    # 前緣左半是跨導條的方塊，彈簧片 E-661 用兩支 D-4383 鎖在上面、折下去夾住導條外側。彈簧的壓力不做成接觸
+    gx, gy = -5.55, -GL + .012
+    arc = [(gx - 3.10 + 2.80 * math.sin(a), -2.05 - 2.45 * math.cos(a)) for a in np.linspace(0, math.pi / 2, 25)]
+    gs = g.union(g.ex("z", g.ccw([(gx - 3.10, gy), (gx, gy), (gx, -2.05)] + arc[::-1]), .003, .065),
+                 g.box(gx - .065, gx, gy, -2.05, .003, .72), g.box(gx - 1.7, gx, gy, gy + .06, .003, .24), g.box(gx - 3.10, gx - 1.60, gy, gy + .36, .003, .44))
+    gs = g.cut(gs, g.box(gx - 1, gx + 1, -3.75, -3.30, .32, 2))
+    gsl = A.add("TR_GalleySlide", gs.xf(RG, OG), OG + RG @ np.array((gx - 2.35, gy, 0)), RG, parent=gal, bevel=0)
+    cl = [(gy + .34, .442), (gy + .34, .482), (-GL - .23, .482), (-GL - .23, .10), (-GL - .19, .10), (-GL - .19, .442)]
+    gsp = A.add("TR_GalleySlideSpring", g.ex("x", g.ccw(cl), gx - 3.02, gx - 1.68).xf(RG, OG), OG + RG @ np.array((gx - 2.35, gy, .46)), RG, parent=gsl, bevel=0)
+    for x in (gx - 2.75, gx - 1.95):
+        A.screw("TR_GalleySlideScrew", .164, .1875, OG + RG @ np.array((x, gy + .18, .483)), -RG[:, 2], "round", into=gsl, through=[gsp], parent=gsp, hd=.29, hh=.09)
     # 托架：鎖在夾口架兩腿前面，托住盤底
     under = g.box(-20, 5, -8, 3, -t, 6).xf(RG, OG)
     yf = -20.65 + OFF[1]

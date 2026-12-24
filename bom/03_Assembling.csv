@@ -8,14 +8,17 @@ AS_EntranceCover,組字入口蓋,D-5023,1,約 17.2×11.0 吋；右段高 4.6 吋
 AS_CoverHinge,入口蓋鉸鏈塊,D-3162,6,約 .2×.24×.24 吋,AS_EntranceCover,固定,鋼,C51-1 pp.208–209；LINE49 照片,B,,方塊的短圓柱鉚在蓋上；三處各兩塊
 AS_CoverHingePin,入口蓋鉸鏈銷（短）,D-331,2,1/8×9/16 吋,AS_EntranceCover,固定,鋼,C51-1 p.209,A,,用在左、右兩個鉸鏈（推定）
 AS_CoverHingePinLong,入口蓋鉸鏈銷（長）,D-327,1,1/8×5/8 吋,AS_EntranceCover,固定,鋼,C51-1 p.209,A,,用在中央鉸鏈（推定）
-AS_CoverFrame,緩衝片架（蓋的吊架）,D-3548,1,長約 15.7 吋；三支臂長約 2.7 吋,AS_CoverSupport,固定（可掀開）,鋼,C51-1 pp.208–209；LINE49 照片,B,,前後位置由臂長推得
+AS_CoverFrame,緩衝片架（蓋的吊架）,D-3548,1,長約 15.7 吋；扁鑄條高 .49、兩端降低；三支臂長約 2.7 吋,AS_CoverSupport,固定（可掀開）,鋼,C51-1 pp.208–209；LINE49 照片,B,,前後位置由臂長推得
 AS_CoverFramePin,緩衝片架的鉸鏈銷,D-3557,2,直徑約 1/4 吋,AS_CoverSupport,固定,鋼,C51-1 pp.208–209,B,,以 D-1535 止付
-AS_CoverSupport,入口蓋支架,D-4571,1,孔距約 3.6 吋,AS_EntrancePlateLower,固定,鑄鐵,C51-1 pp.208–209；EP31 p.24；LINE49 照片,B,,以 3/8 肩螺絲 G-1194 鎖在左側
-AS_CoverSupportWasher,入口蓋支架墊圈,E-525,1,外徑約 .66 吋,AS_EntrancePlateLower,固定,鋼,C51-1 pp.208–209,B,,
-AS_BufferBar,緩衝片托條,D-3554,1,長約 14.1 吋,AS_CoverFrame,固定,鋼,C51-1 pp.208–209,B,,
+AS_FontStrip,字體名稱條,,4,約 3.7×.72 吋,AS_EntranceCover,固定（可抽換）,塑料,LINE49 照片；華盛頓郵報機正面照的卡片框,B,,四條對應四個字模庫；用途與材質為判讀
+AS_CoverSupport,入口蓋支架,D-4571,1,孔距約 3.6 吋,AS_EntrancePlateLower,固定,鑄鐵,C51-1 pp.208–209；EP31 p.24；LINE49 照片,B,,以肩螺絲 G-1194 鎖在左側
+AS_CoverSupportScrew,入口蓋支架肩螺絲,G-1194,1,頭 5/8；肩 3/8×.40；螺紋 1/4 吋（p.208 圖換算）,AS_EntrancePlateLower,固定,鋼,C51-1 pp.208–209,B,,目錄名稱為 stationary front guide holder screw（large）
+AS_CoverSupportWasher,入口蓋支架墊圈,E-525,1,孔 .255；外徑 7/16；厚 1/16 吋,AS_EntrancePlateLower,固定,鋼,C51-1 pp.208–209；C52 p.163 Table 28,A,,套在 G-1194 的 1/4 螺紋段、肩的前面
+AS_BufferBar,緩衝片托條,D-3554,1,長約 14.0 吋；兩端 T 形頭,AS_CoverFrame,固定,鋼,C51-1 pp.208–209,B,,
 AS_BufferStrip,緩衝片的鋼條,D-4489,1,長 13.8 吋；兩端有耳,AS_BufferBar,固定,鋼,C51-1 pp.208–209；LINE49 照片,B,,料號為連橡膠片的總成；照片中的白色 U 形亮條
 AS_CoverBuffer,入口彈性緩衝片,D-4488,1,約 16.6×2.8 吋；厚推定,AS_BufferStrip,固定,橡膠,C51-1 pp.208–209；LINE49 照片,B,,右上角有四分之一圓缺口
-AS_CoverLatch,入口蓋鎖扣,D-1483,1,約 0.6 吋（照片換算）,AS_EntrancePlateLower,固定,鋼,C51-1 p.204–205；LINE49 照片,B,,在蓋的斜邊中段；托架 D-4403 併入下板
+AS_LatchBracket,入口蓋鎖扣托架,D-4403,1,約 .34×1.3×1.0 吋,AS_EntrancePlateLower,固定,鋼,C51-1 pp.202、204–205,B,,裝在下板斜邊；兩支螺絲的鎖法為推定
+AS_CoverLatch,入口蓋鎖扣,D-1483,1,約 0.6 吋（照片換算）,AS_LatchBracket,固定,鋼,C51-1 p.204–205；LINE49 照片,B,,在蓋的斜邊中段
 AS_Belt,字模輸送帶,D-4059,1,長 43 3/4 吋；寬推定 0.5 吋,AS_BeltPlate,隨輪循環,皮革,C51-1 p.231–233,C,S018,長度為 A 級；寬度查不到；父零件改為固定件，否則整條會跟著輪轉
 AS_BeltPlate,輸送帶支撐板,D-829,1,長 14 15/64 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205,B,,
 AS_BeltPulley,輸送帶驅動輪,D-3245,1,三輻；直徑推定 3.2 吋,AS_PulleyShaft,連續旋轉,鑄鐵,C51-1 p.230–231；LMP Fig. 1-5,C,S018,
@@ -40,7 +43,7 @@ AS_StarBushing,星輪軸襯套,D-3013,1,外徑約 .45 吋,AS_Block,固定,黃銅
 AS_StarWheel,星輪,D-5221,1,外徑 1 吋；四臂；方孔,AS_StarShaft,連續旋轉,鋼,C51-1 p.232–233,A,,材質查不到（S019）
 AS_FrictionDisk,星輪摩擦片,D-5762,1,直徑約 0.8 吋,AS_StarShaft,連續旋轉,黃銅,C51-1 p.232–233；LMP p.83,B,,
 AS_FrictionSpring,星輪摩擦彈簧,D-316,1,外徑 .600 吋；長 1/2；線徑 .100；3 圈,AS_StarShaft,隨軸旋轉,鋼,C51-2 p.410,A,,
-AS_DriveBelt,組字圓皮帶,D-2626,1,圓斷面約 1/4 吋,,循環（彈性；拆裝時撐開離開輪槽）,皮革,C51-1 p.231；LMP p.80,B,,
+AS_DriveBelt,組字圓皮帶,D-2626,2,圓斷面約 1/4 吋,,循環（彈性；拆裝時撐開離開輪槽）,皮革,C51-1 p.231；LMP p.80,B,,實機是一條；為了拆解動畫分成兩段，各包住一個輪子，接縫在直線段的中點
 AS_ShifterRod,圓皮帶撥叉桿與開關鈕,D-3242,1,旋鈕直徑約 .85 吋,AS_Block,前後平移,鋼,C51-1 p.230–231；LMP Fig. 1-5；LINE49,B,,停在工作位置；撥叉總成 D-3243
 AS_BeltShifter,圓皮帶撥叉,D-1973,1,約 1×1.2 吋,AS_ShifterRod,隨撥叉桿,鋼,C51-1 p.230–231,B,,停在工作位置
 AS_ShifterPin,圓皮帶撥叉銷,D-181,1,1/8×5/8 吋,AS_BeltShifter,隨撥叉,鋼,C51-1 p.231,B,,
@@ -51,11 +54,11 @@ AS_BlockDowel,組字座定位銷,D-218,2,1/8×1/2 吋,AS_Block,固定,鋼,C51-1 
 AS_EntranceDowel,組字入口板定位銷,,2,直徑 1/8 吋（推定）,AS_EntrancePlateLower,固定,鋼,EP31 步驟 143,C,S039,位置依約定表 41
 AS_CoverPost,面板護板柱,D-4505,2,長約 .33 吋,FR_FacePlate,固定,鋼,C51-1 p.221,B,,支數與位置 C 級
 AS_CoverHandle,組字器護板把手,D-1582,1,直徑約 .34 吋,AS_AssemblerCover,固定,鋼,C51-1 p.233；notes/14 照片交會,B,,
-AS_CoverLever,組字器護板扣桿,D-5687,1,長約 1.1 吋,AS_AssemblerCover,固定（可轉）,鋼,C51-1 p.230–231；notes/14 照片,B,,
-AS_LeverStud,護板扣桿柱,D-5009,1,直徑約 .16 吋,AS_Block,固定,鋼,C51-1 p.230–231；notes/14 照片,B,,
-AS_LeverRoll,護板扣桿滾柱,D-5010,1,直徑約 .26 吋,AS_LeverStud,固定,鋼,C51-1 p.230–231；notes/14 照片,B,,
+AS_CoverLever,組字器護板扣桿,D-5687,1,長約 1.1 吋,AS_Block,固定（可轉）,鋼,C51-1 p.230–231；EP31 Fig. 12,B,,樞軸在組字座上：Fig. 12 護板轉開時它留在原位
+AS_LeverStud,護板扣桿柱,D-5009,1,直徑約 .16 吋,AS_Block,固定,鋼,C51-1 p.230–231；EP31 Fig. 12,B,,在護板斜槽裡
+AS_LeverRoll,護板扣桿滾柱,D-5010,1,直徑約 .26 吋,AS_AssemblerCover,固定,鋼,C51-1 p.230–231；EP31 Fig. 12,B,,鉚在護板左緣（p.230 D-5963 圖的鉚點）
 AS_CoverSpring,護板扣桿拉簧,D-5015,1,外徑約 .1 吋；長約 1.1 吋,AS_CoverLever,固定,鋼,C51-1 p.230–231,B,,形狀依 p.230 圖；掛點位置 C 級
-AS_CoverSpringEye,扣桿拉簧的簧眼,G-2790,1,直徑約 .04 吋；簡化為 L 形掛腳,AS_AssemblerCover,固定,鋼,C51-1 p.230–231,C,S039,
+AS_CoverSpringEye,扣桿拉簧的簧眼,G-2790,1,直徑約 .04 吋；簡化為 L 形掛腳,AS_LeverStud,固定,鋼,C51-1 p.230–231,C,S039,
 AS_SlidePointer,組字滑座指針,D-2605,1,約 .19×.68 吋,AS_AssemblerCover,固定,鋼,C51-1 p.230–231,C,S039,兩孔尖片依 p.230 圖；鎖處為推定
 AS_CoverStop,護板止擋方塊,D-5011,1,約 .28×.26×.8 吋,AS_Block,固定,鋼,C51-1 p.230–231,B,,位置 C 級
 AS_GibDowel,升降架導條定位銷,D-601,4,1/8×13/32 吋,AS_GibL,固定,鋼,C51-1 p.221,B,,位置 C 級
@@ -64,12 +67,12 @@ AS_ChuteRailBack,滑槽後軌,D-3324,1,長約 3 吋,AS_Block,固定,鋼,C51-1 p.
 AS_ChuteRailSpring,滑槽軌彈簧片,D-3497,2,厚約 0.02 吋,AS_ChuteRailFront,固定,鋼,C51-1 p.231–233；LMP p.83,B,,後軌件料號 D-559
 AS_ChuteFinger,滑槽彈片,D-3318,1,距滑槽軌約 3/32 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.205；FP -22-,A,,
 AS_CatchSpring,字模擋止彈片,D-18,1,凸出 1/32 吋,AS_Block,彈性,鋼,C51-1 p.233；FP -21-,A,,
-AS_AssemblerCover,組字器護板,D-5963,1,約 5×4 吋；右上角大圓角,AS_Block,固定,鋼,C51-1 p.230–231；LINE49 照片,B,,遮住輸送帶驅動輪；右段大護板另列 AS_FacePlateCover
-AS_FacePlateCover,面板護板（與滑座回復彈簧成組）,D-4425,1,約 11.5×11.6 吋；左上沿輸送帶斜切,FR_FacePlate,固定,鋼,C51-2 p.238–239；C51-1 p.220；LINE49 照片,B,,「Face plate frame cover and assembler slide return spring，assembled」（5·31·32）：料號含 AS_ReturnDrum；L 形凸肋依 p.220 與 LINE49
+AS_AssemblerCover,組字器護板,D-5963,1,約 5.1×5.0 吋；上緣折邊；右側多邊形,AS_Block,固定（繞左下耳轉開）,鋼,C51-1 p.230–231；EP31 Fig. 12；LINE49 照片,B,,外形依 p.230 單件圖；EP31 Fig. 12 是繞左下耳順時針轉開約 29° 的姿態
+AS_FacePlateCover,面板護板（與滑座回復彈簧成組）,D-4425,1,約 11.5×11.6 吋；左上沿輸送帶斜切,FR_FacePlate,固定,鋼,C51-2 p.238–239；C51-1 p.220；LINE49 照片,B,,「Face plate frame cover and assembler slide return spring，assembled」（5·31·32）：料號含 AS_ReturnDrum；左上三角形板面的折階依 EP31 Fig. 12、LINE49 與博物館機照片，高度 .055 C
 AS_Slide,組字滑座,D-5678,1,30 em；C 形斷面；全行程約 5 吋,AS_SlideBracket,左右平移,鋼,C51-2 p.234–235；LMP p.90–92,B,,
 AS_SlideFinger,組字滑座手指,D-3856,1,距星輪約 .015 吋,AS_Slide,隨滑座,鋼,C51-2 p.235；FP -16-,B,,
 AS_SlideScale,滑座刻度齒條,D-882,1,每格 6 點,AS_Slide,隨滑座,鋼,C51-2 p.235；LMP p.91,A,,
-AS_SlideClamp,行寬夾塊,D-1656,1,約 1.2 吋,AS_Slide,隨滑座,鋼,C51-2 p.235,B,,
+AS_SlideClamp,行寬夾塊,D-1656,2,約 .65×1.5 吋,AS_Slide,隨滑座,鋼,C51-2 p.235；EP31 Fig. 12；LINE49 照片,B,,數量與外形由兩張照片判讀
 AS_SlideBracket,滑座托架,D-3072,1,長約 11 吋,FR_FacePlate,固定,鑄鐵,C51-2 p.235；LINE49 照片,B,,
 AS_SlideRoll,滑座滾輪,D-2954,2,直徑約 0.5 吋,AS_SlideBracket,旋轉,鋼,C51-2 p.237,B,,
 AS_Brake,滑座煞車,D-4390,1,約 1.5 吋,AS_SlideBracket,小幅擺動,鋼,C51-2 p.237；LMP p.90–92,B,,
@@ -136,7 +139,7 @@ AS_SBLockWasher,間隔楔盒鎖摩擦墊圈,D-3635,1,約 .30 吋,AS_SBBoxFront,�
 AS_SBKeyLever,間隔楔橫桿,H-874,1,長約 15.6 吋（目錄圖換算）,AS_SBKeyBracket,擺動,鋼,C51-1 p.227；LMP p.86；EP31 Fig. 9,B,,左臂在組字入口下板背面，右臂在面板後面
 AS_SBKeyBracket,橫桿支架,H-3795,1,約 2×.9 吋,MG_LeverSupport,固定,鋼,C51-1 p.227；EP31 Fig. 9,B,,以 A-38 ×2 由下往上鎖
 AS_SBKeyPin,橫桿彎鉸銷,H-1240,1,直徑約 1/8 吋,AS_SBKeyBracket,固定,鋼,C51-1 p.227,B,,
-AS_SBKeyGuide,橫桿導座,H-3221,1,約 1.8 吋,AS_EntrancePlateLower,固定,鋼,C51-1 p.227,B,,31、32 型；位置 C 級
+AS_SBKeyGuide,橫桿導座,H-3221,1,約 1.3 吋,FR_FacePlate,固定,鋼,C51-1 p.227,B,,31、32 型；位置 C 級：鎖在面板兩耳之間的腹板，入口下板才拿得下來
 AS_SBWedge,間隔楔長楔,J-3556,12,長 3.775 吋、寬 .560 吋；連套片厚 .0375–.1035 吋,,自由件；長楔相對套片滑動,鋼,LMP p.85；C56 p.23–24；INT p.3、41；CM-C,B,,料號為整支；盒內 12 支；斜度 1:41 為推得（S020）
 AS_SBSleeve,間隔楔短套片,J-3554,12,高 1.351 吋（底到耳頂）；耳高 .091 吋；耳寬約 .90 吋,,自由件,鋼,C56 p.24；HL p.91；LMP p.238、Figs. 1-10、6-17；CM-C,B,,停止銷 J-180 做在套片上
-AS_Screw,組字機構螺絲,,90,4-48 至 3/8-16,AS_Block,固定,鋼,C51-1 p.202–233；C51-2 p.234–251,C,S039,A-38、H-2290、D-31、I-3207、D-164、D-235、D-177、D-34、D-1386、D-5013、BB-148、B-99、B-217 等；多數位置 C 級，料號見 docs/modules/03.md
+AS_Screw,組字機構螺絲,,86,4-48 至 3/8-16,AS_Block,固定,鋼,C51-1 p.202–233；C51-2 p.234–251,C,S039,A-38、H-2290、D-31、I-3207、D-164、D-235、D-177、D-34、D-1386、D-5013、BB-148、B-99、B-217 等；多數位置 C 級，料號見 docs/modules/03.md

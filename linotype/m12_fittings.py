@@ -695,7 +695,7 @@ def _clip_upper(A, arch):
         else:
             pt = A.add(part, g.union(*ms), c + nd * sg * r0, parent=it.name, bevel=0)
     for h in hs:
-        A.after(A.screw("FR_PiTubeClipScrew", .138, .625, h, nd, "round", through=[pt.name], into=it.name, parent=pt.name), arch)      # 夾著軟管一起離開拱架之後才鬆
+        A.after(A.screw("FR_PiTubeClipScrew", .138, .625, h, nd, "round", through=[pt.name], into=it.name, parent=pt.name), "FR_PiTubeScrew")      # 上夾的固定螺絲拆掉、夾著軟管離開拱架之後才鬆
 
 
 # ── 雜字盒 J-3198 與托架 J-3550 ──────────────────────────────────

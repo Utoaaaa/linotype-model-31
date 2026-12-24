@@ -172,6 +172,104 @@
    "state": "cam=0",
    "hide": [],
    "render": "verification/compare/img/s5_r3_04_10.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機左側照（第一升降頭：前夾板左段、罩形滑座頂、拉簧）",
+   "crop": [
+    875,
+    1290,
+    1173,
+    1588
+   ],
+   "view": "photo_left",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_11.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機正面照（第一升降頭）",
+   "crop": [
+    604,
+    1285,
+    811,
+    1492
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_12.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機右側照（罩的右側與右上角的耳）",
+   "crop": [
+    90,
+    1153,
+    371,
+    1434
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_13.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p012.jpg",
+   "source": "C52 p.2（前夾板 E-1657／E-1658）",
+   "crop": [
+    150,
+    260,
+    970,
+    480
+   ],
+   "view": "v:-6.1,-46,43:-6.1,-19,39.7:100:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FESlide",
+    "DL_FECenterScrew*",
+    "DL_FEDuplexSpring*",
+    "DL_FEStop*",
+    "DL_FEL*",
+    "DL_FEE*",
+    "DL_FEAux*",
+    "DL_FECam*",
+    "DL_FEFilling*",
+    "DL_Channel*",
+    "DL_S*",
+    "DL_L*",
+    "DL_R*",
+    "DL_P*",
+    "DL_A*",
+    "DL_C*"
+   ],
+   "render": "verification/compare/img/s5_r3_04_14.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p025.jpg",
+   "source": "C51-2 p.258（傳送連桿 D-4074，由後面看）",
+   "crop": [
+    190,
+    1690,
+    750,
+    1840
+   ],
+   "view": "v:-5.7,20,40.0:-5.7,-14.6,39.7:98:04",
+   "state": "cam=0",
+   "hide": [
+    "DL_FE*",
+    "DL_Lever*",
+    "DL_LongFinger*",
+    "DL_Channel*",
+    "DL_S*",
+    "DL_R*",
+    "DL_P*",
+    "DL_A*",
+    "DL_C*",
+    "DL_O*"
+   ],
+   "render": "verification/compare/img/s5_r3_04_15.jpg"
   }
  ],
  "diffs": [
@@ -268,10 +366,94 @@
   },
   {
    "id": "s5r3-04-14",
+   "severity": "major",
+   "text": "面板左端：實機（wp_left、Fig. 5）是面板架本身的紅色端肋，上下各一條直長槽，滑道凹處露出止擋的銀色凸塊與有槽的銀色圓柱（X 約 −11.0、Z 40.0）；下前方另有一塊蓋在滑道左端的紅色長板（X −10.7…−7.65、高 .93、兩支有槽螺絲相距 2.04），左側有方形滑道開口，右下有掛鉤狀托架。模型是角形塊 DL_SlideStop 在正面立起，加一支六角頭螺絲",
+   "status": "fixed",
+   "resolution": "面板架左端加 D 形橋接匣，止擋 D-1548 貼在匣的後壁前面、左端圓頭帶 E-194 與 C-93，由後面的 E-90 鎖住；三張實機照片交會，殘差 .04 吋以內。蓋在滑道前面的紅色長板查出是第一升降臂前夾板 E-1657 的左段（C52 p.2），另列 s2r3-00-21"
+  },
+  {
+   "id": "s5r3-04-18",
    "severity": "minor",
-   "text": "滑座左端止擋：照片是蓋在滑道左端的長板（X −10.7…−7.65、高 .93、兩支圓頭螺絲相距 2.04），左端一個直徑約 .76 的深色圓頭；模型是角形塊加一支六角頭螺絲",
+   "text": "第一升降滑座在 (−8…, −21.4, 40.4) 多一個耳：Fig. 5 看不到",
+   "status": "fixed",
+   "resolution": "05 把安全停機的調整螺絲 JU_VAScrew 改為直接鎖在滑座頂端的懸臂上，m05_justify.py 不再替滑座加這個耳；m04 只在懸臂右側留小座（X 到 −2.70，被前夾板擋住）"
+  },
+  {
+   "id": "s5r3-04-19",
+   "severity": "minor",
+   "text": "wp_front 組字升降架上方有一根白色長條（X 4.8–11.0、Z 40.4–40.7，左端上緣斜切），還有一支由 (5.4, 35.9) 到 (7.8, 39.0) 的斜桿（左端圓頭、右端漸尖）；模型都沒有",
    "status": "accepted",
-   "resolution": "31 型的零件表（C51-2 p.253）只列角形塊 D-1548、E-90、E-194；照片的長板應屬面板架（11），料號查不到；已回報"
+   "resolution": "斜桿就是長手指下段 D-3260（該機的滑座停在左邊），已照 C51-2 p.254 加長到約 4.9 吋。白色長條找不到對應的件，沒有補（search_log S083）：最像的 D-5500 高度、兩個孔與右端往下折都不符，EP31 Fig. 5 同一位置也沒有；該機裝有自動排齊附件，可能是附件的零件，沒有證據"
+  },
+  {
+   "id": "s5r3-04-20",
+   "severity": "major",
+   "text": "前夾板 E-1657 的左段、隔塊 E-2754 與後夾板 E-1552 的真長：實機三張照片與 C52 p.2 的夾板往左伸到 X −10.5，左段是橫條、右段下伸成短腿；上一版只做到短腿左緣",
+   "status": "fixed",
+   "resolution": "前夾板長 8.78、左段高 .85（照片同），兩支有槽螺絲相距 2.03（照片 2.04）；後夾板同長；隔塊以 E-106、E-1199 鎖住。隔塊正面的長槽與頂面三孔照圖版比例，槽深、孔深是 C"
+  },
+  {
+   "id": "s5r3-04-21",
+   "severity": "major",
+   "text": "滑座頂端：實機是和隆起本體一體的圓角罩，比前夾板頂高 .58–.63，往後斜降到夾板頂；上一版是平頂",
+   "status": "fixed",
+   "resolution": "改成罩形，頂面高出前夾板約 .6；兩側各有拉簧柱 E-383，拉簧 E-381 往後勾住 duplex 桿"
+  },
+  {
+   "id": "s5r3-04-22",
+   "severity": "minor",
+   "text": "前夾板的鍵 E-1120：圖版是沒有孔的平條，模型做成被兩支 G-716 穿過、孔邊只剩 .01 吋",
+   "status": "fixed",
+   "resolution": "改為夾在兩支螺絲之間、長 2.48（長高比 6.1，圖版約 6.5）；前夾板的長槽不變"
+  },
+  {
+   "id": "s5r3-04-23",
+   "severity": "major",
+   "text": "傳送連桿：C51-2 p.258 的 D-4074 是兩段式（D-4070、D-4071）加板簧 D-4072、拉簧 D-4073，上一版是一根直桿",
+   "status": "fixed",
+   "resolution": "照圖版拆成兩段：左段鉤在滑座頭螺絲上、舌插入右段的槽，板簧蓋住鉤口，拉簧掛在後面兩支 B-217 上"
+  },
+  {
+   "id": "s5r3-04-24",
+   "severity": "minor",
+   "text": "傳送連桿的桿高：圖版以兩支點距離換算約 1.1，模型 .70",
+   "status": "accepted",
+   "resolution": "再高會碰到傳送長桿夾板 B-328 的螺絲尖"
+  },
+  {
+   "id": "s5r3-04-25",
+   "severity": "minor",
+   "text": "整個第一升降頭的高度：實機三張照片都比模型的傳送位置低約 .5（夾板頂 .53、桿頂 .54）",
+   "status": "accepted",
+   "resolution": "滑座上下滑動，該機停放的位置與模型 cam 0 不同；各件之間的相對高度和照片相符"
+  },
+  {
+   "id": "s5r3-04-26",
+   "severity": "minor",
+   "text": "滑座左翼：實機外緣約 .3 吋是沒有上漆的黑色加工面，模型整片是漆面",
+   "status": "open",
+   "resolution": "外形與位置相符，只差表面顏色；一個零件只有一種材質，沒有做"
+  },
+  {
+   "id": "s5r3-04-27",
+   "severity": "minor",
+   "text": "行擋塊 E-5882：圖版除了 U 形長條，左端與後條右端各有一片往上、往下的小板，左端還有斜出的舌片；模型只有 U 形長條與前條的擋塊",
+   "status": "accepted",
+   "resolution": "鑄造高度時後條上的擋塊會碰到鑄模蓋；其餘小片只有這一張斜視圖，讀不出尺寸"
+  },
+  {
+   "id": "s5r3-04-28",
+   "severity": "minor",
+   "text": "前夾板右端的 duplex 桿槽：圖版槽右邊是整塊夾板端，模型的槽往右開口；下段前面圖版是平的，模型退進 .05",
+   "status": "accepted",
+   "resolution": "槽已改成右端封閉（操作塊改鎖在 08 的調整條 RE_GuideStrip，不再由右邊伸進來）；下段退進是為了讓開夾口蓋後緣，保留"
+  },
+  {
+   "id": "s5r3-04-29",
+   "severity": "minor",
+   "text": "罩右側：實機右上角是一支往右伸的圓座（X −3.16…−2.24，在刀擦滑桿正上方），模型是角形的耳",
+   "status": "accepted",
+   "resolution": "模型的耳要承接 07 的操作臂樞軸螺絲與擋銷（Y −20.20、−21.05），照片裡操作臂的樞軸看起來就在圓座上；要改須和 07 一起移，已回報主控"
   },
   {
    "id": "s5r3-04-15",
@@ -291,17 +473,17 @@
    "id": "s5r3-04-17",
    "severity": "minor",
    "text": "氣缸 #29：Fig. 1 在後壁圓角窗的右邊，中心 X 13.2–13.9；模型 11.6，擋在窗前",
-   "status": "accepted",
-   "resolution": "移到 X 12.70、改鎖在展寬後壁的背面；再往右會碰到平皮帶（左緣 X 14.15），連桿也會碰缸口（13.2）"
+   "status": "fixed",
+   "resolution": "2d：傳動組右移（DRIVE2）後放在 X 13.25，鎖在展寬後壁的背面；氣缸臂加長到 6.4，連桿才離開缸口。缸心在窗右緣以右 .85，照片讀 .9。Fig. 1 相機重解後（0e19879）絕對 X 讀成缸 11.5、窗右緣 10.7，兩者一起偏左約 1.7，所以疊圖上缸與窗都差一截；窗的位置由主控決定"
   }
  ],
  "digest": {
-  "04": "ffd007f996d9fc63b92e"
+  "04": "f49822b2172d5467f0a0"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "04": "ffd007f996d9fc63b92e"
+   "04": "f49822b2172d5467f0a0"
   },
   "by": "D",
   "date": "2026-12-24"

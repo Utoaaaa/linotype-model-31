@@ -33,9 +33,9 @@ MG_FrontGuideBracketL,前導片座托架（左）,J-5523,1,約 8×7 吋,FR_Colum
 MG_LeverComb,擒縱桿梳板,J-4806,2,每桿一槽,MG_LeverSupport,固定,鋼,C51-1 p.72–73,B,,短桿導板料號 J-4814
 MG_Frame,字模庫框,,4,框距 2.5 吋,MG_ElevatingShaft,隨升降滑柱沿庫面垂直方向移動,鑄鐵,EP31 p.20、Fig. 8；LMP p.344–346,B,,本體料號查不到（S038）
 MG_FrameGuide,字模庫框導軌,I-5892,2,左右各一；三個開口槽,MG_Frame,隨最下層庫框升降,鋼,C51-1 p.96–97；EP31 Fig. 8、步驟 103,B,,左件料號 I-5893；鎖在最下層庫框，三個槽卡住上面三框的調整銷
-MG_ElevatingShaft,字模庫升降滑柱,I-5887,1,約 1.7×2 吋方；頂端平板約 12 吋寬,FR_ElevBracketSupport,沿庫面垂直方向升降,鑄鐵,C51-1 p.119、129；EP31 Figs. 6–8；LMP p.344–346,B,,後面槽裡嵌齒條 I-4932（同一件建模）；總成（滑柱與軸殼）料號 I-5890
+MG_ElevatingShaft,字模庫升降滑柱,I-7998,1,約 1.55×2 吋方；頂端平板 10.2×7.3 吋,FR_ElevBracketSupport,沿庫面垂直方向升降,鑄鐵,C51-1 p.119、128、129；EP31 Figs. 6–8；LMP p.344–346,B,,Models 31-32 從序號 61942 起用（p.119），頂板是長方形，之前的 I-5887 是圓形（p.128）；後面槽裡嵌齒條 I-4932（同一件建模）；總成料號 p.119 寫 I-8062、p.131 寫 I-8024，兩頁不一致
 MG_FrameBolt,下架六角螺栓,,4,3/8×1,MG_ElevatingShaft,固定,鋼,EP31 Figs. 7、8；拆機表,C,S039,由滑柱頂板往上鎖住最下層庫框；拆下這 4 支，下架就能往上抬離
-MG_ElevatingBracket,升降軸殼,I-4910,1,約 3.5×5 吋、長約 15.4 吋,FR_ElevBracketSupport,固定,鑄鐵,C51-1 p.119、129；EP31 Figs. 6–8、11,B,,滑柱在殼內上下；舌片夾在 18 號承座兩頰之間，一螺栓一定位銷
+MG_ElevatingBracket,升降軸殼,I-8067,1,約 3.3×5 吋、長約 15.4 吋,FR_ElevBracketSupport,固定,鑄鐵,C51-1 p.119、129；EP31 Figs. 6–8、11,B,,Models 31-32 從序號 61942 起用（p.119），之前是 I-4910；滑柱在殼內上下；舌片夾在 18 號承座兩頰之間，一螺栓一定位銷
 MG_BracketCover,升降軸殼護罩,I-8068,1,與軸殼下段同寬,MG_ElevatingBracket,固定,鋼,C51-1 p.126–127；EP31 Fig. 11,B,,罩住滑柱下端；長度依行程
 MG_BracketEndCap,護罩端蓋,I-8072,1,約 3.4×4.8 吋；厚 .12，內緣高 .45,MG_BracketCover,固定,鋼,C51-1 p.126–127,B,,外形配合軸殼護罩的斷面；厚度為推定
 MG_CoverSideScrew,護罩螺絲,I-8070,2,1/4-20×3/8,MG_ElevatingBracket,固定,鋼,C51-1 p.127,C,S039,
@@ -55,43 +55,68 @@ MG_Worm,升降蝸桿,I-4962,1,8 頭；節圓直徑 1.3 吋,MG_CrankShaftLower,�
 MG_WormHousing,蝸輪箱,I-4959,1,直徑約 7 吋,MG_ElevatingBracket,固定,鑄鐵,C51-1 p.132–133；EP31 Fig. 6,B,,
 MG_WormCover,蝸輪箱圓蓋,I-5866,1,直徑約 7 吋,MG_WormHousing,固定,鑄鐵,C51-1 p.132–133；EP31 Fig. 6,B,,Models 31-32 用
 MG_WormCap,蝸桿軸承後蓋,I-4963,1,直徑約 2.6 吋,MG_WormHousing,固定,鋼,C51-1 p.132、133；EP31 Figs. 6、11,B,,位置由 Figs. 6、11 交會
+MG_WormBearing,蝸桿滾珠軸承,I-4961,1,外徑約 1.5 吋；厚 .59,MG_WormHousing,固定,鋼,C51-1 p.132–133,B,,後端一只，內外圈與鋼珠做成一件；目錄沒有印數量；前端軸承、前蓋 I-4964 與油封 I-4965、I-4966 未做，前端軸頸直接在箱孔裡轉
 MG_HousingScrew,蝸輪箱圓蓋螺絲,C-535,4,10-32×3/8,MG_WormHousing,固定,鋼,C51-1 p.132–133,B,,Worm gear housing cover screw
 MG_WormCapScrew,蝸桿後蓋螺絲,G-304,4,1/4-24×1/2,MG_WormHousing,固定,鋼,C51-1 p.132–133,B,,四個螺絲孔依 p.132 圖版；同列另有 I-5208
 MG_HousingBracketScrew,蝸輪箱托架螺絲,E-90,4,3/8-16×1 1/4,MG_WormHousing,固定,鋼,C51-1 p.133,C,S039,數量與位置推定
-MG_HousingBracket,蝸輪箱與拉桿托架,I-4929,1,約 5×4 吋,MG_WormHousing,固定,鑄鐵,C51-1 p.119、132、133；EP31 Fig. 11,B,,與 I-5887、I-4910 同屬序號 61942 以前；外形依 Fig. 11 簡化；p.132 的圖是長三角形、兩片肋、一端叉耳
-MG_TieRod,升降拉桿,I-5037,1,長 12 1/4 吋,FR_ElevSupport,固定,鋼,C51-1 p.126–127；EP31 Fig. 11,B,,兩端反牙，中間的孔用來轉動調整；料號與名稱見 p.127
-MG_TieRodEnd,拉桿端,I-5039,2,5/8 吋,MG_HousingBracket,固定,鋼,C51-1 p.127,B,,上端 I-5039、下端 I-5038；直徑由螺帽 I-5040（5/8-16）推得
+MG_HousingBracket,蝸輪箱與拉桿托架,I-7983,1,約 10×6 吋；厚 .4,MG_WormHousing,固定,鑄鐵,C51-1 p.119、132、133；EP31 Fig. 11,B,,Models 31-32 從序號 61942 起用（p.119 星號附註），之前是 I-4929；外形照 p.132 的圖按比例，比例由蝸輪箱底寬與 Fig. 11 的叉耳位置定出；立板上緣兩個孔用途不明
+MG_TieRod,升降拉桿,I-7988,1,長 6 吋,MG_TieRodEnd,固定,鋼,C51-1 p.126–127；EP31 Fig. 11,B,,Fig. 11 量得管長 6.1–6.2 吋，不是 12 1/4 吋的 I-5037；兩端反牙，中間的孔用來轉動調整
+MG_TieRodEnd,拉桿眼桿,I-5039,2,5/8 吋,MG_HousingBracket,固定,鋼,C51-1 p.126–127,B,,上端 I-5039、下端 I-5038；直徑由螺帽 I-5040（5/8-16）推得
 MG_TieRodNut,拉桿鎖緊螺帽,I-5040,2,5/8-16×1 1/16、5/8-11×1 1/16,MG_TieRodEnd,固定,鋼,C51-1 p.127,B,,下端料號 BB-247
-MG_TieRodPin,拉桿鉸銷,BB-41,1,直徑 3/8 吋,MG_HousingBracket,固定,鋼,C51-1 p.127,B,,直徑推定
+MG_TieRodPin,拉桿翼形鉸銷,BB-41,2,直徑 1/2 吋,MG_HousingBracket,固定,鋼,C51-1 p.126–127；拆機表步驟 38,B,,上下端各一支（拆機表：Wing Pins from Upper and Lower Ends）；直徑由 p.126 的圖推定
+MG_TiePinScrew,翼形鉸銷螺絲,BB-148,2,8-32×5/16,MG_HousingBracket,固定,鋼,C51-1 p.127,B,,tie rod hinge pin screw；鎖住鉸銷的翼片
+MG_TieRodBracket,拉桿下托架,I-4928,1,約 2.6×3 吋；厚 .40,FR_ElevSupport,固定,鑄鐵,C51-1 p.126–127；EP31 Fig. 11,B,,板面有一對叉耳；外形照 p.126 的圖；Fig. 11 在 15 號兩片側板之間看得到
+MG_TieBracketScrew,拉桿下托架螺絲,F-244,3,3/8-16×1 1/2,FR_ElevSupport,固定,鋼,C51-1 p.127,C,S072,數量與位置依 p.126 圖上的孔推定
+MG_TieBracketPin,拉桿下托架定位銷,F-723,2,1/4×1 3/16,FR_ElevSupport,固定,鋼,C51-1 p.127,C,S072,數量與位置依 p.126 圖上的孔推定
+MG_TieAdjustScrew,拉桿下托架調整螺絲,BB-175,1,3/8-16×1 1/2,MG_TieRodBracket,固定,鋼,C51-1 p.127,C,S072,數量與位置推定；由托架邊的耳座頂住 15 號的肋
+MG_TieAdjustNut,調整螺絲鎖緊螺帽,I-186,1,3/8-16×5/8,MG_TieRodBracket,固定,鋼,C51-1 p.127,C,S072,同上
+MG_SeatBolt,軸殼承座大螺栓,I-2514,1,1-8；頭對邊 1 3/8,FR_ElevBracketSupport,固定,鋼,C51-1 p.128–129；EP31 Fig. 8,B,,穿過 18 號兩頰與軸殼舌片；長度由 p.128 的圖與 Fig. 8 後視圖推定
+MG_SeatNut,軸殼承座大螺帽,I-2515,1,1-8；對邊 1 9/16,MG_SeatBolt,固定,鋼,C51-1 p.128–129；EP31 Fig. 8,B,,在 Fig. 8 後視圖的右側（X 小的一側）
 MG_CrankShaftLower,曲柄下接軸,I-5847,1,長約 16 吋,FR_ElevBracketSupport,旋轉,鋼,C51-1 p.125,B,,
 MG_UniversalJoint,萬向接頭,,2,直徑約 1.1 吋,MG_CrankShaftLower,旋轉,鋼,LMP p.344–346,C,S056,
 MG_CrankShaft,曲柄軸,I-4913,1,長約 10.7 吋,MG_CrankBracket,旋轉,鋼,C51-1 p.118–121,C,S056,長度依空間推定：由組字器皮帶輪與中間軸下方穿過
-MG_Crank,換庫曲柄,I-5150,1,臂長約 5.8 吋,MG_CrankShaft,旋轉,鋼,C51-1 p.118–121；EP31 Figs. 6、9、12；LINE49 照片,B,,正常位置朝下（Figs. 9、12）；S 形扁臂的長度由 Fig. 6 量得
-MG_CrankNut,曲柄圓頂螺帽,I-5152,1,直徑約 1.4 吋,MG_CrankShaft,旋轉,鋼,C51-1 p.118–121；EP31 Fig. 12,B,,
+MG_Crank,換庫曲柄,I-5150,1,臂長約 5.8 吋,MG_CrankShaft,旋轉,鋼,C51-1 p.118–121；EP31 Figs. 6、9、12；LINE49 照片,B,,正常位置朝下（Figs. 9、12）；扁鋼臂上寬 .97、下寬 .72，下段往外折一次；長度由 Fig. 6 量得
+MG_CrankFacing,曲柄面板,I-5149,1,直徑約 1.76 吋；厚 .50 吋,MG_Crank,隨曲柄,鋼,C51-1 p.120–121；EP31 Fig. 9；CM-B DSC05526,B,,圓盤背面開一道槽夾住曲柄臂；直徑由 Fig. 9 與實機右側照量得
+MG_CrankNut,曲柄螺帽,I-5152,1,直徑約 1.6 吋,MG_CrankShaft,旋轉,鋼,C51-1 p.120–121；EP31 Fig. 9,B,,圓盤形，前面淺凹；墊圈 I-5151 沒有做
 MG_CrankHandle,曲柄握柄,I-5153,1,長約 2.4 吋,MG_Crank,隨曲柄,鋼,C51-1 p.118–121；EP31 Figs. 6、12,B,,梨形；朝前
 MG_CrankStud,握柄軸,I-5154,1,直徑約 1/4 吋,MG_Crank,固定,鋼,C51-1 p.118–121,B,,
 MG_CrankBracket,曲柄座,I-4918,1,套管長約 9.4 吋,FR_DistSupport,固定,鑄鐵,C51-1 p.118；EP31 Fig. 6,B,,錐形套管，座體料號 I-4912；鎖在右側分類器支座前面（一螺栓二定位銷；位置由主控以照片量測提供）
 MG_SectorCover,扇形齒輪蓋,,1,寬約 1.6 吋、弧半徑約 3 吋,MG_ElevatingBracket,固定,鋼,EP31 Fig. 8 的 11 號、Figs. 7、11,C,S056,Gear Cover；料號未對應；厚度推定
 MG_SectorCoverScrew,齒輪蓋螺絲,,4,10-32×.30,MG_ElevatingBracket,固定,鋼,EP31 Figs. 7、11,C,S039,
 MG_CasingScrew,軸殼大頭螺絲,,2,3/8 吋,MG_ElevatingBracket,固定,鋼,EP31 Fig. 7,C,S056,pawl 座下方左右各一；用途查不到
-MG_StopShoe,定位停止片,I-5848,1,四個缺口；間距 2 1/2 吋,MG_ElevatingShaft,隨滑柱,鋼,EP31 Fig. 8；C51-1 p.130、131,A,,貼在滑柱後面
-MG_ShoeScrew,停止片螺絲,E-9,2,1/4-24×7/8,MG_ElevatingShaft,固定,鋼,C51-1 p.130、131,C,S039,數量推定
+MG_StopShoe,定位停止片,I-7986,1,四個缺口；間距 2 1/2 吋；寬 1.55 吋,MG_ElevatingShaft,隨滑柱,鋼,EP31 Figs. 7、8；C51-1 p.130、131,A,,貼在滑柱後面；較早的件號 I-5848；p.130 圖上下各兩個長圓孔
+MG_ShoeScrew,停止片螺絲,E-9,4,1/4-24×7/8,MG_ElevatingShaft,固定,鋼,C51-1 p.130、131；EP31 Fig. 7,B,,上下各一對並排；Fig. 7 看得到上面一對
 MG_StopPawl,定位 pawl,I-7991,1,約 1.1×2.5 吋,MG_PawlGuide,沿導槽進退,鋼,C51-1 p.130、131；LMP p.345,B,,
 MG_PawlGuide,定位 pawl 導座（stop pawl guide）,I-7990,1,約 2×2.6 吋,MG_ElevatingBracket,固定,鑄鐵,C51-1 p.130、131；EP31 Fig. 7,B,,Models 31-32 用
 MG_GuideScrew,pawl 座螺絲,,2,1/4-24×7/8,MG_ElevatingBracket,固定,鋼,C51-1 p.130 圖,C,S039,
-MG_PawlShaft,pawl 軸,I-4991,1,直徑 3/8 吋,MG_PawlGuide,擺動,鋼,C51-1 p.130、131,B,,中間的指頭 I-7992 一起建模
+MG_PawlShaft,pawl 軸,I-4991,1,直徑 3/8 吋,MG_PawlGuide,擺動,鋼,C51-1 p.130、131,B,,
+MG_PawlFinger,pawl 指桿,I-7992,1,約 1.2 吋,MG_PawlShaft,隨軸擺動,鋼,C51-1 p.130、131,B,,stop pawl operating lever；套在軸上用固定螺絲鎖住，指頭伸進 pawl 的長孔；目錄另有鍵 I-4993，未做
 MG_PawlLever,pawl 桿,I-6714,1,約 .8 吋,MG_PawlShaft,隨軸擺動,鋼,C51-1 p.130、131；EP31 Fig. 7,B,,
+MG_PawlRodArm,pawl 拉桿接桿,I-4995,1,約 1.1 吋,MG_PawlShaft,隨軸擺動,鋼,C51-1 p.130、131,B,,Magazine elevating shaft stop pawl lever；拉桿 7 的上端接在這裡
+MG_PawlSetScrew,pawl 桿固定螺絲,B-209,3,1/4-24×5/16,MG_PawlShaft,固定,鋼,C51-1 p.130、131,B,,
+MG_PawlRod,pawl 拉桿,I-6715,1,約 5.9 吋,MG_PawlRodLever,隨叉桿進退,鋼,C51-1 p.130、131；EP31 Fig. 7,B,,Magazine elevating shaft stop pawl lever rod；目錄圖的桿有一個彎，這裡依兩端位置做成直桿；形狀 C 級
+MG_PawlRodEnd,pawl 拉桿上端,I-6739,1,約 1.4 吋,MG_PawlRodArm,隨桿進退,鋼,C51-1 p.130、131,B,,另有 I-6716
+MG_PawlTurnbuckle,pawl 拉桿調節螺套,I-6717,1,約 1.1 吋六角,MG_PawlRod,隨桿進退,鋼,C51-1 p.130、131,B,,左右牙
+MG_PawlRodNut,調節螺套鎖緊螺帽,I-6718,2,1/4 吋六角,MG_PawlRod,隨桿進退,鋼,C51-1 p.130、131,B,,左牙那顆 I-6719
+MG_PawlRodPin,pawl 拉桿銷,,2,直徑 3/16 吋,MG_PawlRodLever,隨桿擺動,鋼,C51-1 p.130、131（開口銷 B-584）,C,S070,銷本身在目錄沒有單獨列出；開口銷未做
 MG_PawlSpring,pawl 彈簧,I-7993,1,長約 4 吋,MG_ElevatingBracket,隨桿伸縮,鋼,C51-1 p.130、131；EP31 Fig. 7 的 6 號,B,,Models 31-32 用
 MG_SpringStud,pawl 彈簧柱,I-6721,1,直徑約 .10 吋（配合彈簧鉤內徑）,MG_ElevatingBracket,固定,鋼,C51-1 p.130、131,B,,
 MG_LiftBar,字模庫抬升條,I-3299,4,長約 18 吋,MG_Frame,固定,鋼,C51-1 p.96–97,B,,下框料號 I-3296
-MG_LiftCamShaft,抬升凸輪軸,I-5894,4,直徑約 0.5 吋,MG_Frame,旋轉,鋼,C51-1 p.96–97,B,,
+MG_LiftCamShaft,抬升凸輪軸,I-5894,4,直徑約 0.5 吋,MG_Frame,旋轉,鋼,C51-1 p.96–97,B,,總成 I-5896（下、中）、I-5939（上）
+MG_LiftCam,抬升凸輪板,I-3291,4,約 4.6×1.6 吋,MG_LiftCamShaft,隨軸擺動,鑄鐵,C51-1 p.96–97,B,,兩個轂套在軸上；轉約 24 度把抬升條頂高 .56 吋；大小依庫框內的空間縮小（C 級）
+MG_LiftCamPin,抬升凸輪板銷,,8,3/16 吋,MG_LiftCam,固定,鋼,C51-1 p.96–97 圖,C,S070,目錄的 I-3223（Magazine lifting bar cam pin）只標 5、29、30 型
+MG_GuideGib,庫框導軌壓條,I-5844,2,約 6.2×.33×.13 吋,MG_FrameGuide,隨最下層庫框升降,鋼,C51-1 p.96–97；EP31 Fig. 13 的 16、17 號、步驟 106、108,B,,左件料號 I-5845；封住導軌的三個槽口；拆上面三框之前先拿下（WT）
+MG_GibScrew,導軌壓條螺絲,H-353,12,8-32×3/8 平頭,MG_FrameGuide,固定,鋼,C51-1 p.96–97；EP31 Fig. 13,B,,每側 6 支
 MG_MatrixGuard,自動字模護板,I-5852,1,長約 17 吋,MG_GuardSupport,隨支座沿庫面法向升降,鋼,C51-1 p.92–93；LMP ch.27；EP31 Fig. 9 的 11 號、步驟 141,B,,工作中在開放位置（最低）；4 支螺絲鎖左右支座
 MG_GuardSupport,字模護板支座,,2,約 1×3.5 吋；右件往前有 1.8×1.8 吋白板,MG_LeverSupport,沿庫面法向升降,鑄鐵,EP31 Fig. 9 的 1、7 號、步驟 140；EP5 步驟 34b、34c,B,,Automatic Matrix Guard Support (L.H.)(R.H.)；白板範圍由 Fig. 9 量得；槽與外形 C 級；料號查不到
 MG_GuardScrew,護板支座與連桿螺絲,,10,8-32 肩螺絲（肩徑 .200–.245）、6-32,MG_LeverSupport,固定,鋼,EP5 步驟 34a–34c；EP31 步驟 141,C,S039,支座肩螺絲 4、連桿上端 2、護板 4；肩徑先都用 .245
 MG_LockLink,擒縱桿鎖軸操作連桿,J-4817,2,約 2.4 吋,MG_GuardSupport,擺動,鋼,C51-1 p.73；EP31 步驟 140,B,,只用於 31；長度依空間推定
 MG_LockLinkStud,操作連桿下柱,J-4818,2,直徑 3/16 吋,MG_GuardLever,隨桿擺動,鋼,C51-1 p.73；EP5 步驟 34d,B,,長度依空間推定
 MG_GuardLever,護板桿（左、右）,,2,中心距約 6 吋,MG_GuardShaft,隨軸擺動,鋼,EP31 Fig. 7 的 8、3 號、步驟 73,C,S049,Automatic Matrix Guard Lever；長度依空間推定；料號查不到
-MG_GuardShaft,護板軸,,1,直徑約 1/2、長約 23 吋,MG_FrontGuideBracketL,擺動,鋼,EP31 Fig. 7 的 13 號、Fig. 6、步驟 73,C,S049,軸心由 Fig. 6 的圓凸台量得；直徑推定；料號查不到
+MG_GuardShaft,護板與定位桿軸,I-5828,1,直徑約 1/2、長約 23 吋,MG_FrontGuideBracketL,擺動,鋼,C51-1 p.110–111；EP31 Fig. 7 的 13 號、Fig. 6、步驟 73；WT #56,B,,唯一標 31 型的定位桿軸；軸心由 Fig. 6 的圓凸台量得；直徑推定
+MG_StopLever,定位止擋桿,I-8000,1,全長約 2.8 吋,MG_GuardShaft,隨軸擺動,鋼,C51-1 p.110–111；EP31 Fig. 7 的 9 號、步驟 73,C,S071,Stop Lever 9 對應 I-8000 是推定；序號 61349 起的總成 I-8019
+MG_PawlRodLever,pawl 拉桿叉桿,I-4926,1,臂長約 1.4 吋,MG_GuardShaft,隨軸擺動,鋼,C51-1 p.110–111；EP31 Fig. 7 的 14 號、步驟 73,B,,名稱和 EP31 的 14 號逐字相同；第二支臂在 31 型沒有接桿
+MG_LeverTaperPin,定位桿錐銷,I-905,2,.229×1 1/2 吋,MG_GuardShaft,固定,鋼,C51-1 p.111,B,,
 MG_GuardTaperPin,護板桿錐銷,,2,3/16 吋,MG_GuardLever,固定,鋼,EP31 步驟 73,C,S039,
 MG_LeverCover,擒縱桿蓋,J-6263,1,約 12.4×3.2 吋,MG_LeverSupport,固定,鋼,C51-1 p.73；EP31 Fig. 9、步驟 142,B,,貼在導引托架背面
 MG_LeverCoverBar,擒縱桿蓋條,J-6216,1,長約 12.4 吋,MG_LeverCover,固定,鋼,C51-1 p.73,B,,
@@ -121,8 +146,8 @@ MG_SupportArm,取庫承接臂,I-5903,2,中心距約 9.3、9.9 吋,MG_FrontGuideB
 MG_ArmStud,承接臂支軸,I-5905,2,肩徑 .686、肩長右 1.765、左 1.609、頭徑 27/32,MG_FrontGuideBracketR,固定,鋼,C51-1 p.102–103；C51-2 p.403；EP31 Figs. 6、10,B,,左件 I-5910；左件空間不夠，肩長只做 1.02；右件螺紋目錄印 1/4 疑為誤印，照左件做 1/2
 MG_ArmHandle,承接臂把手,I-6215,2,球徑約 1 吋,MG_SupportArm,隨承接臂,鋼,C51-1 p.102–103；EP31 Fig. 12；CM-B DSC05526,B,,左件目錄為 I-5153（梨形）
 MG_ArmHandleStud,把手軸,I-6216,2,肩徑 .372、肩長右 1 21/64、左 1.885、螺紋 1/4,MG_SupportArm,固定,鋼,C51-1 p.102–103；C51-2 p.403,A,,左件 I-5154；把手套在肩上
-MG_Screw,字模庫與框架螺絲,,40,1/4-20 至 3/8-16,MG_Frame,固定,鋼,C51-1 p.92–103 圖,C,S039,
+MG_Screw,擒縱座固定螺絲,,8,1/4-20,MG_Frame,固定,鋼,WT p.31（每組鬆 2 支）；C51-1 p.92–103 圖,C,S039,每座擒縱左右各一；字模庫本身不用螺絲固定
 MG_FrontGuideBracketR,前導片座托架（右）,J-5522,1,約 13×14 吋；厚推定,FR_Arch,固定,鑄鐵,C51-1 p.155；EP31 Fig. 6 的 24 號、步驟 74,B,,Front Guide Holder Bracket（R.H.）；腳板用兩支圓柱頭螺絲與兩支定位銷鎖拱架右腳橫板（EP5 步驟 25b），立鰭另有一支橫螺絲；上段是空心罩；側形由 Fig. 6 量得、X 由 Figs. 6、9、11、12 交會；壁厚 C 級；總成 J-5524
 MG_HoodScrew,右前托架罩側螺絲,,1,1/4 吋大頭開槽,MG_FrontGuideBracketR,固定,鋼,EP31 Fig. 6（24 號的罩側面）,C,S039,位置由 Fig. 6 × Fig. 11 交會；用途推定為擋承接臂
-MG_BracketScrew,托架、曲柄座與導板螺絲,,13,1/2-13、3/8-16、5/16-18,FR_DistSupport,固定,鋼,EP31 步驟 74、98；EP31 Fig. 8,C,S039,升降托架 1（鎖 FR_ElevBracketSupport）、曲柄座 1、右前導托架腳板 2（3/8×3/4，鎖 FR_Arch）與立鰭 1（鎖進側板）、庫框導板左右各 2（鎖最下層 MG_Frame）、左前導托架 4（鎖 FR_Column；3/8×1 3/8 三支、3/8×1 1/8 一支）
-MG_BracketPin,托架、曲柄座與導板定位銷,,11,直徑 1/4、5/16 與 3/8 吋,FR_DistSupport,固定,鋼,EP31 步驟 74；EP31 Fig. 8；C51-1 p.96–97（A-118）,C,S039,升降托架 1、曲柄座 2、前導托架 2、庫框導板左右各 2、左前導托架 2（5/16×7/8、5/16×1 3/4）
+MG_BracketScrew,托架、曲柄座與導板螺絲,,12,1/2-13、3/8-16、5/16-18,FR_DistSupport,固定,鋼,EP31 步驟 74、98；EP31 Fig. 8,C,S039,曲柄座 1、右前導托架腳板 2（3/8×3/4，鎖 FR_Arch）與立鰭 1（鎖進側板）、庫框導板左右各 2（鎖最下層 MG_Frame）、左前導托架 4（鎖 FR_Column；3/8×1 3/8 三支、3/8×1 1/8 一支）
+MG_BracketPin,托架、曲柄座與導板定位銷,,11,直徑 1/4、5/16 與 3/8 吋,FR_DistSupport,固定,鋼,EP31 步驟 74；EP31 Fig. 8；C51-1 p.96–97（A-118）、p.129（A-324）,C,S039,升降托架 1（A-324，3/8×2 1/8）、曲柄座 2、前導托架 2、庫框導板左右各 2、左前導托架 2（5/16×7/8、5/16×1 3/4）

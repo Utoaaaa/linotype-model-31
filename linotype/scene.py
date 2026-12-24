@@ -157,6 +157,16 @@ def flat_normals(me, edge=28.0, area=.25):
     low = np.ones(nf)
     np.minimum.at(low, lab, (fn * N[lab]).sum(1))
     big = (A > area * 645.16) & (low > math.cos(math.radians(1.2)))     # 緩緩彎過去的面會連成一區，但各處法向差很多，不算平面
+    # 緩彎的鑄面減面後剩下大三角形，每片自成一「平面」：周界有三成以上和另一片寬面（不是圓角的細條）以小角度相接，就是曲面上的小面
+    ev, co = get(me.edges, "vertices", len(me.edges), 2, np.int32)[two], get(me.vertices, "co", len(me.vertices), 3)
+    L = np.linalg.norm(co[ev[:, 0]] - co[ev[:, 1]], axis=1)
+    out = lab[a] != lab[b]
+    la, lb, L = lab[a][out], lab[b][out], L[out]
+    rim = np.bincount(la, L, nf) + np.bincount(lb, L, nf)
+    wide = 2 * A > .12 * 25.4 * rim
+    near = (N[la] * N[lb]).sum(1) > math.cos(math.radians(14))
+    soft = np.bincount(la, L * (near & wide[lb]), nf) + np.bincount(lb, L * (near & wide[la]), nf)
+    big &= soft < .3 * rim
     flat = big[lab]
     if not flat.any():
         return

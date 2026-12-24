@@ -30,8 +30,8 @@ mold_slide,鍋放鬆後鬆回,9,cam_deg,174,183.2,0.625,0.621,in,動作,cyc,LMP 
 mold_slide,第一次後退前,9,cam_deg,183.2,184,0.621,0.621,in,停留,hold,GM3 p.17,B,,
 mold_slide,第一次後退,9,cam_deg,184,200,0.621,0,in,動作,cyc,GM3 p.17,B,,GM3 輪廓角 9 度；滾子半徑 .752 吋使滾子動作較長。193 度時鎖定銷已完全退出
 mold_slide,在後方供模盤轉四分之三圈,9,cam_deg,200,262,0,0,in,停留,hold,GM3 p.17,B,,
-mold_slide,第二次前進到推出位置,9,cam_deg,262,277,0,0.625,in,動作,cyc,GM3 p.17,B,,265 度模盤停穩後鎖定銷才進入定位座
-mold_slide,停在前方供推出,9,cam_deg,277,340,0.625,0.625,in,停留,hold,GM3 p.17,B,,
+mold_slide,第二次前進到推出位置,9,cam_deg,262,278,0,0.625,in,動作,cyc,GM3 p.17,B,,265 度模盤停穩後鎖定銷才進入定位座。訖角原取 277，節線最小曲率半徑只有 .74 吋、小於滾子半徑 .752，槽壁會根切；GM3 輪廓角 11 度加上滾子半徑，動作本來就比輪廓長，且 GM3 對主軸角的零點本身有 110–128 度的範圍，改 278（16 度，與兩次後退相同）後為 .82
+mold_slide,停在前方供推出,9,cam_deg,278,340,0.625,0.625,in,停留,hold,GM3 p.17,B,,
 mold_slide,第二次後退,9,cam_deg,340,356,0.625,0,in,動作,cyc,GM3 p.17,B,,
 mold_slide,回到後方,9,cam_deg,356,360,0,0,in,停留,hold,GM3 p.17,B,,
 vise_closing,夾口桿被凸輪壓下,4,cam_deg,0,31,0,0,frac,停留,hold,INT Fig. 168,C,T17,0＝夾口微開；1＝夾口到定長且左推桿頂起
@@ -86,8 +86,8 @@ delivery_return,保持在右端讓 pawl 扣住,10,cam_deg,78,131,1,1,frac,停留
 delivery_return,凸輪退開；滑座由 pawl 扣在右端,10,cam_deg,131,170,1,0,frac,動作,cyc,LMP p.103；EP31 Fig. 3（凸輪 10 外帶右緣）,C,S022,滾子離開凸輪；滑座不動；起點由照片（±15°）、終點由可見段的斜率外推
 delivery_return,凸輪低段：等下一行放開 pawl,10,cam_deg,170,360,0,0,frac,停留,hold,LMP p.103,C,S022,
 ejector,推出片在後方,9,cam_deg,0,283,0,0,in,停留,hold,INT Fig. 174,B,,向正面為正
-ejector,推出鉛條並通過修刀,9,cam_deg,283,305.3,0,2.35,in,動作,contact,INT Figs. 174、175；行程無資料,C,S033;T17,運動由齒輪緣凸塊與圓頭的接觸幾何決定（kin.EJ）
-ejector,停在前端,9,cam_deg,305.3,333,2.35,2.35,in,停留,hold,INT Fig. 175,B,,
+ejector,推出鉛條並通過修刀,9,cam_deg,283,304.2,0,2.35,in,動作,contact,INT Figs. 174、175；行程無資料,C,S033;T17,運動由齒輪緣凸塊推掣子鋼片的接觸幾何決定（kin.EJ）
+ejector,停在前端,9,cam_deg,304.2,333,2.35,2.35,in,停留,hold,INT Fig. 175,B,,
 ejector,被凸輪 10 的凸耳拉回,10,cam_deg,333,344.39,2.35,0,in,動作,contact,LMP p.214；INT Fig. 175,C,S033;T17,必須在模盤後退前離開鑄模
 ejector,推出片在後方,9,cam_deg,344.39,360,0,0,in,停留,hold,LMP p.214,B,,
 shifter,分類推桿在右側,2,cam_deg,0,286,0,0,frac,停留,hold,LMP p.245,C,S025;T17,0＝被彈簧推到右側；1＝被凸輪退到左端
@@ -101,8 +101,8 @@ safety_pawl_se,保持推開讓 hub 凸起通過,10,cam_deg,204,222,1,1,frac,停�
 safety_pawl_se,放回,10,cam_deg,222,230,1,0,frac,動作,cyc,LMP p.244,C,S024;T17,
 safety_pawl_se,就位,10,cam_deg,230,300.05,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
 safety_pawl_se,長臂回程：hub 凸起從背面把 pawl 頂開,10,cam_deg,300.05,313.7,0,0.663,frac,動作,contact,LMP p.244；角度由凸起與鉤的接觸幾何求得（m08 safety_pawl）,C,S024;T17,不是凸輪推的，凸輪片在這一段不碰 pawl
-safety_pawl_se,凸起通過後 pawl 落回,10,cam_deg,313.7,317.85,0.663,0,frac,動作,contact,同上,C,S024;T17,
-safety_pawl_se,就位,10,cam_deg,317.85,360,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
+safety_pawl_se,凸起通過後 pawl 落回,10,cam_deg,313.7,326.65,0.663,0,frac,動作,contact,同上；沿凸起滑到 322.32 度才完全讓開、之後靠自重落回,C,S024;T17,
+safety_pawl_se,就位,10,cam_deg,326.65,360,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
 clutch_release,離合器接合,10,cam_deg,0,358.4,0,0,frac,停留,hold,LMP pp.276–279,B,,0＝接合；1＝脫開。主凸輪在 0 度靜止時的脫開狀態由 clutch_engage 接回
 clutch_release,停機掣子壓下上停止桿而脫開,10,cam_deg,358.4,360,0,1,frac,動作,cyc,LMP p.279：壓桿量 1/4 吋；角度由掣子半徑 8.3 吋換算,C,T17,一圈後停在 0 度
 clutch_engage,傳送滾輪把停機掣子推離停止桿、離合器接合,,kbd_s,0,0.06,1,0,frac,動作,cyc,LMP p.102–104 Fig. 7-9、8-9；時間無資料,C,T17,起點＝掣子離開停止桿的時刻（kin.ST.clear_left，滑座到底前約 .1 秒）

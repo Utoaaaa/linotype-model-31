@@ -585,7 +585,8 @@ WSEG = 7                # 彈簧線材截面的點數（asm.spring 依這個數�
 def helix_spring(L, D, d, n, ends="closed", seg=14, wseg=WSEG):
     """沿 +Z 的線圈彈簧，總長 L（含端部），平均直徑 D，線徑 d，有效圈 n。
 
-    ends：closed＝壓縮彈簧並圈端；hook＝拉伸彈簧，兩端為半圓鉤，L 為兩鉤內側中心距。
+    ends：closed＝壓縮彈簧並圈端；hook＝拉伸彈簧，兩端為半圓鉤，L 為兩鉤內側中心距；
+    hook+長度＝近端半圓鉤，遠端是這麼長的直腳加穿過孔的直角鉤；hook+遠腳+近腳＝近端半圓鉤後面也先走一段直腳，再起圈。
     頂點數只跟 n、ends 有關，因此不同 L 可互為 shape key。
     """
     pts = []
@@ -606,18 +607,25 @@ def helix_spring(L, D, d, n, ends="closed", seg=14, wseg=WSEG):
             pts.append((R * math.cos(a), R * math.sin(a), z))
         # 首尾圈磨平的效果以端點內縮表示
     else:
-        body = L - D  # 兩端鉤各佔 R
+        leg, near = ([float(q) for q in ends.split("+")[1:]] + [0.0, 0.0])[:2]
+        body = L - D - leg - near  # 兩端鉤各佔 R
         k = int(round(n * seg))
         hook = 8
         lo = [(-R * math.cos(math.pi * (0.15 + 0.85 * i / hook)), 0.0,
                R - R * math.sin(math.pi * (0.15 + 0.85 * i / hook))) for i in range(hook)]
         hi = [(R * math.cos(math.pi * 0.85 * i / hook), 0.0,
                L - R + R * math.sin(math.pi * 0.85 * i / hook)) for i in range(1, hook + 1)]
+        if near:
+            lo.append((R, 0.0, R))
+        if leg:                             # 遠端是直腳加直角鉤：沿 +X 側（比線圈外 .9d）伸到 L，再橫著往 −X 穿過去（截面數與半圓鉤相同）
+            q, z0, z1, x1 = 1.2 * d, L - R - leg, L, R + .9 * d
+            hi = [(R + (x1 - R) * min(1.0, 1.5 * f), 0.0, z0 + (z1 - q - z0) * f) for f in (.33, .67, 1.0)] + \
+                 [(x1 - q + q * math.cos(a), 0.0, z1 - q + q * math.sin(a)) for a in (math.pi / 6, math.pi / 3, math.pi / 2)] + [(0.0, 0.0, z1), (-x1, 0.0, z1)]
         mid = []
         for i in range(k + 1):
             t = i / k
             a = TAU * n * t
-            mid.append((R * math.cos(a), R * math.sin(a), R + body * t))
+            mid.append((R * math.cos(a), R * math.sin(a), R + near + body * t))
         pts = lo + mid + hi
     return sweep(pts, circle(0, 0, d / 2, wseg), ref=(0, 0, 1) if ends != "closed" else None)
 

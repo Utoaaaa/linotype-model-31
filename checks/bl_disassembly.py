@@ -40,20 +40,30 @@ FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley
 STAGE = {
     # 疊字器軟管上節與上口：型錄 C51-2 pp.360–375 列在「分類機構」，實物也穿在分類器皮帶裡側
     3: r"FR_PiTube(Upper|Entrance)",
+    # 釋放線的黃銅襯套與調整螺絲在組字升降架底部：Harding & Loomis（1958）是把升降架拿下來、翻過來才調它
+    # 擒縱桿導架整組與左右前導引托架：WT 的 31 型原廠拆機表第二部分，四個擒縱座在 1–15 步先拆，導架 25–26 步鬆螺絲、36–42 步拆蓋與左右托架，鍵盤在 30 步，是同一批
+    4: r"DL_ReleasingWire(Bushing|Screw)|MG_(Lever(Support|Comb|Bracket[A-Za-z]*|Cover[A-Za-z]*)|Support(Screw|Pin)|(Operating|Escapement)(Lever|Rod)|CoverScrew|FrontGuideBracket[LR])",
     # LMP p.388 第 40–42 步：收鉛條盤與托架 → 推鉛條桿 → 第一升降滑座。
     # WT 原廠拆機表第三部分：20 步拿行安全桿；12–13 步的刀擦片要打開夾口才拿得到，所以不算在這裡
-    5: r"JU_AuxRod[A-Za-z]*|TR_Slug|TR_SlugFin|TR_(Galley|Adjuster|Wiper(?!Bar$|Flag))[A-Za-z]*|TR_Slug(Arm|Cam|Crank|Lever|Link|OneWay|Screw|Spring)[A-Za-z]*",
+    # 吊住模盤護罩右端的螺絲鎖在傳送通道後板上，通道要拿走就得先鬆它
+    5: r"FR_ShieldSupportScrew|JU_AuxRod[A-Za-z]*|TR_Slug|TR_SlugFin|TR_(Galley|Adjuster|Wiper(?!Bar$|Flag))[A-Za-z]*|TR_Slug(Arm|Cam|Crank|Lever|Link|OneWay|Screw|Spring)[A-Za-z]*",
     # 同表 12 步先打開夾口、31 步才拿面板（面板左下角在夾口蓋與修刀座後面）；兩支連桿的螺絲在面板背後，跟著面板
-    6: r"FR_FacePlate|DL_Link(Screw)?|RE_TransferLink(Pin)?",
+    # 模盤護罩在同表 25 步，夾在第一升降滑座（9）與面板（31）之間
+    6: r"FR_FacePlate|FR_MoldDiskShield|FR_ShieldScrew|DL_Link[A-Za-z]*|RE_TransferLink(Pin)?",
     # LMP pp.389–390 第 55、59、61、65、70 步：拉桿、軸承蓋、凸輪、右支架、左支架，立柱（72）最後；型錄 C52 pp.142–143 把支架的附件列在「Cams」
     # 從動臂依 spec 第二節第 10 項和主凸輪同一組：齊行桿、夾口閉合桿（LMP 64），傳送、移轉、間隔楔三支長桿與軸（WT 整機拆解表 77、85、86，都在鍋與刀座之後）、傳送氣缸（WT 三人拆機表 65）
     7: r"FR_CamBracket(L|R|Cap)|FR_CapTieRod|FR_TieRodScrew"
        r"|JU_LeverShaft|JU_SpringRod(Nut)?|JU_SpringWasher(Upper|Lower)|JU_(Justification|ViseClosing)(Lever|Spring|Roll|RollPin)"
        r"|DL_CamRoll(Arm|Pin)?|DL_Lever(Shaft|Plate)?|DL_Air[A-Za-z]+|RE_TransferShaft|RE_TransferLever|RE_TransferCam[A-Za-z]+"
-       r"|RE_SpacebandLever(Shaft)?|RE_SpacebandShaftCollar|RE_SpacebandPawl(Pin|Spring)?|RE_Buffer|(DL_|RE_|RE_Transfer)OilCover",
-    # WT 整機拆解表 82 步：立柱裡的三支彈簧；85、86 步：掛彈簧的臂與鉤；69 步只拿鍋平衡彈簧和蓋，彈簧座留在底座上
+       r"|RE_SpacebandLever(Shaft)?|RE_SpacebandShaftCollar|RE_SpacebandPawl(Pin|Spring)?|RE_Buffer|(DL_|RE_|RE_Transfer)OilCover"
+       # 第一升降長桿、輔助桿與推出桿同在一根軸上：WT 原廠拆機表第三部分 35、52 步，夾在第二升降軸（51）與凸輪軸拉桿（53）之間
+       r"|DL_FELever(Shaft)?|DL_FEAux[A-Za-z]+|DL_FECamRoll(Stud|StudNut)?|TR_EjectorLever(Spacer)?|TR_EjectorPawl[A-Za-z]*|TR_EjectorShoe(Screw)?"
+       # 鍵盤皮帶在中間軸帶輪上的那一段（實物是一條，模型分成兩段）：EP31 組裝時是穿中間軸的同時把帶輪與皮帶套上，拆的時候也就和中間軸一起
+       r"|KB_DriveBelt_001",
+    # WT 整機拆解表 82 步：立柱裡的三支彈簧；85、86 步：掛彈簧的臂與鉤；69 步只拿鍋平衡彈簧和蓋，彈簧座留在底座上。
+    # 泵彈簧桿不在這裡：WT 原廠拆機表第三部分 53 步在泵托架上抽軸拿桿，排在 60 步吊起凸輪之前（EP31 pp.8–9 也是裝在泵托架的下軸上）
     8: r"DL_Spring|DL_SpringArm(Pin)?|DL_SpringHook(Nut)?|RE_TransferHook|RE_TransferSpring(Hook|HookNut)?|RE_ShortArm(Screw)?|RE_Turnbuckle(Pin)?"
-       r"|CA_PumpSpring(Lever|Hook)?|CA_PotSpringBase",
+       r"|CA_PumpSpring(Hook)?|CA_PotSpringBase",
 }
 STAGE = {k: re.compile(f"({v})$") for k, v in STAGE.items()}
 APART = 1.0 / MM
@@ -65,7 +75,7 @@ def tear():
 
 
 def rank(it):
-    return 8 if RACK.match(it.part) else next((k for k, p in STAGE.items() if p.match(it.part)), GROUP[it.group[:2]])
+    return 8 if RACK.match(it.part) else next((k for k, p in STAGE.items() if p.match(it.part) or p.match(it.name)), GROUP[it.group[:2]])
 
 
 def first():

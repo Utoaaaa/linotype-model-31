@@ -50,7 +50,8 @@
    "view": "photo_h12",
    "state": "kbd=0",
    "hide": [
-    "AS_EntranceCover"
+    "AS_EntranceCover",
+    "AS_FontStrip"
    ],
    "render": "verification/compare/img/s4_r3_03_03.jpg"
   },
@@ -118,7 +119,13 @@
     "AS_TensionBracket",
     "AS_TensionStud",
     "AS_CoverLatch",
+    "AS_LatchBracket",
     "AS_ReturnDrum",
+    "AS_ReturnBand",
+    "AS_BandFastener",
+    "AS_DrumCover",
+    "AS_DrumKnob",
+    "AS_ReleaseFinger",
     "AS_CoverPost"
    ],
    "render": "verification/compare/img/s4_r3_03_06.jpg"
@@ -208,7 +215,40 @@
     "AS_SlideBracket",
     "AS_SlideStop",
     "AS_Slide",
-    "AS_RollBracket"
+    "AS_RollBracket",
+    "AS_SlideHandle",
+    "AS_SlideClamp",
+    "AS_SlideNut",
+    "AS_SlidePawl",
+    "AS_SlidePawlPin",
+    "AS_SlideRoll",
+    "AS_SlideScale",
+    "AS_SlidePointer",
+    "AS_ClampTrigger",
+    "AS_Brake",
+    "AS_BrakeBlock",
+    "AS_BrakeSpring",
+    "AS_BrakeTrip",
+    "AS_BrakeLever",
+    "AS_ReleaseFinger",
+    "AS_BandClip",
+    "AS_BandCap",
+    "AS_ReturnBand",
+    "AS_BandFastener",
+    "AS_DrumCover",
+    "AS_DrumKnob",
+    "AS_LatchBracket",
+    "AS_Screw",
+    "AS_IntermediateGear",
+    "AS_IdlePinion",
+    "AS_StarShaft",
+    "AS_StarPinion",
+    "AS_StarBushing",
+    "AS_BlockDowel",
+    "AS_EntranceDowel",
+    "AS_IdlerWasher",
+    "AS_IdlerNut",
+    "AS_PulleyWasher"
    ],
    "render": "verification/compare/img/s4_r3_03_09.jpg"
   },
@@ -230,9 +270,61 @@
     "AS_RailBack",
     "AS_ElevStopBar",
     "AS_ElevLatch",
-    "AS_GibL"
+    "AS_GibL",
+    "AS_Screw",
+    "AS_GibDowel",
+    "AS_BlockDowel"
    ],
    "render": "verification/compare/img/s4_r3_03_10.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（導片組、組字器護蓋、滑座；護蓋在照片裡是打開的）",
+   "crop": [
+    225,
+    230,
+    1850,
+    1600
+   ],
+   "view": "photo_h12",
+   "state": "kbd=0",
+   "hide": [
+    "AS_EntranceCover",
+    "AS_CoverFrame",
+    "AS_CoverFramePin",
+    "AS_CoverSupport",
+    "AS_CoverSupportWasher",
+    "AS_CoverSupportScrew",
+    "AS_CoverBuffer",
+    "AS_BufferBar",
+    "AS_BufferStrip",
+    "AS_FontStrip",
+    "AS_CoverHinge",
+    "AS_CoverHingePin",
+    "AS_CoverHingePinLong",
+    "AS_CoverLatch",
+    "KB_CopyPan",
+    "KB_CopyTray",
+    "KB_CopyTrayArm",
+    "KB_CopyClip",
+    "KB_CopyClipWire",
+    "KB_CopyScrew"
+   ],
+   "render": "verification/compare/img/s4_r3_03_11.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "博物館 Model 31 No. 62558 右側（緩衝片架、托條、緩衝片）",
+   "crop": [
+    700,
+    850,
+    1050,
+    1040
+   ],
+   "view": "photo_right",
+   "state": "kbd=0",
+   "hide": [],
+   "render": "verification/compare/img/s4_r3_03_12.jpg"
   }
  ],
  "diffs": [
@@ -282,43 +374,43 @@
    "id": "s4r3-03-16",
    "severity": "minor",
    "text": "前板底部連接塊：型錄圖寬約 2.35 吋，兩個螺絲孔一高一低（差 .67 吋）；模型寬 3.7 吋，兩孔同高。",
-   "status": "open",
-   "resolution": "右段是連桿與連桿扣簧的座，改窄要連動 m04 的連桿位置，未改。"
+   "status": "accepted",
+   "resolution": "右段是連桿與連桿扣簧的座，連桿的 X 由手柄軸與傳送機構共同決定；照圖改窄，連桿就沒有地方鎖。"
   },
   {
    "id": "s4r3-03-17",
    "severity": "minor",
    "text": "大護板的固定螺絲：照片的一支在 X 17.5、Z 39.6；模型兩支在 (22.86, 39.13) 與 (20.13, 35.69)。",
-   "status": "open",
-   "resolution": "位置跟著面板的凸台（FR.FP_BOSS、SPOTS），屬面板的鑄件，未改。"
+   "status": "accepted",
+   "resolution": "模型的兩支鎖在面板 EP31 Fig. 9 看得到的凸台上；照片那一支對應的凸台在 Fig. 9 找不到，沒有根據移位置。"
   },
   {
    "id": "s4r3-03-18",
    "severity": "minor",
    "text": "滑座回復帶（D-5481／D-5598，C51-2 p.236）：照片由回復鼓的上緣往左拉出一條水平的細帶，X 17.2–24.2、Z 35.2；模型只有鼓，沒有帶。",
-   "status": "open",
-   "resolution": "帶長隨滑座變化，左端的鎖點被護板與滑座遮住，未建。"
+   "status": "fixed",
+   "resolution": "原來認錯了：LMP Fig. 1-7（p.91）的 22 號帶是由滑桿右端接到鼓的下緣，Z 約 34.3；照片裡 Z 35.2 的細長件是 18 號手動釋放桿 D-4499。兩件都已建：織帶 D-5598、帶夾 D-4435、夾蓋 D-5212、固定件 D-5479、鼓 D-4430 與固定的蓋 D-4436；釋放桿鉸在大護板上，X 17.2–24.0。"
   },
   {
    "id": "s4r3-03-19",
    "severity": "minor",
    "text": "滑座左端：LINE49 白色滑桿由 X 12.6 開始、左端的塊到 X 11.4；模型的滑桿到 X 10.27，長 1.1 吋以上，在 Fig. 5 裡蓋住升降架的右端。",
-   "status": "open",
-   "resolution": "照片中滑座的位置不明，手指與滑桿的接法要一起改；目前滑桿左端就是手指的根部，未改。"
+   "status": "accepted",
+   "resolution": "滑座會左右移動，LINE49 拍攝時停在哪裡不知道；模型畫的是空行開始的位置（手指在星輪左側），滑桿左端是手指的根部。"
   },
   {
    "id": "s4r3-03-20",
    "severity": "minor",
    "text": "滑槽長板下段：型錄圖整片到底（只有兩條縫）；模型中段止於 Z 38.02，下面 1.5 吋只剩兩側的條。",
-   "status": "open",
-   "resolution": "字模在 Z 38.0 以下由這裡往左通過（行的路徑），補滿會擋住字模，未改。"
+   "status": "accepted",
+   "resolution": "字模在 Z 38.0 以下由這裡往左通過（行的路徑），補滿會擋住字模。"
   },
   {
    "id": "s4r3-03-14",
    "severity": "minor",
    "text": "短軌操作桿下端：照片 Z 32.6；模型 33.44，短 .84 吋。",
-   "status": "open",
-   "resolution": "滑座手指的橫臂在 Z 33.2–33.4 由前面伸進來，加長會互穿。"
+   "status": "accepted",
+   "resolution": "滑座手指的橫臂在 Z 33.2–33.4 由前面伸進來，加長會互穿；橫臂的高度由星輪與行的位置決定。"
   },
   {
    "id": "s4r3-03-06",
@@ -331,8 +423,8 @@
    "id": "s4r3-03-07",
    "severity": "minor",
    "text": "緩衝指的樞軸：照片 (10.21, 31.25)；模型放在 (10.45, 31.30)，偏右 .24 吋。",
-   "status": "open",
-   "resolution": "左邊是鍵盤側板（到 X 10.25、Z 31.20），樞軸座放不下。"
+   "status": "accepted",
+   "resolution": "左邊是鍵盤側板（到 X 10.25、Z 31.20），樞軸座放不下。偏差 .24 吋，在照片定位誤差的兩倍以內。"
   },
   {
    "id": "s4r3-03-08",
@@ -353,7 +445,7 @@
    "severity": "major",
    "text": "滑座右端止擋 D-54（Fig. 12 的 5 號）：照片在 X 23.4–25.0、Z 33.4–34.0；模型沒有。",
    "status": "fixed",
-   "resolution": "加 D-54，兩支螺絲鎖在滑座托架。"
+   "resolution": "加 D-54；2c 改成兩支長螺絲穿過托架，鎖進面板凸墊的第 2、3 孔（X 24.50、24.98），右邊兩孔留空，與照片相同。"
   },
   {
    "id": "s4r3-03-11",
@@ -366,26 +458,124 @@
    "id": "s4r3-03-12",
    "severity": "minor",
    "text": "滑槽彈片 D-3318：型錄圖是雙片加扭簧 D-3319；模型是單片。",
-   "status": "open",
-   "resolution": "單片已照文件給 3/32 吋間隙，未改。"
+   "status": "accepted",
+   "resolution": "扭簧 D-3319 與第二片的安裝方向在型錄圖上看不出來；單片的位置與 3/32 吋間隙照文件。"
   },
   {
    "id": "s4r3-03-13",
    "severity": "minor",
    "text": "滑座煞車 D-4390：型錄圖是頂端有長孔環的直立框；模型是夾在滑桿上緣的 1.5 吋橫框。",
-   "status": "open",
-   "resolution": "照片裡被護板遮住，安裝位置查不到，未改。"
+   "status": "fixed",
+   "resolution": "EP31 Fig. 9 看得到它：直立的桿在 X 16.7，上端的眼在 (17.0, 35.8)，上、下兩塊纖維咬住滑桿的上下緣（LMP Fig. 1-7 的 3、4、5）。已照圖重做，並加彈簧 D-1378、釋放桿 D-1966，長桿 D-5727 移到左邊。"
+  },
+  {
+   "id": "s4r3-03-21",
+   "severity": "major",
+   "text": "組字入口導片（Fig. 12，即 s2r2-00-07）：照片的導片由庫口正下方開始，上段直、下段往左彎到皮帶上緣；模型是 22 片直條，下端離皮帶很遠。",
+   "status": "fixed",
+   "resolution": "28 片，外形與字模的落下路徑共用 path.py 的中心線函式；下端離帶面 .33–.44 吋。"
+  },
+  {
+   "id": "s4r3-03-22",
+   "severity": "major",
+   "text": "組字器護蓋 D-5963（Fig. 12，即 s2r2-00-08）：照片是上緣折起、右角圓、有斜槽與孔的薄板；模型是方的箱形板。",
+   "status": "fixed",
+   "resolution": "外形照 C51-1 p.230 單件圖。Fig. 12 拍的是護蓋繞左下耳孔轉開約 29° 的姿態，模型是關上的位置（與 LINE49 相同）。"
+  },
+  {
+   "id": "s4r3-03-23",
+   "severity": "minor",
+   "text": "組字滑座（即 s2r2-00-09）：照片是短標尺加兩個可調夾塊；模型是方滑軌加兩個大方塊，下方露出托架的腳。",
+   "status": "fixed",
+   "resolution": "滑桿改 C 形斷面、夾塊改窄板、托架藏到滑桿後面、右端由 D-54 止擋。第三段更正：兩個「夾塊」只有右邊那個是夾塊，見 s4r3-03-29。"
+  },
+  {
+   "id": "s4r3-03-29",
+   "severity": "major",
+   "text": "組字滑座的配置（EP31 Fig. 9）：照片在 X 17.6–17.9 與 18.3–18.85 各有一個直立件，刻度尺 14.4 起，滑桿右端 19.9；模型的刻度尺在滑桿左端，兩個夾塊都跟著滑桿走。",
+   "status": "fixed",
+   "resolution": "比較 Fig. 9 與 Fig. 12：左邊那個兩張都在 X 17.6，是固定在托架上的擋桿 D-1662（LMP Fig. 1-7 的 15 號）；右邊的才是夾塊 D-1659（11 號）。刻度與齒在滑桿右端（LMP p.91），長 30 em。已照此重做；夾塊加調整螺絲、鎖緊螺帽與扳機。"
+  },
+  {
+   "id": "s4r3-03-30",
+   "severity": "minor",
+   "text": "滑桿的左右位置：Fig. 9 的滑桿右端在 X 19.9，Fig. 12 約 22.2；模型起點在 23.57，差 3.7 與 1.4 吋。",
+   "status": "accepted",
+   "resolution": "滑桿會左右移動。刻度尺左端到滑桿右端的長度照片 5.5 吋、模型 5.64 吋，桿長沒有錯，差的是位置：Fig. 9 停在約 22 pica 行長的地方。示範行只有 6½ pica（最大行程 1.05 吋），用 state 移不到那裡，所以比對圖保留起點位置。"
+  },
+  {
+   "id": "s4r3-03-31",
+   "severity": "minor",
+   "text": "Fig. 9 對照圖裡 (18.8, 40.8) 有一個斜放的小塊，照片沒有。",
+   "status": "fixed",
+   "resolution": "那是入口蓋鎖扣的托架 AS_LatchBracket，照片拍攝時已隨入口下板拆下；加進這一對的隱藏清單，模型不改。"
+  },
+  {
+   "id": "s4r3-03-32",
+   "severity": "major",
+   "text": "鍵盤前緣的橫桿（即 s4r3-01-18，EP31 Fig. 12、博物館機右側照）：照片的桿直徑約是模型的 1.35 倍，左端是一段淺色的套，右端是直徑 1.6 的圓凸台（X 26.74–27.85），手柄的轂貼著它；模型的桿太細，兩端是方塊耳。",
+   "status": "fixed",
+   "resolution": "套管 BB-713 直徑 .60 改 .81，左端加亮套，右端座改圓凸台，手柄轂移到 X 27.87–29.0。兩端高出來的方塊與前緣約 1 吋深的唇是鍵盤本體 KB_Body（m01）的，已回報。"
+  },
+  {
+   "id": "s4r3-03-33",
+   "severity": "minor",
+   "text": "升降架手柄平衡彈簧的固定端（EP31 Fig. 6 的 16 號）：照片是側板底緣以下的一片直立薄耳，Y −20.1、Z 24.1–23.2（X 看不出來，由彈簧平面推得在側壁外側）；模型是伸進側板的方塊，位置偏前約 .9 吋。",
+   "status": "fixed",
+   "resolution": "改成側壁外側的薄耳（Y −20.29…−20.10、Z 23.00–23.88），根部只埋進本體側壁。耳頂比照片低約 .2 吋：模型的側板底緣在 23.90，照片在 24.1。"
+  },
+  {
+   "id": "s4r3-03-34",
+   "severity": "minor",
+   "text": "間隔楔緩衝指 D-6389 的左尖：照片（EP31 Fig. 5）X 6.0；模型 5.50，升降架在上位時尖端碰到傳送長指。",
+   "status": "fixed",
+   "resolution": "左尖改到 X 6.00。"
+  },
+  {
+   "id": "s4r3-03-24",
+   "severity": "minor",
+   "text": "升降架手柄 BB-423（即 s2r2-00-10）：照片短而粗、軸端是方形夾塊；模型細長。",
+   "status": "fixed",
+   "resolution": "改粗短的圓把手與方形夾塊，尾端高度依 LINE49 與博物館機右側照。"
+  },
+  {
+   "id": "s4r3-03-25",
+   "severity": "minor",
+   "text": "入口蓋的百葉窗（即 s2r2-00-18）：LINE49 看起來是橫葉片；模型是 4×5 的方格孔。",
+   "status": "fixed",
+   "resolution": "放大後是四條字體名稱條夾在橫格裡，C51-1 p.208 的蓋也沒有開口；改成五條橫格、兩條直壓條與四條名稱條。"
+  },
+  {
+   "id": "s4r3-03-26",
+   "severity": "major",
+   "text": "緩衝片架 D-3548（博物館機右側照、C51-1 p.208）：照片的橫桿是寬扁的鑄條，高約 .49 吋、兩端降低收窄，臂以大圓角接進去；托條 D-3554 兩端有 T 形頭（照片裡漆成紅色）。模型的橫桿與臂都是圓桿，托條沒有端頭。",
+   "status": "fixed",
+   "resolution": "橫桿改扁鑄條、兩端降低，臂改寬 .24 並以半徑 .42 的凹圓角展開；托條加 T 形頭，從橫桿降低的兩端上方跨到前面，緩衝片的耳鎖在頭的前端。"
+  },
+  {
+   "id": "s4r3-03-27",
+   "severity": "minor",
+   "text": "升降架上方的白色長條與斜桿（博物館機正面照）：長條 X 4.8–11.0、Z 40.4–40.7，左端削尖；斜桿由 (5.4, 35.9) 到 (7.8, 39.0)。模型沒有。",
+   "status": "accepted",
+   "resolution": "不是組字機構的零件。長條與 C51-2 p.254 的 D-5500（傳送滑座長手指座鎖扣的操作凸輪條）外形相同，屬於 m04；斜桿的樞軸在夾口架右側，料號還沒認出來。兩件都已回報主控。"
+  },
+  {
+   "id": "s4r3-03-28",
+   "severity": "minor",
+   "text": "大護板 D-4425 的 L 形（更正 s4r3-03-11 的判讀）：Fig. 12 與博物館機正面照放大後，是左上三角形板面和其餘板面不同高的折階，外角尖、內角大圓；模型是貼在板面上的凸肋。",
+   "status": "accepted",
+   "resolution": "改成往前凸的折階，斜面寬 .33。方向的依據：水平那段斜面在照片裡最暗（朝下），往後凹則會撞到入口下板與定位銷。高度量不到，取輸送帶後緣容得下的 .055，C。外形已改，但這個高度在算圖裡幾乎看不出來，照片裡很明顯，實機應該更高；要再加高得先查到輸送帶與護板的前後位置。"
   }
  ],
  "digest": {
-  "03": "03100f591f93f7dd0bc9"
+  "03": "61e8787bc8e35e2be483"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "03": "03100f591f93f7dd0bc9"
+   "03": "61e8787bc8e35e2be483"
   },
   "by": "G",
-  "date": "2026-12-23"
+  "date": "2026-12-24"
  }
 }

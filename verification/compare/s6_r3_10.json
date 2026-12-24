@@ -185,13 +185,10 @@
     2240,
     560
    ],
-   "view": "v:60,4,26:15,10.4,20.8:110:10",
+   "view": "v:62.75,4,26:17.75,10.4,20.8:110:10",
    "state": "cam=0",
    "hide": [
     "DR_InterBelt",
-    "DR_Idler",
-    "DR_IdlerBracket",
-    "DR_IdlerSupport",
     "DR_MotorGuard",
     "DR_PulleyGear",
     "DR_PulleyGuard",
@@ -214,10 +211,6 @@
    "state": "cam=0",
    "hide": [
     "DR_InterBelt",
-    "DR_Idler",
-    "DR_IdlerBracket",
-    "DR_IdlerSupport",
-    "DR_IdlerStud",
     "DR_PulleyGear",
     "DR_PulleyGuard",
     "DR_ClutchArm",
@@ -277,7 +270,7 @@
     2250,
     500
    ],
-   "view": "v:36,-24,42:14.75,-9.07,37.16:200:10",
+   "view": "v:38.75,-24,42:17.5,-9.07,37.16:200:10",
    "state": "cam=0",
    "hide": [
     "DR_InterBelt",
@@ -293,23 +286,17 @@
    "render": "verification/compare/img/s6_r3_10_12.jpg"
   },
   {
-   "photo": "research/refimg/scan/c52/p152.jpg",
-   "source": "C52 p.134（惰輪托架 C-1620、支臂 C-1621）",
+   "photo": "research/refimg/ep31_hi/p012.jpg",
+   "source": "EP31 Fig. 3（右後方：馬達後緣、右支架上蓋、凸輪 10、6、1）",
    "crop": [
-    190,
-    210,
-    640,
-    720
+    138,
+    135,
+    1878,
+    1105
    ],
-   "view": "v:40,-20,28:12,-1.5,21.5:150:10",
+   "view": "photo_h3",
    "state": "cam=0",
-   "hide": [
-    "DR_InterBelt",
-    "DR_Idler",
-    "DR_PulleyGear",
-    "DR_PulleyGuard",
-    "DR_MotorGuard"
-   ],
+   "hide": [],
    "render": "verification/compare/img/s6_r3_10_13.jpg"
   },
   {
@@ -497,6 +484,87 @@
     "DR_InterBracket"
    ],
    "render": "verification/compare/img/s6_r3_10_20.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c52/p154.jpg",
+   "source": "C52 p.136（分類推桿凸輪 C-132、凸輪 3 左面；凸輪 1 藏起來）",
+   "crop": [
+    1500,
+    870,
+    1830,
+    1200
+   ],
+   "view": "v:-52,46,46:-13,7.8,33.3:200:10",
+   "state": "cam=0",
+   "hide": [
+    "DR_Cam01*",
+    "DR_CamBearing*",
+    "DR_CapScrew*",
+    "DR_VerticalBracket*"
+   ],
+   "render": "verification/compare/img/s6_r3_10_21.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p012.jpg",
+   "source": "EP31 Fig. 4（泵凸輪正視；圖上凸輪已轉過一個角度）",
+   "crop": [
+    684,
+    1585,
+    1507,
+    2408
+   ],
+   "view": "v:-65,11,30:-5,11,30:165:10",
+   "state": "cam=270",
+   "hide": [
+    "DR_Motor*",
+    "DR_Pulley*",
+    "DR_Drive*",
+    "DR_Pinion*",
+    "DR_Clutch*",
+    "DR_Friction*",
+    "DR_Buffer*",
+    "DR_Fork*",
+    "DR_Stop*",
+    "DR_Vertical*",
+    "DR_Start*",
+    "DR_Cam01*",
+    "DR_Cam02*",
+    "DR_Cam03*",
+    "DR_Cam04*",
+    "DR_Cam05*",
+    "DR_Cam06*",
+    "DR_Cam08*",
+    "DR_Cam09*",
+    "DR_Cam10*",
+    "DR_CamCollar*",
+    "DR_CamBearing*",
+    "DR_CamBolt*",
+    "DR_CamKey*",
+    "DR_CamSetScrew*",
+    "DR_CapScrew*",
+    "DR_Segment*",
+    "DR_SquareShoe*",
+    "DR_MoldShoe*",
+    "DR_Ejector*",
+    "DR_Pot*",
+    "DR_Safety*",
+    "DR_Pawl*",
+    "DR_Inter*",
+    "DR_Dist*",
+    "DR_Assembler*",
+    "DR_Bevel*",
+    "DR_Keyboard*",
+    "DR_Screw*",
+    "DR_FlangeScrew*",
+    "DR_BearingDowel*",
+    "DR_Link*",
+    "DR_StudNut*",
+    "DR_LockWasher*",
+    "DR_Nut*",
+    "DR_Spring*",
+    "DR_Shifter*"
+   ],
+   "render": "verification/compare/img/s6_r3_10_22.jpg"
   }
  ],
  "diffs": [
@@ -617,7 +685,7 @@
    "severity": "minor",
    "text": "馬達前蓋（Fig. 11）：照片外緣是一圈寬的圓弧（亮帶），端面像淺圓頂；模型端面平，外緣只有小圓角",
    "status": "fixed",
-   "resolution": "外緣改 1/4 橢圓（軸向 .45、徑向 1.35），端面再往中心隆起約 .05"
+   "resolution": "外緣改 1/4 橢圓，端面再往中心隆起；2d 機身加長後改成深圓頂（軸向 1.70、徑向 2.40）"
   },
   {
    "id": "s6r3-10-18",
@@ -665,19 +733,96 @@
    "id": "s6r3-10-24",
    "severity": "minor",
    "text": "馬達機身（Fig. 11）：照片的機身比模型的 MOTOR_X 長約 .9 吋，連帶護罩螺絲、齒圈在畫面上偏位",
+   "status": "fixed",
+   "resolution": "P.DRIVE2 打開時機身做到 X 15.10；前蓋改成深圓頂（接合線在 X 13.05），銘牌寬 2.5 吋、緊靠後圈"
+  },
+  {
+   "id": "s6r3-10-25",
+   "severity": "major",
+   "text": "凸輪 10（Fig. 3、C52 p.136）：右圈是單獨一圈窄輪緣、外半徑約 6.4；傳送帶是寬圓筒面，上方一個方窗、後方實面、後下端直角缺口；兩圈之間是粗圓弧腳。模型兩條帶都太大（6.88、8.10），沒有方窗與缺口",
+   "status": "fixed",
+   "resolution": "外半徑改 6.40、7.90；方窗 X 2.7–5.6、方位 60.5–81，缺口直角在方位 50.5，兩圈之間加一支腳接到輪轂 Ø4.2。照片看得到的只有方位 35–110，其餘照 C52 p.136（C）"
+  },
+  {
+   "id": "s6r3-10-26",
+   "severity": "minor",
+   "text": "凸輪 10 傳送帶的 S 形右緣（Fig. 3 反投影到半徑 7.9）：方位 60 以上 X 6.2–6.8、40 度 5.4；模型 6.04、4.5",
    "status": "accepted",
-   "resolution": "協調者決定先維持中央常數 P.MOTOR_X"
+   "resolution": "輪廓由 kin.DL 與 timing.csv 的傳送行程決定，時序主控已照這張圖改過一次，剩下的差在 h3 相機準度與行程的取值之內，不再改"
+  },
+  {
+   "id": "s6r3-10-27",
+   "severity": "minor",
+   "text": "凸輪 1 右上外角（Fig. 3）：照片在方位 74–78、半徑 11.25–11.9；模型在方位約 60、半徑 11.40",
+   "status": "accepted",
+   "resolution": "主控裁決：first_elevator 的時序是 B 級，依 INT Fig. 170；h3 相機在凸輪 1（X −18）離定位點遠，準度不足以推翻，維持不改"
+  },
+  {
+   "id": "s6r3-10-28",
+   "severity": "major",
+   "text": "凸輪 1、6 的輻（Fig. 3、C52 p.136）：高段是一圈沒有輻的環，只有靠低段一支短粗的輻；模型是均分的五、六支輻",
+   "status": "fixed",
+   "resolution": "凸輪 6 減重窗只開在高段（三個），低段輻板是實心的；凸輪 1 後來再改成敞開的環，見 s6r3-10-33"
+  },
+  {
+   "id": "s6r3-10-29",
+   "severity": "major",
+   "text": "馬達後蓋上方的固定（Fig. 3 左緣、C52 p.144 C-1918、EP5 步驟 44）：照片是兩片水平耳，螺紋襯套 C-1276 與 A-464 由上往下鎖進右支架；模型是兩支水平螺絲鎖在上蓋側面",
+   "status": "fixed",
+   "resolution": "改做兩片耳加往上的肋、襯套與 A-464 各兩支；下方兩腳各一支 1/2 螺栓加墊圈"
+  },
+  {
+   "id": "s6r3-10-30",
+   "severity": "minor",
+   "text": "驅動輪右移後，Fig. 6 的輪心在畫面上比照片低、偏右（輪徑相符）",
+   "status": "accepted",
+   "resolution": "右移的依據是 Fig. 11 重解；主控已查明 h6 這一角的齒圈大小與輪心高度互相矛盾，不能當證據（docs/segment2d.md 第 0 節）"
+  },
+  {
+   "id": "s6r3-10-31",
+   "severity": "minor",
+   "text": "馬達前蓋周邊螺絲（Fig. 11）：照片的螺絲坐在凸出圓頂的圓座上，比模型靠前約 .9 吋；模型的螺絲沉在圓頂的凹座裡，靠近接合線",
+   "status": "accepted",
+   "resolution": "照片只看得到一支，量不出圓座的深度與螺絲長度；外形差異留著，不影響固定方式與數量"
+  },
+  {
+   "id": "s6r3-10-32",
+   "severity": "major",
+   "text": "凸輪 2（C-132，C52 p.136；LMP p.245 Fig. 12-17）：圖上是貼在凸輪 3 側面的一片小板，內側有缺口，1 支螺絲、2 支定位銷；模型是整圈的環、3 支螺絲",
+   "status": "fixed",
+   "resolution": "改成小板，只在推桿往左的那一段有輪廓；1 支 D-31、2 支 A-114；凸輪 3 加承座"
+  },
+  {
+   "id": "s6r3-10-33",
+   "severity": "major",
+   "text": "凸輪 1、3–8 的鑄件（C52 p.136、EP31 Fig. 3、Fig. 4）：圖上是薄輪緣、帶肋的輻、大開口，凸輪 1 是敞開的環、輪轂小而帶環；模型是厚輪緣、平的輻板、小窗",
+   "status": "fixed",
+   "resolution": "輪緣改 .45；凸輪 1 三支輻三個開口、輪轂縮小加環；凸輪 3 六支、4、5、7、8 四支帶肋的輻；凸輪 7 的陡降段對著開口，和 Fig. 4 一致；輪廓與 X 不變"
+  },
+  {
+   "id": "s6r3-10-34",
+   "severity": "minor",
+   "text": "凸輪 2 的小板比 C52 p.136 圖上寬",
+   "status": "accepted",
+   "resolution": "主控裁決：作用弧由時序（286–354°）推出，時序是推定（C），不為外形改時序或圓頭位置"
+  },
+  {
+   "id": "s6r3-10-35",
+   "severity": "minor",
+   "text": "三支長螺栓的位置：EP31 Fig. 4 的螺栓凸台在半徑約 5.6 吋、輻之間；模型在輪轂 r 2.28",
+   "status": "accepted",
+   "resolution": "主控裁決不搬：凸輪 8 低段半徑 5.73、凸輪 6 只有 3.92，照圖搬會露出輪廓外"
   }
  ],
  "digest": {
-  "10": "45a861d68df5bc558162"
+  "10": "b30a75fdc0a338b50fae"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "10": "45a861d68df5bc558162"
+   "10": "b30a75fdc0a338b50fae"
   },
-  "by": "A",
+  "by": "主控",
   "date": "2026-12-24"
  }
 }

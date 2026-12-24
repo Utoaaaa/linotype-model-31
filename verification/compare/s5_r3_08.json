@@ -89,15 +89,96 @@
    "photo": "research/refimg/ep31_hi/p012.jpg",
    "source": "EP31 Fig. 3（第二升降凸輪桿 #2、起動彈簧 #4）",
    "crop": [
-    900,
+    140,
     130,
     1880,
     1110
    ],
-   "view": "v:-16,56,41:-8.5,21,32.5:62:04.08.10.11",
-   "state": "cam=200",
+   "view": "photo_h3",
+   "state": "cam=0",
    "hide": [],
    "render": "verification/compare/img/s5_r3_08_06.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "華盛頓郵報展示機正面照（第二升降桿頭）",
+   "crop": [
+    790,
+    725,
+    960,
+    895
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_07.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機正面照（第一升降滑座導件 D-2262）",
+   "crop": [
+    650,
+    1115,
+    850,
+    1245
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_08.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機左側照（第一升降滑座導件 D-2262）",
+   "crop": [
+    920,
+    1060,
+    1150,
+    1210
+   ],
+   "view": "photo_left",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_09.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機右側照（第一升降滑座導件 D-2262）",
+   "crop": [
+    185,
+    945,
+    385,
+    1065
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_10.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p029.jpg",
+   "source": "C51-2 p.262（D-2262 組件）",
+   "crop": [
+    185,
+    285,
+    830,
+    590
+   ],
+   "view": "v:-9,-46,62:-3.6,-17.3,48.8:120:08",
+   "state": "cam=0",
+   "hide": [
+    "RE_Channel*",
+    "RE_Quad*",
+    "RE_Light*",
+    "RE_Spaceband*",
+    "RE_SE*",
+    "RE_Transfer*",
+    "RE_LineStop*",
+    "RE_Hinged*",
+    "RE_Pawl*",
+    "RE_SlideGuide*"
+   ],
+   "render": "verification/compare/img/s5_r3_08_11.jpg"
   }
  ],
  "diffs": [
@@ -210,8 +291,8 @@
    "id": "s5r3-08-16",
    "severity": "minor",
    "text": "凸輪桿 B-307 的滾子：Fig. 3 與圖版是裝在叉頭裡，模型是單側臂",
-   "status": "accepted",
-   "resolution": "凸輪 5 與 6 之間只有 .25，放不下左側的叉臂（中央常數 CAM_X）"
+   "status": "fixed",
+   "resolution": "2d：改為叉頭夾滾子；凸輪 5 與 6 只隔 .25，所以左片厚 .28、右片 .41"
   },
   {
    "id": "s5r3-08-17",
@@ -225,30 +306,107 @@
    "severity": "minor",
    "text": "緩衝螺栓與螺帽：Fig. 3 #3 在長桿左側，螺帽朝後下方露出、貼著耳；模型在長桿正下方，螺帽與耳之間夾著壓簧",
    "status": "fixed",
-   "resolution": "2c：移到 X .28，頭與壓簧在凸輪桿的耳上面，螺帽 A-116 與鎖緊螺帽 B-205 在長桿的耳下面"
+   "resolution": "2d：移到軸轂後上方、長桿左側（X −.25、離軸 4.89），壓簧夾在凸輪桿與長桿的兩耳之間，螺帽 A-116、B-205 在長桿的耳外側朝後下方"
   },
   {
    "id": "s5r3-08-19",
    "severity": "minor",
    "text": "凸輪桿 B-307 的滾子臂：Fig. 3 #2 是往後拱的弧形粗臂，模型是直臂",
-   "status": "accepted",
-   "resolution": "滾子與軸的相對位置由 kin 決定、不受影響，只差臂的外形；2c 最後看圖才注意到，留到下一輪改"
+   "status": "fixed",
+   "resolution": "2d：改為往後拱的粗圓臂，臂長 4.3 改 7.2"
   },
   {
    "id": "s5r3-08-20",
    "severity": "minor",
    "text": "第二升降長桿 B-488 的轉彎：EP31 Fig. 6 是大圓弧，模型是折線的尖角",
    "status": "fixed",
-   "resolution": "2c：中心線轉彎半徑 8、16、16、2.4，寬度沿弧長漸變"
+   "resolution": "桿身改工字截面；中心線後來再改成單一圓弧（半徑 17），最彎處離「支點－端銷」連線約 6.5 吋（2c 是 4.2）"
+  },
+  {
+   "id": "s5r3-08-21",
+   "severity": "major",
+   "text": "第二升降長桿 B-488 的轂：C51-2 p.272 與 Fig. 3 是長管，和凸輪桿的套管相接，看不到光軸；模型的轂只有 X .7–3.5",
+   "status": "fixed",
+   "resolution": "2d：轂 X −1.10…5.12，外徑 2.17，根部加展開的薄肋"
+  },
+  {
+   "id": "s5r3-08-22",
+   "severity": "major",
+   "text": "第二升降安全 pawl B-331：Fig. 3 #6 在軸轂下方、支點在下端；模型架在軸轂上方",
+   "status": "fixed",
+   "resolution": "2d：支點移到右支架彎臂下緣的小轂 (19.15, 27.00)，加翼形銷 B-20、螺絲 BB-148、開口銷 C-123"
+  },
+  {
+   "id": "s5r3-08-23",
+   "severity": "major",
+   "text": "第二升降桿頭與連桿 26：實機正面照看不到高出齒條約 2 吋的框，齒條正後下方是寬約 1.6 的 T 形桿頭、往下收成 .56；模型的連桿框直立在齒條上方，桿頭會掃過分類器左端導軌",
+   "status": "fixed",
+   "resolution": "連桿依 LMP Fig. 11-17 往後倒平、兩耳在框下面（SE.LINK 改 (2.36, .415)），桿頭改 T 形，寬 1.50；經過 Y 5.45–6.45 時最高 Z 72.30（上限 72.45）"
+  },
+  {
+   "id": "s5r3-08-24",
+   "severity": "major",
+   "text": "釋放桿調整螺絲 24：實機照長桿左側、齒條下方約 1.3 吋有厚耳，LMP Fig. 4-17 的螺絲 24 裝在長桿上；模型裝在齒條左端的支臂",
+   "status": "fixed",
+   "resolution": "厚耳移到長桿（端銷下 2.45 吋），螺絲用 G-910 1/4-24×1 3/4，釋放桿右端往後彎再往右伸到螺絲下面（這段形狀是推定）"
+  },
+  {
+   "id": "s5r3-08-26",
+   "severity": "minor",
+   "text": "長桿頭的細部（正面照）：照片的厚耳是圓的、比模型高約 .3 吋，螺絲只露出一小截；T 形桿頭到桿身是小圓弧，模型是較長的斜面；齒條上緣的三個缺口模型沒有",
+   "status": "open",
+   "resolution": "還沒做。耳往上移要連同釋放桿橫臂與放開時刻一起重算"
+  },
+  {
+   "id": "s5r3-08-25",
+   "severity": "minor",
+   "text": "長桿根部：Fig. 3 #8 的桿由軸轂右段順著一個大圓弧彎上來，中間薄、兩緣圓厚；模型是折線加一片斜肋",
+   "status": "fixed",
+   "resolution": "中心線改成單一圓弧（半徑 17），後緣改為由轂右端連續彎上來的圓厚邊，與桿之間以薄腹板相連"
+  },
+  {
+   "id": "s5r3-08-27",
+   "severity": "major",
+   "text": "移轉高度正面的鋼件：實機是第一升降滑座導件 D-2262（鋼橫樑、兩支六角螺栓、下緣短腿、兩個圓拱各一支頂螺絲），模型只有薄板，露出整片黃銅色的中間齒條",
+   "status": "fixed",
+   "resolution": "依 C51-2 p.262–263 與實機三張照片重做：RE_FEGuide、RE_GuideStrip、兩組六角螺栓與墊圈、拱頂調整螺絲；中間齒條改成鋼"
+  },
+  {
+   "id": "s5r3-08-28",
+   "severity": "major",
+   "text": "釋放桿彈簧 D-154：兩拱之間看得到橫彈簧，照片沒有",
+   "status": "fixed",
+   "resolution": "移到面板架後面；圖版只列出這個零件，看不出位置（C）"
+  },
+  {
+   "id": "s5r3-08-29",
+   "severity": "minor",
+   "text": "導件前橫樑中段：實機下緣是直的，調整條橫過整個中段、只在中央有缺口；模型中段下緣高 .24 吋，調整條的橫段藏在橫樑後面",
+   "status": "accepted",
+   "resolution": "升到移轉高度的滑座罩頂在 Z 48.74，中央止擋螺絲到 49.04，要讓開。滑座與夾板的高低差比實機大"
+  },
+  {
+   "id": "s5r3-08-30",
+   "severity": "minor",
+   "text": "導件的後板：圖版左右拱之間有後板與立柱，模型分成左右兩腳落在面板架頂；兩拱之間看得到釋放桿，實機看不到。左右拱的後半比照片平",
+   "status": "accepted",
+   "resolution": "釋放桿與它的支點在兩拱之間、面板架前面；桿的高度由滑座凸起決定"
+  },
+  {
+   "id": "s5r3-08-31",
+   "severity": "minor",
+   "text": "導件右邊的六角螺栓：照片 X −2.69，模型 −2.47；前橫樑前面照片 Y −18.44，模型 −18.65",
+   "status": "accepted",
+   "resolution": "右移是讓墊圈避開滑座罩；往前是讓 2 吋長的 D-1806 尖端停在移轉手指前面"
   }
  ],
  "digest": {
-  "08": "623b46f59a3a6709a5f5"
+  "08": "cc397fad12c0dc325652"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "08": "623b46f59a3a6709a5f5"
+   "08": "cc397fad12c0dc325652"
   },
   "by": "D",
   "date": "2026-12-24"

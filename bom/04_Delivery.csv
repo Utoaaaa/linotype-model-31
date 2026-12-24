@@ -20,8 +20,8 @@ DL_SlideBar,傳送滑座橫桿,D-5487,1,缺口間距 1 em；長約 11.6 吋,,左
 DL_ShortFingerBlock,短手指座,D-1637,1,約 1 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.255,B,,
 DL_ShortFinger,短手指,D-847,1,左端停在夾口內 13/32 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP p.101,B,,
 DL_LongFingerBlock,長手指座,D-5496,1,約 1.2 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.255,B,,
-DL_LongFingerUpper,長手指（上）,D-3259,1,約 2.5 吋,DL_LongFingerBlock,隨滑座,鋼,C51-2 p.255,B,,
-DL_LongFingerLower,長手指（下）,D-3260,1,約 1.5 吋,DL_LongFingerUpper,隨滑座,鋼,C51-2 p.255,B,,
+DL_LongFingerUpper,長手指（上）,D-3259,1,約 2.5 吋,DL_LongFingerBlock,隨滑座,鋼,C51-2 p.255,B,,下端是舌，夾在下段的叉口裡
+DL_LongFingerLower,長手指（下）,D-3260,1,長約 4.9 吋；銷孔離上端 1.3 吋（圖版比例）,DL_LongFingerUpper,隨滑座,鋼,C51-2 p.254–255；CM-B 照片,B,,上端兩片尖叉夾住上段的舌，正常時直立；實機照片裡是轉開的
 DL_LongFingerPin,長手指鉸銷,D-3264,1,1/8×7/16 吋,DL_LongFingerUpper,隨滑座,鋼,C51-2 p.255,A,,
 DL_SlideHead,滑座頭,D-3624,1,寬 13/16 吋,DL_SlideBar,隨滑座,鋼,C51-2 p.254–255,A,,
 DL_SlideRod,滑座導桿,D-1638,1,直徑約 .16 吋；長約 5.9 吋,DL_ShortFingerBlock,隨滑座,鋼,C51-2 p.255；LMP p.100,B,,長指座在上面調整位置，所以隨滑座移動
@@ -36,7 +36,7 @@ DL_StopBarScrew,升降架停止條螺絲,,2,10 號×約 .55 吋,AS_ElevStopBar,�
 DL_Pawl,傳送 pawl,D-214,1,約 1.4 吋,FR_FacePlate,擺動,鋼,C51-2 p.255；LMP p.102,B,,在右端扣住滑座
 DL_PawlScrew,傳送 pawl 樞軸螺絲,,1,直徑約 3/16 吋；長約 .62 吋,FR_FacePlate,固定,鋼,C51-2 p.254 圖,C,S039,
 DL_PawlSpring,傳送 pawl 彈簧,D-216,1,尺寸推定,FR_FacePlate,伸縮,鋼,C51-2 p.255,C,S022,
-DL_SlideStop,滑座止擋,D-1548,1,約 2.4 吋,FR_FacePlate,固定,鋼,C51-2 p.252–253,B,,圖版比例約 1 吋；滑座橫桿左端超出面板架，所以做得較長
+DL_SlideStop,滑座止擋,D-1548,1,約 1.6 吋,FR_FacePlate,固定,鋼,C51-2 p.252–253；C51-1 p.220–221；CM-B 照片,B,,平板貼在面板架左端橋接匣的後壁前面，左端往前彎出帶螺孔的圓頭；位置由實機正面與左側照交會；C51-1 p.220 圖版把它和 B-99 的引線標反了
 DL_SlideStopScrew,滑座止擋螺絲,E-194,1,3/8-16×1 3/16 吋（有槽無頭）,DL_SlideStop,固定,鋼,C51-2 p.252–253,A,,
 DL_SlideStopNut,滑座止擋螺絲鎖緊螺帽,C-93,1,3/8-16；厚 1/8、對邊 1/2 吋,DL_SlideStop,固定,鋼,C51-2 p.253；C52 p.143、163,A,,
 DL_SlideStopBolt,滑座止擋固定螺絲,E-90,1,3/8-16×1 1/4 吋,DL_SlideStop,固定,鋼,C51-2 p.253,A,,
@@ -44,13 +44,21 @@ DL_SlideStopDowel,滑座止擋定位銷,J-511,1,3/16×1/2 吋,DL_SlideStop,固�
 DL_LeverPlate,傳送桿夾板,B-328,1,約 1.3 吋,DL_Lever,隨長桿,鋼,C51-2 p.258–259；EP5 步驟 32f,B,,夾住連桿的柱端
 DL_LeverPlateScrew,傳送桿夾板螺絲,D-1402,2,8-32×3/8 吋,DL_LeverPlate,隨長桿,鋼,C51-2 p.259,A,,
 DL_OilCover,傳送桿軸油孔蓋,A-901,2,孔徑約 1/8 吋,FR_Column,固定,鋼,C51-2 p.258–259；LUB 49 號,B,,立柱前後軸承各一；斜孔方向推定
-DL_Link,傳送連桿,D-4074,1,孔距推定,DL_SlideBar,平面運動,鋼,C51-2 p.259,C,S022,實物為兩段伸縮、內有緩衝彈簧（D-4070–4073），這裡做成一件
-DL_LinkScrew,傳送連桿螺絲,D-1404,2,1/4 吋級,DL_Link,隨連桿,鋼,C51-2 p.259,B,,
+DL_Link,傳送連桿,D-4070,1,支點距 9.88 吋（推定）,DL_SlideBar,平面運動,鋼,C51-2 p.258–259,C,S022,右段（帶槽），左段另列為 DL_LinkHook；桿高 .70 吋，圖版比例約 1.1，受長桿夾板的螺絲限制
+DL_LinkStud,傳送連桿端柱,D-4067,1,直徑約 .31 吋,DL_Link,隨連桿,鋼,C51-2 p.258–259,B,,落在長桿頂端的叉口裡，由夾板 B-328 蓋住
+DL_LinkHook,傳送連桿左段,D-4071,1,約 5.4 吋（含舌）,DL_Link,隨連桿,鋼,C51-2 p.258–259,B,,鉤掛在滑座頭螺絲上；滑座卡住時舌才在右段的槽裡拉出，正常循環不動
+DL_LinkGuidePin,連桿左段導銷,J-175,1,1/8×3/8 吋,DL_Link,隨連桿,鋼,C51-2 p.259,A,,伸進舌下緣的長槽；位置推定
+DL_LinkSpring,連桿板簧,D-4072,1,約 9.5 吋,DL_Link,隨連桿,鋼,C51-2 p.258–259,B,,蓋住鉤口，前端往上翹；裝拆時扳起
+DL_LinkSpringScrew,連桿板簧螺絲,D-4103,2,10-24×1/4 吋,DL_Link,隨連桿,鋼,C51-2 p.259,A,,
+DL_LinkSpringPin,連桿板簧止銷,D-4069,1,直徑約 .10 吋,DL_LinkHook,隨連桿,鋼,C51-2 p.258–259,C,S039,目錄沒有尺寸；位置推定
+DL_LinkReturnSpring,連桿左段回位彈簧,D-4073,1,外徑約 .22；長約 5.6 吋,DL_Link,隨連桿,鋼,C51-2 p.258–259,C,S022,正常循環長度不變；圖版較粗，受長桿通道的深度限制
+DL_LinkReturnScrew,連桿回位彈簧螺絲,B-217,2,8-32×1/4 吋,DL_Link,隨連桿,鋼,C51-2 p.258–259,A,,左右段各一；同一料號也用在氣缸通氣片
+DL_LinkScrew,傳送連桿螺絲,D-1404,1,1/4 吋級,DL_SlideHead,隨滑座,鋼,C51-2 p.258–259,B,,連桿左段的鉤掛在它的柄上
 DL_Lever,傳送長桿,B-919,1,軸到桿端 15.1 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.258–259；LMP Fig. 3-9,C,S022,長度依行程推定
 DL_LeverPin,傳送長桿銷,B-44,1,.539×2 5/16 吋,DL_LeverShaft,隨軸,鋼,C51-2 p.259,A,,橫穿長桿的轂與軸
 DL_LeverShaft,傳送桿軸,B-111,1,長約 18.3 吋,,擺動,鋼,C51-2 p.259；EP31 Fig. 1,B,,長度由立柱前後軸承與兩端的桿轂算出
 DL_LeverClampScrew,滾子臂夾緊螺絲,B-295,1,1/2-12×1 1/2 吋,DL_CamRollArm,隨臂,鋼,C51-2 p.259；C52 p.160,A,,目錄品名是 cam roll arm clamping screw；長桿與彈簧臂用銷
-DL_CamRollArm,傳送凸輪滾子臂,B-917,1,軸到滾子 2.8 吋、軸到氣缸連桿 6.0 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.258–259；EP31 Fig. 1 #24,C,S022,臂長由圖版比例
+DL_CamRollArm,傳送凸輪滾子臂,B-917,1,軸到滾子 2.8 吋、軸到氣缸連桿 6.4 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.258–259；EP31 Fig. 1 #24,C,S022,圖版比例 6.0，加長讓連桿離開缸口
 DL_CamRoll,傳送凸輪滾子,B-43,1,直徑推定 1.5 吋,DL_CamRollPin,滾動,鋼,C51-2 p.259,C,S023,
 DL_CamRollPin,傳送凸輪滾子銷,B-322,1,直徑約 1/2 吋,DL_CamRollArm,隨臂,鋼,C51-2 p.259,B,,
 DL_SpringArm,傳送彈簧臂,B-364,1,約 4 吋,DL_LeverShaft,繞軸擺動,鑄鐵,C51-2 p.259,B,,
@@ -72,18 +80,23 @@ DL_AirPin,活塞連桿鉸銷,D-697,1,1/4×2 7/16 吋,DL_AirPiston,隨活塞,鋼,
 DL_AirPinCollar,活塞鉸銷套環,D-698,2,內徑 1/4 吋,DL_AirPiston,隨活塞,鋼,C51-2 p.260–261,B,,把連桿夾在活塞中央
 DL_AirVent,氣缸通氣調整片,D-3325,1,直徑約 .8 吋,DL_AirCylinder,固定,黃銅,C51-2 p.260–261,B,,推撥柄改變缸頂氣孔的開度
 DL_AirVentScrew,通氣調整片螺絲,B-217,1,8-32×1/4 吋,DL_AirCylinder,固定,鋼,C51-2 p.261、359,A,,
-DL_FESlide,第一升降臂滑座,E-4249,1,30 em；全高約 30.8 吋；下行約 5、上行約 13 吋,,垂直平移,鑄鐵,C52 p.4–5；EP31 Fig. 5 #13；LMP p.108、111；LINE49,B,,寬約 5.2 吋由照片量；在四塊導條之間滑動
-DL_FEJawFront,第一升降臂前夾板,E-1657,1,厚 11/16 吋；長約 5.6 吋,DL_FESlide,隨滑座,鋼,C52 p.3；HL p.124；LMP Fig. 1-10,B,,下段前面退進 .05 吋，讓開夾口蓋後緣
-DL_FEJawBack,第一升降臂後夾板,E-1552,1,唇 .053 吋,DL_FESlide,隨滑座,鋼,C52 p.3,B,,
-DL_FESeparatingBlock,夾板隔塊,E-2754,1,字模體寬 .562 吋,DL_FESlide,隨滑座,鋼,C52 p.3；LMP p.108,B,,
-DL_SeparatingBlockScrew,夾板隔塊固定螺絲,,1,10 號×約 .85 吋,DL_FESlide,隨滑座,鋼,C52 p.2 圖,C,S039,
-DL_JawEndScrew,隔塊夾緊螺絲,,2,直徑約 .09 吋,DL_FESeparatingBlock,隨滑座,鋼,C52 p.2 圖,C,S039,沿 X 把前後夾板鎖在隔塊上；目錄的 E-1199、E-106 是 1/4-24，本模型的夾板放不下
+DL_FESlide,第一升降臂滑座,E-4249,1,30 em；全高約 30.8 吋；下行約 5、上行約 13 吋,,垂直平移,鑄鐵,C52 p.4–5；EP31 Fig. 5 #13；LMP p.108、111；LINE49,B,,寬約 5.2 吋由照片量；在四塊導條之間滑動；頂端是罩形，往後伸的臂鎖住前夾板
+DL_FEJawFront,第一升降臂前夾板,E-1657,1,厚 11/16 吋；長 8.78 吋,DL_FESlide,隨滑座,鋼,C52 p.2–3；HL p.124；LMP Fig. 1-10；CM-B 照片,B,,左段是橫條，右段下伸成短腿；下段前面退進 .05 吋，讓開夾口蓋後緣
+DL_FEJawKey,前夾板鍵,E-1120,1,約 2.48×.41×.15 吋,DL_FEJawFront,隨滑座,鋼,C52 p.2–3,B,,嵌在前夾板的長槽與滑座之間、兩支 G-716 中間，定高低
+DL_FEJawAdjustingBar,前夾板調整條,E-1208,1,30 em；約 5.6×.34×.11 吋,DL_FEJawFront,隨滑座,鋼,C52 p.2–3,B,,嵌在前夾板下段的內面
+DL_FEJawAdjustingScrew,前夾板調整條螺絲,E-377,5,8-32×17/32 吋（模型 .42）,DL_FEJawFront,隨滑座,鋼,C52 p.2–3,B,,模型的夾板下段受夾口蓋後緣限制較薄，螺絲縮短，尖端才不伸進字模
+DL_FEJawBack,第一升降臂後夾板,E-1552,1,唇 .053 吋；長 8.76 吋,DL_FESlide,隨滑座,鋼,C52 p.2–3,B,,和前夾板同長；右段頂面讓傳送滑座走過而降低（推定）
+DL_FESeparatingBlock,夾板隔塊,E-2754,1,約 2.4×.61×.53 吋,DL_FEJawBack,隨滑座,鋼,C52 p.2–3；LMP p.108,B,,夾在前後夾板左端之間
+DL_FEJawBindingScrewLong,夾板結合螺絲（長）,E-106,1,1/4-24×1 7/16 吋,DL_FEJawFront,隨滑座,鋼,C52 p.3；CM-B 照片,A,,由前面穿過前夾板與隔塊，鎖進後夾板；左端
+DL_FEJawBindingScrewShort,夾板結合螺絲（短）,E-1199,1,1/4-24×1 19/64 吋,DL_FEJawFront,隨滑座,鋼,C52 p.3；CM-B 照片,A,,同上；靠短腿那一支
 DL_FEDuplexRail,第一升降臂 duplex rail,E-1219,1,30 em,DL_FEJawFront,前後平移,鋼,C52 p.3；LMP p.108,B,,移轉高度時退開
 DL_FEDuplexLever,duplex rail 桿,E-379,2,約 1 吋,DL_FEJawFront,擺動,鋼,C52 p.3；LMP p.108,B,,
-DL_FEDuplexLeverPin,duplex rail 桿支點銷,E-380,2,直徑約 3/32 吋,DL_FEJawFront,隨滑座,鋼,C52 p.2–3,C,S039,目錄沒有尺寸；實物是一端有螺紋的銷
-DL_FEDuplexSpring,duplex rail 彈簧,E-381,2,尺寸推定,DL_FEJawFront,伸縮,鋼,C52 p.3；LMP p.108,C,S022,
-DL_FELineStop,行擋塊,E-5882,1,長約 6.9 吋（推定）,DL_FEJawFront,左右平移,黃銅,C52 p.2–3；LMP p.108,C,S048,長條尾端伸出夾板左端，由移轉桿 E-3839 推回；只做前半（後半會碰到鑄模蓋）；長度由移轉桿位置反推
-DL_FEJawScrew,前夾板螺絲,G-716,2,3/8-16×1 吋,DL_FESlide,隨滑座,鋼,C52 p.3；LMP p.108,A,,
+DL_FEDuplexLeverPin,duplex rail 桿支點銷,E-380,2,直徑約 5/32；長約 .85 吋（圖版比例）,DL_FEJawFront,隨滑座,鋼,C52 p.2–3,C,S039,目錄沒有尺寸；外端是有槽的螺紋
+DL_FEDuplexSpring,duplex rail 桿彈簧,E-381,2,長約 2.8 吋,DL_FEDuplexSpringStud,伸縮,鋼,C52 p.2–3；LMP p.108；CM-B 照片,B,,拉簧；兩端位置由實機左、右側照量得
+DL_FEDuplexEyePin,duplex rail 桿彈簧眼銷,E-382,2,眼外徑約 .17 吋,DL_FEDuplexLever,隨桿,鋼,C52 p.2–3,B,,旋在桿的前面
+DL_FEDuplexSpringStud,duplex rail 桿彈簧柱,E-383,2,直徑約 .20 吋,DL_FESlide,隨滑座,鋼,C52 p.2–3；CM-B 照片,B,,旋在滑座罩的左右側面
+DL_FELineStop,行擋塊,E-5882,1,長約 8.3 吋（推定）,DL_FEJawFront,左右平移,黃銅,C52 p.2–3；LMP p.108,C,S048,U 形長條走在前後夾板的耳槽裡，左端伸出夾板，由移轉桿 E-3839 推回；擋塊只做前半（後半會碰到鑄模蓋）；圖版同比例約 7.4–8.0，長度由移轉桿爪的行程決定
+DL_FEJawScrew,前夾板螺絲,G-716,2,3/8-16×1 吋,DL_FEJawFront,隨滑座,鋼,C52 p.2–3；LMP p.108,A,,由夾板裡面往前鎖進滑座的臂
 DL_FEGibUpperR,滑座右上導條,E-4761,1,高約 1.2 吋；間隙約 .005 吋,JU_ViseCap,固定,鋼,C52 p.4–5；LMP p.108；EP31 Fig. 5 #24,B,,
 DL_FEGibLowerR,滑座右下導條,E-2043,1,高約 1.2 吋；間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.4–5；LMP p.108,B,,
 DL_FEGibL,滑座左導條（上、下）,E-819,2,高約 1.2 吋；間隙約 .005 吋,JU_ViseFrame,固定,鋼,C52 p.4–5；LMP p.108,B,,上面一塊鎖在夾口蓋
@@ -104,8 +117,8 @@ DL_FELinkSpring,連桿緩衝彈簧,B-94,1,外徑 3/4 吋；長 5 3/8 吋；21 �
 DL_FELinkPin,連桿上端銷,E-88,1,3/8×1 5/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5,A,,
 DL_FELinkPinScrew,連桿上端銷止付螺絲,G-156,1,8-32×5/16 吋,DL_FESlide,隨滑座,鋼,C52 p.5,A,,
 DL_FELinkPinLower,連桿下端銷,BB-24,1,直徑 3/8 吋；一端帶固定片,DL_FELever,平面運動,鋼,C52 p.4–5,B,,
-DL_FELinkPinLowerScrew,連桿下端銷螺絲,BB-148,1,8-32×5/16 吋,DL_FELever,平面運動,鋼,C52 p.5、127,A,,
-DL_FELever,第一升降臂長桿,BB-276,1,軸到前端銷 37.8 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.4–5；EP31 Figs. 1（14 號）、6,B,,由軸位與連桿位置算出；轂是長約 14 吋的套管；左端往上的臂長 8.4 吋（Fig. 1 讀值），臂頂接輔助桿 BB-117
+DL_FELinkPinLowerScrew,連桿下端銷螺絲,BB-148,1,8-32×5/16 吋,DL_FELever,平面運動,鋼,C52 p.5,A,,
+DL_FELever,第一升降臂長桿,BB-276,1,軸到前端銷 37.8 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.4–5；EP31 Figs. 1（14 號）、6,B,,由軸位與連桿位置算出；轂是長約 14 吋的套管；桿身往右彎，由底座前後窗穿過（C52 p.4 單件照片與實機左右照片）；左端往上的臂長 8.4 吋（Fig. 1 讀值），臂頂接輔助桿 BB-117
 DL_FEAuxLever,第一升降臂輔助桿,BB-117,1,軸到滾子 20.2 吋,DL_FELeverShaft,繞軸擺動,鑄鐵,C52 p.4–5；EP5 p.11 步驟 36；EP31 Fig. 7,B,,與長桿套在同一根軸上；中段凸耳鎖在 BB-276 臂頂
 DL_FEAuxScrew,輔助桿鎖緊螺絲,BB-122,1,5/8-11×1 3/4 吋,DL_FEAuxLever,隨桿,鋼,C52 p.5；EP5 p.11 步驟 36,A,,穿過凸耳的長圓孔鎖進長桿的臂頂
 DL_FEAuxWasher,輔助桿鎖緊螺絲墊圈,BB-123,1,5/8 吋用,DL_FEAuxLever,隨桿,鋼,C52 p.5,B,,

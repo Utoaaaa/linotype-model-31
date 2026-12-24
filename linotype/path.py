@@ -28,7 +28,6 @@ EAR_LO, EAR_UP = P.MAT_LEAR / 2, P.MAT_H - P.MAT_UEAR / 2       # 導槽只托�
 G_LO, G_UP = P.MAT_H / 2 - EAR_LO, EAR_UP - P.MAT_H / 2         # 兩個導引點離字模中心的距離 .5625、.492
 G_MID = (EAR_LO + EAR_UP) / 2                                   # 兩點中央的高度
 GAP_STACK = 0.0005          # 字模庫內相鄰字模端面的間隙
-TIP_S = 0.016               # 落到皮帶上後倒平所需時間 C：底端被皮帶帶走 35 吋／秒，半高 .625 吋
 
 
 # ── 導槽中心線：折線加圓角 ───────────────────────────────────────
@@ -113,22 +112,27 @@ class Motion:
             self.t, self.x, self.v = t + dt, xe, ve
         return self
 
-    def fall(self, lane, s1, mu=MU, side=None, span=(0.0, 0.0)):
+    def fall(self, lane, s1, mu=MU, side=None, span=(0.0, 0.0), n=25, com=None):
         """沿導槽自由滑落到 s1。
 
         side(s)：在 span 這一段裡，字模被擋板撥離導槽中心線的側移。側移也佔動能，所以同樣的落差下沿中心線的速度會變慢。
         """
         br = lane.breaks(self.x, s1)
         if side:
-            br = sorted(set(br) | set(np.linspace(*span, 25).tolist()))
+            br = sorted(set(br) | set(np.linspace(*span, n).tolist()))
         for a, b in zip(br[:-1], br[1:]):
             _, u = lane.at((a + b) / 2)
             acc = G * -u[1] - mu * G * abs(u[0])
             if side and span[0] - 1e-9 <= a and b <= span[1] + 1e-9:
                 h = 1e-5
-                ka, kb = ((side(q + h) - side(q - h)) / (2 * h) for q in (a, b))
-                e = self.v ** 2 * (1 + ka * ka) + 2 * (acc * (b - a) - mu * G * abs(side(b) - side(a)))
-                acc = (e / (1 + kb * kb) - self.v ** 2) / (2 * (b - a))
+                if com:                         # com(s)：重心的位置。轉向時重心走得比耳中心快，能量以重心計
+                    ja, jb = (float(((com(q + h) - com(q - h)) ** 2).sum()) / (4 * h * h) for q in (a, b))
+                    w = G * (com(a)[2] - com(b)[2]) - mu * G * abs(u[0]) * (b - a)
+                else:
+                    ja, jb = (1 + ((side(q + h) - side(q - h)) / (2 * h)) ** 2 for q in (a, b))
+                    w = acc * (b - a)
+                e = self.v ** 2 * ja + 2 * (w - mu * G * abs(side(b) - side(a)))
+                acc = (e / jb - self.v ** 2) / (2 * (b - a))
             self.run(b, acc)
         return self
 
@@ -265,11 +269,138 @@ def belt_top(x):
     return P.IDLER[1] + _R1 * math.cos(q), q
 
 
+# ── 導片：上段直，下段往左彎到皮帶上緣 ───────────────────────────
+# Fig. 12 描線（y＝−17.0 平面，讀數誤差 ±.1–.2 吋）B：直線段 X →（離帶面高度, 左移）
+#   14.1：1.28→.02、.33→.25；15.9：2.27→.12、1.13→.23、.40→.43；19.5：1.80→.25、.99→.45、.40→.77；21.7：1.63→.20、.93→.47、.38→.83
+#   23.1 只看得到最後 1.5 吋（.91→.21、.44→.38）；14.1 以左與 23.1 以右照片看不到，左移量是外推 C
+GT = 0.018                                  # 導片厚 C
+N_GUIDE = 28
+GAP_X, GUIDE_GAP = (11.6, 11.86, 12.5, 13.1), (1.32, 1.05, .52, .42)      # 直線段 X → 導片下端離帶面（垂直量）B：Fig. 12 .33–.44；最左三片在滑槽上方，讓開立起來的字模 C
+LAT_Z0 = 51.3                               # 由此處開始左彎 C：展直高度，字模庫下緣以下
+LAT_K = 0.65                                # 接近帶面時左移每吋的相對變化 B
+LAT_X, LAT_A = (11.9,14.1, 15.95, 19.5, 21.7, 23.1), (0.0, .28, .43, .68, .80, .80)      # 直線段 X → 在該 X 的帶面高度處的左移
+SLIDE = 0.015                             # 字模右面與導片之間留的間隙 C
+
+
+BEND_Z = float(ENT.at(ENT.s[-2])[0][1])     # 轉彎的終點；以下完全垂直
+
+
+def straight_z(y, z):
+    """導槽裡一點的「展直高度」：把轉彎拉直後的高度；轉彎終點以下就是 Z。與導槽垂直的一條線上各點相同，前後耳才會有相同的左移。"""
+    if z <= BEND_Z:
+        return z
+    q = math.atan2(z - BEND_Z, P.Y_L + BEND_R - y)
+    q1 = (90 - P.MAG_SLOPE) * D
+    if q <= q1:
+        return BEND_Z + BEND_R * q
+    p = ENT.at(ENT.s[1])[0]
+    return BEND_Z + BEND_R * q1 + float((np.array([y, z]) - p) @ ES)
+
+
+def _bent_z(h):
+    """導槽中心線上展直高度 h 處的 Z。"""
+    return float(ENT.at(ENT.s[-2] + BEND_Z - h)[0][1])
+
+
+@lru_cache(None)
+def _bend(x):
+    """(左移量, 帶面到起彎點的高度, 次方, 導片下端高度, 下端左移, 下端斜率)。"""
+    z0 = belt_top(x)[0]
+    h0, a = LAT_Z0 - z0, float(np.interp(x, LAT_X, LAT_A))
+    n = max(2.0, LAT_K * h0)
+    ze, gap = z0, float(np.interp(x, GAP_X, GUIDE_GAP))
+    for _ in range(60):
+        e = a * ((LAT_Z0 - ze) / h0) ** n
+        ze += .5 * (belt_top(x - e)[0] + gap - _bent_z(ze))
+    e = a * ((LAT_Z0 - ze) / h0) ** n
+    return a, h0, n, ze, e, e * n / (LAT_Z0 - ze)
+
+
+def guide_lat(x, z):
+    """直線段在 x 的導片，到展直高度 z 時往左偏多少；下端以下沿切線延伸（字模離開導片後照原方向走）。"""
+    a, h0, n, ze, e, k = _bend(x)
+    if z < ze:
+        return e + k * (ze - z)
+    return a * ((LAT_Z0 - z) / h0) ** n if z < LAT_Z0 else 0.0
+
+
+def ch_span(ch):
+    """字模在入口內（轉正之後、左彎之前）佔用的 X 範圍。"""
+    r = fall_x(ch) + P.ear_t(ch) / 2
+    return r - P.mat_w(ch), r
+
+
+@lru_cache(None)
+def guide_x():
+    """28 片導片直線段的中心 X：最左、最右各一片，中間 26 片放在最寬的槽間空隙，間距 < 3/4 吋（LMP p.79）。
+    左耳座的固定螺絲（頭徑 .36）正前方不放導片：螺絲要往前退得出來，入口才能整組拿下。"""
+    from .m11_frame import EARS
+    iv = [ch_span(c) for c in range(P.CH_N)]
+    gap = [((iv[i][1] + iv[i + 1][0]) / 2, iv[i + 1][0] - iv[i][1]) for i in range(P.CH_N - 1)]
+    a, b = iv[0][0] - .020 - GT / 2, iv[-1][1] + .042 + GT / 2
+    n = N_GUIDE - 1
+    pts = [(a, 9.0)] + gap + [(b, 9.0)]
+    best = {0: (0.0, [0])}                  # 動態規劃：間距限制下讓最窄處餘隙最大，並略偏好等距
+    for _ in range(n):
+        new = {}
+        for i, (c, path) in best.items():
+            for j in range(i + 1, len(pts)):
+                d = pts[j][0] - pts[i][0]
+                if d >= .745:
+                    break
+                k = c + 1 / max(pts[j][1] - GT, 1e-3) ** 2 + 400 * (d - (b - a) / n) ** 2
+                if j not in new or k < new[j][0]:
+                    new[j] = (k, path + [j])
+        best = new
+    xs = [pts[i][0] for i in best[len(pts) - 1][1]]
+    clear = lambda x: abs(x - EARS[0][0]) > .18 + GT / 2 + .01
+    xs = [x if clear(x) else next(q[0] for q in gap if q[0] > x and clear(q[0])) for x in xs]
+    assert len(xs) == N_GUIDE and max(np.diff(xs)) < .75
+    for x in xs:                            # 每一片都不進入任何槽道的字模範圍
+        assert min(max(p - (x + GT / 2), (x - GT / 2) - q) for p, q in iv) >= .005
+    return tuple(xs)
+
+
+def guide_at(x, p):
+    """直線段在 x 的導片，板身在 p＝(Y, Z) 處的 X：靠字模庫的一段順著槽道的斜度（EXIT_LO），往下直，再往左彎。"""
+    fx = [fall_x(c) for c in range(P.CH_N)]
+    i = min(max(int(np.searchsorted(fx, x)) - 1, 0), P.CH_N - 2)
+    c = i + (x - fx[i]) / (fx[i + 1] - fx[i])                   # 導片所在的槽道號（小數；槽距不相等）
+    return x + ch_x(c, float((np.asarray(p) - C0) @ ES)) - fall_x(c) - guide_lat(x, straight_z(*map(float, p)))
+
+
+def guide_end(x):
+    """導片下端 (X, Z)：板厚中央，離正下方的帶面 GUIDE_GAP。"""
+    _, _, _, z, e, _ = _bend(x)
+    return x - e, _bent_z(z)
+
+
+@lru_cache(None)
+def _right(ch):
+    """槽道右邊那片導片的 (X, 字模右面到導片左面的原有空隙)。"""
+    r = ch_span(ch)[1]
+    x = next(q for q in guide_x() if q > r)
+    return x, x - GT / 2 - r
+
+
+def fall_lat(ch, z):
+    """字模耳中心在展直高度 z 的左移：先直落，碰到右邊那片導片後順著它的左面滑下去。
+
+    同一隔間的幾個槽道下段會合到同一片導片上；各槽道若各自照 guide_lat 平行左彎，軌跡的法向間距會縮到一半以下，字模會切進導片。
+    """
+    x, d = _right(ch)
+    c = min(SLIDE, .6 * d)
+    k = (guide_lat(x, z - .01) - guide_lat(x, z + .01)) / .02
+    u = guide_lat(x, z) + c + .05 * k - d                     # 第三項：傾斜後的厚度，與兩耳以外的端部超出曲線的量
+    w = min(.10, d - c)                                         # 接上導片的過渡範圍，切線連續
+    return 0.0 if u <= -w else u if u >= w else (u + w) ** 2 / (4 * w)
+
+
 def _ent_pose(ch, s, dx=0.0):
     """字模中心在 ENT 弧長 s 時的 (參考點, R)。"""
     def pt(q):
         p, _ = ENT.at(q)
-        return np.array([ch_x(ch, ENT_S0 - q), p[0], p[1]])
+        return np.array([ch_x(ch, ENT_S0 - q) - fall_lat(ch, BEND_Z + ENT.s[-2] - q), p[0], p[1]])
     return guided(pt, s, -P.ear_t(ch) / 2)
 
 
@@ -296,7 +427,12 @@ def _fall(ch):
     for _ in range(80):
         m = (a + b) / 2
         a, b = (m, b) if h(m) > 0 else (a, m)
-    mo = Motion(0.0, s0, 0.0).fall(ENT, b)
+    c = np.array([-P.mat_w(ch) / 2, 0, P.MAT_H / 2])
+
+    def com(s):
+        p, R = _ent_pose(ch, s)
+        return p + R @ c
+    mo = Motion(0.0, s0, 0.0).fall(ENT, b, side=lambda s: fall_lat(ch, BEND_Z + ENT.s[-2] - s), span=(s0, b), n=161, com=com)
     return mo, _ent_pose(ch, b), mo.v
 
 
@@ -306,6 +442,78 @@ _t = P.BELT_ANGLE * D
 _dx, _dz = BELT_TAN[0] - STAND_X, BELT_TAN[1] - P.Z_ASM
 CHUTE_R = (_dz - _dx * math.tan(_t)) / (math.sin(math.pi / 2 - _t) - (1 - math.sin(_t)) * math.tan(_t))     # 滑槽末段圓弧半徑
 CHUTE_L = (_dx - CHUTE_R * (1 - math.sin(_t))) / math.cos(_t)                                               # 直段長
+
+
+@lru_cache(None)
+def _land(ch):
+    """落帶的一瞬：(腳沿帶面的速度, 前後傾角, 左右傾角, 被皮帶帶動後的轉速)；弧度。
+
+    腳的速度突然改成沿帶面（不超過帶速），離腳 2/3 高的撞擊中心保持原來的速度，所以轉速＝腳在垂直桿身方向的速度變化 ÷（2/3 高）。
+    """
+    mo, (p, R), v = _fall(ch)
+    q0 = belt_top(p[0])[1]
+    h = BEND_Z + ENT.s[-2] - mo.x
+    k = (fall_lat(ch, h) - fall_lat(ch, h + .02)) / .02
+    along = min(v * (k * math.cos(q0) + math.sin(q0)), BELT_V)
+    u = R[:, 2]
+    rx, ry = math.atan2(-u[1], u[2]), math.asin(u[0])
+    w = (along * math.cos(q0 + ry) - v * (k * math.cos(ry) - math.sin(ry))) / (P.MAT_H * 2 / 3)
+    return along, rx, ry, max(w, 0.0)
+
+
+@lru_cache(None)
+def _tip(ch):
+    """落帶後怎麼倒平。回傳 (左右傾角函數 t→弧度, 取樣節點, 平躺的時刻)。
+
+    腳被皮帶帶走，右面或右上角靠著右邊導片的左面滑下來；整個字模滑離導片下端之後，才以腳為支點由重力倒到帶面上。
+    """
+    lane, m, t0, t1 = _ride(ch)
+    _, _, ry, w = _land(ch)
+    x, d0 = _right(ch)
+    clr = min(SLIDE, .6 * d0)
+    ze = _bend(x)[3]
+    zs = np.linspace(ze, ze + 1.4, 281)                        # 導片左面
+    k = np.array([guide_lat(x, z - .01) - guide_lat(x, z + .01) for z in zs]) / .02
+    S = np.stack([x - np.array([guide_lat(x, z) for z in zs]) - GT / 2 * np.sqrt(1 + k * k), [_bent_z(z) for z in zs]], 1)
+
+    end = np.array(guide_end(x))                                # 導片下端的中心
+
+    def foot(t):
+        q, u = lane.at(m(min(t, t1)))
+        return q, math.pi / 2 - math.atan2(-u[1], -u[0])        # 位置、平躺時的傾角
+
+    def lean(t):
+        q, full = foot(t)
+        d = S - q
+        r = np.hypot(d[:, 0], d[:, 1])
+        j = max(int(np.searchsorted(r, P.MAT_H)), 1)            # 右面搆得到的一段：離腳一個字模高以內；滑離（off）以前至少受導片下端限制
+        lim = full
+        if j:
+            a = np.arctan2(d[:, 0], d[:, 1]) - np.arcsin(np.minimum(1.0, clr / r))
+            lim = float(a[:j].min())
+            if j < len(r):
+                lim = min(lim, float(a[j - 1] + (a[j] - a[j - 1]) * (P.MAT_H - r[j - 1]) / (r[j] - r[j - 1])))
+        return min(ry + w * (t - t0), max(lim, ry), full)
+
+    def off(t):
+        return math.hypot(*(end - foot(t)[0])) - P.MAT_H - GT / 2 - .001      # 頂端要整個低於導片下端（含半個板厚）才開始倒
+    a, b = t0, t1
+    if off(b) > 0:
+        for _ in range(60):
+            c = (a + b) / 2
+            a, b = (a, c) if off(c) > 0 else (c, b)
+    tr, h = a if off(t1) > 0 else t1, 1e-5
+    a0 = foot(tr)[1] - lean(tr)                                 # 滑離時離平躺還差的角度與轉速
+    w0 = max(0.0, (lean(tr) - lean(tr - h)) / h)
+    acc = 1.5 * G / P.MAT_H * math.cos(_t)                      # 均勻桿繞一端倒下
+    tf = tr + (math.sqrt(w0 * w0 + 2 * acc * max(a0, 0.0)) - w0) / acc
+
+    def at(t):
+        if t <= tr:
+            return lean(t)
+        d = min(t, tf) - tr
+        return foot(t)[1] - max(0.0, a0 - w0 * d - acc * d * d / 2)
+    return at, [*np.linspace(t0, tr, 25), *np.linspace(tr, min(tf, t1), 13)], tf
 
 
 @lru_cache(None)
@@ -325,7 +533,7 @@ def _ride(ch):
     lane.s = np.concatenate([[0], np.cumsum([k[-1] for k in lane.seg])])
     assert np.linalg.norm(lane.at(lane.s[-1])[0] - end) < 1e-9
     sb = arc + max(0.0, float((BELT_TAN - (BELT_END if arc > 0 else a)) @ BELT_DIR))    # 離開皮帶處
-    m = Motion(mo.t, 0.0, v * math.sin(q0))
+    m = Motion(mo.t, 0.0, _land(ch)[0])
     for b in lane.breaks(0.0, sb)[1:] if sb > 0 else []:
         u = lane.at((m.x + b) / 2)[1]
         m.run(b, -G * u[1] + MU * G * abs(u[0]), vmax=BELT_V)
@@ -358,10 +566,13 @@ def drop_pose(ch, t):
     q, u = lane.at(m(min(t, t1)))
     sl = math.atan2(-u[1], -u[0])
     full = 90 - math.degrees(sl)
-    k = min(1.0, (t - t0) / TIP_S)
-    rx = math.atan2(R1[2, 1], R1[2, 2]) / D * (1 - k)
-    z = float(q[1]) + (_seat(ch, g.rotm("y", full * k) @ g.rotm("x", rx), sl) if k < 1 else 0.0)
-    return (float(q[0]), float(p1[1] + (P.Y_L - p1[1]) * k), z, rx, full * k, 0.0)
+    lean, _, tf = _tip(ch)
+    if t >= tf:
+        return (float(q[0]), P.Y_L, float(q[1]), 0.0, full, 0.0)
+    _, rx, ry, _ = _land(ch)
+    k = (t - t0) / (tf - t0)                            # 前後的傾斜與偏移在倒平的同時收掉
+    R = g.rotm("x", rx / D * (1 - k)) @ g.rotm("y", lean(t) / D)
+    return pose_of(np.array([q[0], p1[1] + (P.Y_L - p1[1]) * k, q[1] + _seat(ch, R, sl)]), R)
 
 
 # ── 間隔楔盒 ─────────────────────────────────────────────────────
@@ -896,7 +1107,7 @@ def kbd_knots(i, dt=1 / 240):
         mo, _, _ = _fall(ch)
         _, m, t0, t1 = _ride(ch)
         base = key + demo.KEY_REL
-        xs += [base + k[0] for k in mo.k] + [base + k[0] for k in m.k] + [base + t0 + TIP_S, base + t1]
+        xs += [base + k[0] for k in mo.k] + [base + k[0] for k in m.k] + [base + k for k in _tip(ch)[1]] + [base + t1]
         end = base + t1
     else:
         end = key + SB_FREE + SB_FALL

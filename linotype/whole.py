@@ -34,11 +34,20 @@ SLEEVE = "FR_ShaftBearing"              # 軸承襯套：跟著它所在的支�
 MOVED = [(re.compile(f"(?:{p})$"), r) for p, r in (
     # 疊字器軟管的上節：型錄（C51-2 pp.360–375）整節列在「分類機構」；它一端套在雜字滑槽上、又穿在分類器皮帶裡側，要皮帶褪下才拿得出來
     (r"FR_PiTube(Upper|Entrance|Clip(Upper|Plate|Mid))", 3),
+    # 傳送滑座釋放線的襯套與調整螺絲：裝在組字升降架底部，拆升降架時一起帶走（Harding & Loomis 1958，拆升降架與調整釋放線兩節）
+    (r"DL_ReleasingWire(Bushing|Screw)", 4),
+    # 擒縱桿座（連操作桿、擒縱桿、梳板、蓋）與左右前導引托架：WT 的 31 型原廠拆機表第二部分 25–26、36–42 步，擒縱座與庫都走了以後、和鍵盤（30 步）同一批；LMP 12–18 步也是排在組字器入口之後
+    (r"MG_(LeverSupport|SupportScrew|SupportPin|OperatingLever|OperatingRod|EscapementLever|EscapementRod|LeverBracket\w*|LeverCover\w*|CoverScrew|LeverComb|FrontGuideBracket[LR])", 4),
+    # 鍵盤皮帶包住中間軸帶輪的那一段：EP31（OCR 505–512 行）穿中間軸時才把帶輪和皮帶一起套上，所以跟著中間軸拆
+    (r"KB_DriveBelt_001", 7),
     # 刀擦片與刀擦桿在夾口架背面，夾口打開才拿得到（WT 原廠拆機表第三部分 12、13 步），跟著夾口架
     (r"TR_Wiper(Bar|Flag\w*)", 6),
     # 面板：左下角在夾口蓋與修刀座後面。WT 原廠拆機表第三部分是先打開夾口（12 步）再拿面板（31 步）；這裡夾口架整組拿走，面板接著往前拿。
     # 傳送連桿、移轉連桿的螺絲頭在面板背後，要等面板離開才退得出來
-    (r"FR_FacePlate|DL_Link(Screw)?|RE_TransferLink(Pin)?", 6),
+    (r"FR_FacePlate|DL_Link[A-Za-z]*|RE_TransferLink(Pin)?", 6),
+    # 模盤護罩：WT 原廠拆機表第三部分先拿第一升降滑座（9 步），25 步才鬆三支螺絲拿護罩，31 步拿面板；吊住右端的那支螺絲鎖在傳送通道後板上，跟著通道先鬆
+    (r"FR_(MoldDiskShield|ShieldScrew)", 6),
+    (r"FR_ShieldSupportScrew", 5),
     # 收鉛條盤、推鉛條桿、刀擦滑桿：LMP 40–41 步，拆完才輪得到 42 步的第一升降滑座
     (r"TR_(Galley\w*|Wiper\w*|Adjuster\w*|Slug|SlugFin|Slug(Lever|Arm|Crank|Cam|Link|Spring|Screw|OneWay)\w*)", 5),
     # 行安全桿橫在傳送通道前面的螺絲前方，先拿（WT 同表 20 步）
@@ -49,8 +58,11 @@ MOVED = [(re.compile(f"(?:{p})$"), r) for p, r in (
     (r"JU_((ViseClosing|Justification)(Lever|Roll|RollPin|Spring)|LeverShaft|Spring(Rod|RodNut|WasherUpper|WasherLower))", 7),
     # 凸輪 10、11 的從動臂：傳送、移轉、間隔楔三支長桿連同各自的軸與軸承油蓋（WT 整機拆解表 77、85、86 步，在鍋與刀座之後）；傳送氣缸在凸輪與右架之後（WT 三人拆機表 65 步）
     (r"DL_(CamRoll\w*|Lever(Shaft|Plate)?|OilCover|Air\w*)|RE_(Transfer(Shaft|Lever|OilCover|Cam\w*)|OilCover|Spaceband(Lever(Shaft)?|ShaftCollar|Pawl\w*)|Buffer)", 7),
-    # 立柱裡面的三組回位彈簧、鉤與臂：WT 整機拆解表 82、85、86 步，是立柱吊離前最後才拿的；鍋平衡彈簧的座留在底座上（同表 69 步只拿彈簧和蓋）
-    (r"DL_Spring(Arm\w*|Hook\w*)?|RE_(Transfer(Hook|Spring\w*)|ShortArm\w*|Turnbuckle\w*)|CA_PumpSpring(Lever|Hook)?|CA_PotSpringBase", 8),
+    # 凸輪 1 的從動臂與同軸的推出桿：WT 原廠拆機表第三部分 51 步抽第二升降軸、52 步抽這根軸並取下兩支桿、53 步才拆凸輪軸拉桿；輔助桿在 35 步，緊接著 36 步拆凸輪 1
+    (r"DL_FE(Lever(Shaft)?|Aux\w*|CamRoll\w*)|TR_Ejector(Lever(Spacer)?|Pawl\w*|Shoe(Screw)?)", 7),
+    # 立柱裡面的三組回位彈簧、鉤與臂：WT 整機拆解表 82、85、86 步，是立柱吊離前最後才拿的；鍋平衡彈簧的座留在底座上（同表 69 步只拿彈簧和蓋）。
+    # 泵彈簧與調整鉤桿也留在立柱裡，但彈簧桿 B-905 裝在泵托架的下軸上，跟著鑄造機構先拿（WT 原廠拆機表第三部分 48、53 步，在 60 步吊起凸輪之前）
+    (r"DL_Spring(Arm\w*|Hook\w*)?|RE_(Transfer(Hook|Spring\w*)|ShortArm\w*|Turnbuckle\w*)|CA_PumpSpring(Hook)?|CA_PotSpringBase", 8),
 )]
 # 旋在機件上的油杯、油管，與夾在分類器驅動輪上的疊字器驅動輪：屬於它所在的機件，最晚可以跟那一組一起拆，不算延後
 FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley)$")
@@ -93,7 +105,7 @@ def pack(l, h, cell=5.0):
 def group_rank(it):
     """零件所屬的拆解組別 1–8。"""
     part = re.sub(r"_\d{3}$", "", it.parent) if it.part == SLEEVE and it.parent else it.part
-    return 8 if part in FRAME else next((r for p, r in MOVED if p.match(part)), RANK[it.group[:2]])
+    return 8 if part in FRAME else next((r for p, r in MOVED if p.match(part) or p.match(it.name)), RANK[it.group[:2]])        # 分成兩段的皮帶以物件名指定
 
 
 class Step(X.Op):
@@ -209,7 +221,7 @@ class Whole:
 
     def links(self):
         L = {}
-        pairs = [(n, self.M.items[n].parent) for n in self.names] + [(n, m) for n, v in self.eng.items() for m in v]
+        pairs = [(n, self.mother(n)) for n in self.names] + [(n, m) for n, v in self.eng.items() for m in v]
         pairs += [(c[0], c[1]) for c in self.M.contacts] + [(j["a"], j["b"]) for j in self.M.joints]
         for a, b in pairs:
             if a in self.part and b in self.part:
@@ -326,7 +338,7 @@ class Whole:
         big = {n for n in S if self.part[n] in {p for p, _ in plan}}
         kids = {}
         for n in S - big:
-            kids.setdefault(self.M.items[n].parent, []).append(n)
+            kids.setdefault(self.mother(n), []).append(n)
         for part, k in plan:
             for s in sorted(n for n in big if self.part[n] == part):
                 C, todo = {s}, [s]
@@ -369,6 +381,11 @@ class Whole:
                 return d
         return None
 
+    def early(self, F, rest):
+        """現在拿 F 會不會違反宣告的先後（asm.after）。跟著母件一起離開的不算：它還鎖在母件上，沒有單獨拆。"""
+        F = set(F)
+        return any(self.mother(n) not in F - {n} and self.P.wait([n], rest - F) for n in F)
+
     def take(self, S, O, r, ties, free, k, d, U):
         out, left = set(), self.comps(U)
         while left:
@@ -394,6 +411,8 @@ class Whole:
         legs = [np.asarray(q, float) for q in legs]
         # 定位銷留在原處，這一塊順著銷滑開；螺絲有螺紋，一定要先鬆開
         T = {t for t in T if self.M.items[t].props.get("kind") in THREAD or not self.P.legs(pick, legs, {t}) or self.eng[t] <= pick}
+        if self.early(pick, rest) or any(self.early([t], rest) for t in T):
+            return set()
         path = self.P.legs(pick, legs, rest - T)
         way = None
         if path:
@@ -553,7 +572,7 @@ class Whole:
     def single(self, S, O, r):
         ok, rest = [], S | O
         for f in self.P.families([n for n in self.names if n in S]):
-            w = self.P.free(f, rest)
+            w = None if self.early(f, rest) else self.P.free(f, rest)
             if w is not None:
                 ok.append((f, w))
         ok = [q for q in ok if not self.loose_ends(rest, set(q[0]))] or ok      # 先挑拿走以後不會讓別的零件懸空的
@@ -564,7 +583,7 @@ class Whole:
         return out
 
     def rescue(self, S, O, r):
-        rest, one = S | O, [[n] for n in self.names if n in S]
+        rest, one = S | O, [[n] for n in self.names if n in S and not self.early([n], S | O)]
         got = self.P.two(self.P.families([q[0] for q in one]), rest, one=True) or self.P.two(one, rest, one=True)
         if not got:
             q = self.P.group(one, rest, O)
@@ -762,7 +781,7 @@ class Whole:
         for m in self.moves:
             m["open"] = []
         for n in clips:
-            mates = ({q for q in self.names if not self.g.fine(n, q)} | self.link.get(n, set())) - {n}
+            mates = ({q for q in self.names if not self.g.fine(n, q)} | self.link.get(n, set()) | self.g.hug(n)) - {n}
             C =X.Geo(self.M, [n, *sorted(mates)], strict=True, closed=True)
             for q in mates:
                 m = next((m for m in self.moves if (n in m["names"]) != (q in m["names"])), None)

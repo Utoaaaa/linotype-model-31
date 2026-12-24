@@ -13,7 +13,7 @@ FR_ElevPin,承座錐銷,I-2693,2,大端約 .28、長約 2.2 吋,FR_ElevSupport,�
 FR_ElevPinNut,承座錐銷螺帽,J-463,2,1/4-24；對邊 3/8 吋,FR_ElevPin,固定,鋼,C51-1 p.129；EP31 Fig. 8,A,,厚度取 3/16 吋，C 級
 FR_DistSupport,分類器托架支座,,1,約 8.7×15.5×22.6 吋,FR_ElevSupport,固定,鑄鐵,EP31 Figs. 6、11 的 12 號；CM-B 照片,B,,Distributor Bracket Support；前接面板架、上接拱架，並承住中間軸右端與組字器短軸；裙板內側形狀 C 級
 FR_FacePlate,面板架,D-3205,1,約 38.6×21.9 吋,FR_Column,固定,鑄鐵,C51-1 p.220–221；EP31 Figs. 3、6、8；LINE49,B,,30 em 用（序號 57100 起改 D-6432）；左段外形由 C51-1 p.220 正面照校正讀得，X 11.45 以右依 EP31 Fig. 9（護板拆下後的照片，±.2–.3 吋）；鎖立柱兩支 D-361、D-362，鎖分類器托架支座一支 A-5（同頁零件表）
-FR_MoldDiskShield,模盤護罩,D-1721,1,約 11.3×5.6 吋,FR_FacePlate,固定（可拆）,鋼,C51-1 p.220–221；CM-B 照片,B,,30 em 用；下緣弧與模盤同心，刻鑄模位置 1–4；固定方式 C 級
+FR_MoldDiskShield,模盤護罩,D-1721,1,約 13.4×5.8 吋,FR_FacePlate,固定（可拆）,鋼,C52 p.30–31；C51-1 p.220–221；CM-B 照片,B,,30 em 用；外形由 C52 p.30 單件照讀得，刻鑄模位置 1–4；三支埋頭螺絲由前面鎖入，右端由 D-232 吊在傳送通道後板；板厚 C 級
 FR_Arch,拱架,,1,腳距約 29 吋,FR_Column,固定,鑄鐵,EP31 Figs. 6、7、8、10、11 的 25 號；LINE49、CM-B 照片,B,,Distributor Bracket；左腳鎖立柱、右腳鎖分類器托架支座，跨過字模庫並支撐分類器梁
 FR_CamBracketL,主凸輪軸左支架,,1,約 4.2×19.5×16.8 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、2、#8–9；CM-B 左側照；C52 p.136；EP5 步驟 3、13,B,,前腿頂面是鑄模齒輪臂的水平座面；含齊行軸與第二升降軸的軸承；兩腿之間的內肋看不清，未製作
 FR_CamBracketR,主凸輪軸右支架,,1,約 3.9×19.4×16.8 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、2、#8–9、#22–23；C52 p.142,B,,含上蓋與拉桿；含齊行軸與第二升降軸的軸承；後臂外形由 Fig. 2 量得（±.5 吋）
@@ -88,7 +88,8 @@ FR_OutletConduit,蛇皮管,,1,外徑約 .54 吋、節距約 .17 吋,FR_OutletBox
 FR_BoltLarge,機架螺栓,,27,3/8-16 至 3/4-10,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 1、6、11；C51-1 p.221,B,,數量與長度依 Model 5 安裝說明，位置由 Model 31 照片；15、18 號件的螺栓 C 級
 FR_BoltWasher,立柱左前螺栓墊圈,,1,外徑約 1 1/2 吋,FR_Column,固定,鋼,EP5 步驟 1（Model 5）,B,,厚度未給，取 .10 吋
 FR_Dowel,機架定位銷,,14,直徑 1/4–1/2 吋,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 7、11；C51-1 p.221,B,,數量與尺寸依 Model 5 安裝說明；15 號件的銷 C 級；拱架左腳那支的位置由 EP31 Figs. 7、11 交會
-FR_ShieldScrew,模盤護罩螺絲,B-99,3,8-32 × 3/8 吋,FR_MoldDiskShield,固定,鋼,C51-1 p.221,A,,料號與規格 A 級；數量與位置推定（護罩背面看不到，S039）
+FR_ShieldScrew,模盤護罩螺絲,B-99,3,8-32 × 3/8 吋,FR_MoldDiskShield,固定,鋼,C51-1 p.221；C52 p.30–31,A,,平頭；三個孔位由 C52 p.30 單件照讀得。C51-1 p.220 圖版把它和 D-1548 的引線標反了
+FR_ShieldSupportScrew,模盤護罩支承螺絲,D-232,1,8-32 × 1/4 × .317 吋,FR_MoldDiskShield,固定,鋼,C52 p.30–31；C51-1 p.220–221,B,,鎖在傳送通道後板左端的垂耳上；有肩，肩的尺寸與 X 位置 C 級
 FR_PlateRivet,銘板與鑄模名牌鉚釘,A-785,4,直徑約 .11 吋,FR_CoverUpperLeft,固定,鋼,C51-1 pp.220–221；CM-B 照片,B,,四角各一，位置依照片；目錄沒有印尺寸
 FR_NameplateScrew,銘牌螺絲,A-829,2,8-32 × 1/4 吋,FR_Nameplate,固定,鋼,C51-2 p.309,A,,數量依照片
 FR_TieRodScrew,上蓋拉桿止付螺絲,A-130,1,14-24 × 1/2 吋,FR_CamBracketCap,固定,鋼,C52 p.143；EP5 步驟 10,A,,
