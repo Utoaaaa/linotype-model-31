@@ -884,7 +884,7 @@ END_ARM = (-7.48, -6.72)                # 左端臂：只承上軸（下軸到�
 SUP_X = FR.LEG_XO[0] - .05              # 支撐托架與拱架的接合面
 SPR_L = 12.65                           # 泵彈簧 B-911 裝上時兩鉤間距（自由長約 11.8：全長 12 1/4 減兩端線徑）
 XSPR, YSPR = 4.45, -3.20                # 泵彈簧上端（立柱內）：讓開推出片導座、傳送軸、移轉彈簧
-HOOK_XY = (3.55, -2.75)                 # 調整螺帽座（底座圓筒內）
+HOOK = (4.25, -6.15, 8.80)             # 調整手把螺帽的承面（托架下耳底面中心）：EP31 Fig. 5 #9 讀得 X 4.2–4.3、沿視線 Z = 8.76 − .24·(Y + 6)；Y 由筒壁與托架厚度推得 C
 
 
 def _brackets(A):
@@ -1240,7 +1240,8 @@ def _retain(A, it, xl, xr):
 def _pump_spring(A, lev):
     """泵彈簧（EP31 Fig. 1 #30、Fig. 5 #9；C52 p.100）：彈簧桿 B-905 往前伸進立柱，B-911 垂直掛在立柱內（C52 p.100 星號：用 I-3721 螺帽的機器配 B-911），
 
-    調整鉤桿 B-901 往下穿過立柱底與底座，由底座下的托架 B-906 與環形螺帽 I-3721 拉住。"""
+    調整鉤桿 B-901 往下穿過立柱底、台面與圓筒喇叭口，在圓筒前面由托架 B-906 的兩個耳與手把螺帽 I-3721 拉住：
+    LINE49「New handle permits easy adjustment of spring tension from front of machine」，手把要在機器前面伸手拿得到。"""
     col, base = "FR_Column", "FR_Base"
     # 下軸：與泵桿、彈簧桿固定在一起轉，右端由支撐托架承住；全長同一直徑
     sh = A.add("CA_PumpLeverShaft", xcyl(PP, -5.90, SUP_X + .02, .5, n=36), (-5, *PP), parent=lev, bevel=0)
@@ -1253,49 +1254,59 @@ def _pump_spring(A, lev):
     sl = A.add("CA_PumpSpringLever", g.cut(s, xhole(PP, 0, 8, .502, 36)), (xa[0], *PP), parent=sh, bevel=.03)
     A.cut(col, g.ex("y", g.rrect(xa[0] - .68, zt - 1.35, xa[1] + .30, zt + 1.35, .18), CY1 - 1.4, CY1 + .6))       # 立柱後壁的窗：寬到前端的橫銷也過得去
     d_, D = .225, 1.9375 - .225                                             # C52 Table 26：外徑 1 15/16、線徑 .225、44 圈
-    p1 = np.array((XSPR, yt, zt + .14 + d_ / 2 + .011))
-    # 彈簧與鉤桿共一條直線，由臂端斜向底座圓筒內的螺帽座：圓筒內壁比立柱靠左
-    zd, zu = P.BASE_TOP - 2.70, P.BASE_TOP - 3.80                           # 托架座面、托架下緣：C-496（2 3/8 吋）的尖端要在立柱地腳螺栓（尖端約 Z 17.7）之下
-    seat = np.array((*HOOK_XY, zu))
-    w = (p1 - seat) / np.linalg.norm(p1 - seat)
+    # 彈簧與鉤桿共一條直線，由臂端橫銷斜向圓筒前面的螺帽承面；上鉤的線材中心在銷的這個方向上
+    seat = np.array(HOOK)
+    w = np.array((XSPR, yt, zt)) - seat
+    w /= np.linalg.norm(w)
+    p1 = np.array((XSPR, yt, zt)) + w * (.14 + d_ / 2 + .011)
     ax = np.cross((0, 1.0, 0), w)
     ax /= np.linalg.norm(ax)
+    # 托架順著圓筒面朝右前方轉 35°（筒面在這裡朝右 50°）：Fig. 5 的方塊右緣離鉤桿 .53、上下連續
+    fw = np.array((math.sin(math.radians(35)), -math.cos(math.radians(35)), 0))
+    fw -= w * float(fw @ w)
+    fw /= np.linalg.norm(fw)
+    tx = np.cross(w, fw)
     p0 = p1 - w * SPR_L
-    at = lambda z: seat + w * (z - zu) / w[2]                               # 直線上高度 z 的點
-    A.cut(col, g.cyl(at(30.5), at(31.7), 1.22, 40), g.cyl(at(22.5), at(24.1), .45, 32),      # 立柱兩層環板讓開彈簧與鉤桿
-          g.cyl(at(25.4), at(31.0), 1.06, 48))                              # 左壁內面沿彈簧銑淺凹（B-911 較長，下端靠近左壁）
+    at = lambda z: seat + w * (z - seat[2]) / w[2]                          # 直線上高度 z 的點
+    A.cut(col, g.cyl(at(30.5), at(31.7), 1.22, 40), g.cyl(at(22.5), at(24.1), .45, 32))      # 立柱兩層環板讓開彈簧與鉤桿
     # 調整鉤桿：上端彎鉤（與彈簧鉤互相垂直），下段有牙
     r, ra = .1875, .42
     c = p0 + w * (d_ / 2 + r + .009 - ra)                                   # 彎鉤圓心
     arch = [(ra * math.cos(q), ra * math.sin(q)) for q in np.radians(np.arange(195, -1, -15))]
-    pts = [c + ax * a + w * b for a, b in arch + [(ra, -.25), (ra - .06, -.50), (.08, -.95), (0, -1.15)]] + [seat - w * 4.6]
+    low = seat - w * 1.70                                                   # Fig. 5：桿尾由手把長槽的頂端露出約半吋
+    pts = [c + ax * a + w * b for a, b in arch + [(ra, -.25), (ra - .06, -.50), (.08, -.95), (0, -1.15)]] + [low]
     hk = A.add("CA_PumpSpringHook", g.rod(pts, r, 0, 20), c, parent="CA_PumpSpringNut", bevel=0)
     for q in (col, base):
-        A.cut(q, g.hole(at(zd - .5), at(P.BASE_TOP + 1.6), .27, 28))
-    # 鉤桿下端斜在左後方：底座的孔往那邊拉長，立柱帶著鉤桿直直吊起時不會卡住
-    low = seat - w * 4.6
-    A.cut(base, g.extrude(g.hull_circles([(*at(P.BASE_TOP)[:2], .27), (*low[:2], .27)]), zd - .5, P.BASE_TOP + .1))
+        A.cut(q, g.hole(at(13.2), at(P.BASE_TOP + 1.6), .27, 28))
+    # 鉤桿下端斜向前方：台面與喇叭口的孔往前拉長，立柱帶著鉤桿直直吊起時不會卡住
+    A.cut(base, g.extrude(g.hull_circles([(*at(P.BASE_TOP)[:2], .27), (*low[:2], .27)]), 13.2, P.BASE_TOP + .1))
     # 立柱底板的鑄孔（推定，C）：砂心要由這裡出來；泵彈簧與鉤桿比側壁的窗都長，也只能由這裡取出。讓開 (3.95, −1.75) 的地腳螺栓
     A.cut(col, g.ex("z", g.rrect(XC + 1.05, -8.0, XC + 5.7, -2.62, .5), P.BASE_TOP - .3, P.BASE_TOP + 1.3))
-    # 托架：兩腳鎖在台面下，中間橫樑下緣承住環形螺帽，一側往下彎的爪（C52 p.100 B-906）
-    # 長邊順著圓筒內壁的切線擺，螺絲、螺帽、托架才能直直往下拿出圓筒
-    hx, hy = float(seat[0]), float(seat[1])
-    cx, cy = BASE.PED
-    tq = math.degrees(math.atan2(hx - cx, cy - hy))
-    turn, tx = lambda m: m.rot("z", tq, (hx, hy, 0)), np.array((math.cos(math.radians(tq)), math.sin(math.radians(tq)), 0))
-    A.pad(base, (hx, hy, zd), (0, 0, -1), (3.2, 1.4), 1.9, sides=tuple(tx))         # 台面厚 1.05，座往下凸出 1.65
-    claw = g.thick([(hy - .30, zu + .35), (hy + 1.05, zu + .30), (hy + 1.55, zu - .35), (hy + 1.35, zu - 1.05), (hy + .85, zu - 1.25)], [.65, .62, .55, .45, .30], .5)
-    b = A.add("CA_PumpHookBracket", [turn(m) for m in [g.box(hx - 1.50, hx + 1.50, hy - .50, hy + .50, zu, zu + .62), g.ex("x", claw, hx + .60, hx + 1.10)] +
-              [g.box(x - .40, x + .40, hy - .50, hy + .50, zu, zd + .05) for x in (hx - 1.1, hx + 1.1)]],
-              (hx, hy, zd), parent=base, cast=dict(fillet=.12, round_=.06, voxel=.055))
-    A.cut(b, g.box(hx - 3, hx + 3, hy - 3, hy + 3, zd, zd + .5), g.hole(seat - w * .4, seat + w * .02, .62, 36), g.hole(seat - w, seat + w * 2, .25, 28))
-    for s in (-1.1, 1.1):
-        A.screw("CA_Screw", .375, 2.375, (hx + s * tx[0], hy + s * tx[1], zu + .10), (0, 0, 1), "hex", through=[b], into=base, parent=b, hh=.25, spot=.8)
-    # 環形螺帽：頂端圓柱有牙，下接長環當手把
+    # 托架 B-906（C52 p.100）：直立的橫樑貼在圓筒前面，右側上下兩個同軸的耳套住鉤桿，中間一支螺栓穿過筒壁、螺帽在彎爪裡面；彎爪的凹口讓開螺栓尾端。
+    # 局部座標 (b, a, x)：b 離開筒面、a 沿鉤桿往上、x 往右，原點在下耳底面中心。長 4.2、耳徑 1.06 由 Fig. 5 的寬度與目錄圖比例換算；轉角、爪朝上或朝下是推定（C）
+    H, bk, bx, ab = 4.2, -.62, -.94, 1.85                                   # 全長、背面、橫樑中心 x、螺栓高
+    q = lambda b=0., a=0., x=0.: seat + fw * b + w * a + tx * x
+    prof = lambda poly, x0, x1: g.extrude(poly, -x1, -x0).xf(np.stack([fw, w, -tx], 1), seat)
+    claw = g.fillet([(bk - .04, .0), (.05, .0), (.05, 3.02), (.72, 3.02), (.72, 2.56), (.95, 2.0), (.80, 1.44), (.86, 1.18), (1.05, 1.10), (1.40, 1.64), (1.60, 2.5), (1.42, 3.35),
+                     (.88, 4.0), (.20, H), (bk - .04, H)], [0, .1, .06, .06, .2, .3, .1, .08, .1, .5, .7, .7, .5, .3, 0])
+    A.pad(base, q(bk, 2.1, bx), fw, (1.12, H + .1), 1.3, sides=tuple(tx))
+    cx, cy = BASE.PED                                                       # 座的鑄造凸塊往筒內多出來的部分，照筒內面搪平
+    A.cut(base, g.common(g.revolve([(0, 8.0), (BASE.R_BORE, 8.0), (BASE.R_BORE, 11.6), (5.1, 13.0), (5.2, 13.4), (0, 13.4)], 96).move(cx, cy, 0), g.box(2.0, 5.2, -6.4, -1.8, 8.0, 13.4)))
+    b = A.add("CA_PumpHookBracket", [prof(claw, bx - .49, bx + .49)] +
+              [m for a0, a1 in ((-.04, .95), (H - .95, H)) for m in (g.cyl(q(0, a0), q(0, a1), .53, 40), prof([(-.45, a0 + .06), (.03, a0 + .06), (.03, a1 - .04), (-.45, a1 - .04)], -.60, 0))],
+              seat, parent=base, cast=dict(fillet=.12, round_=.06, voxel=.055))
+    A.cut(b, g.cyl(q(0, -.6, -.4), q(0, .0, -.4), 1.6, 48), prof([(bk - .5, -1), (bk, -1), (bk, H + 1), (bk - .5, H + 1)], -2, .3),
+          g.hole(q(0, -1), q(0, H + 1), .21, 28), g.hole(q(.05, ab, bx), q(.62, ab, bx), .44, 36))                                                    # 螺帽座面銑平
+    # 螺栓由筒裡往外穿：承面在筒內壁銑平處（離筒中心 R_BORE − .13）
+    bs = BASE.R_BORE - .13 - float((q(0, ab, bx)[:2] - BASE.PED) @ fw[:2]) / float(np.linalg.norm(fw[:2]))
+    sc = A.screw("CA_Screw", .375, 2.375, q(bs, ab, bx), fw, "hex", through=[base, b], parent=b, hh=.25, spot=.9)
+    A.out(A.add("CA_PumpHookBracketNut", nut_mesh(.375, .25, .625).xf(g.basis(fw), q(.0505, ab, bx)), q(.0505, ab, bx), parent=b, bevel=0), -tx)
+    A.after("CA_PumpHookBracketNut", sc)
+    # 手把螺帽 I-3721：頂端圓柱有牙，下接長環當手把；比例照 Fig. 5（全長 4.8、環寬 1.15、槽 3.1×.78），槽面朝前
     B = np.stack([ax, np.cross(-w, ax), -w], 1)                             # 局部 z 沿桿往下、x 為環寬
-    loop = lambda *cs, t: g.extrude(g.hull_circles(cs), -t, t).xf(np.stack([ax, -w, np.cross(ax, -w)], 1), seat)
-    nut = g.cut(g.union(g.turned(seat + w * .017, -w, [(0, .50), (.05, .55), (.40, .55), (.46, .44), (1.55, .44)], 36), loop((0, 1.5, .52), (0, 6.6, 1.0), t=.19)),
-                loop((0, 1.75, .28), (0, 6.6, .68), t=1), g.hole(seat + w, seat - w * 1.8, r + .001, 24))
+    loop = lambda *cs, t: g.extrude(g.hull_circles(cs), -t, t, ch=min(.06, t / 3)).xf(np.stack([ax, -w, np.cross(ax, -w)], 1), seat)
+    nut = g.cut(g.union(g.turned(q(0, -.0005), -w, [(0, .44), (.04, .475), (.27, .475), (.33, .42), (1.22, .42), (1.36, .30)], 40), loop((0, 1.32, .47), (0, 4.24, .575), t=.24)),
+                g.extrude(g.hull_circles([(0, 1.57, .39), (0, 3.91, .39)]), -1, 1).xf(np.stack([ax, -w, np.cross(ax, -w)], 1), seat), g.hole(seat + w, seat - w * 1.9, r + .001, 24))
     A.out(A.add("CA_PumpSpringNut", nut, seat, B, parent=b, bevel=0), -w)           # 螺帽、托架都沿鉤桿往下退出
     A.out(b, -w)
     sp = A.spring("CA_PumpSpring", sl, p1, hk, p0, D, d_, 44, {"cam": KP}, ends="hook")
