@@ -1,0 +1,296 @@
+{
+ "stage": 7,
+ "round": 3,
+ "mechanism": "11",
+ "date": "2026-12-24",
+ "by": "主控",
+ "pairs": [
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機 Model 31 No. 62558 正面（CM-B）",
+   "crop": [
+    560,
+    1500,
+    1560,
+    2120
+   ],
+   "view": "photo_front:11",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_01.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機 Model 31 No. 62558 左側（CM-B）",
+   "crop": [
+    240,
+    1400,
+    1140,
+    2550
+   ],
+   "view": "photo_left:11",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_02.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機 Model 31 No. 62558 右側（CM-B）",
+   "crop": [
+    560,
+    1800,
+    1360,
+    2650
+   ],
+   "view": "photo_right:11",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1，右主凸輪軸支架背面",
+   "crop": [
+    180,
+    720,
+    800,
+    1620
+   ],
+   "view": "photo_h1:11",
+   "state": "cam=0",
+   "hide": [
+    "FR_Step",
+    "FR_StepArm",
+    "FR_StepJack",
+    "FR_StepJackNut",
+    "FR_StepBolt"
+   ],
+   "render": "verification/compare/img/s7_r3_11_04.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p008.jpg",
+   "source": "EP31 Fig. 1，底座後方全景",
+   "crop": [
+    230,
+    700,
+    1830,
+    2270
+   ],
+   "view": "photo_h1:11",
+   "state": "cam=0",
+   "hide": [
+    "FR_Step",
+    "FR_StepArm",
+    "FR_StepJack",
+    "FR_StepJackNut",
+    "FR_StepBolt"
+   ],
+   "render": "verification/compare/img/s7_r3_11_05.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p010.jpg",
+   "source": "EP31 Fig. 2",
+   "crop": [
+    220,
+    650,
+    1720,
+    2050
+   ],
+   "view": "photo_h2:11",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_06.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p016.jpg",
+   "source": "EP31 Fig. 6，第二升降軸與右支架",
+   "crop": [
+    300,
+    900,
+    1720,
+    2160
+   ],
+   "view": "photo_h6:11.12.10",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_07.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11，15 號件與升降軸殼",
+   "crop": [
+    660,
+    1500,
+    1500,
+    2200
+   ],
+   "view": "photo_h11:11.12.10.02",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_08.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11",
+   "crop": [
+    240,
+    700,
+    1850,
+    2150
+   ],
+   "view": "photo_h11:11.12",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_09.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p018r.jpg",
+   "source": "EP31 Fig. 7",
+   "crop": [
+    150,
+    160,
+    2280,
+    1810
+   ],
+   "view": "photo_h7:11.10.12",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_10.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p022.jpg",
+   "source": "EP31 Fig. 9",
+   "crop": [
+    170,
+    1000,
+    1870,
+    2270
+   ],
+   "view": "photo_h9:11",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_11.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5",
+   "crop": [
+    180,
+    230,
+    1860,
+    2200
+   ],
+   "view": "photo_h5:11",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_12.jpg"
+  },
+  {
+   "photo": "research/refimg/line49_hi/p004.jpg",
+   "source": "The Linotype Line 1949，Model 31 正面",
+   "crop": [
+    330,
+    900,
+    1750,
+    2000
+   ],
+   "view": "photo_h49:11",
+   "state": "cam=0",
+   "render": "verification/compare/img/s7_r3_11_13.jpg"
+  }
+ ],
+ "diffs": [
+  {
+   "id": "s7r3-11-01",
+   "severity": "major",
+   "text": "第二升降軸的高度：Fig. 6 以驅動輪齒圈 Ø16.125 為尺，軸比驅動軸高 11.9±.3 吋；模型高 13.66，整支軸高了 1.66 吋",
+   "status": "fixed",
+   "resolution": "支點由 (21.01, 34.46) 改成 (21.45, 32.80)，凸輪 6、長桿、左右支架的彎臂跟著改；經過寫在 research/notes/07 §E"
+  },
+  {
+   "id": "s7r3-11-02",
+   "severity": "major",
+   "text": "右主凸輪軸支架的後半：Figs. 1、3、6 是一條直立的後腿，寬凸緣朝後，第二升降軸用彎臂往後上方伸出；模型是整片弧形挖空的板",
+   "status": "fixed",
+   "resolution": "right_solids 重做：工字形斷面的後腿、彎臂、下緣的掣子小轂、齊行軸的短耳"
+  },
+  {
+   "id": "s7r3-11-03",
+   "severity": "major",
+   "text": "右支架第二升降軸軸轂的左右位置：Fig. 1 讀 X 5.3–7.6；模型 6.70–9.45，偏右約 1.8 吋",
+   "status": "fixed",
+   "resolution": "改成 X 5.20–7.72，右端與 23⅛ 吋軸的末端齊；彎臂與小轂跟著左移（矛盾 23 解開）"
+  },
+  {
+   "id": "s7r3-11-04",
+   "severity": "major",
+   "text": "右軸承上蓋 A-180：C52 p.142 是兩側平耳、中央一支往上收的錐臂，臂頂夾住拉桿；模型是半圓蓋加一塊方塊",
+   "status": "fixed",
+   "resolution": "照 C52 p.142 的比例重做，拉桿高度 33.90 → 34.45，耳的螺栓改成大六角頭加墊圈"
+  },
+  {
+   "id": "s7r3-11-05",
+   "severity": "major",
+   "text": "15 號件（升降軸支座 I-7982）：Figs. 2、6、8 是左右兩片實心側板、中間讓皮帶通過，凸緣朝外；模型是一根肩梁架在兩支細腿上",
+   "status": "fixed",
+   "resolution": "先前把 Fig. 6 的線稿讀錯；改成兩片側板、前腹板開皮帶口、右腳板與錐銷"
+  },
+  {
+   "id": "s7r3-11-06",
+   "severity": "major",
+   "text": "12 號支架（鍵盤右後方的立架）後面的凸緣：照片寬約一倍，底腳前後都有加工座；模型的凸緣太窄",
+   "status": "fixed",
+   "resolution": "後凸緣加寬，底腳加座，前腳的圓凸台與螺栓照實機正面照補上"
+  },
+  {
+   "id": "s7r3-11-07",
+   "severity": "major",
+   "text": "馬達的固定：EP5 步驟 44 與 C52 p.142 是兩支直立的帽螺絲穿過後蓋耳、上蓋耳鎖進右支架，下方兩個腳耳再鎖螺栓；模型是托架用橫向螺栓",
+   "status": "fixed",
+   "resolution": "帽螺絲 A-464 加襯套 C-1276 照做，後蓋 C-1918 的兩腳依 C52 p.144 量，不對稱，後腳鎖在後腿凸緣上"
+  },
+  {
+   "id": "s7r3-11-08",
+   "severity": "major",
+   "text": "驅動輪、馬達與主皮帶的左右位置：Fig. 11 的皮帶從 15 號件兩片側板之間穿過；模型的皮帶在左側板外面，整組偏左 2.75 吋",
+   "status": "fixed",
+   "resolution": "驅動輪齒圈移到 X 15.81–16.75、皮帶中心 17.50，馬達機身加長到 X 15.10；軸的右端用離合器桿補長"
+  },
+  {
+   "id": "s7r3-11-09",
+   "severity": "minor",
+   "text": "右支架的油管：Figs. 1、2 有一支彎管油杯立在齊行軸耳旁，驅動軸承用的是兩支直管；模型把彎管接在驅動軸承",
+   "status": "fixed",
+   "resolution": "彎管 C-204 改接右支架（C52 p.143），驅動軸承改用直管 A-599；彎管通往齊行軸承的孔道是推定，C 級"
+  },
+  {
+   "id": "s7r3-11-10",
+   "severity": "minor",
+   "text": "惰輪與惰輪油杯：Fig. 11、Fig. 6 看得到的下股皮帶是直的，沒有惰輪；模型有",
+   "status": "fixed",
+   "resolution": "潤滑手冊第 81 點註明惰輪油杯只用在 72-90 兩用機，這一台是全 90 槽，拿掉（S081）"
+  },
+  {
+   "id": "s7r3-11-11",
+   "severity": "minor",
+   "text": "右腿下座的圓形平塞：Fig. 6 右腿下方的方座中央有一個與面齊平的圓塞；模型沒有",
+   "status": "fixed",
+   "resolution": "補上直徑 .36 的平塞；用途不明，C 級"
+  },
+  {
+   "id": "s7r3-11-12",
+   "severity": "minor",
+   "text": "12 號支架外側三個與面齊平的圓塞：Fig. 6 看得到淡淡的圓圈；模型沒有",
+   "status": "fixed",
+   "resolution": "補在 (Y −4.34, Z 32.50)、(−8.57, 29.90)、(−4.32, 30.00)，半徑 .54；可能是型錄 A-833，沒有直接證據，C 級"
+  },
+  {
+   "id": "s7r3-11-13",
+   "severity": "minor",
+   "text": "底座右臂的右端面有兩支圓頭銷：實機右側照看得到；模型沒有",
+   "status": "accepted",
+   "resolution": "兩本型錄與安裝手冊都沒有提到，不知道鎖的是哪一件，不加沒有依據的零件"
+  },
+  {
+   "id": "s7r3-11-14",
+   "severity": "minor",
+   "text": "右支架第二升降軸軸轂的左端：Fig. 1 有一片直徑稍大的薄圓片（X 5.3–5.7）；模型的軸轂是等徑圓筒",
+   "status": "accepted",
+   "resolution": "長桿的軸轂一裝上就貼著它、看不見，分不出是鑄件的凸緣還是另一片墊圈，型錄也查不到對應的件"
+  }
+ ],
+ "digest": {
+  "11": "3c775f8f34d424d847c5"
+ },
+ "style": "clay"
+}

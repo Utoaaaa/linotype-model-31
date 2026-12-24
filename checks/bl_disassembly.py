@@ -30,7 +30,8 @@ from .teardown import BASE, Teardown
 
 GROUP = {"11": 1, "02": 2, "09": 3, "01": 4, "03": 4, "04": 5, "08": 5, "05": 6, "06": 6, "07": 6, "10": 7}
 ORDER = ("外殼與固定件", "字模庫", "分類機構", "組字機構", "升降與傳送", "鑄造機構", "主凸輪軸", "機架")
-RACK = re.compile(r"FR_(Base|Column|Elev(Bracket)?Support|DistSupport|Arch|BoltLarge|BoltWasher|Dowel)$")
+# Elev(Adjust|Side)Screw、ElevAdjustNut、ElevPin(Nut)：#15 與 #18 之間的調整螺絲與錐銷（EP31 Fig. 8 的 16、17 號），和 BoltLarge 一樣是機架自己的緊固件
+RACK = re.compile(r"FR_(Base|Column|Elev(Bracket)?Support|Elev((Adjust|Side)Screw|AdjustNut|Pin(Nut)?)|DistSupport|Arch|BoltLarge|BoltWasher|Dowel)$")
 FAST = re.compile(r"Screw|Bolt|Nut|Pin(?!ion)|Dowel|Cotter|Washer|Stud|Key$|Woodruff|Clip|Rivet|Ring$")
 # 旋在機件上的油杯、油管，與夾在分類器驅動輪上的疊字器驅動輪：是所在機件的附件，不是外殼，組別比照緊固件跟著它所在的機件
 # 軸承襯套也是附件，跟著它所在的支架

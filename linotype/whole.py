@@ -27,6 +27,7 @@ FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explode.json")
 TITLES = ("外殼與固定件", "字模庫", "分類機構", "組字機構", "升降與傳送", "鑄造機構", "主凸輪軸", "機架")
 RANK = {"11": 1, "02": 2, "09": 3, "01": 4, "03": 4, "04": 5, "08": 5, "05": 6, "06": 6, "07": 6, "10": 7}
 FRAME = frozenset("""FR_Base FR_Column FR_ElevSupport FR_ElevBracketSupport FR_DistSupport FR_Arch
+FR_ElevAdjustScrew FR_ElevSideScrew FR_ElevAdjustNut FR_ElevPin FR_ElevPinNut
 FR_BoltLarge FR_BoltWasher FR_Dowel""".split())
 SLEEVE = "FR_ShaftBearing"              # 軸承襯套：跟著它所在的支架
 # 零件檔依「裝在哪個機構」分，拆機手冊有幾處不同，照手冊改組別（LMP＝Linotype Machine Principles pp.386–390 的步驟；WT＝Weights for Export 的 Model 31 拆機表）

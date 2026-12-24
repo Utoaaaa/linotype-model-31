@@ -123,6 +123,62 @@ def weighted_normals(me):
     return out
 
 
+def flat_normals(me, edge=28.0, area=.25):
+    """鑄件上的大平面用平面本身的法向。圓角的法向會沿著大三角形內插進平面，加工面看起來像矮金字塔。
+    平面與相鄰小面的夾角小於 edge 度視為相切的圓角（共用平面法向，明暗接順），大於的是加工切出來的邊（銳邊）。area：平方吋。"""
+    nf, nl = len(me.polygons), len(me.loops)
+
+    def get(col, attr, n, w=1, dt=np.float64):
+        a = np.empty(n * w, dt)
+        col.foreach_get(attr, a)
+        return a.reshape(n, w) if w > 1 else a
+    fn, fa = get(me.polygons, "normal", nf, 3), get(me.polygons, "area", nf)
+    lf = np.repeat(np.arange(nf), get(me.polygons, "loop_total", nf, dt=np.int32))
+    lv, le = get(me.loops, "vertex_index", nl, dt=np.int32), get(me.loops, "edge_index", nl, dt=np.int32)
+    o = np.argsort(le, kind="stable")
+    two = np.nonzero(np.bincount(le, minlength=len(me.edges)) == 2)[0]
+    first = np.searchsorted(le[o], two)
+    a, b = lf[o[first]], lf[o[first + 1]]
+    c = (fn[a] * fn[b]).sum(1)
+    j = c > math.cos(math.radians(.6))
+    lab = np.arange(nf)
+    while True:                                         # 共面相連的面歸成一區
+        x, y = lab[a[j]], lab[b[j]]
+        if (x == y).all():
+            break
+        m = np.minimum(x, y)
+        np.minimum.at(lab, x, m)
+        np.minimum.at(lab, y, m)
+        while (lab[lab] != lab).any():
+            lab = lab[lab]
+    A = np.bincount(lab, fa, nf)
+    N = np.stack([np.bincount(lab, fa * fn[:, k], nf) for k in range(3)], 1)
+    N /= np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]
+    low = np.ones(nf)
+    np.minimum.at(low, lab, (fn * N[lab]).sum(1))
+    big = (A > area * 645.16) & (low > math.cos(math.radians(1.2)))     # 緩緩彎過去的面會連成一區，但各處法向差很多，不算平面
+    flat = big[lab]
+    if not flat.any():
+        return
+    lim = math.cos(math.radians(edge))
+    sharp = np.empty(len(me.edges), bool)
+    me.edges.foreach_get("use_edge_sharp", sharp)
+    sharp[two[(flat[a] | flat[b]) & (lab[a] != lab[b]) & (c < lim)]] = True
+    me.edges.foreach_set("use_edge_sharp", sharp)
+    me.update()
+    cn = get(me.corner_normals, "vector", nl, 3)
+    f = np.nonzero(flat[lf])[0]
+    own = np.full(len(me.vertices), -1)
+    f = f[np.argsort(A[lab[lf[f]]], kind="stable")]
+    own[lv[f]] = lab[lf[f]]                             # 每個頂點碰到的最大平面
+    q = own[lv]
+    ok = (q >= 0) & ~flat[lf]
+    ok[ok] = ((fn[lf[ok]] * N[q[ok]]).sum(1) > lim) & ((cn[ok] * N[q[ok]]).sum(1) > lim)
+    cn[ok] = N[q[ok]]
+    cn[f] = N[lab[lf[f]]]
+    me.normals_split_custom_set(cn)
+
+
 def same_keys(a, b):
     """兩件的形狀鍵與驅動曲線都相同（1e-6 吋）才可以共用網格：形狀鍵的值存在網格上，不在物件上。"""
     if list(a.keys) != list(b.keys):
@@ -179,6 +235,8 @@ def export(A, materials):
                 me.set_sharp_from_angle(angle=math.radians(it.smooth))
                 if not it.keys and not it.cast:         # 鑄件由距離場取面、大小不一；依面積加權會讓圓角的法向忽左忽右，反光起波浪
                     me = weighted_normals(me)
+                elif it.cast and not it.keys:
+                    flat_normals(me)
                 cache[key] = me
             ob = bpy.data.objects.new(it.name, me)
             cols[it.group].objects.link(ob)

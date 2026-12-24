@@ -41,7 +41,9 @@ def options(argv):
 
 def assemble(only=None, finalize=True, own=None):
     """建立所有（或指定）機構。own：自己負責的機構編號；其他機構出錯時退回並繼續。"""
+    from linotype import names
     from linotype.asm import Asm
+    names.check("params", "kin", "path", "matrix", "geom", "asm")
     A = Asm()
     A.failed = []
     for key, name in ORDER:
@@ -52,6 +54,7 @@ def assemble(only=None, finalize=True, own=None):
         t = time.time()
         snap = A.snapshot()
         try:
+            names.check(name, *(["m11_base"] if key == "11" else []))
             importlib.import_module("linotype." + name).build(A)
         except Exception:
             if own is None or key in own or key in ("12", "13") and "11" in own:

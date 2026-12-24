@@ -4,16 +4,21 @@ FR_ViseRest,夾口架擋銷,E-1562,1,全長約 3.15、大端直徑約 .56 吋,FR
 FR_ViseRestSpring,夾口架擋銷彈簧,E-572,1,外徑約 .5、裝入長約 .68 吋,FR_Base,固定（拉開擋銷時壓縮）,鋼,C52 pp.10–11,B,,藏在軸承塊裡；尺寸由型錄圖比例
 FR_ViseRestCotter,夾口架擋銷開口銷,C-123,1,5/32 × 3/4 吋,FR_ViseRest,固定,鋼,C52 pp.10–11、69,B,,尺寸印在 C52 p.69；擋住擋銷不讓彈簧推出
 FR_Column,立柱,,1,箱形約 7.3×12.7×25.8 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、2、3、6、7,B,,左側箱形立柱；窗與肋由 Fig. 2 量得；右後翼的寬度由 Fig. 7 量得、厚度 C 級
-FR_ElevSupport,升降軸托架支座,,1,約 15×8.4×15 吋,FR_Base,固定,鑄鐵,EP31 Figs. 6、8 的 15 號,B,,Magazine Elevating Shaft Bracket Support Bracket；坐在底座右臂；側形由 Fig. 8，X 向位置 C 級
-FR_ElevBracketSupport,升降軸托架承座,,1,約 10×7×13.7 吋,FR_ElevSupport,固定,鑄鐵,EP31 Fig. 8 的 18 號,B,,Magazine Elevating Shaft Bracket Support；側形由 Fig. 8，X 向位置 C 級
-FR_DistSupport,分類器托架支座,,1,約 8.7×15.5×22.6 吋,FR_Base,固定,鑄鐵,EP31 Figs. 6、11 的 12 號；CM-B 照片,B,,Distributor Bracket Support；前接面板架、上接拱架，並承住中間軸右端與組字器短軸；裙板內側形狀 C 級
+FR_ElevSupport,升降軸托架支座,I-7982,1,約 17.4×9.7×15 吋,FR_Base,固定,鑄鐵,EP31 Figs. 6、8、11 的 15 號；C51-1 p.127,B,,Magazine Elevating Shaft Bracket Support Bracket；坐在底座右臂；外形由 Fig. 8 兩個視圖（Models 29–32 共用）與 Fig. 11 對照；左翼下段與皮帶口下緣 C 級
+FR_ElevBracketSupport,升降軸托架承座,I-7984,1,約 11.5×5.3×12.4 吋,FR_ElevSupport,固定,鑄鐵,EP31 Fig. 8 的 18 號；C51-1 p.129,B,,Magazine Elevating Shaft Bracket Support；外形由 Fig. 8 兩個視圖；同頁另有 I-5823（也是 31、32 型），以有側向調整螺絲的這一代為準
+FR_ElevAdjustScrew,承座調整螺絲,I-7996,2,3/8-16 × 2 1/2 吋,FR_ElevBracketSupport,固定,鋼,C51-1 p.129；EP31 Fig. 8 的 17 號,A,,方頭；鎖在承座的肩上，尖端頂在支座的凸耳，調整高度；位置由 Fig. 8（B 級）
+FR_ElevSideScrew,承座側向調整螺絲,I-7997,2,3/8-16 × 3 1/4 吋,FR_ElevSupport,固定,鋼,C51-1 p.127；EP31 Fig. 8 的 17 號,A,,方頭；鎖在支座的凸耳，尖端頂在承座的側面，調整左右；位置由 Fig. 8（B 級）
+FR_ElevAdjustNut,承座調整螺絲螺帽,I-186,4,3/8-16；對邊 5/8、厚 1/4 吋,FR_ElevSupport,固定,鋼,C51-1 pp.127、129；EP31 Fig. 8,A,,
+FR_ElevPin,承座錐銷,I-2693,2,大端約 .28、長約 2.2 吋,FR_ElevSupport,固定,鋼,C51-1 p.129；EP31 Fig. 8 的 16 號,B,,尾端有 1/4-24 螺紋，鎖緊螺帽就能把銷拉出；直徑與長度由 Fig. 8 比例
+FR_ElevPinNut,承座錐銷螺帽,J-463,2,1/4-24；對邊 3/8 吋,FR_ElevPin,固定,鋼,C51-1 p.129；EP31 Fig. 8,A,,厚度取 3/16 吋，C 級
+FR_DistSupport,分類器托架支座,,1,約 8.7×15.5×22.6 吋,FR_ElevSupport,固定,鑄鐵,EP31 Figs. 6、11 的 12 號；CM-B 照片,B,,Distributor Bracket Support；前接面板架、上接拱架，並承住中間軸右端與組字器短軸；裙板內側形狀 C 級
 FR_FacePlate,面板架,D-3205,1,約 38.6×21.9 吋,FR_Column,固定,鑄鐵,C51-1 p.220–221；EP31 Figs. 3、6、8；LINE49,B,,30 em 用（序號 57100 起改 D-6432）；左段外形由 C51-1 p.220 正面照校正讀得，X 11.45 以右依 EP31 Fig. 9（護板拆下後的照片，±.2–.3 吋）；鎖立柱兩支 D-361、D-362，鎖分類器托架支座一支 A-5（同頁零件表）
 FR_MoldDiskShield,模盤護罩,D-1721,1,約 11.3×5.6 吋,FR_FacePlate,固定（可拆）,鋼,C51-1 p.220–221；CM-B 照片,B,,30 em 用；下緣弧與模盤同心，刻鑄模位置 1–4；固定方式 C 級
 FR_Arch,拱架,,1,腳距約 29 吋,FR_Column,固定,鑄鐵,EP31 Figs. 6、7、8、10、11 的 25 號；LINE49、CM-B 照片,B,,Distributor Bracket；左腳鎖立柱、右腳鎖分類器托架支座，跨過字模庫並支撐分類器梁
 FR_CamBracketL,主凸輪軸左支架,,1,約 4.2×19.5×16.8 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、2、#8–9；CM-B 左側照；C52 p.136；EP5 步驟 3、13,B,,前腿頂面是鑄模齒輪臂的水平座面；含齊行軸與第二升降軸的軸承；兩腿之間的內肋看不清，未製作
 FR_CamBracketR,主凸輪軸右支架,,1,約 3.9×19.4×16.8 吋,FR_Base,固定,鑄鐵,EP31 Figs. 1、2、#8–9、#22–23；C52 p.142,B,,含上蓋與拉桿；含齊行軸與第二升降軸的軸承；後臂外形由 Fig. 2 量得（±.5 吋）
-FR_CamBracketCap,右支架主軸承上蓋,A-180,1,弧形蓋，頂面有直立的拉桿耳,FR_CamBracketR,固定（可拆）,鑄鐵,C52 p.142–143；EP31 #22,B,,蓋螺絲 A-464（3/4-10×3 1/4）、定位銷 A-118（1/4×7/8 錐銷）
-FR_CapTieRod,上蓋拉桿,A-14,1,直徑約 1/2 吋；由上蓋往前旋入立柱,FR_Column,固定,鋼,C52 p.142–143；EP31 #23,B,,後端有頭；止付螺絲 A-130（14-24×1/2）
+FR_CamBracketCap,右支架主軸承上蓋,A-180,1,弧形蓋，頂面有直立的拉桿耳,FR_CamBracketR,固定（可拆）,鑄鐵,C52 p.142–143；EP31 Fig. 1 的 26 號、Fig. 3,B,,蓋螺絲 A-464（3/4-10×3 1/4）由上往下，先穿過馬達後蓋的耳與調整襯套；定位銷 A-118（1/4×7/8 錐銷）
+FR_CapTieRod,上蓋拉桿,A-14,1,直徑約 1/2 吋；由上蓋往前旋入立柱,FR_Column,固定,鋼,C52 p.142–143；EP31 Fig. 1 的 28 號、Fig. 3,B,,後端是六角頭；止付螺絲 A-130（14-24×1/2）；左右位置照片讀 X 6.1（±.4），為了讓開凸輪 10 取 7.0（C 級）
 FR_ShaftBearing,機架桿軸軸承套,,12,內徑 3/4–1 1/4 吋,FR_Column,固定,黃銅,LMP ch.10–17,C,S039,
 FR_Nameplate,銘牌（LINOTYPE）,,1,約 11.9×1.85 吋,FR_Arch,固定,黃銅,LINE49、CM-B 照片,B,,兩端半圓；字樣依照片；兩側小字看不清，未製作
 FR_CoverUpperLeft,銘板與鑄模名牌,A-826,1,約 9.2×3.95 吋,FR_FacePlate,固定（可拆）,鋼,C51-1 p.220–221；CM-B 照片,B,,左半廠名與型號、右半 MOLD 1–4；字樣依照片
@@ -69,11 +74,10 @@ FR_StepArm,踏板支臂,,2,寬約 1 1/4、前後長約 11.3 吋；踏板處中�
 FR_StepJack,踏板支臂頂緊螺栓,,2,5/8-11×3 7/16,FR_StepArm,固定,鋼,EP31 Fig. 6 右下角,B,,由 Fig. 6 看到螺栓頭、螺帽與桿穿過後板頂在底座凸塊上；規格依照片大小取最近的標準件
 FR_StepJackNut,踏板頂緊螺栓鎖緊螺帽,,2,5/8-11 六角，厚 .36 吋,FR_StepJack,固定,鋼,EP31 Fig. 6 右下角,C,S051,照片上頭部厚度約 .6 吋，推定為螺栓頭加鎖緊螺帽
 FR_StepBolt,踏板螺栓,,6,3/8-16×1 1/4,FR_Step,固定,鋼,EP5 步驟 40,C,S051,EP5 只提到左右各一支鎖底座（2 支）；規格與踏板下的四支推定
-FR_GreaseCup,油脂杯,A-572,7,1/8 管牙；蓋外徑約 1.22、高約 1.31 吋,FR_CamBracketL,固定,鋼,C52 pp.128、131、135、143；EP31 Figs. 1、6、9；LUB,B,,驅動軸 2、主凸輪軸 2、中間軸 2、組字器短軸 1；料號與螺紋為 A 級、外形由 p.128 圖
+FR_GreaseCup,油脂杯,A-572,8,1/8 管牙；蓋外徑約 1.22、高約 1.31 吋,FR_CamBracketL,固定,鋼,C52 pp.128、131、135、143；EP31 Figs. 1、2、6、9；LUB,B,,驅動軸 2、主凸輪軸 2、右支架彎油管 1、中間軸 2、組字器短軸 1；料號與螺紋為 A 級、外形由 p.128 圖
 FR_GreaseCupPulley,驅動輪油脂杯,C-555,1,1/2 吋螺紋；其餘同 A-572,DR_PulleyGear,隨驅動輪旋轉,鋼,C52 pp.128–129,B,,C52 p.128 圖上與 A-572 同一張圖，只有螺紋不同
 FR_OilTube,驅動軸軸承油管,A-599,2,外徑約 .47、長約 4.25 吋,DR_DriveBearing,固定,鋼,C52 pp.130–131；EP31 Fig. 1 的 17、21 號,B,,左側朝正後方、上仰 5°；右側往右偏 15°、上仰 7.5°，讓開右支架與馬達托架（右側偏角 C 級）；長度由 p.130 圖比例
-FR_OilTubeBent,主凸輪軸右軸承油管,C-204,1,外徑約 .47、中心線長約 5.9 吋、彎 33°,FR_CamBracketCap,固定,鋼,C52 pp.142–143,B,,組合件 A-448（含油脂杯）；彎向後方為 C 級
-FR_OilCup,惰輪軸樁油杯,C-556,1,外徑約 .42、長約 .81 吋,DR_IdlerStud,固定,黃銅,C52 pp.134–135,B,,裝在軸端
+FR_OilTubeBent,右支架油管,C-204,1,外徑約 .47、中心線長約 5.9 吋、彎 33°,FR_CamBracketR,固定,鋼,C52 pp.142–143；EP31 Fig. 2,B,,組合件 A-448（含油脂杯）；p.143 列為右支架的零件，Fig. 2 看得到杯子由後腿右側伸出（±.7 吋）；座面位置與通往齊行軸軸承的油路是推定（C 級）
 FR_OutletBox,左腿插座盒,,1,直徑 4、深約 .58 吋,FR_Arch,固定,鋼,EP31 Fig. 10,B,,美規標準圓盒；料號查不到（S054）
 FR_OutletCover,插座盒蓋板,,1,直徑約 4 吋,FR_OutletBox,固定（可拆）,鋼,EP31 Fig. 10,B,,兩個插座孔、兩個螺絲座墊依照片
 FR_OutletReceptacle,雙孔插座,,1,插座面中心距 1.5 吋,FR_OutletCover,固定,塑料,EP31 Fig. 10,B,,T 形插片槽；座身背面看不到（C 級）
@@ -81,7 +85,7 @@ FR_OutletScrew,插座盒螺絲,,5,6-32×1/2（2 支）、6-32×3/8（1 支）、
 FR_OutletConnector,蛇皮管接頭,,2,配外徑 .54 吋蛇皮管,FR_OutletBox,固定,鋼,EP31 Fig. 10,C,S054,盒側那個看得到（B 級）；立柱頂那個推定
 FR_OutletClampScrew,蛇皮管接頭夾環螺絲,,2,8-32×1/4 吋,FR_OutletConnector,固定,鋼,EP31 Fig. 10,C,S054,盒側那支看得到
 FR_OutletConduit,蛇皮管,,1,外徑約 .54 吋、節距約 .17 吋,FR_OutletBox,固定,鋼,EP31 Fig. 10,C,S054,上半段依照片；往下接到立柱頂板推定
-FR_BoltLarge,機架螺栓,,31,3/8-16 至 3/4-10,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 1、6、11；C51-1 p.221,B,,數量與長度依 Model 5 安裝說明，位置由 Model 31 照片；15、18 號件的螺栓 C 級
+FR_BoltLarge,機架螺栓,,27,3/8-16 至 3/4-10,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 1、6、11；C51-1 p.221,B,,數量與長度依 Model 5 安裝說明，位置由 Model 31 照片；15、18 號件的螺栓 C 級
 FR_BoltWasher,立柱左前螺栓墊圈,,1,外徑約 1 1/2 吋,FR_Column,固定,鋼,EP5 步驟 1（Model 5）,B,,厚度未給，取 .10 吋
 FR_Dowel,機架定位銷,,14,直徑 1/4–1/2 吋,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 7、11；C51-1 p.221,B,,數量與尺寸依 Model 5 安裝說明；15 號件的銷 C 級；拱架左腳那支的位置由 EP31 Figs. 7、11 交會
 FR_ShieldScrew,模盤護罩螺絲,B-99,3,8-32 × 3/8 吋,FR_MoldDiskShield,固定,鋼,C51-1 p.221,A,,料號與規格 A 級；數量與位置推定（護罩背面看不到，S039）

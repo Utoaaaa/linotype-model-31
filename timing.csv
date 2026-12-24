@@ -82,9 +82,9 @@ transfer,退回並把間隔楔拉回盒內,10,cam_deg,315.5,357,8.4,0,in,動作,
 transfer,移轉滑座在正常位置,10,cam_deg,357,360,0,0,in,停留,hold,LMP Fig. 4-17,B,,
 delivery_return,凸輪低段：滑座可停在左端,10,cam_deg,0,30,0,0,frac,停留,hold,LMP p.103,C,S022,凸輪推桿位移；0＝左端；1＝右端
 delivery_return,凸輪把傳送滑座送回右端,10,cam_deg,30,78,0,1,frac,動作,cyc,LMP p.103；LG p.428（齊行期間退回）,C,S022,
-delivery_return,保持在右端讓 pawl 扣住,10,cam_deg,78,96,1,1,frac,停留,hold,LMP p.103,C,S022,
-delivery_return,凸輪退開；滑座由 pawl 扣在右端,10,cam_deg,96,140,1,0,frac,動作,cyc,LMP p.103,C,S022,滾子離開凸輪；滑座不動
-delivery_return,凸輪低段：等下一行放開 pawl,10,cam_deg,140,360,0,0,frac,停留,hold,LMP p.103,C,S022,
+delivery_return,保持在右端讓 pawl 扣住,10,cam_deg,78,131,1,1,frac,停留,hold,LMP p.103；EP31 Fig. 3（凸輪 10 外帶右緣）,C,S022,高段的終點由 Fig. 3 照片讀凸輪外形的方位再換算（±15°：那台相機繞凸輪軸的轉角定不準）
+delivery_return,凸輪退開；滑座由 pawl 扣在右端,10,cam_deg,131,170,1,0,frac,動作,cyc,LMP p.103；EP31 Fig. 3（凸輪 10 外帶右緣）,C,S022,滾子離開凸輪；滑座不動；起點由照片（±15°）、終點由可見段的斜率外推
+delivery_return,凸輪低段：等下一行放開 pawl,10,cam_deg,170,360,0,0,frac,停留,hold,LMP p.103,C,S022,
 ejector,推出片在後方,9,cam_deg,0,283,0,0,in,停留,hold,INT Fig. 174,B,,向正面為正
 ejector,推出鉛條並通過修刀,9,cam_deg,283,305.3,0,2.35,in,動作,contact,INT Figs. 174、175；行程無資料,C,S033;T17,運動由齒輪緣凸塊與圓頭的接觸幾何決定（kin.EJ）
 ejector,停在前端,9,cam_deg,305.3,333,2.35,2.35,in,停留,hold,INT Fig. 175,B,,
@@ -99,10 +99,10 @@ safety_pawl_se,第二升降臂安全 pawl 就位,10,cam_deg,0,196,0,0,frac,停�
 safety_pawl_se,推開 pawl,10,cam_deg,196,204,0,1,frac,動作,cyc,LMP p.244：開始下降的前一刻,C,S024;T17,
 safety_pawl_se,保持推開讓 hub 凸起通過,10,cam_deg,204,222,1,1,frac,停留,hold,LMP p.244,C,S024;T17,
 safety_pawl_se,放回,10,cam_deg,222,230,1,0,frac,動作,cyc,LMP p.244,C,S024;T17,
-safety_pawl_se,就位,10,cam_deg,230,301.05,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
-safety_pawl_se,長臂回程：hub 凸起從背面把 pawl 頂開,10,cam_deg,301.05,306.65,0,0.667,frac,動作,contact,LMP p.244；角度由凸起與鉤的接觸幾何求得（m08 safety_pawl）,C,S024;T17,不是凸輪推的，凸輪片在這一段不碰 pawl
-safety_pawl_se,凸起通過後 pawl 落回,10,cam_deg,306.65,320.1,0.667,0,frac,動作,contact,同上,C,S024;T17,
-safety_pawl_se,就位,10,cam_deg,320.1,360,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
+safety_pawl_se,就位,10,cam_deg,230,300.05,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
+safety_pawl_se,長臂回程：hub 凸起從背面把 pawl 頂開,10,cam_deg,300.05,313.7,0,0.663,frac,動作,contact,LMP p.244；角度由凸起與鉤的接觸幾何求得（m08 safety_pawl）,C,S024;T17,不是凸輪推的，凸輪片在這一段不碰 pawl
+safety_pawl_se,凸起通過後 pawl 落回,10,cam_deg,313.7,317.85,0.663,0,frac,動作,contact,同上,C,S024;T17,
+safety_pawl_se,就位,10,cam_deg,317.85,360,0,0,frac,停留,hold,LMP p.244,C,S024;T17,
 clutch_release,離合器接合,10,cam_deg,0,358.4,0,0,frac,停留,hold,LMP pp.276–279,B,,0＝接合；1＝脫開。主凸輪在 0 度靜止時的脫開狀態由 clutch_engage 接回
 clutch_release,停機掣子壓下上停止桿而脫開,10,cam_deg,358.4,360,0,1,frac,動作,cyc,LMP p.279：壓桿量 1/4 吋；角度由掣子半徑 8.3 吋換算,C,T17,一圈後停在 0 度
 clutch_engage,傳送滾輪把停機掣子推離停止桿、離合器接合,,kbd_s,0,0.06,1,0,frac,動作,cyc,LMP p.102–104 Fig. 7-9、8-9；時間無資料,C,T17,起點＝掣子離開停止桿的時刻（kin.ST.clear_left，滑座到底前約 .1 秒）

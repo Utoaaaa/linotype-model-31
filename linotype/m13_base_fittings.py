@@ -11,7 +11,7 @@ import numpy as np
 from . import geom as g
 from . import m10_drive
 from . import params as P
-from .m11_base import STEP_BLOCK
+from .m11_base import OIL_SEAT, STEP_BLOCK
 from .m11_frame import C, LEG_XO
 
 # ── 踏板 ─────────────────────────────────────────────────────────
@@ -83,7 +83,8 @@ def _arm(xf, xa):
     s = [g.loft(rings), g.box(xf - h + .004, xf + h - .004, BLOCK[0] + .06, 20.2, zt - .04, 11.52),
          g.ex("x", [(19.62, 7.72), (21.0, 7.72), (21.14, 11.0), (20.9, 12.1), (19.60, 11.6)], xf - h + .008, xf + h - .008)]
     m = g.casting(*s, fillet=.34, round_=.10, voxel=.07)
-    return g.cut(m, g.box(xf - 1, xf + 1, BLOCK[0] - .5, yk + .55, zk, zt + .002), g.box(xa - 1, xa + 1, STEP_Y[0] + .2, 29.5, ARM_TOP, ARM_TOP + 1))    # 前腳底面、踏板座面
+    return g.cut(m, g.box(xf - 1, xf + 1, BLOCK[0] - .5, yk + .55, zk, zt + .002), g.box(xf - 1, xf + 1, BLOCK[0] - .5, BLOCK[0] + .17, zk, zt + .06),     # 腳尖讓開凸塊與軸承座之間的鑄造圓角
+                 g.box(xa - 1, xa + 1, STEP_Y[0] + .2, 29.5, ARM_TOP, ARM_TOP + 1))    # 前腳底面、踏板座面
 
 
 def step(A):
@@ -147,16 +148,6 @@ def cup_mesh(rt=R_TH, lt=.40):
     return g.union(body, neck, drum, g.ex("z", lid, 1.13, H_CUP, ch=.02))
 
 
-def oiler_mesh():
-    """惰輪軸樁的小油杯 C-556：管牙、圓身、滾花旋蓋；側面的油孔由旋蓋轉開。"""
-    ax = (0, 0, 1)
-    body = g.turned((0, 0, -.25), ax, [(0, .115), (.02, .135), (.27, .135)], 24)
-    barrel = g.turned((0, 0, 0), ax, [(0, .17), (.02, .18), (.32, .18)], 32)
-    n = 36
-    cap = [((.21 if i % 2 else .20) * math.cos(math.pi * i / n), (.21 if i % 2 else .20) * math.sin(math.pi * i / n)) for i in range(2 * n)]
-    return g.cut(g.union(body, barrel, g.ex("z", cap, .30, .56, ch=.02)), g.hole((0, 0, .15), (.4, 0, .15), .045, 12), g.hole((0, 0, -.4), (0, 0, .20), .045, 12))
-
-
 R_TUBE, L_TUBE = .24, 3.80          # A-599：外徑約 .47、露出長度：C52 p.130 圖 B
 BENT = dict(up=4.0, r=2.3, a=33.0, end=.5)          # C-204：直段、彎弧、彎角、上端直段：C52 p.142 圖 B
 
@@ -174,18 +165,16 @@ def _thread_tube(path, end, d1):
 
 
 def cups(A):
-    """C52 p.131、135、143 與潤滑手冊列出的位置：驅動軸兩軸承經直管、主凸輪軸右軸承經彎管，其餘直接鎖在軸承上。"""
+    """C52 p.131、135、143 與潤滑手冊列出的位置：驅動軸兩軸承經直管（EP31 Fig. 1 的 17、21 號），右支架另有一支彎管（Fig. 2），其餘直接鎖在軸承上。"""
     seats = getattr(m10_drive, "CUP_SEATS", None)
     if seats is None:
         print("[m13] m10_drive 還沒有 CUP_SEATS，油脂杯先不建立")
         return
     cup = cup_mesh()
-    for key, (part, p, n) in seats.items():
+    for key, (part, p, n) in {**seats, "bracket_r": ("FR_CamBracketR", OIL_SEAT, (0, 0, 1))}.items():
         p, n = np.asarray(p, float), np.asarray(n, float) / np.linalg.norm(n)
         host = A.find(part)
-        if key == "idler":
-            it = A.add("FR_OilCup", oiler_mesh(), p, g.basis(n), parent=host, local=True, bevel=0)
-        elif key == "pulley":
+        if key == "pulley":
             it = A.add("FR_GreaseCupPulley", cup_mesh(.25), p, g.basis(n), parent=host, local=True, bevel=0)
         else:
             if key.startswith("drive_"):
@@ -193,8 +182,8 @@ def cups(A):
                 tb = A.add("FR_OilTube", _thread_tube([np.zeros(3), end], end, (0, 0, 1)), p, g.basis(n), parent=host, local=True, bevel=0)
                 A.out(tb, n, 1)
                 p, host = p + n * L_TUBE, tb
-            elif key == "cam_r":
-                a, r = math.radians(BENT["a"]), BENT["r"]                  # 座面朝正上方，局部軸＝世界軸；彎向後方（+Y），由踏板搆得到 C
+            elif key == "bracket_r":
+                a, r = math.radians(BENT["a"]), BENT["r"]                  # 座面朝正上方，局部軸＝世界軸；杯口朝後上方：EP31 Fig. 2 B
                 d1 = np.array((0, math.sin(a), math.cos(a)))
                 arc = [np.array((0, r - r * math.cos(t), BENT["up"] + r * math.sin(t))) for t in np.linspace(0, a, 10)]
                 end = arc[-1] + d1 * BENT["end"]

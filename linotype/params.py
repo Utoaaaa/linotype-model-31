@@ -18,6 +18,8 @@ SABOTAGE = os.environ.get("LINOTYPE_SABOTAGE", "")
 
 # 新底座與新支架的開關：2026-12-23 起預設為新外形；LINOTYPE_BASE2=0 只供和舊外形比對，2c 整合後連同舊程式一起刪掉
 BASE2 = os.environ.get("LINOTYPE_BASE2", "1") == "1"
+# 傳動組右移 2.75 吋、馬達機身加長（docs/segment2d.md 第 0.2 節）；10、11、02、04 都改好以後把預設改成 1，再刪掉舊值
+DRIVE2 = os.environ.get("LINOTYPE_DRIVE2", "0") == "1"
 
 
 # ── 時序表：所有行程幅度的唯一來源 ─────────────────────────────
@@ -136,7 +138,9 @@ MOTOR_T = 21                    # B
 PULLEY_DP = 16
 MOTOR_RPM = 850.0               # A
 INTER_AXIS = (-9.07, 37.16)     # 中間軸（Y, Z）：四張照片交會；在塔的前方，由塔前的托架承住（EP31 p.24）
-SE_PIVOT = (21.01, 34.46)       # 第二升降臂支點（Y, Z）：EP31 Fig. 6 照片解算
+# 第二升降臂支點（Y, Z） B ±.4：EP31 Fig. 6 以齒圈 Ø16.125 為尺，量得比驅動軸後 11.2±.5、高 11.9±.3；實機左側照量得比凸輪軸高 3.1–3.2。
+# 2026-12-24 由 (21.01, 34.46) 改正，舊值來自沒有定位點的單張相機；推導見 research/notes/07_layout_levels.md §E
+SE_PIVOT = (21.45, 32.80)
 FE_SHAFT = (16.86, 9.66)        # 第一升降臂與推出桿軸（Y, Z）
 JUST_SHAFT = (18.8, 21.0)       # 齊行與夾口閉合桿軸（Y, Z）
 
@@ -146,11 +150,11 @@ MOTOR_C = (MOTOR_T + PULLEY_T) / PULLEY_DP / 2      # 馬達小齒輪與驅動�
 MOTOR_AXIS = (DRIVE_AXIS[0] + MOTOR_C * math.cos(math.radians(83)),
               DRIVE_AXIS[1] + MOTOR_C * math.sin(math.radians(83)))     # (11.455, 29.39) B
 MOTOR_OD = 11.0                 # 馬達外徑 B：EP31 Fig. 6、11 照片；C52 p.144 背蓋
-MOTOR_X = (10.15, 12.85)        # 馬達機身的 X 範圍（主凸輪軸右端 9.95 與驅動齒圈之間） C
-PULLEY_GEAR_X = (13.06, 14.00)  # 驅動輪齒圈（面寬 15/16 A）
-MOTOR_PIN_X = (13.00, 14.0625)  # 馬達小齒輪（面寬 1 1/16 A）
+MOTOR_X = (10.15, 15.10) if DRIVE2 else (10.15, 12.85)              # 馬達機身的 X 範圍：後端 EP31 Fig. 3（10.3–10.55）、前端 Fig. 11（15.0） B ±.4
+PULLEY_GEAR_X = (15.81, 16.75) if DRIVE2 else (13.06, 14.00)        # 驅動輪齒圈（面寬 15/16 A）；右面 X：Fig. 11 重解 16.0–17.0 B
+MOTOR_PIN_X = (15.75, 16.8125) if DRIVE2 else (13.00, 14.0625)      # 馬達小齒輪（面寬 1 1/16 A）
 PULLEY_FACE_D = 14.5            # 驅動輪平皮帶面直徑 C
-BELT_MAIN_X = 14.75             # 平皮帶中心面 X；寬 1.2、厚 .18 C
+BELT_MAIN_X = 17.50 if DRIVE2 else 14.75    # 平皮帶中心面 X：穿過 #15 前腹板的開口 16.4–18.9（Fig. 8、11） B；寬 1.2、厚 .18 C
 BELT_MAIN = (1.20, 0.18)
 RPM = dict(motor=MOTOR_RPM, pulley=-MOTOR_RPM * MOTOR_T / PULLEY_T, inter=-240.0)       # 驅動輪 −69.73、中間軸 −240（C：由分類螺桿轉速反推）
 INTER_PULLEY_D = (PULLEY_FACE_D + BELT_MAIN[1]) * RPM["pulley"] / RPM["inter"] - BELT_MAIN[1]    # 中間軸驅動輪直徑 4.09 C
@@ -196,6 +200,8 @@ CAM_SHAFT_D = 3.25              # 主凸輪軸直徑 B：C52 p.136 以大齒輪�
 CAM_SHAFT_X = (-18.95, 9.95)    # 主凸輪軸兩端 B
 BRK_L = (-16.20, -12.90)        # 左支架主軸承的 X 範圍 B
 BRK_R = (6.60, 9.80)            # 右支架主軸承的 X 範圍 B
+# 右支架上蓋兩耳的 3/4 螺栓（A-464）：X、離凸輪軸心的 Y、孔口凸台頂面 Z。螺栓由上往下穿過馬達後蓋的耳、上蓋，鎖進支架（EP5 步驟 44）
+CAP_EAR = dict(x=8.20, dy=3.65, z=CAM_AXIS[1] + .70)     # dy：C52 p.142 上蓋 3.64、p.144 馬達後蓋兩耳 3.6–3.75 B
 SE_SHAFT_X = (-15.35, 7.775)    # 第二升降臂軸兩端：長 23⅛ A（兩端各插入支架軸承）
 JUST_SHAFT_X = (-16.30, 9.90)   # 齊行軸兩端 B
 FE_SHAFT_X = (-20.50, 11.20)    # 第一升降臂與推出桿共用軸兩端 B
