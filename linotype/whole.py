@@ -138,6 +138,13 @@ class Whole:
             self.eng[n] = set().union(*[g.blockers({n}, d, self.names, limit=LAT, first=False) for d in (B[:, 0], -B[:, 0], B[:, 1], -B[:, 1])])
         self.say(f"緊固件 {len(self.fast)} 件；沒有咬到任何件的 {sum(not v for v in self.eng.values())}")
 
+    def mother(self, n):
+        """緊固件所在的母件（略過空物件）；沒有就是自己。"""
+        p = self.M.items[n].parent
+        while p and p not in self.vol:
+            p = self.M.items[p].parent
+        return p or n
+
     def ranks(self):
         r = {n: group_rank(self.M.items[n]) for n in self.names}
         home = dict(r)
@@ -147,8 +154,11 @@ class Whole:
             while p:
                 up.setdefault(n, set()).add(p)
                 p = self.M.items[p].parent
+        # 螺柱固定在母件上，別的零件是套在它上面再鎖螺帽：拿掉螺帽，零件就抽得走，不必因為先拆的零件碰到它而提早；
+        # 照自己機構的組別拆，母件更早離開就跟著母件
+        stud = {n for n in self.fast if re.search(r"Stud(_\d+)?$", self.part[n]) and self.M.items[n].parent}
         for _ in range(8):
-            new = {n: min((r[m] for m in self.eng[n] if n not in up.get(m, ())), default=r[n]) for n in self.fast}
+            new = {n: min(home[n], r[self.mother(n)]) if n in stud else min((r[m] for m in self.eng[n] if n not in up.get(m, ())), default=r[n]) for n in self.fast}
             if all(r[n] == v for n, v in new.items()):
                 break
             r.update(new)

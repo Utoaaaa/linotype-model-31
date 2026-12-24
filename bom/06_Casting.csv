@@ -24,8 +24,9 @@ CA_BevelFacing,方塊耐磨片,F-722,2,約 1.2 吋,CA_BevelPinion,旋轉,鋼,C52
 CA_BlockShaft,方塊軸,F-8900,1,長約 5 吋,FR_Column,旋轉,鋼,C52 p.24–25,B,,
 CA_PinionBrake,長軸摩擦煞車,F-6837,1,皮革襯,FR_Column,固定,鑄鐵,C52 p.24–25；LMP Fig. 6-12,B,,
 CA_PinionBearing,模盤傳動軸承,,4,內徑約 1 吋,FR_Column,固定,黃銅,LMP Fig. 5-12,C,S039,
-CA_MoldGearArm,模盤齒輪臂,,1,長約 15 吋（推定）,FR_CamBracketL,固定,鑄鐵,EP31 Fig. 1 #2、p.6 #31；LMP Fig. 6-12,B,,料號查不到；尺寸由齒輪中心位置推定
-CA_MoldGearArmSupport,模盤齒輪臂支座,,1,高約 10 吋（推定）,FR_Base,固定,鑄鐵,EP31 Fig. 2 #3、p.6 #32–33,B,,料號查不到；尺寸推定
+CA_MoldGearArm,模盤齒輪臂,,1,長約 22 吋（推定）,FR_CamBracketL,固定,鑄鐵,EP31 Fig. 1 #2、Fig. 2、p.6 #31；EP5 步驟 13；LMP Fig. 6-12,B,,料號查不到；由上往下坐在左支架前腿的座面；後端立耳承移位桿軸；尺寸由齒輪中心與照片推定
+CA_MoldGearArmPin,齒輪臂錐銷,,1,直徑 3/8；長 1 1/4 吋（推定）,CA_MoldGearArm,固定,鋼,EP5 步驟 13；EP31 Fig. 2,C,S048,兩支 3/4 吋直立螺絲之間；料號與直徑查不到
+CA_MoldGearArmSupport,模盤齒輪臂支座,,1,高約 10 吋（推定）,FR_Base,固定,鑄鐵,EP31 Fig. 2 #3、p.6 #32–33；EP5 步驟 14,B,,料號查不到；腳坐左梁前段座、2 支 3/8×1 1/4；上端 1 支往前鎖臂；尺寸推定
 CA_MoldSlide,模滑座,F-1968,1,前臂向左伸出；工作行程 .625 吋（推定）,FR_Column,前後平移,鑄鐵,C52 p.26–27；LMP p.137；GM3 p.17,C,S031,
 CA_DiskGuideUpper,模盤上導件,F-1197,1,約 3 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.29,B,,
 CA_DiskGuideLower,模盤下導件,F-1198,1,約 3 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.29,B,,
@@ -33,6 +34,7 @@ CA_SlideSupportScrew,模滑座支撐螺絲,F-6660,1,螺帽 1/2-12×7/8 吋,FR_Co
 CA_MoldCamLever,鑄模凸輪桿,BB-612,1,長度推定,CA_MoldCamLeverShaft,繞軸擺動,鑄鐵,C52 p.47；LMP p.137,C,S031,
 CA_MoldCamRoll,鑄模凸輪滾子,BB-136,1,外徑 1.504×寬 .745×孔 .625 吋,CA_MoldCamRollPin,滾動,鋼,C52 p.47,A,,
 CA_MoldCamRollPin,鑄模凸輪滾子偏心銷,BB-269,1,直徑約 1/2 吋,CA_MoldCamLever,隨桿,鋼,C52 p.47；HL p.126,A,,
+CA_MoldCamRollNut,鑄模凸輪滾子偏心銷螺帽,BB-270,1,厚 .28；對邊 .76 吋（配合模型的 1/2 吋銷）,CA_MoldCamRollPin,隨桿,鋼,C52 p.46–47、163,B,,目錄為 5/8-20×3/8、對邊 1 1/16；桿右側淨空不足所以縮小
 CA_MoldCamLeverShaft,鑄模凸輪桿軸,B-912,1,長 13 9/16 吋,CA_PumpBracket,固定,鋼,C52 p.47,A,,
 CA_MoldCamLeverHandle,鑄模凸輪桿手柄,BB-249,1,約 5 吋,CA_MoldCamLever,隨桿,鋼,C52 p.47,B,,
 CA_Crucible,熔鉛坩堝,F-2578,1,井內徑 2.000 吋；容量約 44 磅,CA_PotJacket,隨鍋擺動,鑄鐵,C52 p.83；LMP p.152–164；HL p.160,B,,
@@ -41,14 +43,23 @@ CA_PotCover,鍋蓋,,1,約 9×8 吋,CA_PotJacket,隨鍋擺動,鑄鐵,LMP Fig. 2-1
 CA_Mouthpiece,噴口板,F-2556,1,30 孔；30 em,CA_Crucible,隨鍋擺動,鋼,C52 p.83；LMP p.158–159、206,A,,孔徑前 .070、後 .062 吋
 CA_MouthpieceScrew,噴口螺絲,F-8889,13,1/4-24×3/8 吋,CA_Mouthpiece,隨鍋擺動,鋼,C52 p.83；LMP p.158,A,,
 CA_PotLeg,鍋腳,,2,長約 13 吋,JU_ViseShaft,繞 vise 軸擺動,鑄鐵,LMP p.152；C52 p.80,B,,料號查不到
-CA_PotLegBushing,鍋腳軸套,F-4545,2,約 1.4 吋,CA_PotLeg,隨鍋腳,黃銅,C52 p.80、83,B,,
-CA_PotLegScrew,鍋腳調整螺絲,F-4544,8,3/8-16×1 5/16 吋,CA_PotLeg,隨鍋腳,鋼,C52 p.83；LMP p.152,A,,
+CA_PotLegBushing,鍋腳軸套,F-4545,2,方塊約 .74×1.32×1.6 吋（照片比例）,CA_PotLeg,隨鍋腳,黃銅,C52 p.80、83,B,,
+CA_PotLegScrew,鍋腳調整螺絲,F-4544,8,3/8-16×1 5/16 吋,CA_PotLeg,隨鍋腳,鋼,C52 p.83；LMP p.152,A,,每腳前後各兩支
+CA_PotLegSetScrew,鍋腳上方調整螺絲,A-110,2,3/8-16×1 吋,CA_PotLeg,隨鍋腳,鋼,C52 p.80、83,B,,每腳上方一支，頂住方塊軸套
+CA_PotLegCapScrew,鍋腳下方調整螺絲,E-194,2,3/8-16×1 3/16 吋,CA_PotLegCap,隨鍋腳,鋼,C52 p.80、83,B,,有槽無頭；每個軸承蓋一支
+CA_PotLegNut,鍋腳調整螺絲螺帽,C-93,12,3/8-16；厚 1/8；對邊 1/2 吋,CA_PotLeg,隨鍋腳,鋼,C52 p.83、163,A,,
 CA_PotLever,鍋桿,B-63,1,長度推定,CA_PotLeverShaft,繞軸擺動,鑄鐵,C52 p.99；LMP p.154,C,S032,
 CA_PotLeverShaft,鍋桿軸,F-30,1,長約 9 吋,CA_PotJacket,隨鍋擺動,鋼,C52 p.98–99；LMP Fig. 2-13,B,,裝在鍋身上方的耳座
 CA_PotCamRoll,鍋凸輪滾子,B-66,1,直徑推定 2 吋,CA_PotLever,滾動,鋼,C52 p.99,C,S023,
 CA_PotLeverSpring,鍋鎖緊彈簧,F-27,1,外徑 1 5/16 吋；長 2 3/8；線徑 1/4；7 1/2 圈,CA_PotEyebolt,壓縮,鋼,C52 p.99；HL p.147,A,,
-CA_PotEyebolt,鍋桿眼螺栓,F-536,1,約 6 吋,CA_PotJacket,隨鍋擺動,鋼,C52 p.99,B,,
-CA_PotBalanceSpring,鍋平衡彈簧,F-361,1,尺寸推定,CA_PotJacket,伸縮,鋼,C52 p.99,C,S032,
+CA_PotEyebolt,鍋桿眼螺栓,F-536,1,約 6 吋,CA_PotJacket,隨鍋擺動,鋼,C52 p.99,B,,眼螺栓套筒 F-537 與鉚釘 F-538 未做
+CA_PotEyeboltNut,眼螺栓短螺帽,F-3515,1,1/2 牙；厚 .26；對邊 .80 吋（圖上比例）,CA_PotEyebolt,隨鍋擺動,鋼,C52 p.98–99,B,,彈簧前端的座
+CA_PotEyeboltLockNut,眼螺栓鎖緊螺帽,E-430,1,1/2-12；厚 3/16；對邊 11/16 吋,CA_PotEyebolt,隨鍋擺動,鋼,C52 p.98–99、163,A,,
+CA_PotSpringWasher,鍋鎖緊彈簧墊圈,F-26,1,外徑約 1 1/4；厚約 1/16 吋（配合彈簧推定）,CA_PotEyebolt,隨鍋擺動,鋼,C52 p.98–99,B,,p.163 Table 28 的 F-26（49/64、5/16、3/32）與 1/2 吋螺栓不合，未採用
+CA_PotEyeboltNutLong,眼螺栓長螺帽,F-25,1,1/2 牙；全長約 .43 吋（圖上比例）,CA_PotEyebolt,隨鍋擺動,鋼,C52 p.98–99,B,,凸緣朝鍋桿下端的眼
+CA_PotBalanceSpring,鍋平衡彈簧,F-361,1,外徑約 1 1/4；線徑 .125；約 12 圈（推定）,CA_PotSpringBase,伸縮,鋼,C52 p.98–99；EP31 Fig. 2 #9；LMP p.155,C,S032,直立在鍋桿下端的眼底下往上頂
+CA_PotBalanceCap,鍋平衡彈簧蓋,F-362,1,圓盤約 1.2 吋（照片比例）,CA_PotLever,隨鍋桿,鋼,C52 p.98–99,C,S048,馬鞍形，抱住鍋桿下端的眼；下方短柱套進彈簧
+CA_PotSpringBase,鍋平衡彈簧座,F-1820,1,跨距約 11 吋（推定）,FR_Base,固定,鑄鐵,C52 p.98–99；EP31 Fig. 13 #15、步驟 55,C,S048,跨在底座中央井口上；中間扁柱套彈簧；保持桿托板與彈簧眼也裝在上面；跨距與固定螺絲推定
 CA_PotReturnShoe,鍋回位凸輪片,B-64,1,約 1.2 吋,CA_PotLever,隨鍋桿,鋼,C52 p.99；LMP p.155,B,,
 CA_Plunger,泵柱塞,F-4049,1,直徑 1.998 吋,CA_PlungerRod,上下平移,鑄鐵,C52 p.105；HL p.160,A,,
 CA_PlungerRod,柱塞桿,F-8359,1,長約 9 吋,CA_PumpLever,上下平移,鋼,C52 p.105,B,,
@@ -66,14 +77,14 @@ CA_PumpHookBracket,泵彈簧鉤托架,B-906,1,約 3 吋（推定）,FR_Base,固�
 CA_PumpSpringNut,泵彈簧調整環形螺帽,I-3721,1,長約 8 吋（圖上比例）,CA_PumpHookBracket,固定,鋼,C52 p.100–101；EP31 Fig. 5 #9,B,,轉它可調整泵彈簧拉力
 CA_PumpCamRollPin,泵凸輪滾子銷,BB-591,1,直徑約 1/2 吋,CA_PumpLever,隨泵桿擺動,鋼,C52 p.101,B,,
 CA_PlungerRodPin,柱塞桿上銷,,1,直徑約 1/2 吋,CA_PumpLever,隨泵桿擺動,鋼,C52 p.105 圖,B,,料號未對上
-CA_PumpSpring,泵彈簧,B-911,1,外徑 1 15/16 吋；全長 12 1/4；線徑 .225；44 圈,CA_PumpSpringLever,伸縮,鋼,C52 p.100–101、163,A,,p.100 星號註明用 I-3721 調整螺帽的機器配 B-911（原列 B-319）
+CA_PumpSpring,泵彈簧,B-911,1,外徑 1 15/16 吋；全長 12 1/4；線徑 .225；44 圈,CA_PumpSpringLever,伸縮；拆裝時兩端的鉤彈性撐開,鋼,C52 p.100–101、163,A,,p.100 星號註明用 I-3721 調整螺帽的機器配 B-911（原列 B-319）
 CA_PumpCamRoll,泵凸輪滾子,BB-477,1,外徑 2.000 吋,CA_PumpLever,滾動,鋼,C52 p.101；HL,B,,
 CA_CrucibleHeater,坩堝加熱器,,2,約 8 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,Comet 手冊僅供配置參考
 CA_MouthHeater,噴口加熱器,,1,約 6 吋,CA_Crucible,隨鍋擺動,鋼,MT；LMP p.164,C,S032,
 CA_ControlBox,電鍋控制盒,,1,約 6×5×3 吋,FR_Column,固定,鋼,C52 p.80 圖；MT,B,,料號查不到
 CA_Conduit,電鍋導線軟管,,1,直徑約 0.6 吋,CA_ControlBox,隨鍋彎曲,鋼,LINE49 照片；C52 p.80 圖,B,,
-CA_MetalBath,坩堝內熔鉛液面,,1,液面低於坩堝頂緣約 1/2 吋,CA_Crucible,隨鍋擺動,鉛合金,LMP ch.13,B,,示意
-CA_MetalFlow,熔鉛流動示意,,1,喉管到噴口,CA_Crucible,依柱塞位置變形,鉛合金,LMP Fig. 2-13,B,,示意，非流體模擬
+CA_MetalBath,坩堝內熔鉛,,1,由鍋底到液面；液面低於坩堝頂緣約 1/2 吋,CA_Crucible,隨鍋擺動；隨柱塞變形,鉛合金,LMP ch.13,C,S032,示意，非流體模擬；液面固定不變
+CA_MetalFlow,熔鉛流動示意,,1,柱塞下方的井筒、喉管到噴口,CA_Crucible,依柱塞位置變形,鉛合金,LMP Fig. 2-13,C,S032,示意，非流體模擬
 CA_PotCamRollPin,鍋凸輪滾子銷,B-67,1,直徑約 1/2 吋,CA_PotLever,隨鍋桿,鋼,C52 p.99,B,,
 CA_PotEyeboltPin,眼螺栓銷,F-28,1,直徑約 1/2 吋,CA_PotJacket,隨鍋擺動,鋼,C52 p.99,B,,
 CA_PotCoverFlap,鍋蓋加鉛口蓋板,F-7282,1,長 4 3/4 吋；寬約 2.5–3 吋（圖上比例）,CA_PotCover,隨鍋擺動,鑄鐵,C52 p.80、82–83,B,,整組料號；往左掀開；長度是目錄印的、寬度是圖上比例
@@ -81,19 +92,19 @@ CA_PotCoverPin,加鉛口蓋板鉸鏈銷,F-2135,1,1/4×3 7/8 吋,CA_PotCover,隨�
 CA_PotCoverHandle,加鉛口蓋板手把,F-264,1,長約 4.6 吋（圖上比例）,CA_PotCoverFlap,隨鍋擺動,鋼,C52 p.80、82–83,B,,兩端彎圈的鐵線，一圈套在蓋板線環上
 CA_TerminalLid,端子蓋,F-3639,1,約 2.4×4.8 吋（圖上比例）,CA_PotCover,隨鍋擺動,鋼,C52 p.80、82–83,C,S048,L 形；螺絲 BB-148；位置依 p.80 調到右前方
 CA_DripGuard,滴油護板,F-3105,1,約 5.3×.7 吋（圖上比例）,CA_Crucible,隨鍋擺動,鋼,C52 p.80、82–83,C,S048,螺絲 G-119；固定座的形狀推定
-CA_PumpLeverLatch,快速落下扣件,BB-210,1,約 2.4×.5×.28 吋（圖上比例）,CA_PumpLever,隨泵桿擺動,鋼,C52 p.100–101；General Maintenance III p.26,C,S048,只在鑄大字時往下扳；模型停在停用位置；尖端削薄到 .185 吋才能伸進泵、鍋兩凸輪之間壓住 C-807（傳動）；止擋凸台推定
+CA_PumpLeverLatch,快速落下扣件,BB-210,1,約 2.4×.5×.28 吋（圖上比例）,CA_PumpLever,隨泵桿擺動,鋼,C52 p.100–101；General Maintenance III p.26,C,S048,只在鑄大字時往下扳；模型停在停用位置；尖端削薄到 .185 吋才能伸進泵、鍋兩凸輪之間壓住 B-898（傳動）；止擋凸台推定
 CA_PumpLatchScrew,快速落下扣件螺絲,BB-211,1,5/16-18；肩徑 3/8×.286；頭徑 1/2,CA_PumpLever,隨泵桿擺動,鋼,C52 p.100–101、159,B,,有肩螺絲；頭高 p.159 印 1/64 與圖不符，依圖取 .17
-CA_PumpRetainRod,泵桿保持桿,B-902,1,約 19.9×1.35×3/16 吋（EP31 Fig. 4 比例）,CA_PumpLever,隨泵桿擺動；鑄造時被 C-807 往前推開,鋼,C52 p.102–103；EP31 步驟 55、Fig. 4 #3,C,S048,Pot Pump Lever Retaining Rod（整組 B-915）；缺口肩坐在支撐螺絲上，泵桿掉不下來；位置比 Fig. 4 往後 .35 吋，讓開鍋桿軸；厚度推定
+CA_PumpRetainRod,泵桿保持桿,B-902,1,約 22.6×1.35×3/16 吋（樞軸到底座面推得）,CA_PumpLever,隨泵桿擺動；鑄造時被 B-898 往前推開,鋼,C52 p.102–103；EP31 步驟 55、Fig. 4 #3,C,S048,Pot Pump Lever Retaining Rod（整組 B-915）；缺口肩坐在支撐螺絲上，泵桿掉不下來；位置比 Fig. 4 往後 .35 吋，讓開鍋桿軸；厚度推定
 CA_PumpRetainRodScrew,保持桿樞軸螺絲,B-897,1,直徑 3/8；長 1 3/8 吋（推定）,CA_PumpLever,隨泵桿擺動,鋼,C52 p.102–103；EP31 Fig. 4,C,S048,六角頭
-CA_PumpRetainShoe,保持桿指,B-896,1,約 3.6×1.4×3/16 吋（EP31 Fig. 4 比例）,CA_PumpRetainRod,隨保持桿,鋼,C52 p.102–103；EP31 Fig. 4 #2,C,S048,由 C-807 的前緣推開；折彎段走泵、鍋兩凸輪之間的縫；螺絲 D-584
+CA_PumpRetainShoe,保持桿指,B-896,1,約 3.6×1.4×3/16 吋（EP31 Fig. 4 比例）,CA_PumpRetainRod,隨保持桿,鋼,C52 p.102–103；EP31 Fig. 4 #2,C,S048,由 B-898 的前緣推開；折彎段走泵、鍋兩凸輪之間的縫；螺絲 D-584
 CA_PumpRetainShoePin,保持桿指定位銷,BB-134,2,1/8×3/8 吋,CA_PumpRetainRod,隨保持桿,鋼,C52 p.103,A,,
-CA_PumpRetainBracket,保持桿開槽托板,B-904,1,約 1.7×3.3×.35 吋（推定）,FR_Base,固定,鋼,C52 p.102–103；EP31 Fig. 4,C,S048,三個孔；槽把桿腳夾住不左右晃；螺絲 F-810
-CA_PumpRetainBushing,保持桿托板襯套,B-899,1,約 .66×1 吋（EP31 Fig. 4 比例）,CA_PumpRetainBracket,固定,鋼,C52 p.102–103；EP31 Fig. 4,C,S048,有牙，支撐螺絲由下往上旋入；與托板合為 B-914
-CA_PumpRetainSupportScrew,保持桿支撐螺絲,B-900,1,5/16-18；長約 2.4 吋（推定）,CA_PumpRetainBushing,固定,鋼,C52 p.102–103（牙規 5/16-18 由螺帽 E-2720 推得）；EP31 Fig. 4 #4,B,,調到桿剛好自由
+CA_PumpRetainBracket,保持桿開槽托板,B-904,1,約 1.95×3.3×.35 吋（推定）,CA_PotSpringBase,固定,鋼,C52 p.102–103；EP31 Fig. 4,C,S048,三個孔；槽把桿腳夾住不左右晃；螺絲 F-810
+CA_PumpRetainBushing,保持桿托板襯套,B-899,1,約 .66×1.9 吋（EP31 Fig. 4 比例）,CA_PumpRetainBracket,固定,鋼,C52 p.102–103；EP31 Fig. 4,C,S048,有牙，支撐螺絲由下往上旋入；與托板合為 B-914
+CA_PumpRetainSupportScrew,保持桿支撐螺絲,B-900,1,5/16-18；頭下長約 3.0、螺紋段約 1.35、光桿徑約 .21 吋（照片比例）,CA_PumpRetainBushing,固定,鋼,C52 p.102–103（牙規 5/16-18 由螺帽 E-2720 推得）；EP31 Fig. 4 #4,B,,調到桿剛好自由
 CA_PumpRetainSupportNut,支撐螺絲鎖緊螺帽,E-2720,1,5/16-18；厚 1/8；對邊 1/2 吋,CA_PumpRetainSupportScrew,固定,鋼,C52 p.103、163；EP31 Fig. 4 #5,A,,
-CA_PumpRetainSpringPost,保持桿彈簧柱,D-1031,1,約 3/16×.6 吋（推定）,CA_PumpRetainRod,隨保持桿,鋼,C52 p.102–103,C,S048,端部壓扁成眼片
-CA_PumpRetainSpringEye,保持桿彈簧眼,F-6746,1,約 .36 吋（推定）,FR_Base,固定,鋼,C52 p.102–103；EP31 Fig. 2 #6,C,S048,EP31 說彈簧接到鍋平衡彈簧座；模型的平衡彈簧在前方，眼改裝在底座台面
-CA_PumpRetainSpring,保持桿彈簧,G-183,1,外徑 3/8；自由長 5；線徑 .045 吋,CA_PumpRetainRod,伸縮,鋼,C52 p.103；C51-2 p.411 Table 30；EP31 Fig. 2 #6,A,,把桿往後拉回支撐螺絲上方
+CA_PumpRetainSpringPost,保持桿彈簧柱,D-1031,1,約 3/16×.6 吋（推定）,CA_PumpRetainRod,隨保持桿,鋼,C52 p.102–103,C,S048,有槽圓頭；頭下縮頸掛彈簧
+CA_PumpRetainSpringEye,保持桿彈簧眼,F-6746,1,約 .36 吋（推定）,CA_PotSpringBase,固定,鋼,C52 p.102–103；EP31 步驟 55、Fig. 2 #6,C,S048,裝在鍋平衡彈簧座後緣
+CA_PumpRetainSpring,保持桿彈簧,G-183,1,外徑 3/8；自由長 5；線徑 .045 吋,CA_PumpRetainRod,伸縮；拆裝時兩端的鉤彈性撐開,鋼,C52 p.103；C51-2 p.411 Table 30；EP31 Fig. 2 #6,A,,把桿往後拉回支撐螺絲上方
 CA_ConduitClip,軟管夾,,2,約 1.1×.5×.36 吋（圖上比例）,CA_ThermostatConduit,固定,鋼,C52 p.80 圖,C,S048,兩半合夾粗細兩條軟管；料號查不到
 CA_ControlBoxDoor,控制盒門,,1,約 2.3×4.5 吋（推定）,CA_ControlBox,固定,鋼,C52 p.80 圖,C,S039,門的開法未查到
 CA_ControlBoxLatch,控制盒門鎖,,1,約 0.3 吋（推定）,CA_ControlBoxDoor,固定,鋼,C52 p.80 圖,C,S039,
@@ -102,12 +113,13 @@ CA_ToggleSwitch,控制盒開關,,1,約 0.5 吋（推定）,CA_ControlBoxDoor,固
 CA_PotThermostat,坩堝溫控器,,1,約 2.4×3×1.5 吋（推定）,CA_PotJacket,隨鍋擺動,鋼,C52 p.80 圖,B,,貼在鍋套側面；料號未對上
 CA_PotThermostatCover,坩堝溫控器蓋,,1,約 2.5×3.1 吋（推定）,CA_PotThermostat,隨鍋擺動,鋼,C52 p.80 圖,B,,四角螺絲
 CA_PotThermostatKnob,坩堝溫控器旋鈕,F-7856,1,直徑約 0.9 吋（推定）,CA_PotThermostat,隨鍋擺動,塑料,C52 p.80、91,B,,
-CA_MouthThermostatBracket,噴口溫控盒托座,,1,約 2×3.3 吋（推定）,FR_Base,固定,鋼,C52 p.80 圖；EP31 Fig. 6 #13,B,,夾在底座左前側
-CA_MouthThermostat,噴口溫控盒,,1,約 2×2.4×3 吋（推定）,CA_MouthThermostatBracket,固定,鋼,C52 p.80 圖；EP31 Fig. 6 #13,B,,
-CA_MouthThermostatDial,噴口溫控刻度盤（含面板與指針）,,1,面板 2×3、刻度盤直徑約 1.7 吋（推定）,CA_MouthThermostat,固定,鋼,C52 p.80 圖,B,,刻度 0 與左右 1–5；HOT、COLD 字樣未做；材質推定
-CA_ThermostatConduit,噴口溫控軟管,,2,直徑約 0.42、0.32 吋（推定）,CA_MouthThermostat,固定,鋼,C52 p.80 圖,C,S039,下段粗細兩條並行；細管（C52 印刷 p.80 標 F-7224）接到坩堝溫控器盒底並隨鍋彎曲；粗管接控制盒（料號依電壓而異）；走線路徑推定
+CA_MouthThermostatBracket,噴口溫控盒夾座,,1,寬 1.5、夾口 .75 吋、板厚 .18（推定）,FR_Base,固定,鋼,C52 p.80 圖；EP31 p.6、Fig. 6 #13,B,,夾在底座右臂前壁下緣；前面一支壓緊螺絲；夾口與板厚推定
+CA_MouthThermostat,噴口溫控盒,,1,約 4.2×3.4×1.7 吋（照片量測）,CA_MouthThermostatBracket,固定,鋼,EP31 Figs. 6、12；LINE49 p.4；C52 p.80 圖,B,,斜 45 度、刻度面朝前上；左端兩個軟管接頭
+CA_MouthThermostatDial,噴口溫控刻度盤（含面板與指針）,,1,面板 4.2×3.4、刻度盤直徑約 2.2 吋（推定）,CA_MouthThermostat,固定,鋼,C52 p.80 圖；EP31 Fig. 12,B,,黑漆面、刻度與字為白色（0 與左右 1–5、COLD 與 HOT）；材質推定
+CA_MouthThermostatLabel,Micro-Therm 標籤,,1,約 2.1×.92 吋（EP31 Fig. 6 比例）,CA_MouthThermostat,固定,塑料,EP31 Fig. 6 #13,B,,貼在右端面；白底黑字；小字看不清未做；材質推定
+CA_ThermostatConduit,噴口溫控軟管,,2,直徑約 0.42、0.32 吋（推定）,CA_ControlBox,彎曲，隨鍋擺動,鋼,C52 p.80 圖；EP31 p.4、Figs. 2、12；LINE49 p.4,C,S082,由盒左端沿底座前面往左、經拱口與立柱左前座後下方到井；細管（C52 印刷 p.80 標 F-7224）接到坩堝溫控器盒底並隨鍋彎曲；粗管接控制盒（料號依電壓而異）且不動；井裡由齊行桿右側爬升、從桿子上方往左跨過；這一段手冊沒有圖或文字、屬推定
 CA_TerminalBlock,噴口加熱器端子座,,1,約 1.8×.8 吋（推定）,CA_PotJacket,隨鍋擺動,纖維,C52 p.80 圖,C,S039,位置推定
 CA_TerminalStud,噴口加熱器端子,,4,直徑約 1/8 吋（推定）,CA_TerminalBlock,隨鍋擺動,黃銅,C52 p.80 圖,B,,四支並列
 CA_HeaterLead,噴口加熱器引線,,2,直徑約 1/8 吋（推定）,CA_Crucible,隨鍋擺動,纖維,C52 p.80 圖,C,S039,走線推定
 CA_PotLegCap,鍋腳軸承蓋,F-570,2,約 1.5×2.5 吋（推定）,CA_PotLeg,隨鍋腳,鋼,C52 p.80、83,B,,兩支螺絲 F-6220
-CA_Screw,鑄造機構螺絲,,74,8-32×3/8 至 3/4×2,CA_PotJacket,固定,鋼,C52 p.11、24–31、47、83、99–103；EP5 步驟 18；EP31 p.6,C,S039,"模盤壓板 F-1693 3/8-16×2 3/4（3）；上下導件 F-7572、F-58（2）；鑄模凸輪桿軸 A-132 1/4-24×7/16；鍋桿軸 F-31 1/4-20×1/2；泵桿 BB-244 5/16-18×5/8；彈簧桿 A-56 1/4-24×5/8；傘齒輪 F-202 1/4-24×3/8；鉤托架 C-496 3/8-16×2 3/8（2）；鍋回位凸輪片 B-65 14-24×3/4；回位凸輪 C-142 3/8-16×3/4（2）；方塊耐磨片 B-99 8-32×3/8（4）；上抵擋塊 1/4-24×1/2、下抵擋塊 8-32×1/2；齒輪臂 3/4×2（2）；支座 3/8×1 1/4（3）；鍋腳軸承蓋 F-6220（4，尺寸推定）；長軸煞車 F-719 1/4-24（2；原件長 1 7/8 吋，模型依夾塊厚度取 .90）；鍋凸輪滾子銷 B-210 1/4-20×1；滴油護板 G-119 6-48×1/4（2）；端子蓋 BB-148 8-32×5/16（4）；保持桿指 D-584 1/4-24×1/2（模型長 .37）；保持桿托板 F-810（3，尺寸推定 1/4×5/8）。軟管夾（1）、鍋腳（6）、鍋蓋（4）、定位銷座（4）、控制盒與溫控盒（14）、端子座（2）的料號查不到，尺寸推定"
+CA_Screw,鑄造機構螺絲,,76,8-32×3/8 至 3/4×2,CA_PotJacket,固定,鋼,C52 p.11、24–31、47、83、99–103；EP5 步驟 18；EP31 p.6,C,S039,"模盤壓板 F-1693 3/8-16×2 3/4（3）；上下導件 F-7572、F-58（2）；鑄模凸輪桿軸 A-132 1/4-24×7/16；鍋桿軸 F-31 1/4-20×1/2；泵桿 BB-244 5/16-18×5/8；彈簧桿 A-56 1/4-24×5/8；傘齒輪 F-202 1/4-24×3/8；鉤托架 C-496 3/8-16×2 3/8（2）；鍋回位凸輪片 B-65 14-24×3/4；回位凸輪 C-142 3/8-16×3/4（2）；方塊耐磨片 B-99 8-32×3/8（4）；上抵擋塊 1/4-24×1/2、下抵擋塊 8-32×1/2；齒輪臂 3/4×2（2）；支座 3/8×1 1/4（3）；鍋腳軸承蓋 F-6220（4，尺寸推定）；長軸煞車 F-719 1/4-24（2；原件長 1 7/8 吋，模型依夾塊厚度取 .90）；鍋凸輪滾子銷 B-210 1/4-20×1；滴油護板 G-119 6-48×1/4（2）；端子蓋 BB-148 8-32×5/16（4）；保持桿指 D-584 1/4-24×1/2（模型長 .37）；保持桿托板 F-810 1/4-24×1 3/8 六角（3）；鍋平衡彈簧座 3/8×1 1/4 六角（3，數量與尺寸推定）。軟管夾（1）、鍋腳（6）、鍋蓋（4）、定位銷座（4）、控制盒與溫控盒（13；溫控盒夾座壓緊螺絲 3/8×.9 六角）、端子座（2）的料號查不到，尺寸推定"

@@ -11,6 +11,7 @@ import numpy as np
 from . import geom as g
 from . import kin as K
 from . import m10_drive as DV
+from . import m11_base as BASE
 from . import m11_frame as FR
 from . import params as P
 from .asm import nut_mesh
@@ -27,6 +28,12 @@ KP = np.unique(np.concatenate([K.knots(n, step=1.0) for n in ("pot", "pump", "mo
 SPIN = np.arange(0, 361, 1.0)
 XAX, YAX = (1, 0, 0), (0, 1, 0)
 ARMB = LZ + 1.3775                  # 模盤齒輪臂下緣（煞車凸耳頂在這裡）
+SEAT = BASE.GEAR_ARM                # 左支架前腿頂的水平座面：臂由上往下坐在這裡
+ARM_TOP = SEAT["z"] + 2.85          # 臂頂 32.20：實機左側照讀 32.2–32.5 B
+# 移位桿軸的立耳（EP31 Fig. 1 #53 的軸承；給 09 的 DI_ShifterShaft 用，請 import，不要抄數字）
+# 軸心跟著 K.SH.HUB；前面 Y 由左側照讀 3.2–3.9 B；後面讓前螺絲的六角頭與套筒進得去
+SHIFT_EAR = dict(x=K.SH.HUB[0], z=K.SH.HUB[1], y=(3.20, 4.40), bore=.754, r=.80)
+SUP_Z = 17.5                        # 左梁前段加工座的高度（m11_base._left）：齒輪臂支座的腳
 
 
 def yd(d):
@@ -197,38 +204,47 @@ FOOT_XY = (-11.75, yd(.894))        # 模滑座支撐螺絲的中心 X, Y
 
 
 def _gear_arm(A):
-    """模盤齒輪臂（EP31 #31，鎖在左支架）與支座（#32，鎖在底座）。"""
+    """模盤齒輪臂（EP31 #31，由上往下坐在左支架前腿頂）與支座（#32，腳在左梁前段的加工座）。"""
     ye = AY - 9.98                          # 後軸承後端面
-    top = ARMB + 2.10
+    top, zs = ARM_TOP, SEAT["z"]
     f0, f1 = yd(1.974), yd(3.394)           # 前軸承前後端面
-    yb = AY - 5.94                          # 與左支架的接合面
     fx, fy = FOOT_XY
+    xl = SEAT["x"][0]                       # 左面與支架齊平
+    ex, ez, er, (e0, e1) = SHIFT_EAR["x"], SHIFT_EAR["z"], SHIFT_EAR["r"], SHIFT_EAR["y"]
+    # 右緣：大齒輪（Y 1.1–2.1）前 −13.20、凸輪 3 的環（X −12.65 起）前 −12.82、凸輪 2（X −13.65、Y 4.4 起）前 −13.80
     a = A.add("CA_MoldGearArm", [
-        g.box(-14.55, -12.30, f0 - .03, ye - .07, ARMB, top),
+        g.box(xl - .05, -12.30, f0 - .03, ye - .07, ARMB, top - .01),
         ycyl(LX, LZ, f0, f1, .92), g.box(-14.05, -12.52, f0 + .07, f1 - .10, LZ, ARMB + .2),
         ycyl(LX, LZ, ye - 1.62, ye, .92), g.box(-14.05, -12.52, ye - 1.52, ye - .10, LZ, ARMB + .2),
         ycyl(SX, SZ, ye - 1.62, ye, .85), g.box(-12.6, -10.7, ye - 1.52, ye - .10, ARMB, SZ + .75),
-        g.box(-15.55, -14.40, ye - 3.02, ye - .10, ARMB - .70, top),
-        g.ex("x", [(ye - 1.52, ARMB - .90), (ye + 2.58, SZ - 5.4), (yb - .01, SZ - 5.4), (yb - .01, SZ - .8), (ye - .42, top), (ye - 1.52, top)], -15.55, -14.72),
-        g.box(-15.55, -13.88, yb - .66, yb, SZ - 5.4, SZ - .8),
-        g.box(-12.80, -11.50, ye - 4.62, ye - 2.82, ARMB - .04, ARMB + 1.1)],
-        at=(-14.8, yb - .06, SZ - 3.1), minus=[g.box(-15.0, -12.74, f0 + 1.92, ye - 3.42, ARMB + .45, top - .42)],
+        g.box(xl - .045, -13.20, .70,2.60, zs - .05, top - .02), g.box(xl - .04, SEAT["x"][1], 2.30, 5.94, zs - .06, top),
+        g.box(-14.30, -12.82, 2.32, 4.26, zs - .055, top - .03),
+        g.box(xl - .035, SEAT["x"][1] + .004, 5.40, 8.30, zs - .065, 30.16),              # 後段矮一階：後螺絲只有 2 吋長
+        g.ex("y", g.hull_circles([(ex, ez, er), (xl + .30, top - .4, .30), (-14.50, top - .4, .30)]), e0 - .03, e1 + .03),
+        g.box(-13.20, -11.62, f0 + .06, f1 + .05, 24.72, LZ - .30),                          # 前軸承下方的凸耳：支座上端由後面貼上來
+        g.box(-14.05, -12.95, .35, 1.75, top - .3, top + .15), g.box(-14.04, -12.90, 2.45, 3.95, top - .3, top + .15)],     # 頂面兩塊加工座（實機左側照）
+        at=(-14.6, 6.38, zs), minus=[g.box(-14.9, -12.74, f0 + 1.92, ye - 3.42, ARMB + .45, top - .55)],
         cast=dict(fillet=.22, round_=.08, voxel=.08))
     for x, z, r in ((LX, LZ, .5), (SX, SZ, .475)):
         A.cut(a, yhole(x, z, f0 - 2, ye + 2, r + .125, 40), ycyl(x, z, ye, ye + .5, 1.6), ycyl(x, z, ye - 2.42, ye - 1.62, 1.05))
         for p, q in (((f0, f1), (ye - 1.60, ye - .02)) if x == LX else ((ye - 1.62, ye - .86), (ye - .74, ye))):
             A.add("CA_PinionBearing", ycyl(x, z, p, q, r + .124, n=40, ch=.02, bore=r + .002), (x, (p + q) / 2, z), parent=a, bearing=1)
-    A.cut(a, g.box(-16, -10, f0 - .5, f0, LZ - 2, top + 1), g.box(-16, -13.5, yb - .06, yb + .3, SZ - 6, SZ), g.box(-13.0, -11.0, ye - 5, ye - 2.5, ARMB - .5, ARMB - .05))
-    A.fuse("FR_CamBracketL", g.box(-15.50, -14.05, yb - .12, yb + 3.94, SZ - 5.3, SZ - .9))
-    A.cut("FR_CamBracketL", g.box(-16.5, -13.0, yb - 1.1, yb - .06, SZ - 6.3, SZ + .2))
-    B = P.BASE_TOP
+    A.cut(a, g.box(-17, -10, f0 - .5, f0, LZ - 2, top + 1), g.box(-17, -12.5, 2.64, 9, zs - 1, zs), g.box(-17, xl, f0 - 1, 9, zs - 1, top + .1),
+          g.box(-17, -13.5, 5.96, 9, 30.10, top + 1), g.box(-13.9, -11.0, f1, f1 + .5, 24, LZ - 1.0), g.box(-14.15, -12.5, .1, 4.2, top + .10, top + .5),
+          g.box(ex - 1.2, ex + 1.2, e0 - .4, e0, top + .15, ez + 1.2), g.box(ex - 1.2, ex + 1.2, e1, e1 + .4, top + .15, ez + 1.2), yhole(ex, ez, e0 - 1, e1 + 1, SHIFT_EAR["bore"] / 2, 40))
+    sx, sy, sz = SEAT["pin"]                # 錐形定位銷 1 1/4：打到與臂後段的頂面齊平（EP5 步驟 13）；直徑推定
+    A.pin("CA_MoldGearArmPin", .375, (sx, sy, 30.10), (sx, sy, 30.10 - sz), through=[a, "FR_CamBracketL"], parent=a)
+    # 支座（EP31 Fig. 2 #3）：腳兩支螺絲鎖在左梁前段的座，直立往上再往前彎，上端的直立面往前貼住臂的凸耳（EP31：往前滑到上承面貼住）
+    B = SUP_Z
     zf = DZ - 6.64                          # 支撐螺絲螺帽座面
     s = A.add("CA_MoldGearArmSupport", [
-        g.box(-13.25, -11.45, ye - 5.22, ye - 1.72, B - .06, B + .90), g.box(-12.55, -11.50, ye - 4.62, ye - 2.82, B + .4, ARMB),
-        g.ex("x", g.thick([(ye - 3.42, zf - 1.1), (fy + 5.7, zf - .6), (fy, zf - .6)], [1.5, 1.1, 1.0]), -12.45, -11.65),
+        g.box(-14.75, -12.20, -11.10, -9.20, B - .06, B + .74),
+        g.ex("x", g.thick([(-10.15, B + .2), (-10.15, 22.6), (-10.85, 24.2), (-12.05, 25.38)], [1.55, 1.45, 1.35, 1.24], 5), -13.20, -12.36),
+        g.box(-13.19, -11.64, f1 - .05, -11.95, 24.76, 26.06),
+        g.ex("x", g.thick([(-10.2, zf - 1.0), (fy + 3.2, zf - .6), (fy, zf - .6)], [1.5, 1.1, 1.0]), -12.76, -11.65),
         g.cyl((fx, fy, zf - 1.25), (fx, fy, zf + .05), .55)],
-        at=(-12.2, ye - 3.72, B), cast=dict(fillet=.25, round_=.08, voxel=.08))
-    A.cut(s, g.box(-14, -11, ye - 6, ye - 1, B - .8, B), g.box(-14, -11, ye - 6, ye - 1, ARMB - .05, ARMB + 1), g.box(-12.6, -10.8, fy - .8, fy + .8, zf, zf + .7),
+        at=(-13.4, -10.15, B), cast=dict(fillet=.25, round_=.08, voxel=.08))
+    A.cut(s, g.box(-16, -11, -12, -8, B - .8, B), g.box(-14, -11, f1 - .6, f1, 24, 27), g.box(-12.6, -10.8, fy - .8, fy + .8, zf, zf + .7),
           g.box(-12.6, -10.8, fy - .8, fy + .8, zf - 1.8, zf - 1.2), g.hole((fx, fy, zf - 2), (fx, fy, zf + 1), .252, 28))
     # 皮革襯夾式煞車：兩片夾住長軸，上方凸耳頂住臂的下緣而不隨軸轉（LMP Fig. 6-12）
     k0 = f0 + 2.52
@@ -408,7 +424,9 @@ XPOT = (P.CAM_X[8][0] + .02, P.CAM_X[8][0] + .39)           # 鍋桿所在的窄
 XROLL = (XPOT[1] + .04, P.CAM_X[8][1] - .04)
 MP_T = .25                              # 噴口板厚
 EP = (POT.LEV_END[0] - 3.91, POT.LEV_END[1] - .66)          # 眼螺栓銷
-LEG_L, LEG_R = (-11.20, -9.62), (.20, 1.78)
+# 鍋腳軸承座的 X（05 請 import）：實機左側照、前視照讀得正面寬 .72–.76，左腳緊鄰左軸承筒（−11.60），右腳離右軸承塊 .48 B
+LEG_L, LEG_R = (-11.52, -10.74), (.42, 1.20)
+BUSH_YZ = (.66, .80)                    # 方塊軸套 F-4545 的半寬（Y）、半高（Z）：C52 p.80、82 照片，以孔徑 7/8 為比例尺
 LUG_L, LUG_R = (-6.20, -5.50), (-1.50, -.60)                # 鍋桿軸耳座：不可進入凸輪 6 的道
 FEED_Z = K.PUMP.JOINT_Z - 1.75 - K.PUMP.HOLE + .26          # 井側進料孔：柱塞下降 HOLE 才封住
 
@@ -448,10 +466,17 @@ def _leg(k):
     hub = [xcyl(PV, x0, x1, 1.28), g.box(x0, x1, y - 1.28, y + 1.28, z - 1.28, z + 1.28)]
     if k == 0:
         w = g.thick([(y + .3, z + .3), (y + 3.5, z + 5.2), (PY - 1.0, JB - .8), (PY, JB + 1.4), (PY, JB + 3.6)], [1.9, 1.6, 2.0, 2.6, 1.8], [0, 5, 3, 1, 0])     # 彎成弓形（C52 p.80）
-        # 鍋套以下較薄，讓開夾口閉合桿
-        return hub + [g.ex("x", w, -10.95, -9.98), g.common(g.ex("x", w, -10.5, -9.72), g.box(-12, -9, PY - 4, PY + 4, JB + .1, JB + 9))]
+        # 鍋套以下與軸承座同寬，鍋套旁往右加厚去接鍋套
+        return hub + [g.ex("x", w, x0 + .01, x1 - .01), g.common(g.ex("x", w, -11.25, -9.72), g.box(-12, -9, PY - 4, PY + 4, JB + .1, JB + 9))]
     w = g.thick([(y + .3, z + .3), (y + 3.5, z + 5.2), (PY - 1.2, JB - 1.55)], [1.9, 1.6, 1.6], 5)
-    return hub + [g.ex("x", w, .24, 1.42), g.box(-1.95, 1.42, PY - 1.35, PY + 1.35, JB - .95, JB - .03), g.box(.24, 1.42, PY - 1.9, PY + 1.35, JB - 1.7, JB - .4)]
+    return hub + [g.ex("x", w, x0 + .01, x1 - .01), g.box(-1.95, x1 - .02, PY - 1.35, PY + 1.35, JB - .95, JB - .03), g.box(x0 + .02, x1 - .01, PY - 1.9, PY + 1.35, JB - 1.7, JB - .4)]
+
+
+def _throat():
+    """喉道內壁：(y, 下緣 z, 上緣 z, 半寬)，由井底到噴口。"""
+    z0 = WELL_Z[0]
+    return [(WY, z0 + .21, z0 + .91, .35), (WY - 4.01, z0 + .66, z0 + 1.26, 1.0), (MY + 3.444, MZ - 2.26, MZ - 1.66, 2.2),
+            (MY + 1.944, MZ - 1.01, MZ - .46, 2.5), (MY + MP_T - .2, MZ - .36, MZ + .09, 2.58)]
 
 
 def _pot(A):
@@ -459,8 +484,7 @@ def _pot(A):
     z0 = WELL_Z[0]
     outer = [(WY, z0 - .29, z0 + 1.31, 1.0), (WY - 4.01, z0 + .16, z0 + 1.86, 1.6), (y4, MZ - 2.81, MZ - 1.11, 2.6),
              (y3, MZ - 1.56, MZ + .14, 2.85), (MY + MP_T - .1, MZ - 1.11, MZ + .42, 2.75)]
-    inner = [(WY, z0 + .21, z0 + .91, .35), (WY - 4.01, z0 + .66, z0 + 1.26, 1.0), (y4, MZ - 2.26, MZ - 1.66, 2.2),
-             (y3, MZ - 1.01, MZ - .46, 2.5), (MY + MP_T - .2, MZ - .36, MZ + .09, 2.58)]
+    inner = _throat()
     leg = A.add("CA_PotLeg", [tilt(m) for m in _leg(0)], tp((-10.4, *PV)), R0, cast=dict(fillet=.25, round_=.08, voxel=.09))
     A.drive(leg, "rx", "cam", lambda t: POT.angle(t) - A0, KP)
     A.turn(leg, XAX)
@@ -475,36 +499,48 @@ def _pot(A):
     ja = pot_add(A, "CA_PotJacket", [zcyl(PY, JB, JT - .25, 4.73), zcyl(PY, JB + .10, JB + .42, 4.86), zcyl(PY, JT - .80, JT - .30, 4.86)] + [g.ex("x", lug, a, b) for a, b in (LUG_L, LUG_R)] +
                  [g.ex("x", clev, a, b) for a, b in ((xe - .71, xe - .36), (xe + .36, xe + .71))] +
                  [g.box(-9.72, -8.4, PY - 1.4, PY + 1.4, JB + .5, JB + 4.4), g.box(-1.95, -.45, PY - 1.4, PY + 1.4, JB - .12, JB + .7)],
-                 (DX, PY, JB), "CA_PotLeg_001", [zcyl(PY, JB + .35, JT + 1, 4.36), stations([(MY, z0 + .6, z0 + 4.2, 2.45), (PY - 3.4, z0 + .3, z0 + 4.2, 2.45)])],
+                 (DX, PY, JB), "CA_PotLeg_001", [zcyl(PY, JB + .35, JT + 1, 4.36), stations([(MY, z0 + .6, JT + 1, 2.45), (PY - 3.4, z0 + .3, JT + 1, 2.45)])],            # 前面的缺口開到頂：坩堝連喉道由上面放進鍋套
                  cast=dict(fillet=.25, round_=.08, voxel=.11))
     A.cut(ja, *[tilt(m) for m in (g.box(-12, 4, PY - 7, PY + 3.85, JT - .25, JT + 2), xhole(lp, -7, 2, .377, 32), xhole(EP, -6, -2, .252, 28),
                                   g.box(-9.99, -9.70, PY - 2, PY + 2, JB, JB + 5), g.box(-2.5, .3, PY - 2, PY + 2, JB - .5, JB - .05),
                                   g.box(xe - .36, xe + .36, EP[0] - .7, EP[0] + .7, EP[1] - .7, JB - .02),
                                   zcyl(PY, JT - .30, JT + .3, 4.52))])          # 坩堝凸緣的座面
     leg2 = A.add("CA_PotLeg", [tilt(m) for m in _leg(1)], tp((1.0, *PV)), R0, ja, cast=dict(fillet=.25, round_=.08, voxel=.09))
-    # 腳的軸孔、軸套與八支調整螺絲（箱形軸承座，LMP p.152）
+    # 腳的方窗（下面開口，用蓋封住）、方塊軸套 F-4545（上面有一支圓柱）與調整螺絲（C52 p.80 右下圖、p.82；LMP p.152）：
+    # 前後各兩支 F-4544、上面一支 A-110、蓋下面一支 E-194，每支都有鎖緊螺帽 C-93
     for it, (x0, x1) in ((leg, LEG_L), (leg2, LEG_R)):
-        A.cut(it, xhole(PV, x0 - 1, x1 + 1, .862, 40), xcyl(PV, x0 - 1, x0, 2.2), xcyl(PV, x1, x1 + 1, 2.2))
-        A.add("CA_PotLegBushing", tilt(xcyl(PV, x0 + .02, x1 - .02, .860, n=40, ch=.02, bore=P.SHAFT_D["vise"] / 2 + .002)),
-              tp(((x0 + x1) / 2, *PV)), R0, it, bearing=1)
-        for a in (0, 90, 180, 270):
-            n = np.array((0, math.cos(math.radians(a)), math.sin(math.radians(a))))
-            p = np.array(((x0 + x1) / 2, *PV)) + n * (.863 + 1.3125)
-            s = A.screw("CA_PotLegScrew", .375, 1.3125, tp(p), tn(-n), "sq", into=it, parent=it, hh=.25, hd=.42)
-            if a == 90:                     # 朝上的一支：退出螺孔後往前拿，上方有模滑座
-                A.route(s.name, [tuple(np.asarray(tn(n)) * 1.40), (0, -1, 0)])
-        # 軸承座下緣的蓋（F-570），兩支螺絲（F-6220）
-        xm, zc = (x0 + x1) / 2, PV[1] - 1.283
-        cp = pot_add(A, "CA_PotLegCap", g.box(x0 + .02, x1 - .02, PV[0] - 1.24, PV[0] + 1.24, zc - .20, zc), (xm, PV[0], zc), it, bevel=.03)
-        A.cut(cp, tilt(g.hole((xm, PV[0], zc - 1), (xm, PV[0], zc + 1), .20, 20)))
+        xm, (yv, zv) = (x0 + x1) / 2, PV
+        by, bz = BUSH_YZ
+        A.cut(it, xcyl(PV, x0 - 1, x0, 2.2), xcyl(PV, x1, x1 + 1, 2.2),
+              *[tilt(m) for m in (g.box(x0 - 1, x1 + 1, yv - by - .08, yv + by + .08, zv - 2, zv + bz + .06), g.cyl((xm, yv, zv), (xm, yv, zv + bz + .33), .215, 28),
+                                  g.cyl((xm, yv, zv + 1.28), (xm, yv, zv + 3.6), .37, 32))])                       # 上面那支螺絲頭的凹窩
+        bu = g.union(g.box(x0 + .02, x1 - .02, yv - by, yv + by, zv - bz, zv + bz), g.cyl((xm, yv, zv + bz - .05), (xm, yv, zv + bz + .28), .20, 28, ch=.02))
+        A.add("CA_PotLegBushing", tilt(g.cut(bu, xhole(PV, x0 - 1, x1 + 1, P.SHAFT_D["vise"] / 2 + .002, 40))), tp((xm, yv, zv)), R0, it, bearing=1)
+        nut = lambda p, n, q: A.add("CA_PotLegNut", nut_mesh(.375, .125, .50).xf(g.basis(np.asarray(tn(n), float)), tp(p)), tp(p), parent=q, bevel=0)
+        for s in (-1, 1):
+            for dz in (.60, -.60):
+                n = np.array((0.0, s, 0.0))
+                A.screw("CA_PotLegScrew", .375, 1.3125, tp(np.array((xm, yv, zv + dz)) + n * (by + .002 + 1.3125)), tn(-n), "sq", into=it, parent=it, hh=.25, hd=.42)
+                A.cut(it, tilt(g.cyl((xm, yv + s * 1.281, zv + dz), (xm, yv + s * 2.6, zv + dz), .37, 32)))         # 螺帽座銑平，扳手要轉得動
+                nut(np.array((xm, yv, zv + dz)) + n * 1.283, n, it)
+        up = np.array((0, 0, 1.0))
+        s = A.screw("CA_PotLegSetScrew", .375, 1.0, tp((xm, yv, zv + bz + .282 + 1.0)), tn(-up), "sq", into=it, parent=it, hh=.25, hd=.42)
+        A.route(s.name, [tuple(np.asarray(tn(up)) * 1.05), (0, -1, 0)])      # 退出螺孔後往前拿，上方有模滑座
+        nut((xm, yv, zv + 1.283), up, it)
+        # 軸承座下緣的蓋（F-570），兩支螺絲（F-6220），中間厚、有牙孔
+        zc = zv - 1.283
+        cp = pot_add(A, "CA_PotLegCap", g.union(g.box(x0 + .02, x1 - .02, yv - 1.24, yv + 1.24, zc - .20, zc), g.box(x0 + .03, x1 - .03, yv - .36, yv + .36, zc - .30, zc - .1)), (xm, yv, zc), it, bevel=.03)
+        A.screw("CA_PotLegCapScrew", .375, 1.1875, tp((xm, yv, zv - bz - .002 - 1.1875)), tn(up), "set", into=cp, parent=cp)
+        nut((xm, yv, zc - .303), -up, cp)
         for s in (-1, 1):
             A.screw("CA_Screw", .25, .625, tp((xm, PV[0] + s * 1.02, zc - .20)), tn((0, 0, 1)), "fil", through=[cp], into=it, parent=cp)
     A.cut(leg, tilt(g.box(-9.70, -8, PY - 2, PY + 2, JB, JB + 6)))
     A.cut(leg2, tilt(g.box(-3, 1.6, PY - 2, PY + 2, JB - .05, JB + .5)))
     for dy, dz in ((-.85, 1.2), (.85, 1.2), (0, 3.6)):
-        A.screw("CA_Screw", .5, 1.30, tp((-10.40, PY + dy, JB + dz)), tn((1, 0, 0)), "hex", through=[leg], into=ja, parent=ja, spot=.7)
+        A.screw("CA_Screw", .5, 1.60, tp((-10.70, PY + dy, JB + dz)), tn((1, 0, 0)), "hex", through=[leg], into=ja, parent=ja, spot=1.2)      # 凹窩一路通到腿外，螺絲才退得出來
     for x, dy in ((-1.55, -.8), (-1.55, .8), (-.8, 0)):
-        A.screw("CA_Screw", .5, 1.20, tp((x, PY + dy, JB - .95)), tn((0, 0, 1)), "hex", through=[leg2], into=ja, parent=ja, spot=.5)
+        s = A.screw("CA_Screw", .5, 1.20, tp((x, PY + dy, JB - .95)), tn((0, 0, 1)), "hex", through=[leg2], into=ja, parent=ja, spot=.5)
+        A.route(s.name, [tuple(np.asarray(tn((0, 0, -1))) * 2.13), (-3.55 - x, 0, 0), (0, -1, 0)])       # 往下退出後，在齊行桿上面、軟管下面往左讓開，再往前拿
 
     # 坩堝：圓筒鍋、井、喉道（喉道由井底往前上方到噴口）
     bowl = zcyl(PY, JB + .95, JT - .1, 3.95)
@@ -521,8 +557,10 @@ def _pot(A):
                                   g.ring([(0, 6.38), (1.3, 6.38), (1.3, 9), (0, 9)], (DX, MY - .3, DZ), YAX, 120),
                                   xhole((WY, FEED_Z), DX - 1.8, DX + 1.8, .26, 28), g.cyl((DX, WY, WELL_Z[1]), (DX, WY, WELL_Z[1] + 1), 1.6, 48))])
 
+    A.out(cr, tn((0, 0, 1)))
+
     # 噴口板
-    us = np.linspace(-2.72, 2.72, 23)
+    us =np.linspace(-2.72, 2.72, 23)
     outl = [(DX - 2.5, MZ - 1.10), (DX + 2.5, MZ - 1.10)] + [(DX + u, min(MZ + .41, DZ + math.sqrt(6.37 ** 2 - u * u))) for u in us[::-1]]
     mp = g.ex("y", outl, MY, MY + MP_T - .001)
     holes = [yhole(DX - 2.5 + 5 / 30 * (i + .5), MZ, MY - .1, MY + .4, .033, 12) for i in range(30)]
@@ -554,16 +592,19 @@ def _pot(A):
     lid = [(.80, -2.60), (3.15, -2.60), (3.15, -.90), (2.45, -.90), (2.45, 2.20), (.80, 1.70)]
     pit = [(1.10, -2.30), (2.85, -2.30), (2.85, -1.20), (2.15, -1.20), (2.15, 1.80), (1.10, 1.48)]     # 端子坑
     co = g.cut(co, g.box(DX - 3.05, DX - .95, yc - 2.1, yc + 2.1, JT - .5, JT + 2), at(pit, JT - .5, JT + 2))
-    # 前段：方形罩，往前蓋到噴口後面、兩側與前壁往下包住喉道（C52 p.80 F-3640）。停止桿 BB-567（05）橫過的地方留一道槽
+    # 前段：方形罩，往前蓋到噴口後面、兩側與前壁往下包住喉道（C52 p.80 F-3640）；罩頂是平的，高出鍋緣 .62
     ya, yb, hw = PY - 4.46, PY - 7.27, 2.95
     hood = g.ex("x", g.fillet([(ya, JT + .62), (yb, JT + .62), (yb, JT - .70), (ya, JT - 1.0)], [0, .45, 0, 0]), DX - hw, DX + hw)
     hood = g.cut(hood, g.box(DX - hw + .15, DX + hw - .15, yb + .15, ya + 1, JT - 2, JT + .47))
-    sill = g.cut(g.box(DX - hw, DX + hw, ya - .25, PY - 3.0, JT + .006, JT + .19), g.cyl((DX, PY, JT - 1), (DX, PY, JT + 1), 4.1, 96))
+    # 罩後面到加鉛口、端子蓋之間補平成同一高度（C52 p.80 是一整片）；下面跟著圓蓋的內面，不伸進鍋裡
+    sill = g.cut(g.box(DX - hw, DX + hw, ya - .25, PY - 2.45, JT + .006, JT + .62),
+                 g.revolve([(0, -1), (4.42, -1), (4.42, .05), (3.8, .05), (3.55, .31), (2.8, .50), (1.5, .60), (0, .62)], 96).move(DX, PY, JT))
     co = g.union(co, hood, sill)
     co = g.union(co, g.cut(g.box(DX - 3.22, DX - .72, yc - 2.30, yc + 2.30, JT + .12, zt), g.box(DX - 3.05, DX - .95, yc - 2.1, yc + 2.1, JT - .5, JT + 2)),
                  g.cut(at(lid, JT + .12, zs), at(pit, JT - .5, JT + 2)),
                  *[g.ex("y", g.hull_circles([(xh, zh, .19), (DX - 3.25, JT + .31, .17)]), yc + a, yc + b) for a, b in ((-1.93, -1.55), (1.55, 1.93))])
     co = pot_add(A, "CA_PotCover", g.cut(co, yhole(xh, zh, yc - 3, yc + 3, .1265, 24)), (DX, PY, JT), ja, bevel=.02)
+    A.route(co, [tuple(3.0 * np.array(tn((0, 0, 1)))), (0, -.75, 0), tn((0, 0, 1))])          # 抬高後往前讓一下，槽口才過得了前傾的柱塞桿上端
     plate = [(-3.20, -2.375), (-.15, -2.375), (-.15, -1.75), (-.70, -1.10), (-.70, 2.375), (-3.20, 2.375)]
     s1, dh = np.array((DX - 1.90, yc - .10, 0)), np.array((-.45, -.893, 0))
     s2 = s1 - dh * .5
@@ -573,9 +614,11 @@ def _pot(A):
     fl = pot_add(A, "CA_PotCoverFlap", g.cut(fl, yhole(xh, zh, yc - 3, yc + 3, .1265, 24)), (DX - 1.95, yc, zt), co, bevel=.012)
     A.pin("CA_PotCoverPin", .25, tp((xh, yc - 1.9375, zh)), tp((xh, yc + 1.9375, zh)), parent=co)
     zr, far = zt + .172, s1 + dh * 3.9                           # 手把平放在蓋板上，一圈套在線環的腳上
-    loop = lambda c, a0: g.rod([c + (.28 * math.cos(w), .28 * math.sin(w), zr) for w in np.radians(np.arange(a0, a0 + 331, 15))], .07, 0, 12)
+    loop = lambda c, a0: g.rod([c + (.28 * math.cos(w), .28 * math.sin(w), zr) for w in np.radians(np.arange(a0, a0 + 271, 15))], .07, 0, 12)     # 圈不封死，線環的腳由缺口滑出
     q0 = math.degrees(math.atan2(dh[1], dh[0]))
-    pot_add(A, "CA_PotCoverHandle", g.union(loop(s1, q0), loop(far, q0 + 180), g.rod([s1 + dh * .24 + (0, 0, zr), far - dh * .24 + (0, 0, zr)], .07, 0, 12)), s1 + (0, 0, zr), fl, bevel=0, handle=1)
+    ha = pot_add(A, "CA_PotCoverHandle",g.union(loop(s1, q0), loop(far, q0 + 180), g.rod([s1 + dh * .24 + (0, 0, zr), far - dh * .24 + (0, 0, zr)], .07, 0, 12)), s1 + (0, 0, zr), fl, bevel=0, handle=1)
+    wo = math.radians(q0 + 120)
+    A.route(ha, [tn((.75 * math.cos(wo), .75 * math.sin(wo), 0)), tn((0, 0, 1))])
     # 端子蓋：L 形板，右緣加一條前後向的壓條（C52 p.80 板邊的長條）
     tl = pot_add(A, "CA_TerminalLid", g.union(at(lid, zs + .003, zs + .085), g.box(DX + 2.22, DX + 2.45, PY - .80, PY + 1.55, zs + .05, zs + .20)), (DX + 1.8, PY - .5, zs), co, bevel=.01)
     for x, y in ((.95, -2.45), (3.0, -2.45), (2.30, 1.95), (.95, 1.58)):        # BB-148 8-32×5/16
@@ -589,22 +632,111 @@ def _pot(A):
     n = n if n[1] < 0 else -n
     pot_add(A, "CA_MouthHeater", g.ex("x", g.ccw([a + n * .004, b + n * .004, b + n * .28, a + n * .28]), DX - 2.4, DX + 2.4), (DX, *(a + b) / 2), cr, bevel=.02)
 
-    # 熔鉛（示意）：液面薄片，與喉道內隨柱塞前進的熔鉛
-    zl = JT - .62
-    A.cut(cr, tilt(zcyl(PY, zl - .02, zl + .06, 3.60)))
-    ba = g.cut(g.cyl((DX, PY, zl), (DX, PY, zl + .04), 3.594, 96), g.box(DX - .45, DX + .45, WY - 1.0, WY + .6, zl - 1, zl + 1))
-    pot_add(A, "CA_MetalBath", ba, (DX, PY, zl), cr, bevel=0, mat="TypeMetal", schematic=1)
-    q = np.array(sorted(inner))
-
-    def flow(u):
-        """喉道內的熔鉛：u＝1 時到噴口板背後。"""
-        f = lambda v, j: float(np.interp(v, q[:, 0], q[:, j]))
-        ys = [WY - 1.05, WY - 4.01, y4, y3, y3 + (MY + MP_T - y3) * u]      # 折點與喉道相同
-        return tilt(stations([(v, f(v, 1) + .008, f(v, 2) - .03, f(v, 3) - .02) for v in ys]))
-    fl = A.add("CA_MetalFlow", flow(.40), tp((DX, WY, z0)), R0, cr, bevel=0, mat="TypeMetal", schematic=1)
-    A.shape(fl, "cast", _loc(fl, flow(.995)))
-    A.drive(fl, "key:cast", "cam", lambda t: min(1.0, K.PUMP.f(t) / .8), KP)
     return ja, cr
+
+
+# ── 熔鉛（示意，不是流體模擬） ───────────────────────────────────
+BATH_Z = JT - .62                       # 液面（鎖緊位）：鍋緣下約 1/2 吋 C（S032）
+LEAD = .006                             # 熔鉛與周圍零件的間隙
+
+
+def _cavity(cr):
+    """坩堝完成後的網格（鎖緊位座標）：依 asm.finalize 的順序算一次，熔鉛才貼得住長過圓角的內壁。"""
+    loc = lambda q: [g.Mesh((c.v - cr.t) @ cr.R, c.f) for c in q]
+    m = g.weld(cr.mesh, 1e-6)
+    m = g.union(m, *loc(cr.fuses)) if cr.fuses else m
+    m = g.casting(g.cut(m, *loc(cr.minus)), **cr.cast)
+    m = g.boolean(m, loc(cr.cuts))
+    return g.Mesh((m.v @ cr.R.T + cr.t - (0, *PV)) @ R0 + (0, *PV), m.f)
+
+
+def _island(m, p):
+    """網格中含最靠近 p 之頂點的那一塊。"""
+    up = np.arange(len(m.v))
+
+    def root(i):
+        while up[i] != i:
+            up[i] = up[up[i]]
+            i = up[i]
+        return i
+    for f in m.f:
+        a = root(f[0])
+        for i in f[1:]:
+            up[root(i)] = a
+    k = root(int(np.argmin(((m.v - p) ** 2).sum(1))))
+    keep = np.array([root(i) == k for i in range(len(up))])
+    no = np.cumsum(keep) - 1
+    return g.Mesh(m.v[keep], [tuple(no[i] for i in f) for f in m.f if keep[f[0]]])
+
+
+def _plunge():
+    """柱塞在鍋身座標裡：正常位置的高度（相對 JOINT_Z）、整個循環的最大下降量。"""
+    d0 = K.PUMP.plunger(0)[0]
+    return d0, d0 - min(K.PUMP.plunger(t)[0] for t in KP)
+
+
+def _metal(A, cr):
+    """鍋內由鍋底到液面、井筒與喉道內的熔鉛，都是封閉實體。
+
+    CA_MetalBath：扣掉坩堝、井筒、柱塞、柱塞銷與柱塞桿；柱塞下降時，柱塞上方的一段跟著往下補滿（形狀鍵 plunge）。
+    CA_MetalFlow：柱塞底面以下的井筒與喉道；上端跟著柱塞底面（plunge），前端在鑄造時推到噴口板背後（cast）。
+    """
+    from . import collide
+    M, e = K.PUMP, LEAD
+    q0, drop = _plunge()
+    j0 = M.JOINT_Z + q0                                             # 柱塞銷高（正常位置）
+    down = lambda t: (q0 - M.plunger(t)[0]) / drop
+    z0, zc = WELL_Z[0], lambda r, a, b: g.cyl((DX, WY, a), (DX, WY, b), r, 72)
+    step = j0 + .42                                                 # 這個高度以上不隨柱塞變形
+
+    cav = _cavity(cr)
+    ba = g.cut(g.cyl((DX, PY, JB + 1.15), (DX, PY, BATH_Z), 3.72, 96), cav, zc(1.001, z0 - .02, step))
+    ba = _island(ba, (DX, PY + 3.4, BATH_Z))
+    ba = g.Mesh(collide.Solid(ba).shrink(ba.v, e), ba.f)
+    ba = g.cut(ba, g.Mesh(collide.Solid(cav).shrink(cav.v, -.003), cav.f))      # 井筒外壁的轉折處內縮不足，用外擴 .003 的坩堝再切一次
+    ba = g.union(ba, zc(1 - e, j0 + .35 + e, step + .1), zc(.74 - e, j0 - .46 + e, step + .1))        # 柱塞上緣以上、柱塞杯內
+    # 桿在液面附近前後擺的範圍（鍋座標）
+    zt = BATH_Z + .3
+    yy = []
+    for t in KP:
+        p, z = K.rot(M.pin(t), -POT.angle(t), POT.PIVOT), M.JOINT_Z + M.plunger(t)[0]
+        yy.append((zt - z) * (p[0] - WY) / (p[1] - z))
+    a = np.radians(np.arange(0, 360, 10) + 5)
+    r = .25 + 2 * e
+    tun = g.loft([[(DX + r * math.cos(w), WY + h * (max(yy) if math.sin(w) > 0 else min(yy)) + r * math.sin(w), z) for w in a] for z, h in ((j0, 0), (zt, 1))])
+    tun = tun if g.signed_volume(tun) > 0 else tun.flip()
+    ba = g.cut(ba, xcyl((WY, j0), DX - 1.1, DX + 1.1, .1875 + e, n=32), xcyl((WY, j0), DX - .45 - e, DX + .45 + e, .36 + e, n=40), tun)
+
+    def keyed(part, base, at, keys):
+        it = A.add(part, tilt(base), tp(at), R0, cr, bevel=0, mat="TypeMetal", schematic=1)
+        for name, fn, drv in keys:
+            m = base.copy()
+            m.v = fn(m.v.copy())
+            A.shape(it, name, _loc(it, tilt(m)))
+            A.drive(it, "key:" + name, "cam", drv, KP)
+
+    def sink(test):
+        def fn(v):
+            v[test(v) & (np.hypot(v[:, 0] - DX, v[:, 1] - WY) < 1.0), 2] -= drop
+            return v
+        return fn
+    keyed("CA_MetalBath", ba, (DX, PY, BATH_Z), [("plunge", sink(lambda v: v[:, 2] < step - .01), down)])
+
+    y3, y4 = MY + 1.944, MY + 3.444
+    s = np.array(sorted(_throat()))
+    f = lambda y, j: float(np.interp(y, s[:, 0], s[:, j]))
+    row = lambda y: (y, f(y, 1) + e, f(y, 2) - e, f(y, 3) - e)
+    end = lambda u: y3 + (MY + MP_T + e - y3) * u                 # 前端：平常停在喉道裡，鑄造時到噴口板背後
+    ya, yb, zb = end(.40), end(1.0), j0 - 1.75 - e
+    fl = g.union(zc(1 - e, z0 + e, zb), stations([row(y) for y in (WY, WY - 4.01, y4, y3, ya)]))
+
+    def fill(v):
+        k = v[:, 1] < (y3 + ya) / 2
+        a_, b_ = row(ya), row(yb)
+        w = (v[k, 2] - a_[1]) / (a_[2] - a_[1])
+        v[k] = np.stack([DX + (v[k, 0] - DX) * b_[3] / a_[3], np.full(k.sum(), yb), b_[1] + w * (b_[2] - b_[1])], 1)
+        return v
+    keyed("CA_MetalFlow", fl, (DX, WY, z0), [("plunge", sink(lambda v: v[:, 2] > zb - 1e-3), down), ("cast", fill, lambda t: min(1.0, M.f(t) / .8))])
 
 
 # ── 鍋桿、滾子、鎖緊彈簧、眼螺栓、回位凸輪片 ─────────────────────
@@ -615,6 +747,50 @@ def _ret(t, e):
     """凸輪角 t 時鍋滾子中心往外 e 的點，換成凸輪軸上的 (半徑, 方位角)。"""
     v = np.array(POT.roll(t)) - (AY, AZ)
     return float(np.hypot(*v)) + e, math.atan2(v[1], v[0]) - math.radians(t)
+
+
+PSB_Z = 16.66                           # 鍋平衡彈簧座頂面（保持桿托板坐在這裡）：剛好高過井緣的內翻板（16.62）；Fig. 2 的桿腳讀得 Z 16.7 C
+PSB_TAIL = PSB_Z + .56                  # 後尾頂面（保持桿彈簧的眼）
+PSB_H = (1.95, 1.90)                   # 右端跨到台面上的螺絲 X, Y（立柱在 Y ≤ 1.2）
+
+
+def _spring_base(A, x, y):
+    """鍋平衡彈簧座 F-1820（EP31 Fig. 13 #15、C52 p.98）：跨在井口上的彎臂，中間立一支扁柱套彈簧；(x, y) 為彈簧中心。回傳彈簧座面高。
+
+    左腳坐在井左緣圓唇上，右端跨到右台面；兩支長桿由上方（Z 18.9 以上）通過，所以臂往下沉。外形依照片，跨距與固定螺絲為推定。
+    """
+    b, z = "FR_Base", PSB_Z
+    zs = z + .80                                                    # 彈簧座面
+    rim, top = 16.94, P.BASE_TOP
+    hx, hy = PSB_H
+    xm = sum(RR_X) / 2
+    left = [(xm - .9, z - .40), (-6.4, z - .02), (-6.95, z + .44), (-7.95, z + .60)]
+    right = [(x + .45, z - .62), (-1.9, z - .60), (-.45, z + .10), (.40, z + 1.35), (.72, top + .02), (1.15, top + .26)]
+    it = A.add("CA_PotSpringBase", [
+        g.box(xm - 1.12, x + .66, .06, 3.98, z - 1.25, z + .06),
+        g.box(xm - .72, xm + .36, 3.80, 5.62, z + .05, PSB_TAIL + .05), g.box(xm - .10, xm + .355, 3.79, 4.30, z - .4, z + .2),         # 往後的尾，高過井緣，承保持桿彈簧的眼
+        g.box(xm + .47, x + .50, y - .58, y + .56, z - .6, z + .60),
+        g.cyl((x, y, z + .42), (x, y, zs + .13), .62, 48),
+        g.ex("y", g.bow(left, [1.0, .95, .85, .7]), 1.0, 2.55), g.box(-8.76, -7.80, .72, 2.83, rim - .06, rim + .70),
+        g.ex("y", g.bow(right, [1.0, .95, .90, .80, .75, .62]), 1.42, 2.44), g.box(.60, 2.42, 1.37, 2.46, top - .06, top + .56)],
+        (x, y, z), parent=b, cast=dict(fillet=.20, round_=.07, voxel=.065))
+    # 底面順著底座圓筒的喇叭口（m11_base.solids 的井），離鑄面 .15
+    cx, cy = BASE.PED
+    A.cut(it, g.revolve([(4.95, 11.6), (4.95, 13.0), (5.65, 14.6), (7.35, 16.2), (7.35, 16.69), (12.0, 16.69), (12.0, 11.6)], 96).move(cx, cy, 0))
+    # 座面：中線托住端圈，後半順著端圈的螺旋略升，前半往前斜下讓開（鍋往前擺時彈簧跟著前傾 9.9°）
+    f = [(y - .9, zs - .173), (y, zs + .033), (y + .9, zs + .080), (y + .9, zs + .5), (y - .9, zs + .5)]
+    A.cut(it, g.box(xm + .05, xm + .365, 2.15, 3.80, z, zs + 2.2),                                      # 圓座左緣削平：托板連襯套要能直直往上拿
+          g.ex("x", f, x - .9, x + .9), g.box(xm - 1.4, xm + .445, -.2, 3.80, z, z + .39), g.box(xm - 1.4, xm + .10, -.2, 3.80, z + .3, z + 1.2),g.box(xm + .40, xm + .98, -.2, 2.22, z, z + .39),
+          g.box(xm - .9, xm + .5, 3.7, 5.9, PSB_TAIL, PSB_TAIL + .5),
+          g.box(-9.0, -7.7, .4, 3.1, rim - .5, rim), g.box(1.36, 2.8, 1.0, 2.8, top - .5, top))
+    A.cut(b, g.box(-8.90, -7.6, .66, 2.89, rim, rim + .4))                                          # 圓唇頂面銑平
+    # 套彈簧的扁柱：下寬上窄（C52 p.98）
+    r = lambda w, d, h: [(x - w, y - d, h), (x + w, y - d, h), (x + w, y + d, h), (x - w, y + d, h)]
+    A.fuse(it, g.loft([r(.36, .17, zs - .4), r(.36, .17, zs + .1), r(.26, .15, zs + 1.75), r(.18, .09, zs + 1.90)]))
+    for q in (1.20, 2.36):
+        A.screw("CA_Screw", .375, 1.25, (-8.32, q, rim + .66), (0, 0, -1), "hex", through=[it], into=b, parent=it, hh=.25, spot=.5)
+    A.screw("CA_Screw", .375, 1.25, (hx, hy, top + .52), (0, 0, -1), "hex", through=[it], into=b, parent=it, hh=.25, spot=.5)
+    return zs
 
 
 def _pot_lever(A, ja):
@@ -656,26 +832,36 @@ def _pot_lever(A, ja):
     face = L - .40                                                  # 鎖緊時彈簧後端
     seat = face - 2.35 + sq
     back = L + .40 + sq
-    bolt = g.union(g.cut(g.cyl((xm - .34, *EP), (xm + .34, *EP), .48), xhole(EP, -6, -2, .252, 28)), g.cyl(ax(.42), ax(L + 1.55), .25, 28, ch=.03),
-                   g.nut_ring(ax(seat - .30), un, .249, .26, .40), g.cyl(ax(seat - .05), ax(seat), .62, 36),
-                   g.nut_ring(ax(back + .04), un, .249, .40, .40), g.cyl(ax(back + .014), ax(back + .06), .62, 36))
+    bolt = g.union(g.cut(g.cyl((xm - .34, *EP), (xm + .34, *EP), .48), xhole(EP, -6, -2, .252, 28)), g.cyl(ax(.42), ax(L + 1.55), .25, 28, ch=.03))
     bo = A.add("CA_PotEyebolt", ee(bolt), tp((xm, *EP)), R0, ja, bevel=0)
     A.drive(bo, "rx", "cam", lambda t: beta(t) - b1, KP)
     A.turn(bo, XAX)
+    # 前面：鎖緊螺帽 E-430（1/2-12×11/16，厚 3/16）、短螺帽 F-3515、墊圈 F-26；後面：長螺帽 F-25，凸緣朝鍋桿的眼（C52 p.98–99、163）
+    ew = ee(g.Mesh([ax(0), ax(1)], [])).v
+    ew = ew[1] - ew[0]                                              # 眼螺栓軸的世界方向（往後）
+    bore = g.hole(ax(0), ax(L + 2), .254, 40)
+    on = lambda s, h, w: g.cut(g.nut_ring(ax(s), un, .249, h, w / 2), g.hole(ax(0), ax(L + 2), .254, 40))
+    for part, m, s in (("CA_PotEyeboltLockNut", on(seat - .515, .1875, .6875), seat - .5), ("CA_PotEyeboltNut", on(seat - .325, .26, .80), seat - .3),
+                       ("CA_PotSpringWasher", g.cut(g.cyl(ax(seat - .0635), ax(seat), .62, 36), bore), seat - .03),
+                       ("CA_PotEyeboltNutLong", g.cut(g.union(g.nut_ring(ax(back + .04), un, .249, .40, .40), g.cyl(ax(back + .014), ax(back + .06), .62, 36)), bore), back + .2)):
+        A.out(A.add(part, ee(m), tuple(ee(g.Mesh([ax(s)], [])).v[0]), R0, bo, bevel=0), ew)
     A.pin("CA_PotEyeboltPin", .5, tp((xm - .73, *EP)), tp((xm + .73, *EP)), through=[], parent=ja)
     m0 = ee(g.Mesh([ax(seat)], [])).v[0]
     A.spring("CA_PotLeverSpring", bo, m0, it, fp(ax(face - .026)), 1.3125 - .25, .25, 5.5, {"cam": KP}, ends="closed")
 
-    # 平衡彈簧：座在底座，托住鍋套中央下方（夾口閉合桿與齊行桿之間的空位）
-    sx, sy = DX - .5, PY - .6
-    top = tp((sx, sy, JB - .07))                                    # 鍋套底面相對彈簧會傾斜，留一點間隙
-    zs = P.BASE_TOP + .30
-    A.fuse("FR_Base", g.cyl((sx, top[1], P.BASE_TOP - .5), (sx, top[1], zs + .20), 1.05))
-    # 鍋往前擺時彈簧跟著前傾約 7°：座面後半沿端圈的螺旋往後升、托住彈簧，前半往前斜下 12° 讓開
-    yc = top[1] + .143
-    A.cut("FR_Base", g.ex("x", [(yc - 1.5, zs - .271), (yc, zs + .048), (yc + 1.2, zs + .117),(yc + 1.2, zs + .6), (yc - 1.5, zs + .6)],
-                          sx - 1.3, sx + 1.3))
-    A.spring("CA_PotBalanceSpring", "FR_Base", (sx, top[1], zs), ja, top, 1.45, .17, 11, {"cam": KP}, ends="closed")
+    # 平衡彈簧 F-361：在鍋桿下端的眼底下往上頂（EP31 Fig. 2 #9；LMP「pull the vertical balancing spring out from under the pot lever」），
+    # 上端是馬鞍形的蓋 F-362，抱住眼的下半圓；下端套在跨井的座 F-1820 的扁柱上
+    _, ey, ez = fp((xm, *en))
+    zc = ez - .757                                                  # 蓋的圓盤頂面：讓開前面的鍋桿彈簧
+    zt = zc - .17
+    zs = _spring_base(A, xm, ey)
+    cap = g.union(g.cyl((xm, ey, zt - .05), (xm, ey, zc), .60, 48, ch=.02), g.box(xm - .50, xm + .50, ey - .36, ey + .36, zc - .05, ez - .46), g.cyl((xm, ey, zt - .25), (xm, ey, zt), .40, 36, ch=.05))
+    # 蓋的下緣：前端碰彈簧末圈的最高點，後半往上斜，讓彈簧相對蓋前後傾
+    rel = g.ex("x", [(ey - .9, zt + .021), (ey, zt - .034), (ey + .9, zt + .068), (ey + .9, zt - .3), (ey - .9, zt - .3)], xm - .9, xm + .9)
+    cap = g.cut(cap, free(g.cyl(ax(L - 1.2), ax(L + 1.2), .662, 72)), g.cut(rel, g.cyl((xm, ey, zt - 1), (xm, ey, zt + 1), .40, 36)))
+    A.add("CA_PotBalanceCap", cap, (xm, ey, zc), parent=it, bevel=0)
+    A.spring("CA_PotBalanceSpring", "CA_PotSpringBase", (xm, ey, zs), "CA_PotBalanceCap", (xm, ey, zt), 1.25 - .125, .125, 12, {"cam": KP}, ends="closed")
+    A.touch("CA_PotBalanceSpring", "CA_PotBalanceCap", "平衡彈簧往上頂住蓋")
 
     # 回位凸輪片與鍋桿上的小板：只在鍋沒有自己退回時才拉（LMP p.155）
     # 小板的圓柱凸起在滾子軸線上：這裡離凸輪軸最近，鉤片整個迴轉都碰得到它，又不碰泵桿軸
@@ -722,7 +908,7 @@ def _brackets(A):
         g.ex("x", g.hull_circles([(ym, z0 + .62, .62), (*PP, .70), (*MP, .76), (ym, ztop - .62, .62)]), mx - .30, mx + .30),
         xcyl(PP, *MID_ARM, .74), xcyl(MP, *MID_ARM, .82),
         # 左端臂
-        g.ex("x", g.thick([(ym + .1, zb - .75), (MP[0] - 1.2, (zb + MP[1]) / 2 + .2), MP], [1.5, 1.15, 1.2]), END_ARM[0] + .12, END_ARM[1] - .12),
+        g.ex("x", g.bow([(ym + .1, zb - .95), (3.60, 38.10), (MP[0] - .60, 39.55), MP], [1.5, 1.15, 1.1, 1.2]), END_ARM[0] + .12, END_ARM[1] - .12),      # 下垂，讓開保持桿有肩螺絲往左的抽出路徑
         xcyl(MP, *END_ARM, .82)],
         (xf, y1, (z0 + zt) / 2),
         # 只在上緣開一個長窗，其餘是整片腹板（C52 p.102 A-735）
@@ -772,11 +958,20 @@ def _brackets(A):
 
 # ── 泵桿、柱塞、泵彈簧 ───────────────────────────────────────
 LATCH_X = (DV.LATCH_CAM_X[0] - .063, DV.LATCH_CAM_X[0] + .034, P.CAM_X[8][0] - .030)    # 扣件 BB-210：轂左面、尖端左面、右面。尖端走泵凸輪右面與鍋凸輪輪緣左面之間的縫
-LATCH_R = DV.LATCH_CAM_R + .012         # 扣件扳下、滾子在凸輪高處時，尖角離凸輪軸的距離（C-807 上緣再高 .012）
+LATCH_R = DV.LATCH_CAM_R + .012         # 扣件扳下、滾子在凸輪高處時，尖角離凸輪軸的距離（B-898 上緣再高 .012）
 
 
 LATCH_PV = (K.PUMP.ROLL[0] + .35, K.PUMP.ROLL[1] + 1.72)        # 扣件樞軸（滾子臂右面、滾子上方）
 LATCH_TIP = (2.12, .16)                 # 尖角在扣件上的位置：沿桿、橫向
+
+
+def latch_outline(a0, e=0.0):
+    """泵桿扣件凸輪 B-898（10 的 latch_cam）上半的輪廓 (Y, Z)：a0 為後緣的世界方位（度），e 為外擴的間隙。前緣上角斜切。"""
+    r = DV.LATCH_CAM_R
+    a1 = a0 + math.degrees(DV.LATCH_CAM_W / r)
+    ab, s = a1 - math.degrees(DV.LATCH_CAM_BEVEL / r), math.degrees(e / r)
+    pt = [(r + e, a) for a in np.linspace(a0 - s, ab, 40)] + [(r - .35 + e, a1 + s), (5.0, a1 + s)] + [(5.0, a) for a in np.linspace(a1, a0 - s, 12)]
+    return np.array([(AY + q * math.cos(math.radians(a)), AZ + q * math.sin(math.radians(a))) for q, a in pt])
 
 
 def _latch_down():
@@ -788,7 +983,7 @@ def _latch_down():
 def latch(t, down=True):
     """快速落下扣件的姿態覆寫值 {物件: {通道: 值}}（情境檢查用，可傳給 A.fk／collide 的 over）。
 
-    down＝False：停放（空的覆寫）。down＝True：扣件扳下；t 為凸輪角，C-807 在扣件下面時泵桿、柱塞桿、柱塞都停在被撐住的位置。
+    down＝False：停放（空的覆寫）。down＝True：扣件扳下；t 為凸輪角，B-898 在扣件下面時泵桿、柱塞桿、柱塞都停在被撐住的位置。
     """
     if not down:
         return {}
@@ -798,14 +993,12 @@ def latch(t, down=True):
     d, f = np.array((math.cos(qd), math.sin(qd))), np.array((-math.sin(qd), math.cos(qd)))
     end = np.concatenate([np.linspace(a, b, 400) for a, b in ((LATCH_TIP, (2.12, -.02)), ((2.12, -.02), (1.72, -.26)))])      # 扣件前端的輪廓（沿桿、橫向）
     end = np.array(LATCH_PV) + end[:, :1] * d + end[:, 1:] * f
-    a0 = DV.LATCH_CAM_AZ - DV.LATCH_CAM_T + t
+    face = latch_outline(DV.LATCH_CAM_AZ - DV.LATCH_CAM_T + t)
 
     def held(a):
-        """泵桿轉到 a 時扣件前端會不會進到 C-807 裡。"""
+        """泵桿轉到 a 時扣件前端會不會進到 B-898 裡。"""
         s, c = math.sin(math.radians(a)), math.cos(math.radians(a))
-        v = (end - PP) @ np.array(((c, s), (-s, c))) + PP - K.AX
-        az = (np.degrees(np.arctan2(v[:, 1], v[:, 0])) - a0) % 360
-        return bool(((az <= math.degrees(2.4 / DV.LATCH_CAM_R)) & (np.hypot(*v.T) < DV.LATCH_CAM_R)).any())
+        return bool(_inside((end - PP) @ np.array(((c, s), (-s, c))) + PP, face).any())
     lv = M.lever(t)
     if not held(lv):
         return o
@@ -827,6 +1020,8 @@ def latch(t, down=True):
     T, q, _ = retain_swing()
     o.update({"CA_PumpLever": {"rx": lo}, "CA_Plunger": {"z": z - z0}, "CA_PlungerRod": {"rx": K.wrap(r - r0) - lo},
               "CA_PumpRetainRod": {"rx": float(np.interp(t, T, q, 0, 0)) - lo}})
+    d0, dr = _plunge()                                              # 熔鉛跟著被撐住的柱塞
+    o.update({"CA_MetalBath": {"key:plunge": (d0 - z) / dr}, "CA_MetalFlow": {"key:plunge": (d0 - z) / dr, "key:cast": 0.0}})
     return o
 
 
@@ -841,12 +1036,12 @@ def _pump(A, cr):
     fork = lambda x: g.ex("x", g.thick([mid, pn], [1.0, .95]), *x)
     rx = (P.CAM_X[7][0] + .01, P.CAM_X[7][0] + .23)             # 滾子臂：薄，讓滾子同時壓在凸輪本體與右半的凸輪片上
     web = g.ex("x", g.thick([on(2.0), on(Lp - 2.4)], [.45, .40]), -7, -3)
-    lt, qd = np.array(LATCH_PV), _latch_down()                  # 快速落下扣件的樞軸、扳下的方位：凸輪面一降，扣件就壓在 C-807 上
+    lt, qd = np.array(LATCH_PV), _latch_down()                  # 快速落下扣件的樞軸、扳下的方位：凸輪面一降，扣件就壓在 B-898 上
     dn, fr = np.array((math.cos(qd), math.sin(qd))), np.array((math.sin(qd), -math.cos(qd)))
     stop = lt + dn * .30 + fr * (.26 + .002 + .13)              # 止擋凸台：片的推力會把扣件往前推，由它擋住
     lev = [xcyl(PP, -5.72, -3.95, .86), g.ex("x", g.thick([PP, on(4), mid], [1.3, 1.05, .9]), xl[0], xr[1]),
            fork(xl), fork(xr), xcyl(pn, *xl, .52), xcyl(pn, *xr, .52),
-           g.ex("x", g.thick([PP, (rl[0] + .4, rl[1] + 2.0), rl], [1.2, .95, .95]), *rx), xcyl(lt, rx[0] + .05, LATCH_X[0] + .05, .36)]
+           g.ex("x", g.bow([PP, (rl[0] + .4, rl[1] + 2.0), rl], [1.2, .95, .95]), *rx), xcyl(lt, rx[0] + .05, LATCH_X[0] + .05, .36)]
     it = A.add("CA_PumpLever", lev, (-5, *PP), parent="CA_PumpBracket", cast=dict(fillet=.18, round_=.07, voxel=.075),
                minus=[g.cut(web, g.box(xl[0] + .30, xr[1] - .30, -30, 30, 20, 60))])
     A.cut(it, xhole(PP, -7, -3, .502, 36), xhole(pn, -6, -3, .252, 28), g.box(xl[1], xr[0], pn[0] - 1.2, pn[0] + 1.3, pn[1] - 1.5, pn[1] + 1.2),
@@ -898,15 +1093,19 @@ def _pump(A, cr):
 
 
 # ── 泵桿保持桿（EP31 步驟 55、Fig. 4 #2–5、Fig. 2 #6；C52 p.103 B-915）──────
-# 凸輪面在高處時，桿的缺口肩坐在支撐螺絲尖上，泵桿掉不下來；C-807 的前緣推開靴，桿往前離開螺絲，泵桿才落下。
+# 凸輪面在高處時，桿的缺口肩坐在支撐螺絲尖上，泵桿掉不下來；B-898 的前緣推開靴，桿往前離開螺絲，泵桿才落下。
 # 泵桿抬回後，小彈簧把桿往後拉回螺絲上方。位置由 EP31 Fig. 4 量得，整支往後移 .35 讓開鍋桿軸。
 RR_P = (2.65, 38.95)                    # 上端樞軸（在泵桿上）
 RR_X = (-5.16, -4.97)                   # 桿身：夾在泵桿的槽裡，右面讓開眼螺栓
 RR_FX = (LATCH_X[1], LATCH_X[2] - .01)  # 靴的折彎段：走泵、鍋兩凸輪之間的縫，與扣件同一道
 RR_FOOT = (3.15, 2.48, 2.00)            # 桿腳：後緣、缺口直面、前緣的 Y
-RR_Z = P.BASE_TOP + .35                 # 托板頂面
+_xr = sum(RR_X) / 2
+RR_PLATE = [(_xr - 1.05, .28), (_xr + .90, .28), (_xr + .90, 1.78), (_xr + .345, 2.24), (_xr + .345, 3.74), (_xr - .42, 3.74), (_xr - .55, 2.30), (_xr - 1.05, 1.60)]      # 托板外形：三個螺絲耳（C52 p.102）；右後角讓開彈簧座的柱
+RR_HOLES = ((_xr - .72, .82), (_xr, 3.46), (_xr + .60, 1.20))
+RR_Z = PSB_Z + .35                     # 托板頂面（托板坐在鍋平衡彈簧座 CA_PotSpringBase 上）；Fig. 2 的桿腳讀得 Z 16.7 C
 RR_SHO, RR_TOE = RR_Z + .38, RR_Z - .10         # 肩、腳尖的高度
 RR_SCR = (RR_FOOT[1] + .25, RR_SHO - .015)      # 支撐螺絲中心 Y、尖端 Z；「剛好自由」
+RR_PIN = .105                           # 支撐螺絲 B-900 上段光桿的半徑（C52 p.102 照片，以螺紋 5/16 為比例尺）
 RR_BODY = [(3.15, RR_SHO), (3.25, 21.2), (3.25, 33.0), (3.18, 33.4), (3.18, 35.8), (3.30, 36.3)] + \
     [(RR_P[0] + .68 * math.cos(q), RR_P[1] + .68 * math.sin(q)) for q in np.radians(np.arange(-5, 186, 10))] + \
     [(1.95, 36.3), (2.56, 35.6), (2.56, 33.0), (1.90, 32.5), (1.90, 21.2), (RR_FOOT[2], RR_TOE), (RR_FOOT[1], RR_TOE), (RR_FOOT[1], RR_SHO)]
@@ -929,24 +1128,19 @@ def _dense(poly, d=.03):
 
 
 def _retain_need(t, shoe, foot, e=.004):
-    """凸輪角 t 時，靴（C-807）與桿腳（螺絲）各自要求桿往前擺的最小角度（度，相對垂直的靜止位置）。"""
+    """凸輪角 t 時，靴（B-898）與桿腳（螺絲）各自要求桿往前擺的最小角度（度，相對垂直的靜止位置）。"""
     lv = K.PUMP.lever(t)
     pv = np.array(K.rot(RR_P, lv, PP))
     a0 = DV.LATCH_CAM_AZ - DV.LATCH_CAM_T + t
-    a1, r1 = a0 + math.degrees(2.4 / DV.LATCH_CAM_R), DV.LATCH_CAM_R + e
     mv = lambda m, q: (m - RR_P) @ np.array(((math.cos(q), math.sin(q)), (-math.sin(q), math.cos(q)))) + pv
-    arc = np.linspace(math.radians(a0), math.radians(a1), 60)
-    edge = [(r, math.radians(a)) for a in (a0, a1) for r in np.linspace(5.0, r1, 40)] + [(r1, a) for a in arc]
-    cam = np.array([(AY + r * math.cos(a), AZ + r * math.sin(a)) for r, a in edge])
-    y0, y1, zt = RR_SCR[0] - .15625 - 1.5 * e, RR_SCR[0] + .15625 + e, RR_SCR[1] + 1.5 * e
+    poly = latch_outline(a0, e)
+    cam = _dense(poly)
+    y0, y1, zt = RR_SCR[0] - RR_PIN - 1.5 * e, RR_SCR[0] + RR_PIN + e, RR_SCR[1] + 1.5 * e
     scr = np.array([(y, zt) for y in np.linspace(y0, y1, 12)] + [(y0, z) for z in np.linspace(RR_Z, zt, 12)])
     ds, body = _dense(shoe), _dense(foot)
 
     def hit_cam(q):
-        m = mv(ds, q)
-        v = m - (AY, AZ)
-        r, a = np.hypot(*v.T), (np.degrees(np.arctan2(v[:, 1], v[:, 0])) - a0) % 360
-        return bool(((r < r1) & (r > 5.0) & (a < a1 - a0)).any() or _inside(cam, mv(np.asarray(shoe, float), q)).any())
+        return bool(_inside(mv(ds, q), poly).any() or _inside(cam, mv(np.asarray(shoe, float), q)).any())
 
     def hit_scr(q):
         m = mv(body, q)
@@ -965,21 +1159,25 @@ def _retain_need(t, shoe, foot, e=.004):
 
 
 def retain_swing(step=.5):
-    """整個循環的擺角 [(t, 度)]，負＝桿腳往前。桿被推開後由彈簧拉回，最快每度凸輪角 1 度。"""
+    """整個循環的擺角 [(t, 度)]，負＝桿腳往前。
+
+    只由接觸決定：靴碰到 B-898 前緣才開始推開；片離開後彈簧把桿拉回，桿腳靠在支撐螺絲側面；泵桿抬高到肩過了螺絲頂，彈簧立刻把它拉回螺絲上方。
+    """
     T = np.arange(110, 200.01, step)
     N = np.array([_retain_need(t, RR_SHOE, RR_BODY) for t in T])
     k = int(np.argmax(N[:, 1] > .2))                                # 桿腳第一次需要離開螺絲：那時靴一定要已經把桿推開
     assert N[k, 0] >= N[k, 1], f"泵桿開始落下（{T[k]}°）時保持桿還沒被推開：{N[k]}"
+    # 節點之間是直線內插：已經推開以後，每個節點取前後一步內需要的最大角度，內插值才不會比需要的小（桿腳越過螺絲頂的瞬間在兩節點之間）
+    F = np.arange(130, 200.01, .1)
+    need = np.array([max(_retain_need(t, RR_SHOE, RR_BODY)) for t in F])
     q = N.max(1)
-    for i in range(1, len(q)):
-        q[i] = max(q[i], q[i - 1] - 1.0 * step)
-    for i in range(len(q) - 2, -1, -1):                             # 靴一被碰到就推開：同樣限制斜率
-        q[i] = max(q[i], q[i + 1] - 1.0 * step)
+    for i in np.flatnonzero(T >= 130.5):
+        q[i] = max(q[i], need[abs(F - T[i]) < step + 1e-6].max())
     return T, -q, N
 
 
 def _retain(A, it, xl, xr):
-    base = "FR_Base"
+    base = "CA_PotSpringBase"
     T, q, _ = retain_swing()
     x0, x1 = RR_X
     xs = np.unique(np.concatenate([KP, T]))
@@ -999,36 +1197,44 @@ def _retain(A, it, xl, xr):
     A.screw("CA_Screw", .25, .37, (x1 + .19, 2.52, 32.03), (-1, 0, 0), "fil", through=[sh], into=rod, parent=rod)
     for y, z in ((2.22, 32.27), (2.80, 31.79)):
         A.pin("CA_PumpRetainShoePin", .125, (x1 + .185, y, z), (x0 + .01, y, z), through=[sh, rod], parent=rod, fit=.0005)
-    # 開槽托板 B-904、襯套 B-899、支撐螺絲 B-900、鎖緊螺帽 E-2720；底座台面在下方開窗
+    # 開槽托板 B-904（三個螺絲耳，C52 p.102）、襯套 B-899、支撐螺絲 B-900、鎖緊螺帽 E-2720；彈簧座在下方開窗
     xm, (ys, zt) = (x0 + x1) / 2, RR_SCR
-    slot = g.box(x0 - .03, x1 + .03, .64, RR_FOOT[1] + .004, P.BASE_TOP - 9, RR_Z + 1)
-    pl = g.cut(g.ex("z", g.rrect(xm - .95, .38, xm + .72, 3.70, .18), P.BASE_TOP, RR_Z), slot)
-    A.cut(base, g.ex("z", g.rrect(xm - .42, .56, xm + .42, 3.20, .20), P.BASE_TOP - 4.2, P.BASE_TOP + .3))
-    A.cut(base, g.box(xm - .97, xm + .74, .36, 3.72, P.BASE_TOP, P.BASE_TOP + .3))
-    pl = A.add("CA_PumpRetainBracket", pl, (xm, 2.2, P.BASE_TOP), parent=base, bevel=.015)
-    bu = g.turned((xm, ys, RR_Z), (0, 0, -1), [(0, .235), (.35, .235), (.35, .33), (.70, .28), (1.05, .24)], 32)
+    slot = g.box(x0 - .03, x1 + .03, .50, RR_FOOT[1] + .004, PSB_Z - 9, RR_Z + 1)
+    pl = g.cut(g.ex("z", g.fillet(g.ccw(RR_PLATE), .16), PSB_Z, RR_Z), slot)
+    A.cut(base, g.ex("z", g.rrect(xm - .42, .42, xm + .42, 3.18, .20), PSB_Z - 4.2, PSB_Z + .1))
+    A.cut("FR_Base", g.hole((xm, ys, 12.6), (xm, ys, 16.4), .50, 40))        # 圓筒喇叭口開一個直徑 1 的通孔：支撐螺絲與螺帽由下面調
+    pl = A.add("CA_PumpRetainBracket", pl, (xm, 2.2, PSB_Z), parent=base, bevel=.015)
+    bu = g.turned((xm, ys, RR_Z), (0, 0, -1), [(0, .220), (RR_Z - PSB_Z + .003, .220),(RR_Z - PSB_Z + .003, .33), (.95, .33), (1.90, .24)], 32)       # Fig. 4：下段收細，穿過窗口往下
     bu = g.cut(bu, g.hole((xm, ys, 30), (xm, ys, 10), .158, 24), slot)
-    A.cut(pl, g.hole((xm, ys, 30), (xm, ys, 10), .236, 32))
+    A.cut(pl, g.hole((xm, ys, 30), (xm, ys, 10), .223, 32))                  # 與桿腳的槽之間留 .023 的壁
     bu = A.add("CA_PumpRetainBushing", bu, (xm, ys, RR_Z), parent=pl, bevel=0)
-    zh = RR_Z - 1.05 - .62
-    A.screw("CA_PumpRetainSupportScrew", .3125, zt - zh, (xm, ys, zh), (0, 0, 1), "hex", parent=bu, hh=.21, hd=.50)
-    A.add("CA_PumpRetainSupportNut", nut_mesh(.3125, .125, .50).move(xm, ys, RR_Z - 1.055 - .125), (xm, ys, RR_Z - 1.18), parent=bu, bevel=0)
-    for x, y in ((xm - .72, .95), (xm - .72, 3.35), (xm + .55, 3.42)):      # F-810
-        A.screw("CA_Screw", .25, .625, (x, y, RR_Z), (0, 0, -1), "fil", through=[pl], into=base, parent=pl)
-    # 回位彈簧 G-183：桿左面的柱 D-1031 → 底座後方的眼 F-6746，把桿往後拉
-    # 彈簧鉤在 X 與彈簧軸所在的面內，所以兩端都是垂直於 X 的眼片
-    a, b = np.array((x0 - .30, 3.02, 23.2)), np.array((x0 - .30, 6.85, 19.45))
-    w = (b - a) / np.linalg.norm(b - a)
-    po = a - w * .16
-    post = g.union(g.turned((x1 - .02, *po[1:]), (-1, 0, 0), [(0, .092), (x1 - x0 - .02, .092), (x1 - x0 - .02, .15), (x0 - a[0] + .22 - .08, .15), (x0 - a[0] + .22, .11)], 24),
-                   g.ex("x", g.hull_circles([(*po[1:], .13), (*a[1:], .10)]), a[0] - .04, a[0] + .04))
-    A.add("CA_PumpRetainSpringPost", g.cut(post, xhole(a[1:], a[0] - .3, x0 - .02, .040, 16)), po, parent=rod, bevel=0)
-    A.cut(rod, g.hole((x0 - 1, *po[1:]), (x1 + 1, *po[1:]), .0925, 24))
-    A.add("CA_PumpRetainSpringEye", g.union(g.rod([b + (0, .13 * math.cos(w), .13 * math.sin(w)) for w in np.radians(np.arange(-90, 256, 15))], .05, 0, 12),
-                                            g.cyl((b[0], b[1], P.BASE_TOP + .002), (b[0], b[1], b[2] - .10), .055, 16), g.cyl((b[0], b[1], P.BASE_TOP), (b[0], b[1], P.BASE_TOP + .06), .13, 20),
-                                            g.cyl((b[0], b[1], P.BASE_TOP - .5), (b[0], b[1], P.BASE_TOP + .01), .09, 16)), b, parent=base, bevel=0)
-    A.cut(base, g.hole((b[0], b[1], P.BASE_TOP - .55), (b[0], b[1], P.BASE_TOP + .1), .092, 16))
-    A.spring("CA_PumpRetainSpring", rod, a, base, b - w * .053, .330, .045, 66, {"cam": xs}, ends="hook")
+    zh = zt - 3.0                                                           # 頭下長約 3.0：下段 1.35 有牙，上段是細光桿（C52 p.102）
+    sc = g.union(g.nut_ring((xm, ys, zh), (0, 0, -1), .1, .21, .25), g.turned((xm, ys, zh - .02), (0, 0, 1), [(0, .15625), (1.33, .15625), (1.37, RR_PIN), (3.0, RR_PIN), (3.02, RR_PIN - .015)], 24))
+    sc = A.add("CA_PumpRetainSupportScrew", sc, (xm, ys, zh), parent=bu, bevel=0, kind="screw", axis=(0, 0, -1))
+    A.add("CA_PumpRetainSupportNut", nut_mesh(.3125, .125, .50).move(xm, ys, RR_Z - 1.905 - .125), (xm, ys, RR_Z - 2.03), parent=sc, bevel=0)
+    for x, y in RR_HOLES:                   # F-810 1/4-24×1 3/8 六角頭（C52 p.155）
+        A.screw("CA_Screw", .25, 1.375, (x, y, RR_Z), (0, 0, -1), "hex", through=[pl], into=base, parent=pl, hh=.25, hd=.4375)
+    # 回位彈簧 G-183：桿左面的柱 D-1031 → 彈簧座後方的眼 F-6746（EP31 步驟 55：接到 Pot Balance Spring Base），把桿往後拉
+    # 彈簧夠陡（Z 分量 > .9），兩端的鉤在 YZ 面內：上端勾住柱的縮頸，下端勾住橫向的環
+    xh, rn, rw, dw = x0 - .30, .045, .045, .045
+    zb = PSB_TAIL
+    pn, tw = np.array((xh, 3.00, 22.50)), np.array((xh, 5.20, zb + .43))          # 柱心、環頂的線中心
+    w = (tw - pn) / np.linalg.norm(tw - pn)
+    assert abs(w[2]) > .9, "保持桿彈簧太斜，兩端的鉤會轉到水平面"
+    a, b = pn - w * (dw / 2 + rn + .008), tw + w * (dw / 2 + rw + .006)
+    hx = x1 - xh - .02                      # 縮頸中心；縮頸兩側各留 .21 給彈簧圈（外徑 3/8）
+    post = g.turned((x1 - .02, *pn[1:]), (-1, 0, 0), [(0, .092), (x1 - x0 - .02, .092), (x1 - x0 - .02, .125), (hx - .23, .125), (hx - .21, rn), (hx + .21, rn),
+                                                     (hx + .23, .135), (hx + .32, .135), (hx + .34, .12)], 28)
+    A.add("CA_PumpRetainSpringPost", g.cut(post, g.box(xh - 1, xh - .28, pn[1] - .018, pn[1] + .018, pn[2] - .3, pn[2] + .3)), pn, parent=rod, bevel=0)      # 有槽圓頭、頭下縮頸
+    A.cut(rod, g.hole((x0 - 1, *pn[1:]), (x1 + 1, *pn[1:]), .0925, 24))
+    c, bx, by = tw - (0, 0, .13), tw[0], tw[1]
+    A.add("CA_PumpRetainSpringEye", g.union(g.rod([c + (.13 * math.cos(q), 0, .13 * math.sin(q)) for q in np.radians(np.arange(-90, 256, 15))], rw, 0, 12),
+                                            g.cyl((bx, by, zb + .002), (bx, by, c[2] - .10), .055, 16), g.cyl((bx, by, zb), (bx, by, zb + .06), .13, 20),
+                                            g.cyl((bx, by, zb - .40), (bx, by, zb + .01), .09, 16)), c, parent=base, bevel=0)
+    A.cut(base, g.hole((bx, by, zb - .45), (bx, by, zb + .1), .092, 16))
+    sp = A.spring("CA_PumpRetainSpring", rod, a, base, b, .330, dw, 66, {"cam": xs}, ends="hook")
+    A.snap(sp, g.spring_unhook(a, b, .330, .88))
+    A.out(sp, g.basis(b - a)[:, 0])
 
 
 def _pump_spring(A, lev):
@@ -1042,14 +1248,14 @@ def _pump_spring(A, lev):
     xa, (yt, zt) = (XSPR + .37, XSPR + .69), (YSPR, PP[1] + 1.0)
     arm = g.thick([PP, (PP[0] - 2.3, PP[1] + .15), (PP[0] - 4.4, PP[1] + .95), (PP[0] - 6.1, PP[1] + 1.42), (PP[0] - 7.4, PP[1] + 1.32), (yt + 1.3, zt + .05), (yt, zt)],
                   [1.35, 1.25, 1.1, .95, .75, .55, .44], [0, 4, 4, 4, 3, 3, 0])
-    s = g.union(xcyl(PP, xa[1] - 1.75, xa[1], .80), g.ex("x", arm, *xa),
+    s = g.union(xcyl(PP, xa[1] - .96, xa[1], .80), g.ex("x", arm, *xa),                   # 轂在凸輪 10 的止動爪右側，整支才能往後退出
                 g.turned((xa[0] + .05, yt, zt), (-1, 0, 0), [(0, .17), (.42 - .165, .17), (.42 - .14, .14), (.42 + .14, .14), (.42 + .165, .17), (.63, .17)], 24))
     sl = A.add("CA_PumpSpringLever", g.cut(s, xhole(PP, 0, 8, .502, 36)), (xa[0], *PP), parent=sh, bevel=.03)
-    A.cut(col, g.ex("y", g.rrect(xa[0] - .10, zt - 1.35, xa[1] + .30, zt + 1.35, .18), CY1 - 1.4, CY1 + .6))       # 立柱後壁的窗
+    A.cut(col, g.ex("y", g.rrect(xa[0] - .68, zt - 1.35, xa[1] + .30, zt + 1.35, .18), CY1 - 1.4, CY1 + .6))       # 立柱後壁的窗：寬到前端的橫銷也過得去
     d_, D = .225, 1.9375 - .225                                             # C52 Table 26：外徑 1 15/16、線徑 .225、44 圈
     p1 = np.array((XSPR, yt, zt + .14 + d_ / 2 + .011))
     # 彈簧與鉤桿共一條直線，由臂端斜向底座圓筒內的螺帽座：圓筒內壁比立柱靠左
-    zd, zu = P.BASE_TOP - 1.80, P.BASE_TOP - 2.90                           # 底座台面下緣、托架下緣
+    zd, zu = P.BASE_TOP - 2.70, P.BASE_TOP - 3.80                           # 托架座面、托架下緣：C-496（2 3/8 吋）的尖端要在立柱地腳螺栓（尖端約 Z 17.7）之下
     seat = np.array((*HOOK_XY, zu))
     w = (p1 - seat) / np.linalg.norm(p1 - seat)
     ax = np.cross((0, 1.0, 0), w)
@@ -1066,27 +1272,42 @@ def _pump_spring(A, lev):
     hk = A.add("CA_PumpSpringHook", g.rod(pts, r, 0, 20), c, parent="CA_PumpSpringNut", bevel=0)
     for q in (col, base):
         A.cut(q, g.hole(at(zd - .5), at(P.BASE_TOP + 1.6), .27, 28))
+    # 鉤桿下端斜在左後方：底座的孔往那邊拉長，立柱帶著鉤桿直直吊起時不會卡住
+    low = seat - w * 4.6
+    A.cut(base, g.extrude(g.hull_circles([(*at(P.BASE_TOP)[:2], .27), (*low[:2], .27)]), zd - .5, P.BASE_TOP + .1))
+    # 立柱底板的鑄孔（推定，C）：砂心要由這裡出來；泵彈簧與鉤桿比側壁的窗都長，也只能由這裡取出。讓開 (3.95, −1.75) 的地腳螺栓
+    A.cut(col, g.ex("z", g.rrect(XC + 1.05, -8.0, XC + 5.7, -2.62, .5), P.BASE_TOP - .3, P.BASE_TOP + 1.3))
     # 托架：兩腳鎖在台面下，中間橫樑下緣承住環形螺帽，一側往下彎的爪（C52 p.100 B-906）
+    # 長邊順著圓筒內壁的切線擺，螺絲、螺帽、托架才能直直往下拿出圓筒
     hx, hy = float(seat[0]), float(seat[1])
-    A.pad(base, (hx, hy, zd), (0, 0, -1), (3.5, 1.4), .4, sides=(1, 0, 0))
+    cx, cy = BASE.PED
+    tq = math.degrees(math.atan2(hx - cx, cy - hy))
+    turn, tx = lambda m: m.rot("z", tq, (hx, hy, 0)), np.array((math.cos(math.radians(tq)), math.sin(math.radians(tq)), 0))
+    A.pad(base, (hx, hy, zd), (0, 0, -1), (3.2, 1.4), 1.9, sides=tuple(tx))         # 台面厚 1.05，座往下凸出 1.65
     claw = g.thick([(hy - .30, zu + .35), (hy + 1.05, zu + .30), (hy + 1.55, zu - .35), (hy + 1.35, zu - 1.05), (hy + .85, zu - 1.25)], [.65, .62, .55, .45, .30], .5)
-    b = A.add("CA_PumpHookBracket", [g.box(hx - 1.62, hx + 1.62, hy - .52, hy + .52, zu, zu + .62), g.ex("x", claw, hx + .65, hx + 1.15)] +
-              [g.box(x - .42, x + .42, hy - .52, hy + .52, zu, zd + .05) for x in (hx - 1.2, hx + 1.2)],
+    b = A.add("CA_PumpHookBracket", [turn(m) for m in [g.box(hx - 1.50, hx + 1.50, hy - .50, hy + .50, zu, zu + .62), g.ex("x", claw, hx + .60, hx + 1.10)] +
+              [g.box(x - .40, x + .40, hy - .50, hy + .50, zu, zd + .05) for x in (hx - 1.1, hx + 1.1)]],
               (hx, hy, zd), parent=base, cast=dict(fillet=.12, round_=.06, voxel=.055))
-    A.cut(b, g.box(hx - 3, hx + 3, hy - 2, hy + 2, zd, zd + .5), g.hole(seat - w * .4, seat + w * .02, .62, 36), g.hole(seat - w, seat + w * 2, .25, 28))
-    for x in (hx - 1.2, hx + 1.2):
-        A.screw("CA_Screw", .375, 2.375, (x, hy, zu + .10), (0, 0, 1), "hex", through=[b], into=base, parent=b, hh=.25, spot=.8)
+    A.cut(b, g.box(hx - 3, hx + 3, hy - 3, hy + 3, zd, zd + .5), g.hole(seat - w * .4, seat + w * .02, .62, 36), g.hole(seat - w, seat + w * 2, .25, 28))
+    for s in (-1.1, 1.1):
+        A.screw("CA_Screw", .375, 2.375, (hx + s * tx[0], hy + s * tx[1], zu + .10), (0, 0, 1), "hex", through=[b], into=base, parent=b, hh=.25, spot=.8)
     # 環形螺帽：頂端圓柱有牙，下接長環當手把
     B = np.stack([ax, np.cross(-w, ax), -w], 1)                             # 局部 z 沿桿往下、x 為環寬
     loop = lambda *cs, t: g.extrude(g.hull_circles(cs), -t, t).xf(np.stack([ax, -w, np.cross(ax, -w)], 1), seat)
     nut = g.cut(g.union(g.turned(seat + w * .017, -w, [(0, .50), (.05, .55), (.40, .55), (.46, .44), (1.55, .44)], 36), loop((0, 1.5, .52), (0, 6.6, 1.0), t=.19)),
                 loop((0, 1.75, .28), (0, 6.6, .68), t=1), g.hole(seat + w, seat - w * 1.8, r + .001, 24))
-    A.add("CA_PumpSpringNut", nut, seat, B, parent=b, bevel=0)
-    A.spring("CA_PumpSpring", sl, p1, hk, p0, D, d_, 44, {"cam": KP}, ends="hook")
+    A.out(A.add("CA_PumpSpringNut", nut, seat, B, parent=b, bevel=0), -w)           # 螺帽、托架都沿鉤桿往下退出
+    A.out(b, -w)
+    sp = A.spring("CA_PumpSpring", sl, p1, hk, p0, D, d_, 44, {"cam": KP}, ends="hook")
+    A.snap(sp, g.spring_unhook(p1, p0, D, .90))
+    # 側壁的窗都比彈簧、鉤桿短：立柱吊離底座後，移到環板中央的開口，再由底板鑄孔往下拿
+    A.route(hk, [tuple(-w * .6), (1.7, -2.3, 0), (0, 0, -1)])
+    A.route(sp, [(0, 0, -.9), (1.4, -2.2, 0), (0, 0, -1)])       # 先往下，撥開的鉤圈離開彈簧桿的橫銷再橫移
+    A.touch("CA_PumpSpring", "CA_PumpSpringHook", "彈簧下端的鉤掛在調整鉤桿上")
     # 固定螺絲：泵桿（BB-244）與彈簧桿（A-56）鎖在下軸上
     A.screw("CA_Screw", .3125, .625, tuple(np.array((-4.85, *PP)) + _n(35) * .90), -_n(35), "hex", through=[], into=sh, parent=lev, hh=.20, spot=.5)
     A.cut(lev, g.hole(np.array((-4.85, *PP)) + _n(35) * .2, np.array((-4.85, *PP)) + _n(35) * .92, .158, 20), g.hole(np.array((-4.85, *PP)) + _n(35) * .90, np.array((-4.85, *PP)) + _n(35) * 1.5, .32, 24))
-    _setscrew(A, .25, .625, (xa[1] - 1.1, *PP), .5, _n(60), sl)
+    _setscrew(A, .25, .625, (xa[1] - .62, *PP), .5, _n(60), sl)
 
 
 def _n(a):
@@ -1115,8 +1336,9 @@ def _mold_lever(A):
     A.drive(it, "rx", "cam", M.lever, KS)
     A.turn(it, XAX)
     rx = (-1.64, -.895)
-    pin = g.union(xcyl(r0, rx[0] - .015, rx[1] + .005, .3105, n=28), xcyl(r0, rx[1], x1 + .3, .25, n=28), g.nut_ring((x1 + .001, *r0), XAX, .249, .28, .38))
+    pin = g.union(xcyl(r0, rx[0] - .015, rx[1] + .005, .3105, n=28), xcyl(r0, rx[1], x1 + .3, .25, n=28))
     p = A.add("CA_MoldCamRollPin", pin, (-1, *r0), None, it, bevel=0)
+    A.out(A.add("CA_MoldCamRollNut", g.cut(g.nut_ring((x1 + .001, *r0), XAX, .249, .28, .38), xhole(r0, x1 - .1, x1 + .5, .254, 40)), (x1, *r0), None, p, bevel=0), XAX)
     r = A.add("CA_MoldCamRoll", g.cut(xcyl(r0, *rx, M.ROLL_R, ch=.02), xhole(r0, -3, 0, .3125, 28)), (sum(rx) / 2, *r0), None, p, bevel=0)
     A.drive(r, "rx", "cam", lambda t: K.spin(9, t), SPIN)
     A.turn(r, XAX)
@@ -1125,8 +1347,8 @@ def _mold_lever(A):
         A.touch(q, "CA_MoldCamRoll", "溝槽帶動滾子", .05)
     # 手柄：由上轂往上伸，手動推模滑座
     a, b = np.array((-1.05, MP[0] - .15, MP[1] + .80)), np.array((-1.05, MP[0] - 1.5, MP[1] + 5.2))
-    A.add("CA_MoldCamLeverHandle", g.turned(a, b - a, [(0, .19), (.6, .19), (.62, .24), (3.2, .22), (3.3, .30), (4.3, .36), (4.55, .30), (4.62, .12)], 28),
-          a, None, it, bevel=0, handle=1)
+    A.out(A.add("CA_MoldCamLeverHandle", g.turned(a, b - a, [(0, .19), (.6, .19), (.62, .24), (3.2, .22), (3.3, .30), (4.3, .36), (4.55, .30), (4.62, .12)], 28),
+                a, None, it, bevel=0, handle=1), b - a)         # 旋在轂裡，沿柄的斜向旋出
     A.cut(it, g.hole(a - (b - a) * .02, a + (b - a), .192, 28))
 
 
@@ -1154,22 +1376,142 @@ def _nut(p, d, r=.45, h=.22, bore=.30):
     return g.union(g.nut_ring(p - d * .05, d, bore, h * .55 + .05, r), g.cyl(p - d * .05, p + d * h, r * .86, 28))
 
 
-CLIP_AT = 6                             # 軟管夾在軟管中心線上的位置（共 33 點，由噴口溫控盒往上數）：離盒頂約 3 吋（C52 p.80 比例）
+# 噴口溫控盒（EP31 Figs. 6、12，LINE49；segment2c §2-8）：斜 45 度掛在底座右臂前下緣，刻度面朝前上方
+BOX_C = np.array((31.20, -14.06, 18.88))                # 盒身中心
+BOX_H = np.array((2.10, .84, 1.68))                     # 半寬（沿 X）、半厚、半高（沿斜面往上）
+BOX_F = np.array([[1, 0, 0], [0, .5 ** .5, .5 ** .5], [0, -.5 ** .5, .5 ** .5]])        # 局部 x＝X、y＝盒背方向（後下）、z＝沿斜面往上（後上）
+LIP = (29.50, 31.00, -11.10, -10.35)                    # 夾座的 X 範圍、右臂前壁的前後面
+# 兩條軟管並行段的中線（盒 → 拱臂前面 → 立柱左前座下方、拱口後面 → 井），最後一欄是兩管的中心距
+HOSE = [(28.0, -14.66, 17.98, .66), (26.2, -14.05, 17.62, .66), (24.4, -13.8, 18.15, .58), (22.4, -13.45, 19.15, .46), (19.6, -12.95, 19.45, .46), (16.3, -12.05, 20.0, .46),
+        (14.0, -12.55, 19.55, .46), (11.6, -12.65, 19.10, .46), (10.0, -12.8, 18.1, .46), (8.6, -12.9, 17.05, .46), (6.9, -12.75, 16.75, .46), (5.4, -12.0, 16.7, .46), (4.2, -10.85, 16.3, .46),
+        (3.0, -10.3, 16.45, .46), (1.5, -9.9, 17.0, .46), (.35, -9.0, 18.1, .46), (-.4, -8.3, 19.8, .46), (-.68, -8.05, 21.0, .46)]
+# 井裡先從齊行桿右邊爬到桿子上面（桿子升到最高也碰不到），再往左跨過去：兩支長桿還裝著時，軟管就能往前拿（LMP p.389 先拆鍋、p.390 第 64 步才拆長桿）
+HOSE_BIG = [(-1.25, -7.65, 21.85), (-2.0, -7.3, 22.15), (-3.1, -6.7, 22.2), (-4.3, -5.75, 22.25), (-5.6, -4.7, 22.3), (-7.0, -3.5, 22.4), (-8.3, -2.6, 22.7), (-9.15, -1.95, 23.8), (-9.4, -1.95, 25.6), (-9.45, -2.1, 27.4), (-9.85, -2.55, 29.0), (-10.6, -3.15, 30.5), (-10.68, -3.5, 32.1)]     # 在左鍋腳內側爬升，過了鍋腳頂（Z 28.3）才往左接控制箱，軟管才能先往前拿
+HOSE_FINE = [(-.80, -8.05, 21.85), (-1.6, -8.0, 22.15), (-2.6, -7.75, 22.3), (-4.2, -7.5, 22.7), (-5.8, -7.6, 22.95), (-7.2, -7.8, 22.95), (-8.8, -8.2, 23.15), (-9.7, -8.4, 24.2)]       # 細管在前、粗管在後，同高跨過桿子（上面是右鍋腳的橫臂），再分開
+CLIP_AT = 1                             # 軟管夾夾在 HOSE 的第幾點：離盒約 3 吋（EP31 Fig. 12）
+
+
+def _spline(p, n=8):
+    """過各點的平滑曲線（弦長加權的 Hermite 分段）。"""
+    p = [np.asarray(q, float) for q in p]
+    d = [np.linalg.norm(b - a) for a, b in zip(p, p[1:])]
+    v = [(b - a) / k for a, b, k in zip(p, p[1:], d)]
+    t = [v[0]] + [(v[i] * d[i + 1] + v[i + 1] * d[i]) / (d[i] + d[i + 1]) for i in range(len(v) - 1)] + [v[-1]]
+    out = [p[0]]
+    for i, k in enumerate(d):
+        out += _bez([p[i], p[i] + t[i] * k / 3, p[i + 1] - t[i + 1] * k / 3, p[i + 1]], n + 1)[1:]
+    return out
+
+
+def _mouth_box(A, b, u1, eb):
+    """噴口溫控盒、夾座、標籤與兩條軟管。b＝電熱控制箱；u1＝粗管在控制箱的端點；eb＝細管在坩堝溫控器盒底的接頭。"""
+    base, (hx, hy, hz) = "FR_Base", BOX_H
+    W = lambda m: m.xf(BOX_F, BOX_C)
+    pt = lambda x, y, z: BOX_C + BOX_F @ np.array((x, y, z), float)
+    # 夾座：盒背的托板順著斜面往上，過盒角後折成 U 形，由下往上夾住前壁下緣，前面一支壓緊螺絲頂在座面上（EP31 Fig. 6、C52 p.80）
+    x0, x1, yf, yr = LIP
+    xm, zs = (x0 + x1) / 2, 21.50
+    A.pad(base, (xm, yf, zs), (0, -1, 0), (1.7, 1.0), .3, sides=(1, 0, 0))
+    A.cut(base, g.box(x0 - .10, x1 + .50, yr, -9.50, 19.8, 21.78))              # 壁後的鑄造圓角銑平，讓夾座後爪貼住壁背
+    q = lambda z: tuple(pt(0, hy + .093, z)[1:])
+    zk = (20.20 - q(0)[1]) / .5 ** .5                           # 夾座底板頂面 Z 20.29，前壁下緣最低 Z 20.35
+    br = g.union(g.ex("x", g.thick([q(-1.25), q(zk), (yr + .13, 20.20)], .18), x0, x1), g.box(x0, x1, yf - .36, yf - .10, 20.11, 21.95), g.box(x0, x1, yr + .003, yr + .27, 20.11, 21.62),
+                 g.cyl((xm, yf - .62, zs), (xm, yf - .2, zs), .36, 36))
+    br = A.add("CA_MouthThermostatBracket", br, (xm, yf, 20.3), parent=base, bevel=.02)
+    A.screw("CA_Screw", .375, .90, (xm, yf - .903, zs), (0, 1, 0), "hex", into=br, parent=br)
+    zt, dz = -1.24, np.array((0, 0, HOSE[0][3]))                # 左端面兩個接頭：下粗上細（C52 p.80、EP31 Fig. 12）
+    left = lambda z, r, h, bo, rc: g.union(_nut((-hx, 0, z), (-1, 0, 0), r, h, bo), g.cyl((-hx, 0, z), (-hx + .4, 0, z), rc, 24))
+    mt = A.add("CA_MouthThermostat", W(g.union(g.ex("y", g.rrect(-hx, -hz, hx, hz, .24), -hy + .10, hy), left(zt, .36, .20, .22, .30), left(zt + dz[2], .22, .20, .17, .21))), BOX_C, parent=br, bevel=.03, mat="SteelPaint")      # 照片裡是黑的
+    for x, z in ((xm - BOX_C[0] - .42, -.70), (xm - BOX_C[0] + .42, .55)):
+        A.screw("CA_Screw", .25, .50, pt(x, hy + .183, z), BOX_F @ np.array((0, -1.0, 0)), "fil", through=[br], into=mt, parent=br)
+    # 面板四角螺絲、圓刻度盤、水滴形指針（C52 p.80）：0 在上方，左（冷）右（熱）各 1–5
+    y1, X90 = -hy, [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+
+    def word(s, size, x, z):
+        tx = g.text_mesh(s, size, .02).xf(X90)
+        c = (tx.v.min(0) + tx.v.max(0)) / 2
+        return tx.move(x - c[0], y1 - .034, z - c[2])
+    ticks = [g.box(-.015, .015, y1 - .05, y1 - .03, .72, .80).rot("y", a) for a in range(-150, 151, 30)]
+    ticks += [word(str(abs(k)), .19, .95 * math.sin(math.radians(30 * k)), .95 * math.cos(math.radians(30 * k))) for k in range(-5, 6)]
+    ticks += [word("COLD", .13, -.44, -.36), word("HOT", .13, .44, -.36)]
+    disc = lambda r, rn, d: g.cut(g.cyl((0, y1 + .02, 0), (0, y1 - d, 0), r, 72), g.cyl((0, y1 + .3, -1.16), (0, y1 - .3, -1.16), rn, 40))        # 圓盤，下方收窄成一個凹口
+    m = g.union(
+        g.ex("y", g.rrect(-hx, -hz, hx, hz, .24), y1, y1 + .097), disc(1.12, .34, .035), g.cut(disc(1.12, .34, .05), disc(1.09, .37, .3)), *ticks,
+        g.ex("y", g.hull_circles([(0, 0, .24), (0, .64, .04)]), y1 - .16, y1 - .02), g.ex("y", g.hull_circles([(0, 0, .17), (0, -.54, .12)]), y1 - .16, y1 - .02),
+        g.turned((0, y1 - .15, 0), (0, -1, 0), [(0, .15), (.05, .15), (.08, .10)], 28))
+    corner = [(x, z) for x in (-hx + .24, hx - .24) for z in (-hz + .24, hz - .24)]
+    m = g.cut(m, *[g.hole((x, y1 - .3, z), (x, y1 + .5, z), .164 / 2 + .012, 20) for x, z in corner])     # 螺絲孔先鑽：之後再切一次會把下面分的面材質洗掉
+    m.m = [int(max(m.v[i, 1] for i in p) < y1 - .045 and min(m.v[i, 1] for i in p) > y1 - .06) for p in m.f]       # 刻度、數字與盤緣是白的（EP31 Fig. 12）
+    dl = A.add("CA_MouthThermostatDial", W(m), pt(0, y1, 0), parent=mt, bevel=0, handle=1, mat=["SteelPaint", "InkWhite"], legend="0 1–5 COLD HOT")
+    for x, z in corner:
+        A.screw("CA_Screw", .164, .50, pt(x, y1, z), BOX_F @ np.array((0, 1.0, 0)), "fil", into=mt, parent=dl)
+    # 右端面的 Micro-Therm 標籤：白底黑字，字沿盒的長邊（EP31 Fig. 6）；其餘小字看不清，沒有做
+    tx = g.text_mesh("MICRO THERM", .24, .008)
+    tx = tx.move(-(tx.v[:, 0].min() + tx.v[:, 0].max()) / 2, .16, .018)
+    lb = g.union(g.extrude(g.rrect(-1.05, -.46, 1.05, .46, .05), 0, .022), tx)
+    lb.m = [int(min(lb.v[i, 2] for i in p) > .0221) for p in lb.f]
+    A.add("CA_MouthThermostatLabel", W(lb.xf([[0, 0, 1], [0, -1, 0], [1, 0, 0]], (hx + .002, .08, 0))), pt(hx, .08, 0), parent=mt, bevel=0, mat=["KeyWhite", "InkBlack"], legend="MICRO THERM")
+
+    # 兩條軟管：先算並行段的中線與兩管的錯開方向（沿線平行輸送，不扭轉），再各自分出去
+    v1, v2 = pt(-hx - .205, 0, zt), pt(-hx - .205, 0, zt + dz[2])
+    mid = [(v1 + v2) / 2] + [np.array(p[:3]) for p in HOSE]
+    ln = _spline(mid)
+    e, off = (v2 - v1) / np.linalg.norm(v2 - v1), []
+    for i in range(0, len(ln)):
+        t = ln[min(i + 1, len(ln) - 1)] - ln[max(i - 1, 0)]
+        t /= np.linalg.norm(t)
+        e = e - t * float(e @ t)
+        e /= np.linalg.norm(e)
+        if i % 8 == 0:
+            off.append((e.copy(), t.copy()))
+    gap_ = [HOSE[0][3]] + [p[3] for p in HOSE]
+
+    def side(v, s):
+        """一條管的節點：接頭外 .5 吋與軟管夾前後 .7 吋是直的，不會擦到接頭與夾孔。"""
+        n = [m + o[0] * s * k / 2 for m, o, k in zip(mid, off, gap_)]
+        c, t = n[CLIP_AT + 1], off[CLIP_AT + 1][1]
+        return [v, v - (.25, 0, 0), v - (.5, 0, 0)] + n[2:CLIP_AT + 1] + [c + t * a for a in (-.7, -.3, .3, .7)] + n[CLIP_AT + 2:]
+    big, fine = side(v1, -1), side(v2, 1)
+    # 粗管：井 → 鍋底下方 → 鍋套左後側往上 → 控制箱右面
+    run = _spline(big + [np.array(p) for p in HOSE_BIG] + [u1 + (.40, 0, 0), u1 + (.20, 0, 0), u1 + (.004, 0, 0)])
+    L =lambda p: float(np.linalg.norm(np.diff(np.array(p), axis=0), axis=1).sum())
+    tc = A.add("CA_ThermostatConduit", _flex(run, .21, int(L(run) / .22), 12), v1, parent=b, bevel=0)
+
+    # 細管 F-7224：在鍋底下方分開，往左前上方接到坩堝溫控器盒底，最後一段隨鍋彎曲
+    fx = [np.array(p) for p in HOSE_FINE]
+
+    def thin(q):
+        w = lambda p: np.array((p[0], *K.rot(tuple(p[1:]), q, PV)))
+        lo = _spline(fine + fx)
+        d = (lo[-1] - lo[-2]) / np.linalg.norm(lo[-1] - lo[-2])
+        return _flex(lo + _bez([lo[-1], lo[-1] + d * 1.5, w(eb - (0, .05, 2.4)), w(eb - (0, 0, .62))], 16)[1:] + [w(eb - (0, 0, .205))], .16, int(L(lo) / .19) + 24, 12)
+    tn_ = A.add("CA_ThermostatConduit", thin(A0), v2, parent=tc, bevel=0)
+    A.shape(tn_, "lock", _loc(tn_, thin(0.0)))
+    A.drive(tn_, "key:lock", "cam", lambda t: 1 - POT.angle(t) / A0, KP)
+    # 軟管夾：兩半合起來夾住粗細兩條，中間一支螺絲（C52 p.80、EP31 Fig. 12）
+    i = CLIP_AT + 1
+    e, t = off[i]
+    w = gap_[i]
+    pm = mid[i] - e * w / 2
+    fr = np.stack([e, np.cross(t, e), t], 1)                    # 局部：x 由粗管到細管、z 沿管
+    bores = [g.cyl((0, 0, -1), (0, 0, 1), .218, 32), g.cyl((w, 0, -1), (w, 0, 1), .168, 32)]
+    xs = (.218 + w - .168) / 2
+    half = [A.add("CA_ConduitClip", g.cut(g.extrude(g.rrect(-.30, min(h, .01 * h / .27), w + .25, max(h, .01 * h / .27), .10 if abs(h) > .2 else .02), -.18, .18), *bores).xf(fr, pm), pm, parent=tc, bevel=.01) for h in (.27, -.27)]
+    A.screw("CA_Screw", .164, .47, pm + fr @ np.array((xs, .27, 0)), -fr[:, 1], "fil", through=[half[0]], into=half[1], parent=half[0], hd=.24)
 
 
 def _electric(A, ja):
-    top = ARMB + 2.10
+    top = ARM_TOP - .03                                         # 臂頂前段銑平，控制箱坐在上面
     y0 = AY - 15.6
     arm = "CA_MoldGearArm"
     # 電熱控制箱（EP31 Fig. 1 #9、C52 p.80）：圓角盒身坐在臂的平座上，前面是有鉸鏈與鎖的門
-    X0, X1, Y0, Y1, Z1 = -14.75, -12.15, y0, y0 + 4.0, top + 5.0
-    A.cut(arm, g.box(-15.0, -11.8, y0 - .75, y0 + 4.75, top - .03, top + 1))
+    X0, X1, Y0, Y1, Z1 = -14.60, -12.15, y0, y0 + 4.0, top + 5.0
+    A.cut(arm, g.box(-15.7, -11.8, y0 - .75, y0 + 4.75, top - .03, top + 1))
     s = np.array((X1, y0 + 2.4, top + 1.6))
-    u = np.array((X0, y0 + 2.4, top + 1.0))
-    F2 = np.array((0, -.70, 0))                                 # 細軟管與粗軟管並行，往前錯開
+    u = np.array((X1, y0 + 1.0, top + 1.10))                    # 噴口溫控盒來的粗軟管：也接在右面（C52 p.80），在鍋軟管的前下方
     body = g.ex("y", g.rrect(X0, top - .021, X1, Z1, .30), Y0, Y1)
     tabs = [g.box(-13.95, -12.95, a, b, top - .021, top + .13) for a, b in ((Y0 - .62, Y0 + .1), (Y1 - .1, Y1 + .62))]
-    b = A.add("CA_ControlBox", g.union(body, *tabs, _nut(s, (1, 0, 0)), _nut(u, (-1, 0, 0), .36, .20, .22)), (-13.45, y0 + 2, top), parent=arm, bevel=.03)
+    b = A.add("CA_ControlBox", g.union(body, *tabs, _nut(s, (1, 0, 0)), _nut(u, (1, 0, 0), .36, .20, .22)), (-13.45, y0 + 2, top), parent=arm, bevel=.03)
     for y in (Y0 - .36, Y1 + .36):
         A.screw("CA_Screw", .25, .50, (-13.45, y, top + .13), (0, 0, -1), "fil", through=[b], into=arm, parent=b, spot=.5)
     d0, d1 = Y0 - .14, Y0 - .003
@@ -1210,60 +1552,7 @@ def _electric(A, ja):
     A.shape(c, "lock", _loc(c, path(0.0)))
     A.drive(c, "key:lock", "cam", lambda t: 1 - POT.angle(t) / A0, KP)
 
-    # 噴口溫控盒（EP31 Fig. 6 #13、C52 p.80）：U 形托座鎖在底座左梁外側，刻度盤朝前
-    base, gx = "FR_Base", -15.6
-    bx0, bx1, by0, by1, bz0, bz1 = gx - 2.58, gx - .58, -8.0, -5.6, 14.2, 17.2
-    A.pad(base, (gx - .03, (by0 + by1) / 2 + .2, (bz0 + bz1) / 2), (-1, 0, 0), (2.0, 1.5), .4, sides=(0, 1, 0))
-    hy0, hy1 = by0 + .5, by1
-    br = g.union(g.box(gx - .28, gx - .032, hy0, hy1, bz0 - .16, bz1 + .16), g.box(gx - 2.1, gx - .1, hy0, hy1, bz0 - .16, bz0 - .003), g.box(gx - 2.1, gx - .1, hy0, hy1, bz1 + .003, bz1 + .16))
-    br = A.add("CA_MouthThermostatBracket", br, (gx, -6.6, 15.7), parent=base, bevel=.02)
-    for z in (bz0 + 1.1, bz1 - 1.1):
-        A.screw("CA_Screw", .3125, .75, (gx - .28, (hy0 + hy1) / 2, z), (1, 0, 0), "fil", through=[br], into=base, parent=br)
-    v = np.array((gx - 1.35, -6.4, bz1 + .16))
-    A.cut(br, g.hole(v - (0, 0, 1), v + (0, 0, 1), .42, 28), g.hole(v + F2 - (0, 0, 1), v + F2 + (0, 0, 1), .29, 28))
-    mt = A.add("CA_MouthThermostat", g.union(g.ex("y", g.rrect(bx0, bz0, bx1, bz1, .24), by0, by1), _nut(v, (0, 0, 1), .36, .20, .22), g.cyl(v - (0, 0, .3), v, .30, 24),
-                                         _nut(v + F2, (0, 0, 1), .22, .20, .17), g.cyl(v + F2 - (0, 0, .3), v + F2, .21, 24)),
-               ((bx0 + bx1) / 2, -6.8, 15.7), parent=br, bevel=.03)
-    for z, q in ((bz1 + .16, -1), (bz0 - .16, 1)):              # 托座上下各一支壓緊螺絲
-        A.screw("CA_Screw", .19, .50, (gx - .75, hy0 + .35, z), (0, 0, q), "fil", through=[br], into=mt, parent=br)
-    # 面板四角螺絲、圓刻度盤、水滴形指針（C52 p.80）
-    dx, dz, yf = (bx0 + bx1) / 2, (bz0 + bz1) / 2, by0 - .10
-    ticks = [g.box(-.012, .012, yf - .05, yf - .03, .55, .61).rot("y", a).move(dx, 0, dz) for a in range(-150, 151, 30)]
-    for k in range(-5, 6):                                      # 0 在上方，左（冷）右（熱）各 1–5
-        tx = g.text_mesh(str(abs(k)), .15, .02).xf([[1, 0, 0], [0, 0, -1], [0, 1, 0]])
-        c = (tx.v.min(0) + tx.v.max(0)) / 2
-        w = math.radians(30 * k)
-        ticks.append(tx.move(dx + .73 * math.sin(w) - c[0], yf - .034, dz + .73 * math.cos(w) - c[2]))
-    dl = A.add("CA_MouthThermostatDial", g.union(
-        g.ex("y", g.rrect(bx0, bz0, bx1, bz1, .24), yf, by0 - .003), g.turned((dx, yf + .02, dz), (0, -1, 0), [(0, .86), (.045, .86), (.055, .84)], 64), *ticks,
-        g.ex("y", g.hull_circles([(dx, dz, .20), (dx, dz + .50, .03)]), yf - .16, yf - .02), g.ex("y", g.hull_circles([(dx, dz, .14), (dx, dz - .42, .10)]), yf - .16, yf - .02),
-        g.turned((dx, yf - .15, dz), (0, -1, 0), [(0, .13), (.05, .13), (.08, .09)], 28)), (dx, by0, dz), parent=mt, bevel=.01, handle=1)
-    for x in (bx0 + .24, bx1 - .24):
-        for z in (bz0 + .24, bz1 - .24):
-            A.screw("CA_Screw", .164, .50, (x, yf, z), (0, 1, 0), "fil", through=[dl], into=mt, parent=dl)
-    v1, u1 = v + (0, 0, .205), u - (.205, 0, 0)
-    run = [v1, *_bez([v1 + (0, 0, .1), v1 + (0, 1.5, 8.5), u1 - (2.6, 0, 5.0), u1 - (.12, 0, 0)], 31), u1]
-    tc = A.add("CA_ThermostatConduit", _flex(run, .21, 78, 12), v1, parent=mt, bevel=0)
-    # 細管 F-7224：下段與粗管並行（軟管夾在這裡），之後分開、往右上接到坩堝溫控器盒底，隨鍋彎曲
-    i, k = CLIP_AT, CLIP_AT + 3                                 # 軟管夾夾在 run 的第 i 點；細管到第 k 點都與粗管平行
-
-    def thin(q):
-        w = lambda p: np.array((p[0], *K.rot(tuple(p[1:]), q, PV)))
-        lo = [p + F2 for p in run[:k + 1]]
-        d = (run[k] - run[k - 1]) / np.linalg.norm(run[k] - run[k - 1])
-        return _flex(lo + _bez([lo[-1], lo[-1] + d * 3.0, w(eb - (0, .2, 5.0)), w(eb - (0, 0, .62))], 24)[1:] + [w(eb - (0, 0, .205))], .16, 100, 12)
-    tn_ = A.add("CA_ThermostatConduit", thin(A0), v1 + F2, parent=mt, bevel=0)
-    A.shape(tn_, "lock", _loc(tn_, thin(0.0)))
-    A.drive(tn_, "key:lock", "cam", lambda t: 1 - POT.angle(t) / A0, KP)
-    # 軟管夾：兩半合起來夾住粗細兩條，中間一支螺絲（C52 p.80）
-    t =(run[i + 1] - run[i - 1]) / np.linalg.norm(run[i + 1] - run[i - 1])
-    e = F2 - t * float(F2 @ t)
-    w = float(np.linalg.norm(e))
-    fr = np.stack([e / w, np.cross(t, e / w), t], 1)            # 局部：x 由粗管到細管、z 沿管
-    bores = [g.cyl((0, 0, -1), (0, 0, 1), .218, 32), g.cyl((w, 0, -1), (w, 0, 1), .168, 32)]
-    pm, xs = run[i], (.218 + w - .168) / 2
-    half = [A.add("CA_ConduitClip", g.cut(g.extrude(g.rrect(-.30, min(h, .01 * h / .27), w + .25, max(h, .01 * h / .27), .10 if abs(h) > .2 else .02), -.18, .18), *bores).xf(fr, pm), pm, parent=tc, bevel=.01) for h in (.27, -.27)]
-    A.screw("CA_Screw", .164, .47, pm + fr @ np.array((xs, .27, 0)), -fr[:, 1], "fil", through=[half[0]], into=half[1], parent=half[0], hd=.24)
+    _mouth_box(A, b, u + (.205, 0, 0), eb)
 
     # 噴口加熱器的接線端子與兩條引線（C52 p.80：四支端子並列）
     a = math.radians(232)
@@ -1313,21 +1602,20 @@ def _screws(A):
     # 鍋蓋
     for a in (40, 165, 235, 305):
         x, y = DX + 4.20 * math.cos(math.radians(a)), PY + 4.20 * math.sin(math.radians(a))
-        A.screw(S, .25, .50, tp((x, y, JT + .20)), tn((0, 0, -1)), "fil", through=["CA_PotCover"], into="CA_Crucible", parent="CA_PotCover")
+        A.screw(S, .25, .50, tp((x, y, JT + .20)), tn((0, 0, -1)), "fil", through=["CA_PotCover"], into="CA_Crucible", parent="CA_PotCover", spot=.6)        # 前面兩支的頭在補平的頂面下，留沉孔
     # 定位銷座、抵擋塊：由後面沉頭鎖進夾口架
     for part, x in (("CA_StudBlockL", DX - R_LOCK), ("CA_StudBlockR", DX + R_LOCK)):
         for z in (-.52, .52):
             A.screw(S, .25, 1.0, (x, YF - .026, DZ + z), (0, -1, 0), "fil", through=[part], into="JU_ViseFrame", parent=part, seat=.25)
     for part, s, d in (("CA_BankingBlockUpper", 1, .25), ("CA_BankingBlockLower", -1, .164)):
         A.screw(S, d, .50, (0, YF - .003, DZ + s * 2.52), (0, -1, 0), "fil", through=[part], into="JU_ViseFrame", parent=part, seat=.68)
-    # 齒輪臂：兩支 3/4 六角鎖在左支架；支座：兩支鎖底座、一支鎖臂
-    ye, yb = AY - 9.98, AY - 5.94
-    for z in (SZ - 4.6, SZ - 1.6):
-        A.screw(S, .75, 2.0, (-14.42, yb - .66, z), (0, 1, 0), "hex", through=["CA_MoldGearArm"], into="FR_CamBracketL", parent="CA_MoldGearArm", hh=.48, spot=2.6)
+    # 齒輪臂：兩支 3/4 六角由上往下鎖在左支架（前 4 吋、後 2 吋，EP5 步驟 13）；支座：兩支鎖左梁、一支往前鎖臂（步驟 14）
+    for (x, y, L), z in zip(SEAT["screws"], (ARM_TOP, 30.10)):
+        A.screw(S, .75, L, (x, y, z), (0, 0, -1), "hex", through=["CA_MoldGearArm"], into="FR_CamBracketL", parent="CA_MoldGearArm", hh=.48, spot=.7)
     sup = "CA_MoldGearArmSupport"
-    for y in (ye - 4.75, ye - 2.2):
-        A.screw(S, .375, 1.25, (-12.92, y, P.BASE_TOP + .90), (0, 0, -1), "hex", through=[sup], into="FR_Base", parent=sup, hh=.25, spot=.6)
-    A.screw(S, .375, 1.25, (-12.02, ye - 3.72, ARMB + 1.1), (0, 0, -1), "hex", through=["CA_MoldGearArm"], into=sup, parent="CA_MoldGearArm", hh=.25, seat=.55)
+    for y in (-10.62, -9.70):
+        A.screw(S, .375, 1.25, (-13.95, y, SUP_Z + .72), (0, 0, -1), "hex", through=[sup], into="FR_Base", parent=sup, hh=.25, spot=.6)
+    A.screw(S, .375, 1.25, (-11.98, -11.97, 25.40), (0, -1, 0), "hex", through=[sup], into="CA_MoldGearArm", parent=sup, hh=.25, spot=.6)
 
 
 def _oils(A):
@@ -1367,9 +1655,26 @@ def _oils(A):
     f0, f1 = yd(1.974), yd(3.394)
     for y, bu, e in (((f0 + f1) / 2, "CA_PinionBearing_001", 0), (ye - .97, "CA_PinionBearing_002", .07)):      # 後軸承旁有鑄造圓角，表面較高
         oil("CA_MoldGearArm", (-14.05 - .87 * e, y, LZ + .44 + .5 * e), (-.87, 0, .5), .36, bu)
-    # 80 鍋腳軸套：油孔朝前
+    # 80 鍋腳軸套：油孔朝前，在前面兩支調整螺絲中間，穿過腳壁與方塊軸套到軸
     for i, (x0, x1) in enumerate((LEG_L, LEG_R)):
-        oil(f"CA_PotLeg_{i + 1:03d}", tp(((x0 + x1) / 2 + .52, PV[0] - 1.28, PV[1])), tn((0, -1, 0)), .46, f"CA_PotLegBushing_{i + 1:03d}")
+        oil(f"CA_PotLeg_{i + 1:03d}", tp(((x0 + x1) / 2, PV[0] - 1.28, PV[1])), tn((0, -1, 0)), .64,f"CA_PotLegBushing_{i + 1:03d}")
+
+
+def _takedown(A):
+    """整機拆解時整組拿下來的組合件與要轉彎的路徑。順序照 LinotypeWeights p.42–47 與 Harding & Loomis pp.130、200：
+    模盤 → 齒輪臂支座、齒輪臂 → 泵桿、泵托架 → 鑄模凸輪桿 → 鍋（連模滑座）往前 → 鍋桿 → 平衡彈簧與座。"""
+    A.unit("噴口溫控盒", ["CA_MouthThermostatBracket"], [(.30, 0, 0), (0, 0, -1.7), (0, -1, 0)])      # 鬆壓緊螺絲後先往右離開軟管接頭，再往下脫出前壁；軟管留在機上
+    A.route("CA_DiskGuideLower", [(-.70, 0, 0), (0, -1, 0)])                # 先往外退出盤緣
+    A.unit("齒輪臂支座", ["CA_MoldGearArmSupport"], [(-1, 0, 0)])
+    A.unit("模盤齒輪臂", ["CA_MoldGearArm"], [(0, -1.0, 0), (0, 0, 1)])      # LMP p.389 第 52 步：軸、軸承、傘齒輪都在臂上，沿座面往前退出弧齒再吊起
+    A.unit("左鍋腳", ["CA_PotLeg_001"], [(0, 0, .25), (0, 2.0, 1.75), (0, 0, 1)])     # 調整螺絲與螺帽留在腳上（LMP p.389 第 54 步）；腳掌在夾口閉合桿橫臂的下方，往後退出再往上
+    A.unit("鑄模凸輪桿", ["CA_MoldCamLever"], [(.8, 0, 0), (0, 0, 1)])     # 抽軸後往右 .8：滾子離開溝槽、圓柱離開滑座叉口，還沒碰到第 10 號凸輪
+    up = tuple(float(c) for c in tn((0, 0, 1)))
+    A.unit("柱塞與鍋蓋", ["CA_Plunger", "CA_PlungerRod", "CA_PotCover"], [up])       # 柱塞比蓋上的槽寬，連蓋一起往上抽
+    # 鍋（連模滑座）往前拿不必宣告：鍋桿、平衡彈簧留在原位，由規劃器自己找出能一起走的一塊
+    A.unit("鍋桿", ["CA_PotLever", "CA_PotEyebolt"], [(0, -.05, .35), (0, -1, 0)])          # 先抬離平衡彈簧與鍋凸輪
+    A.unit("保持桿托板", ["CA_PumpRetainBracket"], [(0, 0, 3.0), (0, -1, 0)])        # 連襯套、支撐螺絲直直往上拿，螺帽已由下面先退
+    A.unit("鍋平衡彈簧座",["CA_PotSpringBase"], [(0, 0, 2.1), (-2.1, 0, 0), (0, -1, 0)])
 
 
 def build(A):
@@ -1386,3 +1691,5 @@ def build(A):
     _electric(A, ja)
     _screws(A)
     _oils(A)
+    _metal(A, cr)
+    _takedown(A)

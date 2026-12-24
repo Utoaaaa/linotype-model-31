@@ -40,6 +40,19 @@ def dupes(source):
             if k in seen:
                 bad.setdefault(k, [seen[k]]).append(n.lineno)
             seen[k] = n.lineno
+    for c in ast.walk(ast.parse(source)):               # 類別裡：兩個同名方法，或 self.x = … 蓋掉同名方法
+        if isinstance(c, ast.ClassDef):
+            own = {}
+            for f in c.body:
+                if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)) and not f.decorator_list:
+                    if f.name in own:
+                        bad.setdefault(f"{c.name}.{f.name}", [own[f.name]]).append(f.lineno)
+                    own[f.name] = f.lineno
+            for a in ast.walk(c):
+                if isinstance(a, ast.Assign):
+                    for t in (e for x in a.targets for e in ([x] if isinstance(x, ast.Attribute) else getattr(x, "elts", []))):
+                        if isinstance(t, ast.Attribute) and isinstance(t.value, ast.Name) and t.value.id == "self" and t.attr in own:
+                            bad.setdefault(f"{c.name}.{t.attr}", [own[t.attr]]).append(a.lineno)
     return bad
 
 

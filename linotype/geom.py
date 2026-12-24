@@ -249,6 +249,13 @@ def thick(path, w, r=None, cap="round"):
     return ccw(out)
 
 
+def bow(path, w, k=6, cap="round"):
+    """通過每個中心點的平滑彎桿（鑄造的臂不會有折角）；w 為各中心點的寬度。"""
+    p = spline(path, k)
+    s = cumlen(p)
+    return thick(p, np.interp(np.linspace(0, s[-1], 12 * len(path)), s[::k], np.broadcast_to(w, len(path))), cap=cap)
+
+
 def cumlen(P):
     P = np.asarray(P, float)
     return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])

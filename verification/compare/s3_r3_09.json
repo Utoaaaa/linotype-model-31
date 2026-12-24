@@ -6,6 +6,80 @@
  "by": "E",
  "pairs": [
   {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機 Model 31 No. 62558 正面（CM-B）：分類器梁的正面",
+   "crop": [
+    700,
+    620,
+    1500,
+    1000
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r3_09_01.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機 Model 31 No. 62558 右側（CM-B）：梁、護罩軸、後螺桿",
+   "crop": [
+    400,
+    60,
+    1300,
+    760
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s3_r3_09_02.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p026.jpg",
+   "source": "EP31 Fig. 11（梁的後面、後螺桿翻轉架、入口板）",
+   "crop": [
+    240,
+    230,
+    1850,
+    1430
+   ],
+   "view": "photo_h11",
+   "lift": 3,
+   "state": "cam=0",
+   "hide": [
+    "MG_PlateUpper",
+    "MG_PlateLower",
+    "MG_SideRail",
+    "MG_CrossBar",
+    "MG_EndBar",
+    "MG_PartitionLong",
+    "MG_PartitionShort",
+    "MG_BindingScrew",
+    "MG_PlateRivet",
+    "MG_LockingBar",
+    "MG_GuardStrip",
+    "MG_Matrix"
+   ],
+   "render": "verification/compare/img/s3_r3_09_03.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p024r.jpg",
+   "source": "EP31 Fig. 10（左入口托架、推桿拉簧、移位桿）",
+   "crop": [
+    175,
+    200,
+    1700,
+    1300
+   ],
+   "view": "photo_h10",
+   "lift": 3,
+   "state": "cam=0",
+   "hide": [
+    "FR_SortsBox",
+    "FR_SortsBracket"
+   ],
+   "render": "verification/compare/img/s3_r3_09_04.jpg"
+  },
+  {
    "photo": "research/refimg/ep31_hi/p026.jpg",
    "source": "EP31 Fig. 11（槽道入口、梳齒、弧肋、把手）",
    "crop": [
@@ -15,9 +89,10 @@
     960
    ],
    "view": "photo_h11",
+   "lift": 3,
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s3_r3_09_01.jpg"
+   "render": "verification/compare/img/s3_r3_09_05.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p026.jpg",
@@ -29,9 +104,10 @@
     760
    ],
    "view": "photo_h11",
+   "lift": 3,
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s3_r3_09_02.jpg"
+   "render": "verification/compare/img/s3_r3_09_06.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p016.jpg",
@@ -45,7 +121,7 @@
    "view": "photo_h6",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s3_r3_09_03.jpg"
+   "render": "verification/compare/img/s3_r3_09_07.jpg"
   },
   {
    "photo": "research/refimg/ep31_hi/p016.jpg",
@@ -59,7 +135,7 @@
    "view": "photo_h6",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s3_r3_09_04.jpg"
+   "render": "verification/compare/img/s3_r3_09_08.jpg"
   },
   {
    "photo": "research/refimg/line49_hi/p004.jpg",
@@ -73,7 +149,7 @@
    "view": "photo_h49",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s3_r3_09_05.jpg"
+   "render": "verification/compare/img/s3_r3_09_09.jpg"
   },
   {
    "photo": "research/refimg/scan/c51b/p101.jpg",
@@ -87,7 +163,7 @@
    "view": "v:20,40,78:20.6,7,69:50:09",
    "state": "cam=0",
    "hide": [],
-   "render": "verification/compare/img/s3_r3_09_06.jpg"
+   "render": "verification/compare/img/s3_r3_09_10.jpg"
   }
  ],
  "diffs": [
@@ -181,17 +257,66 @@
    "text": "Matrix guard I-3273（C51-2 p.334，約 23 吋長、上緣四個小耳）模型沒有",
    "status": "accepted",
    "resolution": "圖版只有單件圖，裝在入口的哪一面查不到（S039）；不猜位置"
+  },
+  {
+   "id": "s3r3-09-14",
+   "severity": "major",
+   "text": "【整機第 2 輪 #04】分類器梁：實機正面看不到一排六角頭，長孔下方還有約 .9 吋的平面才接到前凸的圓緣，後面是兩條長圓管狀的加強肋；模型正面 8 顆、後面 8–9 顆螺絲頭，下圓緣遮住長孔下緣",
+   "status": "fixed",
+   "resolution": "下圓緣降到長孔下方並留出平面；背面改兩條圓肋，正面沒有螺絲頭。軌條改由背面兩支大六角螺絲與搭接螺絲固定。與拱架的 5/8 螺栓改長 2 1/16，護罩軸移到 Z 73.10。Fig. 11 那台的梁只有一道長孔，實機照片是四道，維持四道"
+  },
+  {
+   "id": "s3r3-09-15",
+   "severity": "minor",
+   "text": "【整機第 2 輪 #12】字模庫入口板：照片的長槽、下緣圓唇、兩側外伸、下接直擋板；模型是短槽、下緣平板",
+   "status": "fixed",
+   "resolution": "下緣捲成圓唇接 1.35 吋深的直擋板，兩端耳片加長。模型是三道長槽加兩道板與板的接縫；Fig. 11 看得到的也是三道黑槽與兩道細接縫"
+  },
+  {
+   "id": "s3r3-09-16",
+   "severity": "minor",
+   "text": "【整機第 2 輪 #13】分配螺桿後下方：照片是五支月牙形臂、下端有小頭，上面兩排梳齒",
+   "status": "fixed",
+   "resolution": "入口框的五支肋改成月牙形，下端加小圓頭；兩排梳齒是隔片板與梳條，已有"
+  },
+  {
+   "id": "s3r3-09-17",
+   "severity": "minor",
+   "text": "【整機第 2 輪 #15】左入口托架：照片是整片厚板，四個花形旋鈕貼在板緣",
+   "status": "fixed",
+   "resolution": "左外板改成沒有窗的整片板。花形旋鈕是 02 的 MG_IndicatorDial，模型的旋鈕裝在細條上，要由 02 改"
+  },
+  {
+   "id": "s3r3-09-18",
+   "severity": "minor",
+   "text": "左入口托架外面（Fig. 10）：照片有大小約 1 吋的方座、角板與螺絲多塊；模型只有兩塊",
+   "status": "open",
+   "resolution": "這些座是哪些零件、尺寸多少還沒查到（S039），沒有補"
+  },
+  {
+   "id": "s3r3-09-19",
+   "severity": "minor",
+   "text": "字模庫入口板的長槽（Fig. 11）：照片外側兩道槽比模型更靠外約 .5 吋，中間那道相符",
+   "status": "open",
+   "resolution": "三片板的寬度沒有目錄數字，模型取三等分；沒有改"
+  },
+  {
+   "id": "s3r3-09-20",
+   "severity": "minor",
+   "text": "Fig. 6 右側托架下緣外有一條白色斜條（長約 2 吋）；模型沒有",
+   "status": "open",
+   "resolution": "先前把它當成入口板直擋板的前端（深 4.1 吋），但 Fig. 11 同一處透空，兩張照片不相容；擋板改依 Fig. 11 為 1.35 吋，斜條是什麼還沒查到"
   }
  ],
  "digest": {
-  "09": "5f62f8ddc509c09c92e9"
+  "09": "1da0ecadd540217df8c0"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "09": "5f62f8ddc509c09c92e9"
+   "09": "1da0ecadd540217df8c0"
   },
   "by": "E",
-  "date": "2026-12-23"
+  "date": "2026-12-24"
  }
 }
