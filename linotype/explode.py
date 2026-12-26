@@ -126,6 +126,7 @@ class Geo:
         self.v, self.w, self.f, self._t, self.R, self._cloud, self._topo = {}, {}, {}, {}, {}, {}, {}
         self.no = {n: i for i, n in enumerate(self.names)}
         self.c, self._hug = {}, {}                      # 彈性夾的原形；它夾著的零件
+        self.like = {}                                  # 另外加進來的形狀（whole.Hose）是哪一件的
         for n in self.names:
             R, t = pose[n]
             it = M.items[n]
@@ -159,6 +160,7 @@ class Geo:
         """這一對要不要用細的內縮（沒有宣告過接觸）。"""
         if not self.strict:
             return False
+        a, b = self.like.get(a, a), self.like.get(b, b)
         p, q = self.M.items[a].part, self.M.items[b].part
         return not any(frozenset(k) in self.decl for k in ((a, b), (p, q), (p, b), (a, q)))
 

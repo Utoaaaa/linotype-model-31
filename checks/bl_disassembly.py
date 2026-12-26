@@ -39,7 +39,8 @@ FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley
 # 零件檔的分法和拆機手冊的階段不一致的地方，以手冊為準（逐條出處；與 whole.py 各寫各的）
 STAGE = {
     # 疊字器軟管上節與上口：型錄 C51-2 pp.360–375 列在「分類機構」，實物也穿在分類器皮帶裡側
-    3: r"FR_PiTube(Upper|Entrance)",
+    # 第二升降臂上導座 G-1354 裝在分類器梁上（同書 pp.304–305 的梁組圖有它的座與定位銷孔），是梁的附件
+    3: r"FR_PiTube(Upper|Entrance)|RE_SEUpperGuide[A-Za-z]*",
     # 釋放線的黃銅襯套與調整螺絲在組字升降架底部：Harding & Loomis（1958）是把升降架拿下來、翻過來才調它
     # 擒縱桿導架整組與左右前導引托架：WT 的 31 型原廠拆機表第二部分，四個擒縱座在 1–15 步先拆，導架 25–26 步鬆螺絲、36–42 步拆蓋與左右托架，鍵盤在 30 步，是同一批
     4: r"DL_ReleasingWire(Bushing|Screw)|MG_(Lever(Support|Comb|Bracket[A-Za-z]*|Cover[A-Za-z]*)|Support(Screw|Pin)|(Operating|Escapement)(Lever|Rod)|CoverScrew|FrontGuideBracket[LR])",
@@ -158,11 +159,11 @@ def d03():
     P = T.at(1.0)
     stay = [n for i, n in enumerate(T.names) if n != BASE and np.linalg.norm(P[i]) < APART]
     e = -APART / 2
-    lo, hi = T.lo + P - APART / 2, T.hi + P + APART / 2
+    lo, hi = T.wlo + P - APART / 2, T.whi + P + APART / 2
     near = set()
     for a, b in T.W._pairs(lo, hi, np.arange(len(T.names)), None):
         A, B = T.names[a], T.names[b]
-        va, vb = T.verts(A, e) + P[a], T.verts(B, e) + P[b]
+        va, vb = T.verts(A, e, T.form_at(A, 1.0)) + P[a], T.verts(B, e, T.form_at(B, 1.0)) + P[b]
         tr = [collide._tree(v, T.W.solid(n).f) for v, n in ((va, A), (vb, B))]
         if T.W._hit(*tr, va, vb, va.min(0), va.max(0), vb.min(0), vb.max(0)):
             near |= {A, B} - {BASE}

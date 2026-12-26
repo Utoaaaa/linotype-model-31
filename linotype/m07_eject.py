@@ -11,6 +11,7 @@ import numpy as np
 
 from . import geom as g
 from . import kin as K
+from . import m05_justify as J5
 from . import matrix as M
 from . import params as P
 from .m04_delivery import SO
@@ -27,7 +28,9 @@ EM = 12 * P.POINT
 BT = .054                           # 推出片厚 A
 Y_HOME = YF + REST + .95            # 推出片前緣（後方位置）：在模盤腹板後面的凹部，模盤轉動時不相碰
 Y_END = Y_HOME - EJ.STROKE          # 推出片前緣（前端）
-SLOPE, TILT = 31.0, 4.5             # 收集盤往前傾、往左下傾
+# 收集盤往前傾、往左下傾：實機正面與左側照交會得 20–23° 與 1.4–2.0°。22° 時盤面往後延伸正好通過推出片下緣（Y_END、Z 25.84），滑道與盤是同一個斜面。
+# C56 p.25 的 31° 沒有採用，理由見 docs/modules/07.md
+SLOPE, TILT = 22.0, 1.5
 TS, CS = math.tan(math.radians(SLOPE)), math.cos(math.radians(SLOPE))
 SS = math.sin(math.radians(SLOPE))
 XC = (X0 + XT) / 2
@@ -314,26 +317,29 @@ def _controller(A):
     q = [(r1 + .24, -.50), (r1 + .015, -.50), (r1 + .015, -.30), (r1 - dr + .012, 0.0), (r1 + .015, .30), (r1 + .015, .50), (r1 + .24, .50)]
     s.append(ex(g.ccw([pt(r, a1 + k * da) for r, k in q]), x1 - .10, 4.62))            # 掣子：尖端落在齒槽
     lev = g.cut(g.union(*s), g.hole((3, *pv), (6, *pv), .1885, 28), g.box(1, 2, ro[0] - .26, ro[0] + 1, ro[1] - .1885, ro[1] + .1885))      # 槽底留 .07：手柄轉到兩端時叉口前後移
-    # ── 托架 F-2265：腳板用兩支 D-131 鎖在底座拱臂前面（h5 的 (4.77, −12.31, 14.79)、(6.21, −12.27, 14.17)），臂往上彎到樞軸轂，另一臂往前承齒板（推定）
-    sc = ((4.77, 14.79), (6.21, 14.17))
+    # ── 托架 F-2265：腳板是一塊寬板，左緣直、下緣平、右上緣是凹弧，用兩支 D-131 鎖在底座拱臂前面（h5 的 (4.77, −12.31, 14.79)、(6.21, −12.27, 14.17)）。
+    # 每支螺絲與一支定位銷共用一個長圓坑，左邊銷在下、右邊銷在上（實機正面照、EP31 Fig. 5、C52 p.54 單件照）。臂往上收窄、彎到樞軸轂；另一臂往前承齒板是推定
+    sc, dw = ((4.77, 14.79), (6.21, 14.17)), ((4.76, 14.25), (6.16, 14.79))
     yf = -12.04                                     # 拱臂前面銑平的座
-    foot = lambda r, a, b: g.ex("y", g.hull_circles([(*p, r) for p in sc]), a, b)
-    A.fuse(base, foot(.52, yf - .04, yf + .9))
-    A.cut(base, foot(.60, yf - 1.2, yf))
+    yp, yr = yf - .44, yf - .30                     # 腳板前面、長圓坑的底
     bx = (4.645, 5.27)
+    plate = g.fillet([(4.20, 13.83), (6.61, 13.83), (6.61, 14.95), (6.42, 15.14), (5.62, 15.50), (bx[1], 16.30), (bx[0], 16.30), (4.20, 16.10)],
+                     [.22, .16, .12, .12, .75, .10, .10, .15])
+    pad = lambda a, b: g.box(4.08, 6.80, a, b, 13.72, 15.34)
+    A.fuse(base, pad(yf - .04, yf + .9))
+    A.cut(base, pad(yf - 1.2, yf), g.box(4.08, 6.80, yf - 1.2, yf, 15.3, 15.60), g.box(4.08, 5.9, yf - 1.2, yf, 15.3, 16.6))
     ang = np.linspace(9.0, -8.0, 9) * da            # 承齒板那一段弧
-    br = g.union(foot(.44, yf - .34, yf - .001), ex(g.circle(*pv, .37, 48), *bx),
-                 ex(g.bow([(yf - .171, 14.80), (yf - .171, 15.12), (yf - .25, 15.60), (-12.60, 16.10), pv], [.32, .32, .42, .56, .66]), *bx),
+    foot = g.cut(g.ex("y", g.ccw(plate), yp, yf - .001), *[g.ex("y", g.hull_circles([(*p, .375), (*q, .23)]), yp - 1, yr) for p, q in zip(sc, dw)])
+    br = g.union(foot, ex(g.circle(*pv, .37, 48), *bx),
+                 ex(g.bow([(yf - .23, 15.70), (yf - .28, 15.95), (-12.60, 16.25), pv], [.40, .44, .56, .66]), *bx),
                  ex(g.bow([pv, pt(1.4, -.02), pt(r1 - .50, .02)], [.66, .50, .62]), bx[0], bx[0] + .30),
                  ex(g.ccw([pt(r1 - .28, a) for a in ang] + [pt(r1 - .74, a) for a in ang[::-1]]), bx[0], bx[0] + .30))
     br = A.add("TR_ControllerBracket", br, (5.0, *pv), parent=base, bevel=.02, mat="CastIronPaint")
     for x, z in sc:
-        washer(A, "TR_ControllerBracketWasher", .375, (x, yf - .341, z), (0, -1, 0), .6875, .035, br)
-        A.screw("TR_ControllerBracketScrew", .375, 1.125, (x, yf - .377, z), (0, 1, 0), "fil", through=[br], into=base, parent=br)
-    e = np.subtract(sc[1], sc[0])
-    for k in (.38, .62):                                # A-114 1/4×13/16
-        p = np.array(sc[0]) + e * k
-        A.pin("TR_ControllerBracketDowel", .25, (p[0], yf - .34, p[1]), (p[0], yf - .34 + .8125, p[1]), through=[br, base], parent=base, fit=.0003)
+        washer(A, "TR_ControllerBracketWasher", .375, (x, yr - .001, z), (0, -1, 0), .6875, .035, br)
+        A.screw("TR_ControllerBracketScrew", .375, 1.125, (x, yr - .037, z), (0, 1, 0), "fil", through=[br], into=base, parent=br)
+    for p in dw:                                        # A-114 1/4×13/16
+        A.pin("TR_ControllerBracketDowel", .25, (p[0], yr, p[1]), (p[0], yr + .8125, p[1]), through=[br, base], parent=base, fit=.0003)
     # 扇形齒板 F-1472：21 齒（同頁圖），齒頂、齒底平；一檔一齒
     tooth = []
     for k in range(-10, 11):
@@ -713,7 +719,7 @@ def _back(A):
 
 # ── 滑道、收集盤 ─────────────────────────────────────────────
 Z_FLOOR = ZE - .002                                # 滑道底面在推出片前端（Y_END）處的高度
-Y_GAL = YF - 5.25                                   # 收集盤後緣
+Y_GAL = -24.64                                      # 收集盤後緣（實機正面、左側照交會）
 RG = g.rotm("y", -TILT) @ g.rotm("x", SLOPE)        # 盤面座標：x 沿盤長、−y 下坡、z 法向
 
 
@@ -722,7 +728,10 @@ def floor(y):
 
 
 OG = np.array((XC, Y_GAL, floor(Y_GAL)))
-GL = 4.90                                          # 盤面到前緣擋條的長度
+PL = 4.80                                          # 盤深（沿坡，實機照：後左角到前左下角）
+GL = 4.50                                          # 盤後緣到前緣導條立邊內面（鉛條停靠面）
+# 盤的左右緣（世界 X）。左緣依照片；右緣要托得住鉛條的走道（X 1.00–1.14），所以總長 15.5，比照片量到的 14.85 長 .65
+GX = (-14.30, 1.20)
 
 
 def _galley(A):
@@ -730,38 +739,40 @@ def _galley(A):
     yb = YB + OFF[1] - .004
     x0, x1 = X0 - .20, XT + .30
     ye = Y_GAL + .09
+    ym = -21.90                                    # 左壁只到第一升降滑座前面；再往前是開的，只留右壁（實機左側照）
     top = [(yb, floor(yb)), (ye, floor(ye))]
     fl = ex(g.ccw(top + [(y, z - .09) for y, z in top[::-1]]), x0, x1)
     zl = ZE - .92 + .002
-    side = g.ccw([(y, z - .05) for y, z in top] + [(ye, floor(ye) + 1.35), (yb, floor(yb) + 1.75)])
-    c = g.union(fl, ex(side, x0, x0 + .06), ex(side, x1 - .06, x1),
+    side = lambda y, h: g.ccw([(yb, floor(yb) - .05), (y, floor(y) - .05), (y, floor(y) + h), (yb, floor(yb) + 1.75)])
+    c = g.union(fl, ex(side(ym, 1.35), x0, x0 + .06), ex(side(ye, .90), x1 - .06, x1),
                 ex([(yb - .05, zl), (yb - .05, floor(yb) - .04), (yb - .90, floor(yb - .90) - .04), (yb - .90, zl)], X0 - .05, XT + .15))
     c = g.cut(c, g.box(x1 - .10, x1 + .1, yb - .40, yb + .1, ZE + .36, ZE + 1.04))      # 右壁後緣的缺口：讓右刀滑座的下螺絲凸台
     A.add("TR_SlugChute", c, (x0, yb, zl), parent=f, bevel=0)
-    xl, xr = -16.2, .43                             # 盤面座標的左右端
+    xl, xr = GX[0] - XC, GX[1] - XC                 # 盤面座標的左右端
     t = .075
-    # 盤 E-2051 是平板，後緣沒有立邊、左端沒有端板（C52 p.76、實機左側照）
-    m = g.box(xl, xr, -GL + .002, 0, -t, 0)
-    nt = RG.T @ (np.array((WR_X - .10, WR_Y + .45, OG[2])) - OG)
-    m = g.cut(m, g.box(-.58, .46, -3.52, -2.92, -1, .3),         # 推鉛條桿穿過的缺口
-              g.cyl((nt[0], nt[1], -1), (nt[0], nt[1], 2), .95, 48),      # 後緣的半圓缺口，刀擦滑桿由這裡通過（C52 p.76 E-2051 右上的缺口）
-              g.cyl((-9.9, -.9, -1), (-9.9, -.9, 1), .07, 20),           # 後緣中段的小孔，與兩個鑰匙孔形長孔：位置依同圖比例
-              *[g.union(g.cyl((x, y, -1), (x, y, 1), .19, 32), g.ex("z", g.hull_circles([(x, y, .10), (x + dx, y + dy, .10)]), -1, 1)) for x, y, dx, dy in ((-15.3, -2.35, 0, -.42), (-1.62, -2.6, .42, 0))])
+    at = lambda *p: OG + RG @ np.array(p)
+    # 盤 E-2051 是平板，後緣沒有立邊、左端沒有端板（C52 p.76、實機左側照）。孔與缺口的位置依 C52 p.76 單件照的比例
+    pin = (-8.83 - XC, -.83)                        # 定位銷孔：在左托架斜臂上方。X 由實機正面、左側照的銷頭交會；C52 單件照的比例得 −8.52
+    m = g.cut(g.box(xl, xr, -PL, 0, -t, 0),
+              g.cyl((WR_X - XC + .10, .19, -1), (WR_X - XC + .10, .19, 2), 1.0, 48),      # 後緣的半圓缺口：X 正對刀擦滑桿
+              *[g.union(g.cyl((x, y, -1), (x, y, 1), .19, 32), g.ex("z", g.hull_circles([(x, y, .10), (x + dx, y + dy, .10)]), -1, 1))     # 兩個鑰匙孔：裝活動導條 E-1279 的兩顆鈕（兩張照片都沒裝）
+                for x, y, dx, dy in ((xl + .043 * (xr - xl), -2.25, 0, -.42), (xl + .889 * (xr - xl), -2.50, .42, 0))])
     gal = A.add("TR_Galley", m.xf(RG, OG), OG, RG, parent="TR_GalleyBracketL", bevel=.012)
-    # 前緣導條 E-1279：底邊貼在盤底，立邊低、上緣外翻（實機左側照）；兩端各一顆導條鈕 E-859 鉚在盤上，頭在下面
-    tr, zb = .06, -t - .002
-    sec = [(-GL + .55, zb), (-GL + .55, zb - tr), (-GL - tr, zb - tr), (-GL - tr, .30), (-GL - .17, .39), (-GL - .13, .43), (-GL, .325), (-GL, zb)]
-    rail = A.add("TR_GalleyRail", g.ex("x", g.ccw(sec), xl, xr).xf(RG, OG), OG + RG @ np.array((xl, -GL, 0)), RG, parent=gal, bevel=0)
-    for x in (xl + .65, xr - .95):
-        p = lambda z: OG + RG @ np.array((x, -GL + .32, z))
-        A.cut(gal, g.hole(p(-.2), p(.1), .0905, 24))
-        A.cut(rail, g.hole(p(-.3), p(-.05), .1125, 24))
-        A.add("TR_GalleyRailButton", g.turned(p(-.001), -RG[:, 2], [(0, .09), (t - .001, .09), (t - .001, .11), (t + tr + .004, .11), (t + tr + .004, .19), (t + tr + .064, .19), (t + tr + .084, .17)], 32), p(0), parent=gal, bevel=0, kind="pin", axis=tuple(-RG[:, 2]))
+    # 前緣導條：E-2051 組件的一部分（C52 p.76 的 E-2051 照片前緣就有）。角條的底邊平放在盤前緣、往外伸，立邊高約 .74，兩者之間是大圓弧（實機左側照、LINE49）
+    tr = .06
+    arc = [(-GL - tr - .20 * (1 - math.sin(a)), tr + .20 * (1 - math.cos(a)) + .002) for a in np.linspace(0, math.pi / 2, 13)]
+    zr = .0005                                      # 底邊貼著盤面，縫要比鉛條底面離盤的 .0013 小
+    sec = [(-GL, zr), (-GL, .72), (-GL - tr / 2, .74), (-GL - tr, .72)] + arc[::-1] + [(-PL, tr + .002), (-PL, zr)]
+    rail = A.add("TR_GalleyRail", g.ex("x", g.ccw(sec), xl, xr).xf(RG, OG), at(xl, -GL, 0), RG, parent=gal, bevel=0)
+    for x in (-1.47, -.98, -.49, 0.0):             # 右端底邊一排四個小孔（世界 X；實機正面、左側照交會，照片上是暗點）。固定方式照片看不到
+        h = g.cyl(at(x - XC, -PL + .08, -.3), at(x - XC, -PL + .08, .5), .045, 16)
+        A.cut(rail, h)
+        A.cut(gal, h)
     A.touch("TR_Slug", "TR_GalleyRail", "鉛條下緣靠在前緣導條", .05)
     A.touch("TR_Slug", "TR_Galley", "鉛條落在收集盤", .05)
     A.touch("TR_Slug", "TR_SlugChute", "鉛條沿滑道下滑", .05)
     # 可調手指 E-861：開長孔的扁條沿坡面放，內緣立起當鉛條端的擋邊；以 D-1386 鎖在盤底
-    fg = g.cut(g.union(g.box(-1.02, -.62, -4.7, -.12, .003, .055), g.box(-.68, -.62, -4.7, -.12, .003, .80)), g.ex("z", g.hull_circles([(-.86, -1.0, .085), (-.86, -2.6, .085)]), -1, .5))
+    fg = g.cut(g.union(g.box(-1.02, -.62, -GL + .03, -.12, .003, .055), g.box(-.68, -.62, -GL + .03, -.12, .003, .80)), g.ex("z", g.hull_circles([(-.86, -1.0, .085), (-.86, -2.6, .085)]), -1, .5))
     fg = A.add("TR_GalleyFinger", fg.xf(RG, OG), OG, RG, parent=gal, bevel=0)
     A.screw("TR_GalleyFingerScrew", .164, .1875, OG + RG @ np.array((-.86, -1.8, .056)), -RG[:, 2], "round", into=gal, parent=fg, hd=.34, hh=.10)
     # Galley Slug Adjuster E-1597：掛在上橫梁右端前面的直立長板，上端鉸接、下端往前彎，內面貼皮（EP31 Fig. 5 的 3；C52 p.76–77）
@@ -781,42 +792,54 @@ def _galley(A):
         A.pin("TR_AdjusterRivet", .094, (x, -21.575, z), (x, -21.425, z), through=[pl, into], parent=pl, fit=.0005)
     # 收集盤滑塊 E-865（C52 p.76；大小以盤長為比例尺量實機正面照）：平放的薄片，左上緣是四分之一圓的內凹；右緣立起來擋鉛條，中間有缺口；
     # 前緣左半是跨導條的方塊，彈簧片 E-661 用兩支 D-4383 鎖在上面、折下去夾住導條外側。彈簧的壓力不做成接觸
-    gx, gy = -5.55, -GL + .012
-    arc = [(gx - 3.10 + 2.80 * math.sin(a), -2.05 - 2.45 * math.cos(a)) for a in np.linspace(0, math.pi / 2, 25)]
-    gs = g.union(g.ex("z", g.ccw([(gx - 3.10, gy), (gx, gy), (gx, -2.05)] + arc[::-1]), .003, .065),
-                 g.box(gx - .065, gx, gy, -2.05, .003, .72), g.box(gx - 1.7, gx, gy, gy + .06, .003, .24), g.box(gx - 3.10, gx - 1.60, gy, gy + .36, .003, .44))
-    gs = g.cut(gs, g.box(gx - 1, gx + 1, -3.75, -3.30, .32, 2))
+    gx, gy = -2.0, -GL + .012                          # 右緣在世界 X −.9 附近（實機正面照、LINE49）
+    gr = gy + 2.838                                     # 右緣立邊的後端
+    arc = [(gx - 3.10 + 2.80 * math.sin(a), gr - 2.45 * math.cos(a)) for a in np.linspace(0, math.pi / 2, 25)]
+    gs = g.union(g.ex("z", g.ccw([(gx - 3.10, gy), (gx, gy), (gx, gr)] + arc[::-1]), .003, .065),
+                 g.box(gx - .065, gx, gy, gr, .003, .72), g.box(gx - 1.7, gx, gy, gy + .06, .003, .24), g.box(gx - 3.10, gx - 1.60, gy, gy + .36, .003, .765))
+    gs = g.cut(gs, g.box(gx - 1, gx + 1, gr - 1.70, gr - 1.25, .32, 2))
     gsl = A.add("TR_GalleySlide", gs.xf(RG, OG), OG + RG @ np.array((gx - 2.35, gy, 0)), RG, parent=gal, bevel=0)
-    cl = [(gy + .34, .442), (gy + .34, .482), (-GL - .23, .482), (-GL - .23, .10), (-GL - .19, .10), (-GL - .19, .442)]
-    gsp = A.add("TR_GalleySlideSpring", g.ex("x", g.ccw(cl), gx - 3.02, gx - 1.68).xf(RG, OG), OG + RG @ np.array((gx - 2.35, gy, .46)), RG, parent=gsl, bevel=0)
+    cl = [(gy + .34, .767), (gy + .34, .807), (-GL - .13, .807), (-GL - .13, .42), (-GL - .09, .42), (-GL - .09, .767)]
+    gsp = A.add("TR_GalleySlideSpring", g.ex("x", g.ccw(cl), gx - 3.02, gx - 1.68).xf(RG, OG), OG + RG @ np.array((gx - 2.35, gy, .785)), RG, parent=gsl, bevel=0)
     for x in (gx - 2.75, gx - 1.95):
-        A.screw("TR_GalleySlideScrew", .164, .1875, OG + RG @ np.array((x, gy + .18, .483)), -RG[:, 2], "round", into=gsl, through=[gsp], parent=gsp, hd=.29, hh=.09)
-    # 托架：鎖在夾口架兩腿前面，托住盤底
-    under = g.box(-20, 5, -8, 3, -t, 6).xf(RG, OG)
-    yf = -20.65 + OFF[1]
-    for part, a, b in (("TR_GalleyBracketL", -8.85, -8.01), ("TR_GalleyBracketR", -.60, .68)):
-        zt = lambda y: floor(y) + .1
-        xm = -8.68 if a < -5 else .44
-        ye = Y_GAL - (2.9 if a < -5 else 2.2)
-        zq = (20.40 if a < -5 else 20.2) + OFF[2]       # 左托架的下緣在滑座下導條（D）之上
-        s = [ex([(yf - .003, zq), (yf - .003, zt(yf)), (ye, zt(ye)), (ye, zt(ye) - 1.5 - (.6 if a < -5 else 0)), (Y_GAL, zq)],
-                xm - .15, xm + .15), ex([(yf - .003, zq), (yf - .003, zt(yf) - .3), (yf - .35, zt(yf) - .3), (yf - .35, zq)], a, b)]
-        if a < -5:                                      # 左托架沿左腿前面往上伸到 Z 29.8，圓頭、上寬下窄（EP31 Fig. 5 的 17）
-            s += [g.ex("y", g.hull_circles([(-8.42, 29.35, .42), (-8.42, 27.35, .42)]), yf - .30, yf - .003), g.ex("y", g.thick([(-8.42, 27.4), (-8.49, 22.0)], [.80, .66], cap="flat"), yf - .30, yf - .003)]
-        it = A.add(part, s, ((a + b) / 2, yf, 20.5 + OFF[2]), cast=dict(fillet=.15, round_=.05, voxel=.06), parent=f)
-        # 左托架只切盤子佔到的範圍（盤後緣 Y −21.93 以前），貼著腿往上的長臂才不會斷開
-        A.cut(it, g.cut(under, g.box(-30, 10, -21.90 + OFF[1], 5, 0, 60)) if a < -5 else under, g.box(a - 1, b + 1, yf - .003, yf + 2, 15, 30))
-        xs = -8.32 if a < -5 else -.18                  # 上 A-38 1/4-24×3/4、下 E-662 5/16-24×1 1/4，由前面鎖進夾口架的腿
-        for z in ((22.95, 29.20) if a < -5 else (22.95,)):
-            A.screw("TR_GalleyBracketScrew", .25, .75, (xs, yf - (.33 if z < 25 else .28), z + OFF[2]), (0, 1, 0), "fil", through=[it], into=f, parent=it, spot=.5)
-        A.screw("TR_GalleyBracketScrewLower", .3125, 1.25, (xs, yf - .33, (20.80 if a < -5 else 20.75) + OFF[2]), (0, 1, 0), "fil", through=[it], into=f, parent=it, spot=3.0 if a < -5 else .5)
+        A.screw("TR_GalleySlideScrew", .164, .1875, OG + RG @ np.array((x, gy + .18, .808)),-RG[:, 2], "round", into=gsl, through=[gsp], parent=gsp, hd=.29, hh=.09)
+    # 托架 E-1796／E-2055（C52 p.76 單件照、LMP Fig. 4-16）：貼著夾口架腿的直條在盤後面往前彎成斜臂托住盤底，前端是往上勾住盤前緣的鉤；
+    # 臂下有三角形腹板，腹板下端是一塊貼腿的腳。上面一支 A-38 1/4-24×3/4、腳上一支 E-662 5/16-24×1 1/4，由前面鎖進腿
+    under = g.box(-20, 5, -PL - .012, .003, -t, 6).xf(RG, OG)      # 盤佔的範圍
+    # 左托架的座比右邊後退 1.35（m05 的 YF_L）：實機正面、左側照交會得圓頂座 X −9.15…−7.90、Y −19.60、頂 Z 30.40，螺絲 (−8.71, −19.63, 28.98)，直條 X −9.18…−8.38
+    # 實機的直條在圓頂座下方往前折 1.2（到 Y −20.8）再往下；C52 單件照與 EP31 Fig. 5 是直的，這裡依後兩者
+    for part, yf, xm, hw, zt, R, dw, (ux0, ux1), (fx0, fx1) in (("TR_GalleyBracketL", J5.YF_L, -8.78, .40, 28.6, 1.5, 5.4, (-9.18, -8.38), (-9.10, -8.42)),
+                                                                ("TR_GalleyBracketR", J5.YF, .44, .16, 28.5, .5, 4.0, (-.02, .62), (-.52, .62))):
+        yf += OFF[1]
+        ya, yo = yf - .003, yf - .303                  # 直條的後面、前面
+        w = lambda y, z: tuple(at(xm - XC, y, z)[1:])
+        hit = lambda Y, z: w((Y - Y_GAL + z * SS) / CS, z)                       # 盤面座標高 z 的線在世界 Y 處的點
+        zu, zd = -t + .03, -t - .30
+        arm = g.fillet([(ya, zt), (yo, zt), hit(yo, zu), w(-PL - .012, zu), w(-PL - .012, .10), w(-PL - .32, .10), w(-PL - .32, zd), hit(ya, zd)],
+                       [0, 0, R, 0, 0, .10, .16, R + .3])
+        low = lambda Y: hit(Y, zd + .06)
+        web = [(yo + .12, 21.7 + OFF[2]), (yo - .02, 22.5 + OFF[2]), low(yo - .75), low(yo - dw), (yo + .12, 21.05 + OFF[2])]
+        s = [ex(g.ccw(arm), xm - hw, xm + hw), ex(g.ccw(web), xm - .10, xm + .10), g.box(fx0, fx1, yo, ya, 20.42 + OFF[2], 21.75 + OFF[2])]
+        if part.endswith("L"):                          # 左：圓頭寬板，螺絲偏左上（EP31 Fig. 5 的 17、C52 單件照）
+            zc = 29.775 + OFF[2]
+            s.append(g.ex("y", g.ccw(g.arc(-8.525, zc, .625, 0, 180, 24) + [(-9.15, zc - 1.9), (-8.38, zc - 1.9), (-7.90, zc - 1.42)]), yo, ya))
+            top, lo = (-8.71, 28.98), (-8.78, 20.80)
+        else:                                           # 右：直條比斜臂寬，沒有圓頭
+            s.append(g.box(ux0, ux1, yo, ya, 24.6 + OFF[2], zt))
+            top, lo = (.30, 25.40), (-.18, 20.80)
+        it = A.add(part, s, (xm, yf, 20.5 + OFF[2]), cast=dict(fillet=.12, round_=.05, voxel=.055), parent=f)
+        A.cut(it, under, g.box(xm - 2, xm + 2, ya, yf + 2, 15, 32))
+        A.screw("TR_GalleyBracketScrew", .25, .75, (top[0], yo + .02, top[1] + OFF[2]), (0, 1, 0), "fil", through=[it], into=f, parent=it, spot=.5)
+        A.screw("TR_GalleyBracketScrewLower", .3125, 1.25, (lo[0], yo + .02, lo[1] + OFF[2]), (0, 1, 0), "fil", through=[it], into=f, parent=it, spot=.5)
+    # 定位銷 G-1032 3/16×5/16：壓在左托架斜臂裡，上端插進盤的小孔
+    A.pin("TR_GalleyLocatingPin", .1875, at(*pin, -.3175), at(*pin, -.005), through=[gal, "TR_GalleyBracketL"], parent="TR_GalleyBracketL", fit=.001)
     fp = OG + RG @ np.array((-.86, -1.8, 0))          # 手指螺絲的尖端穿出盤底
     A.cut("TR_GalleyBracketR", g.cyl(fp + RG[:, 2] * .2, fp - RG[:, 2] * .30, .15, 20))
     # 修下的鉛屑：薄而捲，落在盤上（同一網格擺兩個方向）
     arc = [(.62 * math.sin(a), .012 * a, .012 + .62 * (1 - math.cos(a))) for a in np.linspace(-.75, .75, 25)]
     fin = g.sweep(arc, g.rect(-.045, -.005, .045, .005), (0, 1, 0))
     fin = fin.move(0, 0, .0012 - fin.v[:, 2].min())
-    for x, y, a in ((-3.1, -4.1, 25), (-2.2, -3.0, 110)):
+    for x, y, a in ((-6.6, -3.8, 25), (-5.9, -2.9, 110)):
         A.add("TR_SlugFin", fin, OG + RG @ np.array((x, y, 0)), RG @ g.rotm("z", a), parent=gal, bevel=0, local=True)
 
 
@@ -980,12 +1003,17 @@ def _slug_lever(A):
     A.oil(f, (vx + .55 * ho, yf + .55, vz + .55 * hv), (ho, 0, hv), depth=.30)
     q = V_AX + polar(PIN_L, TH_L)
     loc = lambda *p: tuple(OG + RG @ np.array(p))
-    # 直臂是粗圓的鑄件，由軸轂往右上斜（EP31 Fig. 5 的 10、LINE49：下端是直徑約 1.6 吋的圓盤轂、中心約 Z 15.9；直臂寬約 1.1 吋、上端在 X 1.9、Z 20 附近）；橫臂由右托架的肋板下方往前
-    bt, up = (vx, -21.80, vz), [(1.02, -21.90, 19.52), (1.30, -24.75, 20.12)]
+    xr_ = GX[1] - XC                                    # 盤的右端（盤面座標）
+    # 直臂是粗圓的鑄件，由軸轂往右上斜（EP31 Fig. 5 的 10、LINE49：下端是直徑約 1.6 吋的圓盤轂、中心約 Z 15.9；直臂寬約 1.1 吋、上端在 X 1.9、Z 20 附近）；
+    # 橫臂往前、往右繞過盤的右端再翻到盤面上，接沿盤右緣的橫梁；橫梁左側是推板，前端的方塊跨過導條垂在前面（實機正面與左側照的紅色件、LMP Fig. 4-16 的 39）
+    bt, up = (vx, -21.80, vz), [(1.02, -21.90, 19.52), (1.95, -23.60, 20.25)]
+    rx = xr_ + 1.13                                     # 翻上來的立臂：停在盤右端之外，往左擺 .8 時不碰盤
     cone = lambda a, b, ra, rb: g.turned(a, np.subtract(b, a) / np.linalg.norm(np.subtract(b, a)), [(0, ra), (float(np.linalg.norm(np.subtract(b, a))), rb)], 36)
     lv = g.union(yc(vx, vz, yf - .10, yf + 1.25,.30, n=32, ch=.02), yc(vx, vz, -22.30, yf - .003, .80, n=48, ch=.06), g.ex("y", g.thick([(vx, vz), tuple(q)], [.80, .50]), -21.96, -21.60),
-                 cone(bt, up[0], .55, .46), g.sphere(up[0], .46, 24), cone(up[0], up[1], .34, .23), g.sphere(up[1], .23, 20),g.rod([up[1], loc(.34, -3.30, -.42), loc(.34, -3.30, .55)], .10, .15, 16),
-                 yc(*q, -22.52, -21.8, .125, n=20), g.box(.215, .295, -4.72, -3.18, .06, .62).xf(RG, OG))
+                 cone(bt, up[0], .55, .46), g.sphere(up[0], .46, 24), cone(up[0], up[1], .34, .23), g.sphere(up[1], .23, 20), g.rod([up[1], loc(rx, -3.30, -.55), loc(rx, -3.30, .42)], .17, .30, 20),
+                 yc(*q, -22.52, -21.8, .125, n=20),
+                 g.union(g.box(.235, .315, -GL + .08, -1.60, .09, .68), g.box(.30, .72, -GL + .08, -1.60, .14, .64), g.box(.60, rx + .12, -3.60, -3.00, .16, .54),
+                         g.box(.42, .72, -PL - .44, -GL + .40, .84, 1.07), g.box(.42, .72, -GL + .08, -GL + .40, .50, .95), g.box(.42, .72, -PL - .44, -PL - .14, -.15, 1.07)).xf(RG, OG))
     lv = A.add("TR_SlugLever", lv, (vx, yf, vz), parent=f, bevel=0)
     A.drive(lv, "ry", "cam", lambda t: -math.degrees(lever_turn(arm_turn(t))), kn)
     A.turn(lv, (0, 1, 0))
@@ -1024,7 +1052,7 @@ Y_BASE = YF + P.MOLD_T                              # 鑄模前進時鉛條底�
 def slug_pose(c):
     """回傳 (dy, dz, rx, ry, dx)：以鉛條底部下緣（Y_BASE＋後退量, ZE）為原點，從推出位（模滑座在後）算起。
 
-    推出片停住後：重心已在滑道斜面上方，鉛條繞下緣往前倒到斜面（+31°），站著滑下；前緣碰到盤的擋條後往後倒 90°，
+    推出片停住後：重心已在滑道斜面上方，鉛條繞下緣往前倒到斜面（SLOPE），站著滑下；前緣碰到盤的擋條後往後倒 90°，
     以底面躺在盤上、字面朝上，再滑到擋條為止。
     """
     if c <= T_FREE:
@@ -1033,7 +1061,7 @@ def slug_pose(c):
     d = (c - T_FREE) / SPEED
     y0 = Y_END - (Y_BASE + REST)                    # 離開時的位移
     t1, t3 = .11, .13                               # 前倒、後倒的時間（秒）
-    a = GRAV * (SS - .30 * CS)                      # 沿坡加速度（摩擦係數 .30 C）
+    a = GRAV * (SS - .25 * CS)                      # 沿坡加速度（摩擦係數 .25 C；坡度 22° 時要小於 .40 才滑得動）
     L1 = (Y_END - Y_GAL) / CS + GL - P.SLUG_H - .012         # 站著滑到前緣碰擋條的坡長
     L2 = P.SLUG_H + .0124                                    # 躺下後再滑到擋條（停在離擋條約 .03 mm）
     rest = 0.0                                               # 躺平後貼盤的下沉量：站著滑下時不加
@@ -1067,7 +1095,7 @@ def _slug(A):
     kd = sorted(set(K.knots("mold_disk", step=1.0)) | {147.9, 148.0})
     e = A.empty("TR_SlugDisk", c, group=A.items["TR_Galley"].group)
     A.drive(e, "ry", "cam", lambda t: -(K.mold_angle(t) - 360.0), kd)
-    kn = sorted(set(K.knots("mold_slide", step=1.0)) | set(KE) | set((T_FREE + np.arange(0, .9, .005) * SPEED).clip(0, 360)) | {360.0})
+    kn = sorted(set(K.knots("mold_slide", step=1.0)) | set(KE) | set((T_FREE + np.arange(0, 1.4, .005) * SPEED).clip(0, 360)) | {360.0})
     o = (XC, Y_BASE + REST, ZE)
     e2 = A.empty("TR_SlugPath", o, parent=e)
     for i, ch in ((0, "y"), (1, "z"), (4, "x")):
@@ -1096,7 +1124,8 @@ def build(A):
     _slug_lever(A)
     _slug(A)
     # 整機拆解時成組拿下（WT 原廠拆機表第三部分、LMP p.388 第 40–42 步）：
-    # 鉛條盤夾在推鉛條桿與連桿後面，三件一起往前退；刀擦滑桿穿在右側上下導條的軸承裡，滑座吊走後連導條往前拿，
+    # 鉛條盤先沿盤面法向抬離前鉤與定位銷再往前拿；推鉛條桿與連桿一起往前退；刀擦滑桿穿在右側上下導條的軸承裡，滑座吊走後連導條往前拿，
     # 刀擦片與直桿還夾在刀座後面，抽掉開口銷就留在原處，等夾口架那一組
-    A.unit("鉛條盤與推鉛條桿", ["TR_Galley", "TR_SlugLever", "TR_SlugLink"], [(0, -1, 0)])
+    A.unit("鉛條盤", ["TR_Galley"], [tuple(.45 * RG[:, 2]), (0, -1, 0)])
+    A.unit("推鉛條桿與連桿", ["TR_SlugLever", "TR_SlugLink"], [(0, -1, 0)])
     A.unit("刀擦滑桿與右導條", ["TR_WiperRod", "TR_WiperRodSpring", "DL_FEGibUpperR", "DL_FEGibLowerR"], [(0, -1, 0)], keep=["TR_WiperBar"])

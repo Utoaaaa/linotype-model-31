@@ -68,7 +68,7 @@ TR_BladeController,推出片選擇器,F-2111,1,全長約 6.8 吋,TR_EjectorSlide
 TR_ControllerPin,選擇器銷,F-1296,1,約 .17×.37 吋,TR_BladeController,隨選擇器,鋼,C52 p.55；LMP p.216,B,,目錄沒印尺寸
 TR_EjectorLeverSpacer,推出桿隔套,BB-744,1,約 1 5/8×4 5/8 吋,FR_Base,套在第一升降軸上,鋼,C52 p.50–51,B,,長度由軸位的空間決定；圖上約 4 1/4 吋
 TR_ControllerLever,選擇器手柄,F-4682,1,全長約 18 1/4 吋（含手柄）,TR_ControllerBracket,擺動；停在設定行長,鋼,C52 p.54–55；LMP p.215、Fig. 2-14,B,,含手柄與掣子；示範中不動
-TR_ControllerBracket,選擇器手柄托架,F-2265,1,約 3×4×4 1/2 吋,FR_Base,固定,鑄鐵,C52 p.54–55；EP31 p.22 193–199；左前照 h5,B,,鎖在底座拱臂前面；承齒板的前臂為推定
+TR_ControllerBracket,選擇器手柄托架,F-2265,1,約 3×4×4 1/2 吋,FR_Base,固定,鑄鐵,C52 p.54–55；EP31 p.22 193–199；左前照 h5；實機正面照,B,,腳板約 2.4×2.3 吋，螺絲與定位銷各共用一個長圓坑；承齒板的前臂為推定（單件照沒有）
 TR_ControllerSegment,選擇器扇形齒板,F-1472,1,約 1 7/8×1×3/16 吋,TR_ControllerBracket,固定,鋼,C52 p.54–55；LMP Fig. 2-14,B,,
 TR_ControllerStud,選擇器手柄柱銷,F-1305,1,3/8×1 7/16 吋,TR_ControllerBracket,固定,鋼,C52 p.54–55,B,,尺寸依單件圖比例
 TR_ControllerStudSetScrew,選擇器手柄柱銷止付螺絲,A-56,1,1/4-24×5/8 吋,TR_ControllerBracket,固定,鋼,C52 p.55,A,,
@@ -78,9 +78,10 @@ TR_ControllerGuideDowel,選擇器升降桿導座定位銷,A-734,2,3/16×5/8 吋,
 TR_ControllerRoll,選擇器升降桿滾輪,F-1688,1,直徑約 3/8 吋,TR_ControllerRollScrew,隨升降桿,鋼,C52 p.54–55,B,,
 TR_ControllerRollScrew,選擇器升降桿滾輪螺絲,E-403,1,約 1/4×1/2 吋,TR_ControllerLift,隨升降桿,鋼,C52 p.54–55,B,,目錄沒印尺寸
 TR_ControllerRod,選擇器連接圓桿,F-1298,1,約 3/16×7 1/2 吋,TR_ControllerLift,隨升降桿,鋼,C52 p.54–55；LMP p.215,B,,目錄的螺帽 G-3398 是 1/4-24，桿徑應為 1/4；模型的模滑座窄道只放得下 3/16
-TR_Galley,鉛條收集盤,E-2051,1,約 17×6 吋；傾斜 31 度,TR_GalleyBracketL,固定,鋼,C52 p.77；LMP p.228；C56 p.25；LINE49 照片,B,,傾角 31 度見 C56 p.25
-TR_GalleyBracketL,收集盤左托架,E-1796,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
-TR_GalleyBracketR,收集盤右托架,E-2055,1,約 3 吋,JU_ViseFrame,固定,鑄鐵,C52 p.77,B,,
+TR_Galley,鉛條收集盤,E-2051,1,約 15.5×4.8 吋；傾斜 22 度,TR_GalleyBracketL,固定,鋼,C52 p.76–77；LMP p.228；實機正面與左側照；LINE49 照片,B,,位置與傾角由實機兩張照片交會；C56 p.25 寫 E-2051 這一型 31 度，取捨見 docs/modules/07.md
+TR_GalleyBracketL,收集盤左托架,E-1796,1,高約 10 吋；斜臂伸出約 10 吋,JU_ViseFrame,固定,鑄鐵,C52 p.76–77；EP31 Fig. 5；LMP Fig. 4-16；實機正面與左側照,B,,直條、斜臂、腹板、腳與前鉤
+TR_GalleyBracketR,收集盤右托架,E-2055,1,高約 8 吋；斜臂伸出約 9 吋,JU_ViseFrame,固定,鑄鐵,C52 p.76–77；LMP Fig. 4-16,B,,側面的緩衝片 E-2050 未做
+TR_GalleyLocatingPin,收集盤定位銷,G-1032,1,3/16×5/16 吋,TR_GalleyBracketL,固定,鋼,C52 p.76–77；實機左側照,B,,壓在左托架、插進盤上小孔：依 E-2051 小孔的位置與實機照的銷頭推得
 TR_GalleyAdjuster,鉛條導落板,E-1597,1,約 .74×6.3 吋；厚 .06,TR_AdjusterLeaf,可翻開,鋼,C52 p.76–77；EP31 Fig. 5,B,,
 TR_WiperRod,刀擦滑桿,E-2131,1,直徑 3/8×約 26.2 吋,JU_ViseFrame,隨第一升降滑座下壓,鋼,C52 p.66–67；LMP Fig. 6-10；EP31 Fig. 5,B,,
 TR_WiperRodCollar,刀擦滑桿軸環,E-2039,1,外徑約 .72 吋,TR_WiperRod,隨滑桿,鋼,C52 p.66–67,B,,
@@ -110,13 +111,12 @@ TR_AdjusterHingePin,鉛條導落板鉸鏈銷,F-345,1,1/16×3/4 吋,TR_AdjusterHi
 TR_AdjusterScrew,鉛條導落板手轉螺絲,E-4540,1,頭徑約 .58 吋,TR_AdjusterHinge,固定,鋼,C52 p.76–77,B,,
 TR_AdjusterLeather,鉛條導落板皮墊,E-1595,1,約 .6×3.3 吋,TR_GalleyAdjuster,隨導落板,皮革,C52 p.76–77,B,,
 TR_AdjusterRivet,鉛條導落板鉚釘,D-398,4,直徑約 3/32 吋,TR_GalleyAdjuster,隨導落板,鋼,C52 p.76–77,B,,支數推定
-TR_GalleyFinger,收集盤手指,E-861,1,約 5 吋,TR_Galley,可調,鋼,C52 p.76–77；LMP Fig. 4-16 的 36,B,,立邊為推定
+TR_GalleyFinger,收集盤手指,E-861,1,約 4.4 吋,TR_Galley,可調,鋼,C52 p.76–77；LMP Fig. 4-16 的 36,B,,立邊為推定
 TR_GalleyFingerScrew,收集盤手指螺絲,D-1386,1,8-32×3/16 吋,TR_GalleyFinger,固定,鋼,C52 p.76–77,B,,目錄沒印尺寸；依 H-140 推定。同一料號在 C51-1 p.233 叫 assembler cover retaining lever screw，也沒印尺寸，是共用的小螺絲
 TR_GalleySlide,收集盤滑塊,E-865,1,約 3.1×2.8 吋,TR_Galley,左右平移,鋼,C52 p.76–77；實機照片,B,,與 E-661、D-4383 合為組件 E-864；大小由照片比例量得
 TR_GalleySlideSpring,收集盤滑塊彈簧片,E-661,1,約 1.34×.6 吋；厚 .04,TR_GalleySlide,隨滑塊,鋼,C52 p.76–77,B,,折下去夾住導條外側
 TR_GalleySlideScrew,收集盤滑塊彈簧片螺絲,D-4383,2,8-32×3/16 吋,TR_GalleySlideSpring,隨滑塊,鋼,C52 p.76–77,A,,
-TR_GalleyRail,收集盤導條,E-1279,1,長約 16 5/8 吋；立邊高約 .43 吋,TR_Galley,固定,鋼,C52 p.76–77；實機左側照,B,,截面依照片
-TR_GalleyRailButton,收集盤導條鈕,E-859,2,頭徑約 3/8 吋,TR_Galley,固定,鋼,C52 p.76–77,B,,鉚在盤上；直徑依圖面比例
+TR_GalleyRail,收集盤前緣導條,,1,長約 15.5 吋；立邊高約 .74、底邊約 .30 吋,TR_Galley,固定,鋼,C52 p.76（E-2051 照片前緣）；實機左側照；LINE49 照片,B,S086,不給料號：不能認定是不是 E-1279。導條鈕 E-859 沒做；右端四個小孔依照片
 TR_SlugLever,推鉛條桿,B-773,1,軸到推板約 5 1/2 吋；下端轂直徑 1.6 吋,JU_ViseFrame,擺動,鋼,C52 p.78–79；LMP p.229–231、Fig. 4-16,B,,下端短軸插在夾口架右下的軸轂
 TR_SlugArm,推鉛條操作臂,B-785,1,軸到滑片約 3 3/4 吋,TR_SlugArmShaft,擺動,鋼,C52 p.78–79；LMP Fig. 4-16,B,,端部裝單向滑片 B-786
 TR_SlugArmShaft,推鉛條臂軸,B-780,1,長 3 1/8 吋,TR_SlugArmBracket,擺動,鋼,C52 p.79,A,,
@@ -147,7 +147,7 @@ TR_KnifeBlockScrew,修刀座螺絲,E-974,2,1/2-12×2 吋,TR_KnifeBlock,固定,�
 TR_KnifeScaleScrew,字級刻度板螺絲,D-713,2,4-48×5/32 吋,TR_KnifeScale,隨選擇盤,鋼,C52 p.65,A,,
 TR_KnifeBackNut,背刀調整螺絲螺帽,C-297,2,5/16-18；對邊 1/2 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.27,A,,厚度目錄未列，取 1/4 吋
 TR_KnifeBackWasher,背刀螺絲墊圈,H-457,2,孔 17/64、外徑 5/8、厚 1/16 吋,CA_MoldSlide,隨模滑座,鋼,C52 p.27、163,A,,
-TR_GalleyBracketScrew,收集盤托架上螺絲,A-38,3,14-24×3/4 吋,TR_GalleyBracketL,固定,鋼,C52 p.77,A,,頁面印 14-24（牙徑 .242）；模型用 .25
+TR_GalleyBracketScrew,收集盤托架上螺絲,A-38,2,14-24×3/4 吋,TR_GalleyBracketL,固定,鋼,C52 p.77,A,,頁面印 14-24（牙徑 .242）；模型用 .25
 TR_GalleyBracketScrewLower,收集盤托架下螺絲,E-662,2,5/16-24×1 1/4 吋,TR_GalleyBracketL,固定,鋼,C52 p.77,A,,
 TR_SlugScrew,推鉛條凸輪片與托架螺絲,H-2290,4,1/4-24×5/8 吋,TR_SlugCam,凸輪片的隨滑座；托架的固定,鋼,C52 p.79,A,,凸輪片 2 支、軸托架 2 支
 TR_SlugOneWay,推鉛條臂單向滑片,B-786,1,約 1 1/2×1/4 吋,TR_SlugArm,凸輪片下降時往下翻、通過後落回,鋼,C52 p.78–79；LMP p.229–231,B,,L 形；回位靠自重為推定

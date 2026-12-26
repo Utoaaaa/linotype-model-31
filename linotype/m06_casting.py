@@ -1611,6 +1611,23 @@ def _flex(path, r, k, n=16):
     return h
 
 
+DRAW = .6               # 軟管抽出時相鄰兩個形狀鍵差多少（吋）：最小彎曲半徑 1.2 吋處，線性內插偏離中線 .04 吋以內
+
+
+def _drawn(path, r, k, n, upto):
+    """軟管沿自己的中線往起點那一端抽出的一連串形狀：起點外面沿切線直直伸出去。抽到尾端退到離起點 upto 吋的地方為止。"""
+    P_ = np.array(path, float)
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))])
+    t0 = (P_[0] - P_[1]) / np.linalg.norm(P_[0] - P_[1])
+    N = int(math.ceil((s[-1] - upto) / DRAW))
+    out = []
+    for q in np.linspace(0, s[-1] - upto, N + 1)[1:]:
+        e = s[-1] - q
+        end = np.array([np.interp(e, s, P_[:, i]) for i in range(3)])
+        out.append(_flex([P_[0] + t0 * q, *P_[s < e - 1e-6], end], r, k, n))
+    return out
+
+
 def _nut(p, d, r=.45, h=.22, bore=.30):
     """管接頭：六角座加圓頸（與盒身聯集）。"""
     p, d = np.asarray(p, float), np.asarray(d, float)
@@ -1618,18 +1635,28 @@ def _nut(p, d, r=.45, h=.22, bore=.30):
 
 
 # 噴口溫控盒（EP31 Figs. 6、12，LINE49；segment2c §2-8）：斜 45 度掛在底座右臂前下緣，刻度面朝前上方
-BOX_C = np.array((31.20, -14.06, 18.88))                # 盒身中心
-BOX_H = np.array((2.10, .84, 1.68))                     # 半寬（沿 X）、半厚、半高（沿斜面往上）
+BOX_C = np.array((30.72, -14.06, 18.88))                # 盒身中心：Y、Z 由 Fig. 6；X 由 LINE49（面框 28.9–32.3）與 Fig. 12（29.2–32.4）
+BOX_H = np.array((1.68, .84, 1.68))                     # 半寬（沿 X）、半厚、半高（沿斜面往上）：C52 p.80 的面框接近正方，博物館機量得 3.33 × 3.5 吋
 BOX_F = np.array([[1, 0, 0], [0, .5 ** .5, .5 ** .5], [0, -.5 ** .5, .5 ** .5]])        # 局部 x＝X、y＝盒背方向（後下）、z＝沿斜面往上（後上）
-LIP = (29.50, 31.00, -11.10, -10.35)                    # 夾座的 X 範圍、右臂前壁的前後面
-# 兩條軟管並行段的中線（盒 → 拱臂前面 → 立柱左前座下方、拱口後面 → 井），最後一欄是兩管的中心距
-HOSE = [(28.0, -14.66, 17.98, .66), (26.2, -14.05, 17.62, .66), (24.4, -13.8, 18.15, .58), (22.4, -13.45, 19.15, .46), (19.6, -12.95, 19.45, .46), (16.3, -12.05, 20.0, .46),
-        (14.0, -12.55, 19.55, .46), (11.6, -12.65, 19.10, .46), (10.0, -12.8, 18.1, .46), (8.6, -12.9, 17.05, .46), (6.9, -12.75, 16.75, .46), (5.4, -12.0, 16.7, .46), (4.2, -10.85, 16.3, .46),
+LIP = (27.65, 30.45, -11.10, -10.35)                    # 夾座的 X 範圍、右臂前壁的前後面：寬 2.8 吋由博物館機右側照（28.1–30.9）；左右位置照 C52 p.80，比盒偏左 1.7 吋（夾座可沿前壁移動，兩張照片的位置不同）
+WALL_Z = 21.15                                          # 夾座前、後片的頂
+AE = (-.69, -1.78, .65)                                 # 吊臂末端圓頭：盒局部 x、z 與半徑（LINE49：X 29.35–30.7，盒底緣下露出約 .75 吋）
+CON_Z = -.85                                            # 粗管接頭在盒左端面的高度（盒局部 z）
+# 兩條軟管並行段的中線（盒 → 樞軸螺絲後面 → 鍵盤底下 → 立柱左前座下方、拱口後面 → 井），最後一欄是兩管的中心距。
+# X 16.5 以右由 LINE49（正面）與 EP31 Fig. 6（側面）交會：在樞軸螺絲後面經過，到 X 22 已經往前到 Y −16.3，X 20 到 Y −18，一路升到鍵盤前緣下面看不見。
+# 再往左：Figs. 5、12 在方箱前面看不到軟管，兩條管由方箱左端的背後、立柱前腳底下露出來，斜著往左下進井口（Fig. 12：X 8.4 Z 18.2–18.6 → X 4.2 Z 16.5）。
+# 所以在方箱右邊（X 17，實機正面照那裡有空隙）越過前壁，沿壁背往左下，由台面前緣的縫出來 B；壁後的細部走線 C。
+HOSE = [(28.30, -14.25, 18.69, 1.15), (27.45, -14.10, 18.70, 1.00), (26.0, -13.78, 18.80, .95), (24.7, -14.0, 19.05, .90), (23.5, -14.9, 19.40, .85), (22.0, -16.3, 20.0, .80), (21.0, -17.35, 20.5, .72),
+        (19.8, -17.95, 20.95, .62), (18.45, -17.55, 21.35, .52), (17.55, -16.0, 21.72, .48), (17.15, -14.0, 21.95, .46), (16.95, -12.2, 22.02, .46), (16.85, -11.1, 22.02, .46), (16.46, -9.98, 21.72, .46),
+        (15.2, -9.64, 21.0, .46), (13.7, -9.70, 20.35, .46), (12.2, -9.75, 19.65, .46), (10.9, -9.72, 19.0, .46), (9.7, -9.62, 18.45, .46), (8.4, -9.55, 17.95, .46), (7.1, -9.56, 17.4, .46),
+        (5.85, -9.8, 16.9, .46), (4.6, -10.35, 16.45, .46),
         (3.0, -10.3, 16.45, .46), (1.5, -9.9, 17.0, .46), (.35, -9.0, 18.1, .46), (-.4, -8.3, 19.8, .46), (-.68, -8.05, 21.0, .46)]
 # 井裡先從齊行桿右邊爬到桿子上面（桿子升到最高也碰不到），再往左跨過去：兩支長桿還裝著時，軟管就能往前拿（LMP p.389 先拆鍋、p.390 第 64 步才拆長桿）
 HOSE_BIG = [(-1.25, -7.65, 21.85), (-2.0, -7.3, 22.15), (-3.1, -6.7, 22.2), (-4.3, -5.75, 22.25), (-5.6, -4.7, 22.3), (-7.0, -3.5, 22.4), (-8.3, -2.6, 22.7), (-9.15, -1.95, 23.8), (-9.4, -1.95, 25.6), (-9.45, -2.1, 27.4), (-9.85, -2.55, 29.0), (-10.6, -3.15, 30.5), (-10.68, -3.5, 32.1)]     # 在左鍋腳內側爬升，過了鍋腳頂（Z 28.3）才往左接控制箱，軟管才能先往前拿
-HOSE_FINE = [(-.80, -8.05, 21.85), (-1.6, -8.0, 22.15), (-2.6, -7.75, 22.3), (-4.2, -7.5, 22.7), (-5.8, -7.6, 22.95), (-7.2, -7.8, 22.95), (-8.8, -8.2, 23.15), (-9.7, -8.4, 24.2)]       # 細管在前、粗管在後，同高跨過桿子（上面是右鍋腳的橫臂），再分開
-CLIP_AT = 1                             # 軟管夾夾在 HOSE 的第幾點：離盒約 3 吋（EP31 Fig. 12）
+HOSE_FINE = [(-.86, -8.12, 21.80), (-1.6, -8.0, 22.22), (-2.6, -7.75, 22.3), (-4.2, -7.5, 22.7), (-5.8, -7.6, 22.95), (-7.2, -7.8, 22.95), (-8.8, -8.2, 23.15), (-9.7, -8.4, 24.2)]       # 細管在前、粗管在後，同高跨過桿子（上面是右鍋腳的橫臂），再分開
+# 兩管並行時繞共同中線轉的角度（HOSE 第幾點，度）：在台面前緣的窄縫裡細管疊在粗管上面，到井裡再轉到粗管前面，才接得上 HOSE_FINE、HOSE_BIG 分開的走法
+HOSE_TURN = [(11, 0), (15, -60), (17, -72), (20, -72), (27, -135)]
+CLIP_AT = (1, 4)                        # 兩個軟管夾夾在 HOSE 的第幾點：C52 p.80，近的離盒約 1.7 吋、兩個相距約 4 吋；照片裡被鍵盤樞軸與底座遮住
 
 
 def _spline(p, n=8):
@@ -1651,21 +1678,31 @@ def _mouth_box(A, b, u1, eb):
     pt = lambda x, y, z: BOX_C + BOX_F @ np.array((x, y, z), float)
     # 夾座：盒背的托板順著斜面往上，過盒角後折成 U 形，由下往上夾住前壁下緣，前面一支壓緊螺絲頂在座面上（EP31 Fig. 6、C52 p.80）
     x0, x1, yf, yr = LIP
-    xm, zs = (x0 + x1) / 2, 21.50
-    A.pad(base, (xm, yf, zs), (0, -1, 0), (1.7, 1.0), .3, sides=(1, 0, 0))
-    A.cut(base, g.box(x0 - .10, x1 + .50, yr, -9.50, 19.5, 21.78),              # 壁後的鑄造圓角銑平，讓夾座後爪貼住壁背
-          g.box(x0 - .10, x1 + .10, -12.0, yf, 19.5, 22.2), g.box(x0 - .10, x1 + .10, -12.0, -9.50, 19.5, 20.345))       # 半圓前壁在夾座寬度內銑出正面與底面 C
-    q = lambda z: tuple(pt(0, hy + .093, z)[1:])
-    zk = (20.20 - q(0)[1]) / .5 ** .5                           # 夾座底板頂面 Z 20.29，前壁下緣最低 Z 20.35
-    br = g.union(g.ex("x", g.thick([q(-1.25), q(zk), (yr + .13, 20.20)], .18), x0, x1), g.box(x0, x1, yf - .36, yf - .10, 20.11, 21.95), g.box(x0, x1, yr + .003, yr + .27, 20.11, 21.62),
-                 g.cyl((xm, yf - .62, zs), (xm, yf - .2, zs), .36, 36))
-    br = A.add("CA_MouthThermostatBracket", br, (xm, yf, 20.3), parent=base, bevel=.02)
-    A.screw("CA_Screw", .375, .90, (xm, yf - .903, zs), (0, 1, 0), "hex", into=br, parent=br)
-    zt, dz = -1.24, np.array((0, 0, HOSE[0][3]))                # 左端面兩個接頭：下粗上細（C52 p.80、EP31 Fig. 12）
-    left = lambda z, r, h, bo, rc: g.union(_nut((-hx, 0, z), (-1, 0, 0), r, h, bo), g.cyl((-hx, 0, z), (-hx + .4, 0, z), rc, 24))
-    mt = A.add("CA_MouthThermostat", W(g.union(g.ex("y", g.rrect(-hx, -hz, hx, hz, .24), -hy + .10, hy), left(zt, .36, .20, .22, .30), left(zt + dz[2], .22, .20, .17, .21))), BOX_C, parent=br, bevel=.03, mat="SteelPaint")      # 照片裡是黑的
-    for x, z in ((xm - BOX_C[0] - .42, -.70), (xm - BOX_C[0] + .42, .55)):
-        A.screw("CA_Screw", .25, .50, pt(x, hy + .183, z), BOX_F @ np.array((0, -1.0, 0)), "fil", through=[br], into=mt, parent=br)
+    xm, zs = (x0 + x1) / 2, 20.76
+    A.pad(base, (xm, yf, 20.80), (0, -1, 0), (x1 - x0 + .1, .8), .3, sides=(1, 0, 0))
+    A.cut(base, g.box(x0 - .10, x1 + .82, yr, -9.50, 19.5, 21.40),              # 壁後的凹槽：夾座後片貼住壁背，拆的時候往右退 .7
+          g.box(x0 - .10, x1 + .82, -12.0, yf, 19.5, WALL_Z + .05), g.box(x0 - .10, x1 + .82, -12.0, -9.50, 19.5, 20.42))        # 半圓前壁在夾座寬度內銑出正面與底面 C（底面讓開槽內側的圓角）
+    zb = 20.08                                                  # 槽底板中面；前壁下緣最低 Z 20.35
+    fw = yf - .23                                               # 前片中面
+    u_ = g.ex("x", g.thick([(fw, WALL_Z), (fw, zb), (yr + .133, zb), (yr + .133, WALL_Z)], .26, .30), x0, x1)
+    f0 = fw - .13                                               # 前片外面：兩端各兩道直肋，中央是 U 形凸台
+    ribs = [g.box(a, b, f0 - .10, f0 + .02, 20.02, WALL_Z - .01) for a, b in ((x0 + .001, x0 + .16), (x0 + .28, x0 + .48), (x1 - .48, x1 - .28), (x1 - .16, x1 - .001))]
+    boss = g.ex("y", g.fillet([(xm - .40, 20.03), (xm + .40, 20.03), (xm + .40, WALL_Z - .02), (xm - .40, WALL_Z - .02)], [0, 0, .38, .38]), f0 - .12, f0 + .02)
+    # 吊臂：由槽底左右兩角收窄，貼著盒背往下，末端圓頭在盒底左下方露出來（LINE49、博物館機右側照）
+    cx = lambda x: x - BOX_C[0]
+    arm = g.union(g.ex("y", [(cx(x0) + .08, 2.95), (cx(x0) + .08, 2.75), (-1.62, .95), (AE[0] - AE[2], AE[1]), (AE[0] + AE[2], AE[1]), (cx(x1) - .08, 2.75), (cx(x1) - .08, 2.95)][::-1], hy + .003, hy + .25),
+                  g.cyl((AE[0], hy + .0035, AE[1]), (AE[0], hy + .36, AE[1]), AE[2], 40, ch=.06))
+    br = A.add("CA_MouthThermostatBracket", g.union(u_, *ribs, boss, W(arm)), (xm, yf, 20.3), parent=base, bevel=.02, mat="CastIronPaint")
+    ps = f0 - .12 + .06                                         # 頂緊螺絲：有槽、頭齊凸台面，尖端頂住前壁
+    A.cut(br, g.hole((xm, ps - .2, zs), (xm, ps, zs), .172, 24))
+    A.screw("CA_Screw", .3125, yf - .003 - ps, (xm, ps, zs), (0, 1, 0), "fil", into=br, parent=br, hd=.328, hh=.05)
+    zt, dz = CON_Z, np.array((0, 0, HOSE[0][3]))                # 左端面兩個接頭：下粗上細，都是六角加套筒；粗的套筒下面有一支夾緊螺絲（C52 p.80 兩張圖）
+    left = lambda z, r, h, bo, rs, L_: g.union(_nut((-hx, 0, z), (-1, 0, 0), r, h, bo), g.cyl((-hx, 0, z), (-hx + .4, 0, z), rs, 24), g.cyl((-hx - h + .02, 0, z), (-hx - L_, 0, z), rs, 32, bore=bo))
+    clamp = g.cyl((-hx - .42, 0, zt - .22), (-hx - .42, 0, zt - .52), .085, 20)
+    mt = A.add("CA_MouthThermostat", W(g.union(g.ex("y", g.rrect(-hx, -hz, hx, hz, .24), -hy + .10, hy), g.cut(g.union(left(zt, .40, .20, .22, .32, .58), clamp), g.cyl((-hx - .9, 0, zt), (-hx - .19, 0, zt), .22, 32)),
+                                               left(zt + dz[2], .30, .20, .17, .23, .62))), BOX_C, parent=br, bevel=.03, mat="SteelPaint")      # 照片裡是黑的
+    for x, z in ((AE[0] + .02, -.75), (AE[0] - .20, .70)):
+        A.screw("CA_Screw", .25, .55, pt(x, hy + .253, z), BOX_F @ np.array((0, -1.0, 0)), "fil", through=[br], into=mt, parent=br)
     # 面板四角螺絲、圓刻度盤、水滴形指針（C52 p.80）：0 在上方，左（冷）右（熱）各 1–5
     y1, X90 = -hy, [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
 
@@ -1673,13 +1710,13 @@ def _mouth_box(A, b, u1, eb):
         tx = g.text_mesh(s, size, .02).xf(X90)
         c = (tx.v.min(0) + tx.v.max(0)) / 2
         return tx.move(x - c[0], y1 - .034, z - c[2])
-    ticks = [g.box(-.015, .015, y1 - .05, y1 - .03, .72, .80).rot("y", a) for a in range(-150, 151, 30)]
-    ticks += [word(str(abs(k)), .19, .95 * math.sin(math.radians(30 * k)), .95 * math.cos(math.radians(30 * k))) for k in range(-5, 6)]
-    ticks += [word("COLD", .13, -.44, -.36), word("HOT", .13, .44, -.36)]
-    disc = lambda r, rn, d: g.cut(g.cyl((0, y1 + .02, 0), (0, y1 - d, 0), r, 72), g.cyl((0, y1 + .3, -1.16), (0, y1 - .3, -1.16), rn, 40))        # 圓盤，下方收窄成一個凹口
+    ticks = [g.box(-.015, .015, y1 - .05, y1 - .03, .94, 1.04).rot("y", a) for a in range(-150, 151, 15)]
+    ticks += [word(str(abs(k)), .25, 1.23 * math.sin(math.radians(30 * k)), 1.23 * math.cos(math.radians(30 * k))) for k in range(-5, 6)]
+    ticks += [word("COLD", .15, -.56, -.36), word("HOT", .15, .56, -.36)]
+    disc = lambda r, rn, d: g.cut(g.cyl((0, y1 + .02, 0), (0, y1 - d, 0), r, 96), g.cyl((0, y1 + .3, -1.50), (0, y1 - .3, -1.50), rn, 40))        # 圓盤，下方收窄成一個凹口
     m = g.union(
-        g.ex("y", g.rrect(-hx, -hz, hx, hz, .24), y1, y1 + .097), disc(1.12, .34, .035), g.cut(disc(1.12, .34, .05), disc(1.09, .37, .3)), *ticks,
-        g.ex("y", g.hull_circles([(0, 0, .24), (0, .64, .04)]), y1 - .16, y1 - .02), g.ex("y", g.hull_circles([(0, 0, .17), (0, -.54, .12)]), y1 - .16, y1 - .02),
+        g.ex("y", g.rrect(-hx, -hz, hx, hz, .24), y1, y1 + .097), disc(1.46, .42, .035), g.cut(disc(1.46, .42, .05), disc(1.42, .46, .3)), *ticks,
+        g.ex("y", g.hull_circles([(0, 0, .28), (0, .84, .04)]), y1 - .16, y1 - .02), g.ex("y", g.hull_circles([(0, 0, .20), (0, -.70, .14)]), y1 - .16, y1 - .02),
         g.turned((0, y1 - .15, 0), (0, -1, 0), [(0, .15), (.05, .15), (.08, .10)], 28))
     corner = [(x, z) for x in (-hx + .24, hx - .24) for z in (-hz + .24, hz - .24)]
     m = g.cut(m, *[g.hole((x, y1 - .3, z), (x, y1 + .5, z), .164 / 2 + .012, 20) for x, z in corner])     # 螺絲孔先鑽：之後再切一次會把下面分的面材質洗掉
@@ -1705,41 +1742,52 @@ def _mouth_box(A, b, u1, eb):
         e = e - t * float(e @ t)
         e /= np.linalg.norm(e)
         if i % 8 == 0:
-            off.append((e.copy(), t.copy()))
+            w = math.radians(np.interp(i // 8 - 1, *zip(*HOSE_TURN)))
+            off.append((e * math.cos(w) + np.cross(t, e) * math.sin(w), t.copy()))
     gap_ = [HOSE[0][3]] + [p[3] for p in HOSE]
 
     def side(v, s):
         """一條管的節點：接頭外 .5 吋與軟管夾前後 .7 吋是直的，不會擦到接頭與夾孔。"""
-        n = [m + o[0] * s * k / 2 for m, o, k in zip(mid, off, gap_)]
-        c, t = n[CLIP_AT + 1], off[CLIP_AT + 1][1]
-        return [v, v - (.25, 0, 0), v - (.5, 0, 0)] + n[2:CLIP_AT + 1] + [c + t * a for a in (-.7, -.3, .3, .7)] + n[CLIP_AT + 2:]
+        out = [v, v - (.25, 0, 0), v - (.5, 0, 0)]
+        for j, (m, o, k) in enumerate(zip(mid, off, gap_)):
+            if j > 1:
+                c = m + o[0] * s * k / 2
+                out += [c + o[1] * a for a in (-.35, -.2, .2, .35)] if j - 1 in CLIP_AT else [c]
+        return out
     big, fine = side(v1, -1), side(v2, 1)
     # 粗管：井 → 鍋底下方 → 鍋套左後側往上 → 控制箱右面
     run = _spline(big + [np.array(p) for p in HOSE_BIG] + [u1 + (.40, 0, 0), u1 + (.20, 0, 0), u1 + (.004, 0, 0)])
     L =lambda p: float(np.linalg.norm(np.diff(np.array(p), axis=0), axis=1).sum())
     tc = A.add("CA_ThermostatConduit", _flex(run, .21, int(L(run) / .22), 12), v1, parent=b, bevel=0)
+    # 拆：軟管由立柱前腳底下、方箱前壁後面穿過，立柱還在的時候只能沿自己的中線往右（溫控盒那一頭）抽出來。尾端退到鍵盤前緣底下（HOSE 第 9 點）就全部離開底座
+    upto = L([p for p in _spline(mid) if p[0] > HOSE[8][0]])
+    A.draw(tc, [_loc(tc, m) for m in _drawn(run, .21, int(L(run) / .22), 12, upto)])
 
     # 細管 F-7224：在鍋底下方分開，往左前上方接到坩堝溫控器盒底，最後一段隨鍋彎曲
     fx = [np.array(p) for p in HOSE_FINE]
 
+    lo = _spline(fine + fx)
+    nk = int(L(lo) / .19) + 24
+
     def thin(q):
         w = lambda p: np.array((p[0], *K.rot(tuple(p[1:]), q, PV)))
-        lo = _spline(fine + fx)
         d = (lo[-1] - lo[-2]) / np.linalg.norm(lo[-1] - lo[-2])
-        return _flex(lo + _bez([lo[-1], lo[-1] + d * 1.5, w(eb - (0, .05, 2.4)), w(eb - (0, 0, .62))], 16)[1:] + [w(eb - (0, 0, .205))], .16, int(L(lo) / .19) + 24, 12)
-    tn_ = A.add("CA_ThermostatConduit", thin(A0), v2, parent=tc, bevel=0)
-    A.shape(tn_, "lock", _loc(tn_, thin(0.0)))
+        return lo + _bez([lo[-1], lo[-1] + d * 1.5, w(eb - (0, .05, 2.4)), w(eb - (0, 0, .62))], 16)[1:] + [w(eb - (0, 0, .205))]
+    tn_ = A.add("CA_ThermostatConduit", _flex(thin(A0), .16, nk, 12), v2, parent=tc, bevel=0)
+    A.shape(tn_, "lock", _loc(tn_, _flex(thin(0.0), .16, nk, 12)))
     A.drive(tn_, "key:lock", "cam", lambda t: 1 - POT.angle(t) / A0, KP)
-    # 軟管夾：兩半合起來夾住粗細兩條，中間一支螺絲（C52 p.80、EP31 Fig. 12）
-    i = CLIP_AT + 1
-    e, t = off[i]
-    w = gap_[i]
-    pm = mid[i] - e * w / 2
-    fr = np.stack([e, np.cross(t, e), t], 1)                    # 局部：x 由粗管到細管、z 沿管
-    bores = [g.cyl((0, 0, -1), (0, 0, 1), .218, 32), g.cyl((w, 0, -1), (w, 0, 1), .168, 32)]
-    xs = (.218 + w - .168) / 2
-    half = [A.add("CA_ConduitClip", g.cut(g.extrude(g.rrect(-.30, min(h, .01 * h / .27), w + .25, max(h, .01 * h / .27), .10 if abs(h) > .2 else .02), -.18, .18), *bores).xf(fr, pm), pm, parent=tc, bevel=.01) for h in (.27, -.27)]
-    A.screw("CA_Screw", .164, .47, pm + fr @ np.array((xs, .27, 0)), -fr[:, 1], "fil", through=[half[0]], into=half[1], parent=half[0], hd=.24)
+    A.draw(tn_, [_loc(tn_, m) for m in _drawn(thin(A0), .16, nk, 12, upto)])
+    # 軟管夾（C52 p.80）：兩片薄板壓成的蝴蝶形，各包住粗、細管的一半，中間平的地方一支螺絲鎖緊
+    for i in (k + 1 for k in CLIP_AT):
+        e, t = off[i]
+        w = gap_[i]
+        pm = mid[i] - e * w / 2
+        fr = np.stack([e, np.cross(t, e), t], 1)                # 局部：x 由粗管到細管、z 沿管
+        solid = g.union(g.cyl((0, 0, -.20), (0, 0, .20), .28, 36), g.cyl((w, 0, -.198), (w, 0, .198), .23, 32), g.box(0, w, -.10, .10, -.17, .17))
+        solid = g.cut(solid, g.cyl((0, 0, -1), (0, 0, 1), .218, 32), g.cyl((w, 0, -1), (w, 0, 1), .168, 32))
+        xs = (.218 + w - .168) / 2
+        half = [A.add("CA_ConduitClip", g.common(solid, g.box(-1, w + 1, min(s * .006, s), max(s * .006, s), -1, 1)).xf(fr, pm), pm, parent=tc, bevel=0) for s in (1, -1)]
+        A.screw("CA_Screw", .164, .195, pm + fr @ np.array((xs, .10, 0)), -fr[:, 1], "fil", through=[half[0]], into=half[1], parent=half[0], hd=.24)
 
 
 def _electric(A, ja):
@@ -1905,7 +1953,7 @@ def _oils(A):
 def _takedown(A):
     """整機拆解時整組拿下來的組合件與要轉彎的路徑。順序照 LinotypeWeights p.42–47 與 Harding & Loomis pp.130、200：
     模盤 → 齒輪臂支座、齒輪臂 → 泵桿、泵托架 → 鑄模凸輪桿 → 鍋（連模滑座）往前 → 鍋桿 → 平衡彈簧與座。"""
-    A.unit("噴口溫控盒", ["CA_MouthThermostatBracket"], [(.30, 0, 0), (0, 0, -1.7), (0, -1, 0)])      # 鬆壓緊螺絲後先往右離開軟管接頭，再往下脫出前壁；軟管留在機上
+    A.unit("噴口溫控盒", ["CA_MouthThermostatBracket"], [(.68, 0, 0), (0, 0, -1.7), (0, -1, 0)])     # 鬆壓緊螺絲後先往右離開軟管接頭，再往下脫出前壁；軟管留在機上
     A.route("CA_DiskGuideLower", [(-.70, 0, 0), (0, -1, 0)])                # 先往外退出盤緣
     A.unit("齒輪臂支座", ["CA_MoldGearArmSupport"], [(-1, 0, 0)])
     A.unit("模盤齒輪臂", ["CA_MoldGearArm"], [(0, -1.0, 0), (0, 0, 1)])      # LMP p.389 第 52 步：軸、軸承、傘齒輪都在臂上，沿座面往前退出弧齒再吊起

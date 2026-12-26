@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from . import demo, geom as g, kin as K, m02_magazine as M2, m10_drive as _DR, m11_frame as _FR, matrix, params as P, path as W
+from . import demo, geom as g, kin as K, m02_magazine as M2, m10_drive as _DR, m11_base as _BS, m11_frame as _FR, matrix, params as P, path as W
 
 YR = M2.YR
 X0, PX = 11.71, .164        # 鍵 0 的 X、相鄰立桿間距（鍵距＝6 個間距＝.984；照片實測左上鍵 11.71、右上鍵 25.49）
@@ -490,12 +490,11 @@ FLOOR = Z1 - 5.77                       # 本體底 22.98（EP31 Fig. 6 讀 22.9
 FLOOR_F, FLOOR_Y = Z1 - 5.25, -20.40    # 前緣底 23.50（Fig. 6）；FLOOR_Y 以前是斜的、沒有底板
 FT = .22                                # 底板厚
 WALL = Z1 - 4.85                        # 本體側壁頂 23.9（側板坐在上面）
-PIVOT_Z = Z1 - 7.30                     # 樞軸座的底，彈簧頂在這裡
 KG_LO = ROD_HOOK - .0005                # 短鍵桿下導板頂面：鉤坐在這裡
 KG_UP = float(M2.F62[1]) - 1.0          # 長鍵桿上導板頂面
 GUP = Z1 - .58                          # 立桿上導板頂面
 LOCK_Z = WALL + .12                     # 鎖板底面
-SBK_ARM, SBK_Z = 2.5, Z1 - 5.80         # 間隔楔鍵鉸桿到立桿的臂長、鉸桿高
+SBK_ARM, SBK_Z = 2.5, Z1 - 5.62         # 間隔楔鍵鉸桿到立桿的臂長、鉸桿高（C：照片看不到；立桿臂的轂要在底座右耳頂面 22.80 以上）
 SBK_Y = YR + TAIL_A - SBK_ARM
 SBK_L = 16.25                           # 鉸桿長 A（C51-1 H-2609）
 SBK_X = X0 - .76                        # 間隔楔鍵的 X
@@ -527,8 +526,10 @@ def _body(A):
          *[g.ex("x", [(y0, FLOOR_F), (y0 + .5, fz(y0 + .5)), (y0 + .5, Z1 - 3.45), (y0, Z1 - 3.45)], *q) for q in ((XL[0], XL[0] + .75), (XR[1] - .75, XR[1]))],      # 兩端：升降架手柄軸的座
          g.ex("x", side, *XL), g.ex("x", side, *XR), g.box(XL[0], XR[1], y1 - .4, y1, FLOOR, WALL),
          g.box(XL[0] + .02, XR[1] - .02, _FR.ARM_Y[0] + .10, y1 - .02, P.ARM_TOP + .0015, FLOOR + .05),                                            # 後端的腳：坐在底座右臂頂面
-         g.box(XL[0] + .01, XL[1] + .15, LOCK_XY[1] - .38, LOCK_XY[1] + .38, FLOOR + .001, FLOOR + .50),                                          # 鎖定螺絲的內側凸塊
-         g.box(_PX - .72, _PX + .72, -15.95, -14.45, PIVOT_Z, FLOOR + .05)]                                                                    # 樞軸座
+         g.box(XL[0] + .01, XL[1] + .15, LOCK_XY[1] - .38, LOCK_XY[1] + .38, P.ARM_TOP + .0015, FLOOR + .50),                                     # 鎖定螺絲的內側凸塊，底面坐在底座左耳上
+         g.cyl((_PX - .02, PIVOT_Y, P.ARM_TOP + .0015), (_PX - .02, PIVOT_Y, LOCK_Z - .03), .455, 40),                                          # 樞軸座：底面坐在底座右耳上，樞軸螺絲由下往上鎖進來；右緣讓開間隔楔鍵的立桿臂
+         g.cyl((XR[0] - .10, PIVOT_Y, PIVOT_SET), (XR[1] + .02, PIVOT_Y, PIVOT_SET), .34, 32),                                                    # 止動螺絲 B-85 的凸緣（Fig. 6）
+         g.box(STOP_X, XL[0] + .02, -19.05, -17.05, P.ARM_TOP + .10, WALL), g.box(STOP_X, XL[0] - .0015, -19.05, -17.05, WALL - .05, 24.20)]      # 左前角的方塊：止擋座鎖在它左面（Figs. 5、12）
     s += [g.box(SB_X - .55, SB_X - .06, SBK_Y - .32, SBK_Y + .32, SBK_Z - .28, SBK_Z + .28), g.box(XL[1] - .05, XL[1] + .42, SBK_Y - .32, SBK_Y + .32, SBK_Z - .28, SBK_Z + .28)]     # 間隔楔鍵鉸桿的右、左軸承座
     for a, b in ((XL[1] - .05, XL[1] + .65), (XR[0] - .32, XR[0] + .05)):
         s += [g.box(a, b, YR - .60, YR + .75, zg - .75, zg - .1505), g.box(a, b, YR - 1.25, YR - .65, zg - .75, WALL),
@@ -542,13 +543,14 @@ def _body(A):
     for part, (a, b), d in (("KB_SidePlateL", XL, 1), ("KB_SidePlateR", XR, -1)):
         xi = b if d > 0 else a
         q = sorted((xi, xi + d * .35))
-        fl = g.box(*sorted((xi - d * .02, q[1] if d > 0 else q[0])), y0 + 1.2, YR - 2.4, WALL + .001, WALL + .20)
-        fl2 = g.box(*sorted((xi + d * .0015, xi + d * .35)), y0 + 1.2, YR - 2.4, WALL - .55, WALL + .20)
+        ye = YR - 3.15                      # 內緣的後端：再往後是間隔楔鍵鉸桿的軸承座與立桿臂
+        fl = g.box(*sorted((xi - d * .02, q[1] if d > 0 else q[0])), y0 + 1.2, ye, WALL + .001, WALL + .20)
+        fl2 = g.box(*sorted((xi + d * .0015, xi + d * .35)), y0 + 1.2, ye, WALL - .55, WALL + .20)
         up = g.box(*sorted((xi - d * .02, xi + d * (.65 if d > 0 else .33))), YR - .55, YR + .55, GUP - .50, GUP - .1205)
         m = g.cut(g.ex("x", prof, a, b), *[g.ex("x", h, a - 1, b + 1) for h in holes])
         hub = [] if d > 0 else [g.cyl((XR[1] - .05, *q), (GUARD_X - .0015, *q), .70, 44, bore=.5005) for q in (P.KB_ROLL_FRONT, P.KB_ROLL_REAR)]
         sp = A.add(part, g.union(m, fl, fl2, up, *hub),((a + b) / 2, YR - 5, WALL), parent=body.name, bevel=0)
-        for y in np.linspace(y0 + 1.6, YR - 2.8, 4):
+        for y in np.linspace(y0 + 1.6, ye - .4, 4):
             A.screw("KB_Screw", .19, .60, (xi + d * .35, y, WALL - .28), (-d, 0, 0), through=[sp.name], into=body.name, parent=sp.name)
     # 滾筒軸承
     for i, c in enumerate((P.KB_ROLL_FRONT, P.KB_ROLL_REAR)):
@@ -656,12 +658,12 @@ def _spaceband(A):
     arm = g.union(g.cyl((x - .045, y, z), (x + .165, y, z), .30, 32),g.ex("x", g.hull_circles([(y, z, .20), (YR + TAIL_A - .06, z, .024)], 16), x - .025, x + .025),
                   g.cyl((x - .025, YR + TAIL_A, z), (x + .025, YR + TAIL_A, z), .038, 16))
     ar = A.add("KB_SpacebandKeyArm", g.cut(arm, g.hole((x - 1, y, z), (x + 1, y, z), .1252, 20)), (x, y, z), parent=rk.name, bevel=0)
-    A.pin("KB_SpacebandArmPin", .125, (x + .06, y, z - .344), (x + .06, y, z + .3435), through=[ar.name, rk.name], parent=ar.name)      # 1/8 × 11/16（C51-2 p.408 Table 26）
+    A.pin("KB_SpacebandArmPin", .125, (x + .06, y, z - .310), (x + .06, y, z + .3775), through=[ar.name, rk.name], parent=ar.name)      # 1/8 × 11/16（C51-2 p.408 Table 26）
     ky, kz = y - 5.95, pl_z(y - 5.95) + .42
-    key = g.union(g.ex("x", g.thick([(y, z), (y - 4.6, z + .5), (ky, kz - .3), (ky, kz)], .26), SBK_X - .05, SBK_X + .05), g.cyl((SBK_X - .22, y, z), (SBK_X + .22, y, z), .24, 28), g.box(SBK_X - .22, SBK_X + .22, y, y + .49, z - .235, z + .235),
+    key = g.union(g.ex("x", g.thick([(y, z), (y - 4.6, z + .5), (ky, kz - .3), (ky, kz)], .26), SBK_X - .05, SBK_X + .05), g.cyl((SBK_X - .22, y, z), (SBK_X + .22, y, z), .24, 28), g.box(SBK_X - .22, SBK_X + .22, y - .235, y + .235, z, z + .49),
                   g.ex("x", [(ky - 1.05, pl_z(ky - 1.05) + .38), (ky + 1.80, pl_z(ky + 1.80) + .38), (ky + 1.80, pl_z(ky + 1.80) + .54), (ky - 1.05, pl_z(ky - 1.05) + .54)], SBK_X - .60, SBK_X + .05))      # 長 2.85、寬 .6：photo_front × photo_right
-    kk = A.add("KB_SpacebandKey", g.cut(key, g.hole((SBK_X - 1, y, z), (SBK_X + 1, y, z), .1252, 20), g.box(SBK_X - 1, SBK_X + 1, y + .05, y + 1, z - .02, z + .02)), (SBK_X, y, z), parent=rk.name, bevel=0)
-    A.screw("KB_SpacebandKeyScrew", .25, .875, (SBK_X, y + .305, z + .235), (0, 0, -1), "fil", into=kk.name, parent=kk.name)      # 夾緊轂的開口
+    kk = A.add("KB_SpacebandKey", g.cut(key, g.hole((SBK_X - 1, y, z), (SBK_X + 1, y, z), .1252, 20), g.box(SBK_X - 1, SBK_X + 1, y - .02, y + .02, z + .05, z + 1)), (SBK_X, y, z), parent=rk.name, bevel=0)
+    A.screw("KB_SpacebandKeyScrew", .25, .875, (SBK_X, y + .235, z + .305), (0, -1, 0), "fil", into=kk.name, parent=kk.name)      # 夾緊轂的開口朝上：下面緊鄰底座左耳的頂面，螺絲不能往下伸
     zt = ZR[0] + TRG[1]
     f = [(-.16, z - .20), (.16, z - .20), (.16, BAR_GUIDE + .0005), (.38, BAR_GUIDE + .0005), (.38, Z1 - 2.5), (.16, Z1 - 2.4), (.16, zt - .062), (.138, zt - .0392),
          (.055, zt - .0392), (.055, zt + .0392), (.16, zt + .0392), (.16, zt + .2), (-.16, zt + .2), (-.16, z + .0395), (-.085, z + .0395), (-.085, z - .0395), (-.16, z - .0395)]
@@ -746,7 +748,11 @@ def _keyrods(A):
     A.add("KB_KeyrodGuideLower", lo, (18.9, YR, zl), parent=fr.name, bevel=0)
     zu = KG_UP
     kn = float((M2.F62 + M2.rot2(M2._KM - M2.F62, M2._rest()[0]))[0]) + .20      # 上端鉤的最後面：槽往後開到這裡，導板才能從鉤上面套下來、提上去
-    up = g.boolean(g.box(u0, u1, YR - .45, max(YR + .40, kn + .15), zu - .12, zu), _slots_y(ux, YR - .0665, kn + .004, .0312, zu - 1, zu + 1))
+    # 後緣往下折成高 1.05 吋的橫條（EP31 Fig. 7：由後面看，亮面高 49 px；右端再伸出約 1 吋，接一個開口朝上的耳座）。左端在間隔楔桿旁邊，不伸出去
+    yk = max(YR + .54, kn + .15)            # 橫條與耳座在右前導引托架橫臂（後面 Y −13.20）的後面、左上托架（X 到 u0 + .28）的右邊
+    up = g.boolean(g.box(u0, u1, YR - .45, yk, zu - .12, zu), _slots_y(ux, YR - .0665, kn + .004, .0312, zu - 1, zu + 1))
+    up = g.union(up, g.box(u0 + .34, u1 + .45, yk - .125, yk - .0005, zu - 1.05, zu - .0005),
+                 g.cut(g.box(u1 + .44, u1 + .95, yk - .12, yk + .12, zu - 1.10, zu - .05),g.ex("y", g.hull_circles([(u1 + .695, zu - .50, .11), (u1 + .695, zu + .5, .11)], 20), yk - 1, yk + 1)))
     A.add("KB_KeyrodGuideUpper", up, (20.5, YR, zu), parent=fr.name, bevel=0)
 
 
@@ -869,23 +875,29 @@ def _copy(A):
     zs, yd = 32.925, fy - .26           # 臂的座：面板下緣 32.65 與組字器蓋板 33.21 之間；臂往前、往下，再往前接托板背面
     for i, x in enumerate(xa):
         arm = g.union(g.rod([(x, fy - .0015, zs), (x, yd, zs), (x, yd, c[1]), (x, c[0] - .3, c[1])], .19, bend=.22, n=20), g.cyl((x, fy - .0014, zs), (x, fy - .14, zs), .26, 24),
-                      g.cyl((x, *(c - n * .16)), (x, *(c + n * .2)), .34, 28))
-        A.add("KB_CopyTrayArm", g.cut(arm, g.ex("x", [tuple(c - n * .0015 + u * q) for q in (-2, 2)] + [tuple(c + n * 2 + u * q) for q in (2, -2)], x - 1, x + 1)), (x, fy, zs), bevel=0, idx=i + 1)
+                      g.cyl((x, *(c - n * .64)), (x, *(c + n * .2)), .34, 28))          # 凸座往下伸過橫臂，螺絲頭才坐得下
+        A.add("KB_CopyTrayArm", g.cut(arm, g.ex("x", [tuple(c - n * .2015 + u * q) for q in (-2, 2)] + [tuple(c + n * 2 + u * q) for q in (2, -2)], x - 1, x + 1)), (x, fy, zs), bevel=0, idx=i + 1)
     # 托板：兩條壓筋交叉成 X；下緣折起；上緣 (−16.7, 31.4) 由 photo_front × photo_right 交會（Z 31.4–31.6）
     q1 = 5.10
     tr = [g.ex("x", [f(.14, h), f(q1, h), f(q1, h + .05), f(.20, h + .05), f(.20, h + .30), f(.14, h + .30)], x0, x1)]
     B = np.array([[1, 0, 0], [0, u[0], n[0]], [0, u[1], n[1]]])     # 托板座標 (x, 沿斜面, 法向)
-    for s in (-1, 1):
-        p, q = np.array([x0 + .35, 2.65 - s * 2.15]), np.array([x1 - .35, 2.65 + s * 2.15])
-        tr.append(g.ex("z", g.thick([tuple(p), tuple(q)], .16), h + .02, h + .10).xf(B, (0, *a)))
-    # 四周寬約 .3 吋的框邊（LINE49、彩照）
-    tr.append(g.extrude([(x0, .141), (x1, .141), (x1, q1 - .0005), (x0, q1 - .0005)], h + .02, h + .085, [[(x0 + .30, .44), (x1 - .30, .44), (x1 - .30, q1 - .30), (x0 + .30, q1 - .30)]]).xf(B, (0, *a)))
+    # 壓凸的筋：寬約 .25、高 .05 的圓拱，四邊與 X 形（實機左、右側照）
+    arch = [(-.15, h + .02), (.15, h + .02)] + [(.125 * math.cos(q), h + .05 + .05 * math.sin(q)) for q in np.linspace(0, math.pi, 13)]
+
+    def bead(p, q, dz):
+        p, q = np.array(p, float), np.array(q, float)
+        L = float(np.linalg.norm(q - p))
+        return g.ex("y", arch, 0, L).rot("z", math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])) - 90).move(p[0], p[1], -dz).xf(B, (0, *a))
+    e0, e1, f0, f1 = x0 + .30, x1 - .30, .50, q1 - .22
+    tr += [bead(*q, .0007 * i) for i, q in enumerate((((e0, f0), (e0, f1)), ((e1, f0), (e1, f1)), ((e0 - .12, f0), (e1 + .12, f0)), ((e0 - .12, f1), (e1 + .12, f1)), ((e0, f0), (e1, f1)), ((e0, f1), (e1, f0))))]     # 高度各差一點，交會處才不會共面
+    # 正面看不到螺絲頭（實機照）：托板背面有兩個帶螺紋的凸座，螺絲由支臂後面鎖
+    tr += [g.cyl((x, *(c - n * .2)), (x, *(c + n * .03)), .28, 28) for x in xa]
     t = A.add("KB_CopyTray", g.union(*tr), ((x0 + x1) / 2, *(a + b) / 2), parent="KB_CopyTrayArm_001", bevel=0, mat="SteelDark")
     for i, x in enumerate(xa):
-        A.screw("KB_CopyScrew", .19, .30, (x, *(c + n * .05)), (0, *-n), "round", through=[t.name], into=f"KB_CopyTrayArm_{i + 1:03d}", parent=t.name, spot=.3)
+        A.screw("KB_CopyScrew", .19, .62, (x, *(c - n * .64)), (0, *n), "round", through=[f"KB_CopyTrayArm_{i + 1:03d}"], into=t.name, parent=t.name)
     # 稿夾：左緣的座與一支壓稿的鋼線（photo_front、photo_right）
     w3 = lambda x, q, k: tuple(B @ np.array([x, q, k]) + np.array([0, *a]))
-    k = h + .0865                       # 夾座壓在框邊上，跨在托板左緣，約一半在板外（photo_left、photo_front）
+    k = h + .1015                       # 夾座壓在框邊的筋上，跨在托板左緣，約一半在板外（photo_left、photo_front）
     # 上、下兩葉：左端圓、右端方，上葉繞鉸釘往上張開約 20°（photo_front、LINE49）
     leaf = lambda xc, yc, r, cs, h0: g.ex("z", g.hull_circles([(x0 + xc, yc, r)] + [(x0 + p, q, .04) for p, q in cs], 32), k + h0, k + h0 + .05)
     cl = g.union(leaf(-.55, 2.10, .42, [(.72, 2.46), (.72, 1.74)], 0), leaf(-.25, 2.66, .44, [(1.05, 2.51), (1.01, 1.84)], .10), g.cyl((x0 + .45, 2.25, k + .01), (x0 + .45, 2.25, k + .21), .13, 20)).xf(B, (0, *a))
@@ -893,28 +905,35 @@ def _copy(A):
     A.add("KB_CopyClipWire", g.rod([w3(x0 + .90, 2.05, k + .195), w3(x0 + 1.35, 2.0, k + .195), w3(x0 + 2.45, .75, k + .195), w3(x0 + 6.6, .70, k + .195)], .045, bend=.35, n=12), w3(x0 + .95, 2.05, k), parent=cl.name, bevel=0)
 
 
-_PX = 26.05                     # 鍵盤樞軸 X
+_PX, PIVOT_Y = 25.90, -15.20    # 鍵盤樞軸：Y 由 Fig. 6；X 有四個讀值——實機正面照 25.73、LINE49 25.70、實機右側照 26.05–26.11——取中間
+PIVOT_SET = 23.55               # 樞軸螺絲的止動螺絲 B-85 的高度（Fig. 6：右側壁上的亮點 Y −15.4、Z 23.5）
+EAR_Z = (21.95, P.ARM_TOP)      # 底座左、右兩個耳的底與頂：Fig. 5 讀 21.93、22.76，Fig. 6 讀 22.0、22.8
+EAR_Y = -17.90                  # 兩耳的前緣：右耳 Fig. 6 讀 −17.7；左耳由正面照、LINE49 上鎖定螺絲被遮住的位置算得 −18.1
 
 
 def _mount(A):
-    """鍵盤轉軸：底座右臂前面的托架、立式樞軸螺絲與托住鍵盤的線圈彈簧（EP31 Fig. 6 #14）；鍵盤底下的兩個稿鉤（#15）。
+    """鍵盤的承座：底座往前伸的兩個耳——右耳穿樞軸螺絲、左耳穿鎖定螺絲，鍵盤本體坐在耳頂面；止擋；兩個稿鉤（EP31 Fig. 6 #15）。
 
-    樞軸的 Y、Z 與彈簧大小由 Fig. 6 讀得（Y −15.9…−14.5、Z 19.05–22.1）；X 由實機照片 photo_right 讀得 26.05–26.11。
+    右耳（Fig. 6 #14）：樞軸螺絲 H-4039 的頭在最下面，往上依序是下墊圈、彈簧、上墊圈、耳，尾端鎖進鍵盤，彈簧把鍵盤往下拉緊在耳上；
+    右側壁上再用止動螺絲 B-85 與墊塊 H-2491 頂住（C51-1 p.6–7）。先前另外做的托架是誤認，目錄裡沒有這個零件。
     """
-    x, y, ya = _PX, -15.20, _FR.ARM_Y[0]
-    zb, z0, z1 = 18.62, 19.05, PIVOT_Z
-    A.pad("FR_Base", (x, ya, 19.85), (0, -1, 0), (2.4, 2.7), .3, sides=(1, 0, 0))
-    hg = A.add("KB_Hinge", g.cut(g.union(g.box(x - 1.1, x + .90, ya - .55, ya - .0015, zb, 21.10), g.extrude(g.hull_circles([(x, y, .78), (x - .75, ya - .3, .30), (x + .58, ya - .3, .30)], 32), zb + .001, z0),     # 右緣讓開底座右臂在 X 27 以右往前的部分
-                                         *[g.ex("x", [(ya - .5, z0 - .05), (ya - 2.4, z0 - .05), (ya - .5, 20.7)], x + q - .15, x + q + .15) for q in (-.8, .70)]),
-                                 g.hole((x, y, 18), (x, y, 20), .377, 28)), (x, ya, 19.8), parent="FR_Base", mat="CastIronPaint", bevel=.03)
-    for q, z in ((0, 19.45), (0, 20.65)):
-        A.screw("KB_Screw", .375, 1.25, (x + q, ya - .55, z), (0, 1, 0), "hex", through=[hg.name], into="FR_Base", parent="FR_Base")
-    A.add("KB_PivotScrew", g.union(g.cyl((x, y, zb - .30), (x, y, zb - .001), .56, 6), g.cyl((x, y, zb - .01), (x, y, z1 + .33), .375, 32, ch=.03)), (x, y, z0), parent=hg.name, bevel=0)
-    A.cut("KB_Body", g.hole((x, y, z1 - .1), (x, y, z1 + .36), .377, 28))
+    x, y, ya = _PX, PIVOT_Y, _FR.ARM_Y[0]
+    z0, z1 = 19.16, EAR_Z[0] - .48          # 頭的上面、上墊圈的上面
+    plan = g.fillet([(24.75, ya + .1), (24.75, EAR_Y + .15), (27.10, EAR_Y + .15), (27.10, ya + .1)], [0, .45, .45, 0])
+    side = [(EAR_Y - 1, EAR_Z[0]), (-16.0, EAR_Z[0]), *g.spline([(-15.0, 21.75), (-14.2, 21.47), (-12.95, 20.95), (-11.8, 20.55)], 5), (ya + .1, 20.45), (ya + .1, EAR_Z[1] - .04), (EAR_Y - 1, EAR_Z[1] - .04)]
+    A.fuse("FR_Base", g.common(g.ex("z", plan, 20, 23), g.ex("x", side, 24, 28)))
+    A.pad("FR_Base", (x, y, EAR_Z[1]), (0, 0, 1), .78, .30)
+    A.pad("FR_Base", (x, y, z1), (0, 0, -1), .825, .60)
+    A.cut("FR_Base", g.hole((x, y, z1 - .2), (x, y, EAR_Z[1] + .1), .2935, 32))
+    ps = A.add("KB_PivotScrew", g.union(g.cyl((x, y, z0 - .55), (x, y, z0), .635, 6), g.cyl((x, y, z0 - .01), (x, y, 22.95), .28125, 32), g.cyl((x, y, 22.94), (x, y, 23.92), .21875, 28, ch=.03)),
+               (x, y, z0), parent="KB_Body", bevel=0)
+    A.cut("KB_Body", g.hole((x, y, 22.5), (x, y, 22.96), .2935, 32), g.hole((x, y, 22.9), (x, y, LOCK_Z + .1), .2208, 28), g.hole((x, y, PIVOT_SET), (XR[1] + .3, y, PIVOT_SET), .1895, 24))
+    A.add("KB_PivotSetShoe", g.cyl((x + .2205, y, PIVOT_SET), (x + .52, y, PIVOT_SET), .15, 24, ch=.015), (x + .3, y, PIVOT_SET), parent="KB_Body", bevel=0)
+    A.screw("KB_PivotSetScrew", .375, .75, (XR[1] + .0215, y, PIVOT_SET), (-1, 0, 0), "sq", into="KB_Body", parent="KB_Body", hd=.40, hh=.28)
     # 彈簧 H-4041：外徑 1 19/32、自由長 2 3/8、9/32 方線、5 1/2 圈（C51-2 p.410 Table 29）；上、下各一片墊圈
-    for part, za in (("KB_PivotWasherLower", z0 + .0015), ("KB_PivotWasherUpper", z1 - .1015)):
-        A.add(part, g.cyl((x, y, za), (x, y, za + .10), .78, 36, bore=.39), (x, y, za), parent=hg.name, bevel=0)
-    zs, L, w, N = z0 + .103, z1 - z0 - .206, .28, 5.5
+    for part, za in (("KB_PivotWasherLower", z0 + .0015), ("KB_PivotWasherUpper", z1 - .1215)):
+        A.add(part, g.cyl((x, y, za), (x, y, za + .12), .78, 36, bore=.29), (x, y, za), parent=ps.name, bevel=0)
+    zs, L, w, N = z0 + .123, z1 - z0 - .246, .28, 5.5
     n, R, v = int(N * 28) + 1, (1.594 - w) / 2, []
     for t in np.linspace(0, N, n):                       # 兩端各併一圈；截面保持直立，不隨螺旋扭轉
         q = zs + w / 2 + w * 1.01 * min(t, 1.0) + (L - w - 2 * w * 1.01) * min(max((t - 1) / (N - 2), 0), 1) + w * 1.01 * max(t - N + 1, 0)
@@ -922,35 +941,41 @@ def _mount(A):
         v += [np.array([x + (R + a) * c, y + (R + a) * s, q - b]) for a, b in ((-w / 2, -w / 2), (w / 2, -w / 2), (w / 2, w / 2), (-w / 2, w / 2))]
     f = [(4 * i + k, 4 * i + (k + 1) % 4, 4 * i + 4 + (k + 1) % 4, 4 * i + 4 + k) for i in range(n - 1) for k in range(4)]
     f += [(3, 2, 1, 0), tuple(4 * (n - 1) + k for k in range(4))]
-    A.add("KB_PivotSpring", g.Mesh(v, f), (x, y, z0 + .0015), parent=hg.name, bevel=0)
+    A.add("KB_PivotSpring", g.Mesh(v, f), (x, y, z0 + .0015), parent=ps.name, bevel=0)
     hx = sum(XR) / 2
     for i, hy in enumerate((-23.05, -18.05)):       # Fig. 6：兩個都在右側樑下面，鉤往右開（photo_right）
         A.add("KB_CopyHook", g.rod([(hx, hy, WALL - .10), (hx, hy, 21.60), (hx + .75, hy, 21.60), (hx + .75, hy, 22.25)], .0625, bend=.30, n=12), (hx, hy, FLOOR), parent="KB_Body", bevel=0, idx=i + 1)
         A.cut("KB_Body", g.hole((hx, hy, 22), (hx, hy, WALL - .09), .0635, 14))
-    # 鍵盤鎖定螺絲（EP31 Fig. 12 #6；C51-1 p.6 H-2492…H-2495）：穿過底座右臂往左前伸出的橫臂，往上鎖進本體底板；下端是圓筒手把
+    # 鍵盤鎖定螺絲（EP31 Fig. 12 #6；C51-1 p.6 H-2492…H-2495）：穿過底座左耳，往上鎖進本體底板；下端是圓筒手把（實機正面照：Z 15.42–17.89、直徑 .96）
+    # 左耳：Fig. 5 照到 X 13 都還沒有到頭，做到和下面的方箱同寬 C；左緣被止擋的轂遮住，在 X 8.65–9.05 之間
     kx, ky = LOCK_XY
-    ear = (20.40, 21.25)
-    A.fuse("FR_Base", g.union(g.box(kx - .48, 12.60, ky - .42, ky + .42, *ear), g.box(11.30, 12.60, ky - .419, ya + .10, *ear)))
-    A.pad("FR_Base", (kx, ky, ear[0]), (0, 0, -1), .42, .5)
-    A.cut("FR_Base", g.hole((kx, ky, ear[0] - .1), (kx, ky, ear[1] + .1), .3140, 28))
-    A.add("KB_LockBushing", g.cyl((kx, ky, ear[0] - .06), (kx, ky, ear[1]), .3125, 28, bore=.1895), (kx, ky, ear[0]), parent="FR_Base", bevel=0)
+    xl, xr, yb = _BS.BOX
+    A.fuse("FR_Base", g.ex("z", g.fillet([(8.74, EAR_Y), (xr, EAR_Y), (xr, yb + .1), (xl, yb + .1), (8.74, -12.6)], [.12, .3, 0, 0, .3]), EAR_Z[0], EAR_Z[1] - .04))
+    A.pad("FR_Base", (kx, ky, EAR_Z[1]), (0, 0, 1), .55, .30)
+    A.pad("FR_Base", (kx, ky, EAR_Z[0] - .05), (0, 0, -1), .50, .35)
+    A.pad("FR_Base", (STOP_XZ[0], EAR_Y - .002, STOP_XZ[1]), (0, -1, 0), .16, .2)
+    A.cut("FR_Base", g.hole((kx, ky, EAR_Z[0] - .2), (kx, ky, EAR_Z[1] + .1), .3140, 28))
+    A.add("KB_LockBushing", g.cyl((kx, ky, EAR_Z[0] - .05), (kx, ky, EAR_Z[1]), .3125, 28, bore=.1895), (kx, ky, EAR_Z[0]), parent="FR_Base", bevel=0)
     ls = A.pin("KB_LockScrew", .375, (kx, ky, 15.42), (kx, ky, WALL - .12), through=["KB_Body"], parent="FR_Base")
-    A.add("KB_LockCollar", g.cyl((kx, ky, ear[0] - .42), (kx, ky, ear[0] - .063), .31, 28, bore=.1890), (kx, ky, ear[0]), parent=ls.name, bevel=0)
-    A.add("KB_LockHandle", g.cut(g.cyl((kx, ky, 15.30), (kx, ky, 17.50), .53, 40, ch=.04), g.hole((kx, ky, 15.41), (kx, ky, 18), .1890, 28)), (kx, ky, 16.4), parent=ls.name, bevel=0)
-    for part, z, r in (("KB_LockHandle", 17.20, .52), ("KB_LockCollar", ear[0] - .24, .50)):
+    A.add("KB_LockCollar", g.cyl((kx, ky, 20.96), (kx, ky, 21.29), .31, 28, bore=.1890), (kx, ky, 21.1), parent=ls.name, bevel=0)     # 高度由 Fig. 5
+    A.add("KB_LockHandle", g.cut(g.cyl((kx, ky, 15.30), (kx, ky, 17.90), .49, 40, ch=.04), g.hole((kx, ky, 15.41), (kx, ky, 18.5), .1890, 28)), (kx, ky, 16.4), parent=ls.name, bevel=0)
+    for part, z, r in (("KB_LockHandle", 17.50, .48), ("KB_LockCollar", 21.125, .50)):
         A.pin("KB_LockPin", .1875, (kx - r, ky, z), (kx + r, ky, z), through=[part, ls.name], parent=part)
-    # 鍵盤止擋（EP31 Fig. 5 #5、步驟 89；C51-1 p.6 H-2487）：鎖在本體左側壁外面，調整螺絲頂住立柱前面
-    # Fig. 5 量得螺絲在鎖定螺絲左邊 1.1 吋、立柱前緣右邊 1.5 吋（X 約 8.9）；立柱那裡是切斜的角，所以靠到 X 8.35，斜面上刮一個小平座讓螺絲端頂住
-    xw, sx, sz, yc = XL[0] - .0015, 8.35, 23.44, -11.36
-    A.cut("FR_Column", g.cyl((sx, yc - .6, sz), (sx, yc, sz), .17, 24))
-    st = A.add("KB_StopBracket", g.union(g.box(xw - .24, xw, ky - .75, ky + .65, sz - .42, sz + .42), g.box(sx - .30, xw - .1, ky + .25, ky + .6499, sz - .34, sz + .34)), (xw, ky, sz), bevel=.02)
-    for z in (sz - .22, sz + .22):
-        A.screw("KB_StopScrew", .25, .75, (xw - .24, ky - .52, z),(1, 0, 0), "fil", through=[st.name], into="KB_Body", parent="KB_Body", hd=.36)
-    aj = A.screw("KB_StopAdjust", .25, yc - .001 - (ky - .55), (sx, ky - .55, sz), (0, 1, 0), "fil", into=st.name, parent=st.name)
-    A.add("KB_StopNut", g.cut(g.cyl((sx, ky + .03, sz), (sx, ky + .249, sz), .25, 6), g.hole((sx, ky - 1, sz), (sx, ky + 1, sz), .1265, 20)), (sx, ky + .1, sz), parent=aj.name, bevel=0)
+    # 鍵盤止擋（EP31 Fig. 5 #5、步驟 89；C51-1 p.6 H-2487）：彎角形托架鎖在本體左前角的方塊上，下端轂裡的調整螺絲頂住底座左耳的前緣，決定鍵盤推回去的位置。
+    # 下端轂 (8.85, 22.4)、上端轂 (8.73, −18.64, 23.76) 由 Figs. 5、12 與實機正面照交會（殘差 .2–.35）；照片裡螺絲在耳的前面，高度和耳一樣
+    sx, sz = STOP_XZ
+    xw, yh, zh = STOP_X - .0015, -18.62, 23.76
+    leg = g.ex("x", g.fillet([(yh - .24, sz), (yh + .24, sz), (yh + .20, zh - .55), (yh + .62, zh - .27), (-17.20, zh - .27), (-17.20, zh + .25), (yh - .10, zh + .25), (yh - .24, zh)], [0, 0, .1, .2, .15, .15, .2, .1]), xw - .40, xw)
+    st = A.add("KB_StopBracket", g.union(leg, g.cyl((sx, yh - .28, sz), (sx, yh + .27, sz), .215, 28), g.cyl((xw - .58, yh, zh), (xw - .01, yh, zh), .26, 28)), (xw, yh, zh), bevel=.02)
+    for yq, xq in ((yh, xw - .58), (-17.50, xw - .40)):
+        A.screw("KB_StopScrew", .25, .75, (xq, yq, zh), (1, 0, 0), "fil", through=[st.name], into="KB_Body", parent="KB_Body", hd=.36)
+    A.pin("KB_StopDowel", .1875, (xw - .22, -17.95, zh), (xw + .28, -17.95, zh), through=[st.name, "KB_Body"], parent="KB_Body")
+    aj = A.pin("KB_StopAdjust", .25, (sx, EAR_Y - 1.004, sz), (sx, EAR_Y - .004, sz), through=[st.name], parent=st.name)
+    A.add("KB_StopNut", g.cut(g.cyl((sx, yh + .272, sz), (sx, yh + .47, sz), .216, 6), g.hole((sx, yh, sz), (sx, yh + 1, sz), .1265, 20)), (sx, yh + .3, sz), parent=aj.name, bevel=0)
 
 
 LOCK_XY = (10.05, -14.45)       # 鎖定螺絲的 X、Y：photo_front × photo_right 交會手把上下緣得 (10.05, −14.46)、(9.99, −14.35)
+STOP_X, STOP_XZ = 9.10, (8.87, 22.37)       # 鍵盤左前角方塊的左面（Fig. 5 × Fig. 12 讀 8.8–9.1）；止擋調整螺絲的 X、Z
 
 
 def _rods(A):

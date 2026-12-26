@@ -16,5 +16,14 @@ verification/results_partial.json
 verification/tmp/
 # 照片比對：verification/compare/img/ 只有模型圖，提交；含掃描照片的並排圖在 build/compare/，不提交
 
-# 影片影格暫存
+# 影片影格與試算圖暫存
 renders/_frames/
+renders/wip/
+
+# 視角參數誤當成路徑時產生的目錄（v:x,y,z:...）
+/v:*/
+
+# 本機設定與機密
+.env
+.env.*
+.claude/settings.local.json

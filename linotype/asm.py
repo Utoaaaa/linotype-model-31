@@ -474,6 +474,14 @@ class Asm:
         只在拆解動畫裡撐開（形狀鍵 open，由拆解規劃驅動），平常是 0；BOM 的運動方式要寫明「彈性」。"""
         self.find(item).flex = fn
 
+    def draw(self, item, shapes):
+        """軟管：拆裝時沿自己的中線抽出、穿回。shapes 是抽出過程中依序的形狀（局部座標、與基本網格同頂點數），最後一個已經全部離開機器。
+
+        形狀鍵 pull001、pull002…只由拆解規劃驅動（whole.py），相鄰兩個線性內插，平常全部是 0。"""
+        it = self.items[item] if isinstance(item, str) else item
+        for k, m in enumerate(shapes):
+            self.shape(it, f"pull{k + 1:03d}", m)
+
     # ── 緊固件與小零件 ────────────────────────────────────
     def screw(self, part, d, L, p, n, head="fil", through=(), into=None, parent="", hd=None, hh=None,
               seat=0.0, spot=0.0, **kw):

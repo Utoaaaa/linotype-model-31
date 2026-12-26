@@ -179,6 +179,124 @@
     "RE_SlideGuide*"
    ],
    "render": "verification/compare/img/s5_r3_08_11.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p028.jpg",
+   "source": "EP31 Fig. 12（間隔楔長桿下段、軸轂、止付螺絲）",
+   "crop": [
+    250,
+    1650,
+    560,
+    2010
+   ],
+   "view": "photo_h12",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_12.jpg"
+  },
+  {
+   "photo": "research/refimg/ep31_hi/p014.jpg",
+   "source": "EP31 Fig. 5（間隔楔長桿下段）",
+   "crop": [
+    1260,
+    1260,
+    1560,
+    1560
+   ],
+   "view": "photo_h5",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_13.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機正面照（間隔楔長桿下段與軸轂）",
+   "crop": [
+    900,
+    1620,
+    1020,
+    1760
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_14.jpg"
+  },
+  {
+   "photo": "research/refimg/scan/c51b/p033.jpg",
+   "source": "C51-2 p.266（B-376 間隔楔長桿組件）",
+   "crop": [
+    1500,
+    600,
+    2280,
+    1760
+   ],
+   "view": "v:-60,-3,36:7,-10,34:62:08",
+   "state": "cam=0",
+   "hide": [
+    "RE_Cha*",
+    "RE_Dup*",
+    "RE_FEG*",
+    "RE_Gui*",
+    "RE_Hin*",
+    "RE_Int*",
+    "RE_Lig*",
+    "RE_Lin*",
+    "RE_Oil*",
+    "RE_Qua*",
+    "RE_Rel*",
+    "RE_SE*",
+    "RE_Sho*",
+    "RE_Sli*",
+    "RE_SpacebandRail*",
+    "RE_SpacebandPlate*",
+    "RE_Tra*",
+    "RE_Tur*",
+    "RE_Wed*"
+   ],
+   "render": "verification/compare/img/s5_r3_08_15.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機正面照（移轉通道）",
+   "crop": [
+    790,
+    1130,
+    1010,
+    1340
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_16.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機左側照（移轉通道）",
+   "crop": [
+    1070,
+    1080,
+    1295,
+    1355
+   ],
+   "view": "photo_left",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_17.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機右側照（移轉通道）",
+   "crop": [
+    345,
+    940,
+    605,
+    1240
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_08_18.jpg"
   }
  ],
  "diffs": [
@@ -187,7 +305,7 @@
    "severity": "minor",
    "text": "雜字盒前壁的兩個螺絲孔：上一輪放在盒底以上 .95，仍在照片的亮部（照片看不到）",
    "status": "fixed",
-   "resolution": "移到盒底以上 .42 的暗部；孔的直徑加大到 .43，螺絲頭才放得進去"
+   "resolution": "移到盒底以上 .42 的暗部；孔的直徑加大到 .43，螺絲頭才放得進去。D6 起前壁不再開孔，見 s5r3-08-41"
   },
   {
    "id": "s5r3-08-02",
@@ -249,8 +367,8 @@
    "id": "s5r3-08-08",
    "severity": "minor",
    "text": "延伸板左螺絲：照片 X −1.27，模型 −.75",
-   "status": "accepted",
-   "resolution": "左邊是 duplex rail 操作塊（到 X −1.23），延伸板左緣只能到 X −1.11"
+   "status": "fixed",
+   "resolution": "操作塊的橫臂已取消，延伸板左緣做到 X −1.72、螺絲回到 −1.27（見 s5r3-08-39）"
   },
   {
    "id": "s5r3-08-09",
@@ -398,17 +516,101 @@
    "text": "導件右邊的六角螺栓：照片 X −2.69，模型 −2.47；前橫樑前面照片 Y −18.44，模型 −18.65",
    "status": "accepted",
    "resolution": "右移是讓墊圈避開滑座罩；往前是讓 2 吋長的 D-1806 尖端停在移轉手指前面"
+  },
+  {
+   "id": "s5r3-08-32",
+   "severity": "major",
+   "text": "間隔楔長桿下段：照片是寬約 1.05 的粗圓弧形桿，往左鼓出；模型是厚 .5 的直扁條，走在立柱前緣旁",
+   "status": "fixed",
+   "resolution": "改成橢圓截面的弧形桿（寬 1.04–1.12、前後 .64–.90），往前移到鑄模滑架與啟動托架前面；Z 33 附近的小折照 C51-2 p.266"
+  },
+  {
+   "id": "s5r3-08-33",
+   "severity": "major",
+   "text": "間隔楔長桿的軸轂：圖版長約 3.0，模型只有 .5；止付螺絲照片朝右下約 35 度、頭在轂前面後方約 .6，模型是水平向右",
+   "status": "fixed",
+   "resolution": "轂長 3.0、外徑 1.70，軸端與轂面齊平；螺絲改由右下 35 度鎖入"
+  },
+  {
+   "id": "s5r3-08-34",
+   "severity": "minor",
+   "text": "間隔楔長桿 Z 22.4–23.8 的中心線比 Fig. 5 偏右約 .3",
+   "status": "accepted",
+   "resolution": "桿往左擺到底（cam 314）時要讓開 DR_StartBracket 的上臂；照片的弧度要等那支臂的位置修正才放得下"
+  },
+  {
+   "id": "s5r3-08-35",
+   "severity": "minor",
+   "text": "間隔楔長桿 Z 26.2–33 在三張照片都被鑄模盤與滑架擋住；C51-2 p.266 的後柱直接長在桿身後面、尾端有兩個孔，模型的後柱在桿身右邊約 1.6、以橫板相連。p.266 的下段前後也較厚（約 1.1），上端約 5 吋是斜直的前彎，模型的前彎較陡、較短",
+   "status": "accepted",
+   "resolution": "後柱位置由螺旋扣接點 T._attp 決定；前後厚度受鑄模滑架與移轉長桿之間的空間限制。這一段列 C"
+  },
+  {
+   "id": "s5r3-08-36",
+   "severity": "minor",
+   "text": "Fig. 12 與實機正面照：軸轂前面在模型圖裡被起停手柄擋住一部分，照片的手柄在別的位置，止付螺絲在 Fig. 12 看不到",
+   "status": "accepted",
+   "resolution": "手柄屬於 10，這一輪不動；螺絲的方向直接用 Fig. 12 量到的角度，並排圖沒有驗到"
+  },
+  {
+   "id": "s5r3-08-37",
+   "severity": "major",
+   "text": "移轉通道前板 D-6688：四張照片與單件照是中央大開口（X −.85…6.57、上緣 Z 45.87）的鑄件框，面有兩層、右緣是階梯曲線、左緣有直立凹座、開口下方是斜托面，下緣三支 D-717；模型是實心板、兩支螺絲",
+   "status": "fixed",
+   "resolution": "重做成鑄件框（加工面 YL−.96、漆面低 .10）；第三支 D-717 補在 X 6.93；右緣的缺口改由 08 切，03 不再切。頂緣做到間隔楔耳的承面 47.73，照片 47.42，因為模型的移轉高度比照片高"
+  },
+  {
+   "id": "s5r3-08-38",
+   "severity": "major",
+   "text": "移轉通道後板 D-6690：單件照有大圓孔連鑰匙孔形缺口、兩個 D-31 沉孔、斜肋、右緣讓位、下方三隻圓耳腳與兩段拱；說明牌 A-863 鎖在後板；模型是平板，牌鎖在前板",
+   "status": "fixed",
+   "resolution": "後板依單件照重做；牌移到後板的凹面，四角 X −.64…2.36、Z 43.64…45.86，正面、左、右三張疊圖的牌都對得上。大圓孔、斜肋與左邊的 D-31 被牌遮住，只有單件照可比，B"
+  },
+  {
+   "id": "s5r3-08-39",
+   "severity": "major",
+   "text": "延伸板 D-3147：照片兩端有圓耳座與大頭螺絲（X −1.27、3.76、Z 46.80），兩個凹面夾一條直座，左端到 X −1.72；模型左端短 .6，螺絲在別處",
+   "status": "fixed",
+   "resolution": "X −1.72…4.17、Z 46.24…47.84，螺絲與凹面照交會位置重做；圓耳座旁的凹角比照片淺"
+  },
+  {
+   "id": "s5r3-08-40",
+   "severity": "major",
+   "text": "第二升降下導座 D-1587：照片是一支往上伸到 Z 50.18、上端收窄（寬 .92 到 .68）的板；模型只有約 1.5 吋高",
+   "status": "fixed",
+   "resolution": "高度、收窄與下端螺絲 (.86, 47.22) 照三張照片重做；四張疊圖的外緣都對上"
+  },
+  {
+   "id": "s5r3-08-41",
+   "severity": "major",
+   "text": "雜字盒 D-3288：照片是前面與底連成大圓弧的盒，前唇在前板正面之前 2.2、Z 43.46，前壁沒有螺絲孔；模型是深 1.1 的方盒，螺絲穿過前壁",
+   "status": "fixed",
+   "resolution": "重做成圓弧盒；兩支 D-717 在盒內穿過後緣的低立邊，右端吊耳壓在燈座下（固定法 C）。左端 X −.90，比照片短 .09：讓開第一升降滑座上的 TR_WiperPlungerPin"
+  },
+  {
+   "id": "s5r3-08-42",
+   "severity": "minor",
+   "text": "燈座托架 D-3061：交會的中心 X 5.86、Z 42.95，圓盤直徑 1.31，夾簧往前伸 1.1；模型夾簧朝上，圓盤 1.4",
+   "status": "fixed",
+   "resolution": "照交會位置與單件照重做，墊圈改為同大的單片 D-386；實機沒有燈頭，不做"
+  },
+  {
+   "id": "s5r3-08-43",
+   "severity": "minor",
+   "text": "前板頂緣：照片交會 Z 47.42，模型 47.73（承間隔楔耳的高度）",
+   "status": "accepted",
+   "resolution": "由 P.Z_TRF 決定，中央常數不在這一輪改"
   }
  ],
  "digest": {
-  "08": "cc397fad12c0dc325652"
+  "08": "08ce5f7cd46742d618c9"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "08": "cc397fad12c0dc325652"
+   "08": "08ce5f7cd46742d618c9"
   },
   "by": "D",
-  "date": "2026-12-24"
+  "date": "2026-12-25"
  }
 }

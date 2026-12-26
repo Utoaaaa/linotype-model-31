@@ -34,6 +34,8 @@ SLEEVE = "FR_ShaftBearing"              # 軸承襯套：跟著它所在的支�
 MOVED = [(re.compile(f"(?:{p})$"), r) for p, r in (
     # 疊字器軟管的上節：型錄（C51-2 pp.360–375）整節列在「分類機構」；它一端套在雜字滑槽上、又穿在分類器皮帶裡側，要皮帶褪下才拿得出來
     (r"FR_PiTube(Upper|Entrance|Clip(Upper|Plate|Mid))", 3),
+    # 第二升降臂的上導座：鎖在分類器梁左臂的背面（C51-2 pp.304–305 的梁組圖），梁往後拿走時一起離開
+    (r"RE_SEUpperGuide(Screw|Washer|Dowel)?", 3),
     # 傳送滑座釋放線的襯套與調整螺絲：裝在組字升降架底部，拆升降架時一起帶走（Harding & Loomis 1958，拆升降架與調整釋放線兩節）
     (r"DL_ReleasingWire(Bushing|Screw)", 4),
     # 擒縱桿座（連操作桿、擒縱桿、梳板、蓋）與左右前導引托架：WT 的 31 型原廠拆機表第二部分 25–26、36–42 步，擒縱座與庫都走了以後、和鍵盤（30 步）同一批；LMP 12–18 步也是排在組字器入口之後
@@ -67,6 +69,7 @@ MOVED = [(re.compile(f"(?:{p})$"), r) for p, r in (
 # 旋在機件上的油杯、油管，與夾在分類器驅動輪上的疊字器驅動輪：屬於它所在的機件，最晚可以跟那一組一起拆，不算延後
 FITTED = re.compile(r"FR_(GreaseCup(Pulley)?|OilCup|OilTube(Bent)?|PiDrivePulley)$")
 BASE = "FR_Base"
+PULL = re.compile(r"pull\d{3}$")        # 軟管沿中線抽出的形狀鍵（asm.draw）
 MATRIX = "MG_Matrix"
 THREAD = ("screw", "bolt")              # 有螺紋的：一定要先鬆開
 LAT = .12                             # 緊固件側移多少以內碰到的算咬住
@@ -110,11 +113,53 @@ def group_rank(it):
 
 class Step(X.Op):
     """最上層的一步：多記組別。"""
-    __slots__ = ("rank", "ride")
+    __slots__ = ("rank", "ride", "pull")
 
     def __init__(self, names, path, rank, why=""):
         super().__init__(names, path, rank, why)
         self.rank, self.ride = rank, []         # ride：先鬆開、跟著這一塊走的緊固件 [(名稱, 到定位後的路徑)]
+        self.pull = None                        # 軟管（asm.draw）：先沿自己的中線抽出來，再照 path 移開
+
+
+class Hose:
+    """沿自己的中線抽出的軟管（asm.draw）：抽的過程會碰到誰、抽出來以後的形狀，以及排位置用的小盒子。"""
+    CUT = 40                    # 沿長度切成幾段算包圍盒
+
+    def __init__(self, g, n):
+        from . import collide
+        it, st = g.M.items[n], {}
+        R, t = g.M.fk(st, [n])[n]
+        W = collide.World(g.M, {n})
+        keys = [it.keys[k] for k in sorted(it.keys) if PULL.match(k)]
+        self.v = [W.small(n, st) @ R.T + t] + [W.solid(n).shrink(np.asarray(k, float), collide.EPS) @ R.T + t for k in keys]
+        self.f = W.solid(n).f
+        a, b = self.cut(self.v[0]), self.cut(self.v[-1])
+        self.home, self.tail = a, b
+        self.track = np.concatenate([a[0], b[0]]), np.concatenate([a[1], b[1]])         # 每個形狀都在同一條中線上，頭尾兩個合起來就是全部經過的地方
+        self.name = n + "（抽出後）"
+        g.v[self.name] = g.w[self.name] = self.v[-1]
+        g.f[self.name], g.R[self.name], g.like[self.name] = self.f, g.R[n], n
+        g.no[self.name] = len(g.names)
+        g.names.append(self.name)
+        g.lo, g.hi = np.vstack([g.lo, self.v[-1].min(0)]), np.vstack([g.hi, self.v[-1].max(0)])
+        self._bar = None
+
+    def cut(self, v):
+        q = np.array_split(v, self.CUT)
+        return np.array([p.min(0) for p in q]), np.array([p.max(0) for p in q])
+
+    def bar(self, g, names):
+        """抽的過程中碰得到的零件：逐個形狀、每兩個之間再加一個中點，和別人的表面求交。"""
+        if self._bar is None:
+            from .collide import _tree
+            lo, hi = self.track
+            near = [m for m in names if m != self.name and ((lo - .1 < g.hi[g.no[m]]) & (hi + .1 > g.lo[g.no[m]])).all(1).any()]
+            self._bar = set()
+            for a, b in zip(self.v, self.v[1:]):
+                for v in (a, (a + b) / 2, b):
+                    tr = _tree(v, self.f)
+                    self._bar |= {m for m in near if m not in self._bar and g.tree(m, True).overlap(tr)}
+        return self._bar
 
 
 class Whole:
@@ -126,6 +171,7 @@ class Whole:
         self.part = {n: M.items[n].part for n in self.names}
         self.g = X.Geo(M, self.names, strict=True)
         self.P = X.Planner(self.g, lambda s: self.say("   " + s))
+        self.hose = {n: Hose(self.g, n) for n in self.names if any(PULL.match(k) for k in M.items[n].keys)}
         self.fast = {n for n in self.names if X.FAST.search(self.part[n]) or M.items[n].props.get("kind") in THREAD}
         self.vol = {n: self.g.size(n) for n in self.names}
         self.known, self.free_of, self.pair = {}, set(), {}
@@ -223,6 +269,7 @@ class Whole:
         L = {}
         pairs = [(n, self.mother(n)) for n in self.names] + [(n, m) for n, v in self.eng.items() for m in v]
         pairs += [(c[0], c[1]) for c in self.M.contacts] + [(j["a"], j["b"]) for j in self.M.joints]
+        pairs += [(n, BASE) for n in self.hose]          # 軟管穿在底座裡，兩頭的機件拿走以後就靠在底座上，不是懸空
         for a, b in pairs:
             if a in self.part and b in self.part:
                 L.setdefault(a, set()).add(b)
@@ -263,7 +310,9 @@ class Whole:
             self.free_of, n0 = set(), len(self.top)
             self.say(f"第 {r} 組 {TITLES[r - 1]}：{len(S)} 件，之後還有 {len(O)} 件")
             while S:
-                got = self.units(S, O, r) or self.seed(S, O, r) or self.chunk(S, O, r) or self.single(S, O, r) or self.rescue(S, O, r)
+                S, H = S - set(self.hose), S & set(self.hose)               # 軟管只能用抽的，別的拆法把它當成擋路的
+                got = self.drawn(H, S | O, r) or S and (self.units(S, O | H, r) or self.seed(S, O | H, r) or self.chunk(S, O | H, r) or self.single(S, O | H, r) or self.rescue(S, O | H, r))
+                S |= H
                 if not got:
                     late = {n for n in S if not (FITTED.match(self.part[n]) and self.host(n) > r)}
                     self.late += [(n, r) for n in sorted(late)]
@@ -280,6 +329,24 @@ class Whole:
                 return
         if carry:
             raise RuntimeError(f"最後一組還有 {len(carry)} 件拆不下來：{self.brief(carry, 40)}")
+
+    def drawn(self, H, rest, r):
+        """軟管：抽的過程不碰到還在的零件，抽出來以後又有方向可以離開，才拿。"""
+        for n in sorted(H):
+            h, left = self.hose[n], rest | H - {n}
+            wall = h.bar(self.g, self.names) & left
+            if wall or self.early([n], left):
+                if (n, r) not in self.told:
+                    self.told.add((n, r))
+                    self.say(f"        {n} 還不能抽：會碰到 {self.brief(wall, 12) or '宣告要先拆的零件'}")
+                continue
+            for k, d in sorted(DIRS[:-1], key=lambda q: PREF[r].index(q[0]) if q[0] in PREF[r] else 99):
+                if not self.g.blockers({h.name}, d, left):
+                    self.top.append(Step([n], [(d, None)], r, "沿中線抽出"))
+                    self.top[-1].pull = h
+                    self.say(f"  {len(self.top):4d}. 沿中線抽出 {n}，再往{k}移開")
+                    return {n}
+        return set()
 
     def host(self, n):
         """n 所在機件的組別：往上找到第一個實體、而且不是附件的零件（油杯鎖在油管上，油管再鎖在機件上）。"""
@@ -656,6 +723,8 @@ class Whole:
     def boxes(self, op):
         """op 起步時各件的包圍盒。先鬆開、隨行的緊固件從鬆開後的位置算起。"""
         g = self.g
+        if getattr(op, "pull", None):
+            return op.pull.home
         I = [g.no[n] for n in op.names]
         lo, hi = g.lo[I], g.hi[I]
         if op.why != "鬆開":
@@ -674,7 +743,7 @@ class Whole:
                 inner = {n for o in op.sub for n in o.names}
                 l, h = self.settle(op.sub, [n for n in op.names if n not in inner], gap)
             else:
-                l, h = a, b
+                l, h = op.pull.tail if getattr(op, "pull", None) else (a, b)
             if top:
                 l, h = pack(l, h)
             if op.path[-1][1] is None:
@@ -717,6 +786,9 @@ class Whole:
     def sweep(self, op, off):
         """op 由位移 off 出發，各段掃過的盒子。"""
         (a, b), p = self.boxes(op), off
+        if getattr(op, "pull", None):
+            yield op.pull.track[0] + p, op.pull.track[1] + p
+            a, b = op.pull.tail
         for d, L in op.path:
             q = p + X.unit(d) * (op.L if L is None else L)
             yield np.minimum(a + p, a + q), np.maximum(b + p, b + q)
@@ -751,11 +823,14 @@ class Whole:
                 start = max(start, max((t for r, t in gate.items() if r < rank), default=0.0))
             dist = sum(op.L if L is None else L for _, L in op.path)
             end = start + (.45 + .09 * math.sqrt(dist) if lead else .30 + .05 * math.sqrt(dist))
+            pull = bool(getattr(op, "pull", None))
+            if pull:
+                end = start + (end - start) / (1 - PULL_PART)
             if lead:
                 gate[rank] = max(gate.get(rank, 0.0), end)
             for lo, hi in boxes:
                 LO, HI, END = np.vstack([LO, lo]), np.vstack([HI, hi]), np.concatenate([END, np.full(len(lo), end)])
-            self.moves.append(dict(names=op.names, t=(start, end), rank=rank, lead=lead, why=op.why,
+            self.moves.append(dict(names=op.names, t=(start, end), rank=rank, lead=lead, why=op.why, pull=pull,
                                    legs=[(X.unit(d) * (op.L if L is None else L)).round(4).tolist() for d, L in op.path]))
             done = max(done, end)
         self.T = done
@@ -803,13 +878,14 @@ class Whole:
         size = max((abs(c) for m in self.moves for q in m["legs"] for c in q), default=0)
         self.say(f"會移動的 {len(left)} 件，沒有移動的 {len(miss)} 件：{'、'.join(miss[:20])}；最長一段 {size:.0f} 吋；併到別組 {len(self.late)} 件")
         return {"_note": "由 tools/plan_whole.py 產生，不要手改。t 為秒，legs 為世界座標位移（吋）", "seconds": round(self.T, 3), "late": self.late, "still": miss,
-                "moves": [{"names": full(m["names"]), "t": [round(c, 4) for c in m["t"]], "rank": m["rank"], "lead": m["lead"], "why": m["why"], "legs": m["legs"], "open": m["open"]}
+                "moves": [{"names": full(m["names"]), "t": [round(c, 4) for c in m["t"]], "rank": m["rank"], "lead": m["lead"], "why": m["why"], "legs": m["legs"], "open": m["open"], **({"pull": True} if m["pull"] else {})}
                           for m in self.moves]}
 
 
 # ── 套用到場景 ───────────────────────────────────────────────────
 TICK = 5                                # disasm 取到小數第幾位：節點間距要大於 Blender 合併關鍵點的門檻（scene.XK）
 SNAP_PART = .25                         # 彈性夾：自己那一步的前面這一段時間用來撐開，撐開後才移動
+PULL_PART = .72                         # 軟管：自己那一步的前面這一段時間沿中線抽出，抽出來以後才移開
 
 
 def tracks(plan):
@@ -820,7 +896,7 @@ def tracks(plan):
     for m in plan["moves"]:
         L = [float(np.linalg.norm(q)) for q in m["legs"]]
         t0, t1 = m["t"][0] / T, m["t"][1] / T
-        a = round(t0 + (t1 - t0) * SNAP_PART, TICK) if m["open"] else round(t0, TICK)
+        a = round(t0 + (t1 - t0) * (PULL_PART if m.get("pull") else SNAP_PART if m["open"] else 0), TICK)
         for k, (q, s) in enumerate(zip(m["legs"], L)):
             b = round(t1, TICK) if k == len(L) - 1 else round(a + (t1 - a) * s / sum(L[k:]), TICK)
             for n in m["names"]:
@@ -858,8 +934,29 @@ def opening(plan, clips):
     return out
 
 
+def drawing(plan, count):
+    """{軟管: {形狀鍵: Curve}}：抽出過程的形狀依序接手，相鄰兩個的權重相加是 1（線性內插）；頭尾緩起緩停。count：{軟管: 形狀數}。"""
+    from .asm import Curve
+    T, out = plan["seconds"], {}
+    for m in plan["moves"]:
+        for n in m["names"] if m.get("pull") else ():
+            N, t0, t1 = count[n], m["t"][0] / T, m["t"][1] / T
+            y = np.arange(N + 1) / N
+            x = np.round(t0 + (t1 - t0) * PULL_PART * (.5 - np.sin(np.arcsin(1 - 2 * y) / 3)), 7)       # 緩動曲線 3u²−2u³ 的反函數
+            s = np.append(1 / np.diff(x), 0.0)
+            out[n] = {}
+            for k in range(1, N + 1):
+                up, dn = s[k - 1], s[k]
+                last = k == N
+                q = [(0.0, 0, 0, 0)] if x[k - 1] > 0 else []
+                q += [(x[k - 1], 0, 0, up), (x[k], 1, up, 0 if last else -dn)]
+                q += [(1.0, 1, 0, 0)] if last else [(x[k + 1], 0, -dn, 0), (1.0, 0, 0, 0)]
+                out[n][f"pull{k:03d}"] = Curve(*zip(*q))
+    return out
+
+
 def apply(A, plan):
-    """把計畫寫進組立：A.dis＝拆解位移曲線，彈性夾的 open 形狀鍵由 disasm 驅動。回傳計畫與模型對不上的名稱。"""
+    """把計畫寫進組立：A.dis＝拆解位移曲線，彈性夾的 open 與軟管的 pull 形狀鍵由 disasm 驅動。回傳計畫與模型對不上的名稱。"""
     from .asm import Curve
     A.link()
     have = {n for n, it in A.items.items() if not it.empty}
@@ -868,6 +965,8 @@ def apply(A, plan):
     clips = {n for n in want & have if "open" in A.items[n].keys}
     for n, c in opening(plan, clips).items():
         A.items[n].drv["key:open"] = ("disasm", c)
+    for n, q in drawing(plan, {n: sum(bool(PULL.match(k)) for k in A.items[n].keys) for n in want & have}).items():
+        A.items[n].drv.update({"key:" + k: ("disasm", c) for k, c in q.items()})
     for n in have:                      # 示意的熔鉛不是零件：真機拆鍋前先舀乾，所以一開始拆就隱藏，裝回後再出現
         if A.items[n].props.get("schematic") and "hide" not in A.items[n].drv:
             A.items[n].drv["hide"] = ("disasm", Curve([0, .0005, 1], [0, 1, 1], [0, 0, 0], [0, 0, 0]))

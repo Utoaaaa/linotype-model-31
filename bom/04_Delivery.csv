@@ -13,7 +13,16 @@ DL_FEFillingSupport,填片軸吊片,E-1649,1,長 1 25/32 吋,DL_FEFillingHinge,�
 DL_ChannelFrontScrew,傳送通道前板螺絲,E-38,1,3/8-16×7/8 吋,DL_ChannelFront,固定,鋼,C51-2 p.257,A,,
 DL_ChannelFrontDowel,傳送通道前板定位銷,D-572,1,3/16×13/16 吋,DL_ChannelBack,固定,鋼,C51-2 p.257,A,,
 DL_ChannelScrew,傳送通道後板螺絲,E-100,2,3/8-16×3/4 吋,DL_ChannelBack,固定,鋼,C51-1 p.221；C51-2 p.257,A,,
-DL_ScaleSight,傳送通道刻度窗,D-5767,1,外框約 .92×.84 吋,DL_ChannelBack,固定,鋼,C51-2 p.256–257,B,,
+DL_ChannelDowel,傳送通道後板定位銷,D-331,2,1/8×9/16 吋,FR_FacePlate,固定,鋼,C51-2 p.256–257,C,S039,右下一支依 D-1549 單件照；左上一支的位置圖上看不到
+DL_ChannelBackRailScrew,傳送通道後軌螺絲,A-112,3,8-32×3/8 吋,DL_ChannelBack,固定,鋼,C51-2 p.256–257,A,,
+DL_AligningPieceScrew,通道對位塊螺絲,D-1301,1,直徑約 .14 吋（推定）,DL_AligningPiece,固定,鋼,C51-2 p.256–257,C,S039,目錄沒有尺寸；鎖入方向為推定
+DL_AuxSafetyLever,輔助行安全桿,D-2915,1,30 em；高約 4.9 吋,DL_ChannelFront,固定（鑄大字面時手動扳）,鋼,C51-2 p.256–257；LINE49 p.5；EP31 Fig. 5；CM-B 照片,B,,設在鑄大字面時擋住升降架裡抬高的行（LINE49 原文）；示範行不用它，停在平常位置不動
+DL_AuxSafetyScrewUpper,輔助行安全桿上螺絲,D-2916,1,頭徑約 .58 吋、肩長約 .33 吋,DL_ChannelFront,固定,鋼,C51-2 p.256–257；CM-B 照片,B,,尺寸由圖版比例；同時是前軌的第三支螺絲
+DL_AuxSafetySpacer,輔助行安全桿墊圈,D-2918,1,外徑約 .56 吋,DL_ChannelFront,固定,鋼,C51-2 p.256–257；CM-B 照片,B,,
+DL_AuxSafetyBracket,輔助行安全桿下托座,D-2945,1,30 em；約 1.0×.7 吋,DL_ChannelFront,固定,鋼,C51-2 p.256–257；EP31 Fig. 5,B,,
+DL_AuxSafetyBracketScrew,安全桿下托座螺絲,G-1635,2,6-48×7/16 吋,DL_AuxSafetyBracket,固定,鋼,C51-2 p.256–257,A,,單件照的托座有兩個沉孔
+DL_AuxSafetyScrewLower,輔助行安全桿下螺絲,D-2944,1,頭徑約 .58 吋,DL_AuxSafetyBracket,固定,鋼,C51-2 p.256–257；CM-B 照片,B,,目錄機型欄列 29·30·31·32
+DL_ScaleSight,傳送通道刻度窗,D-5767,1,外框約 1.2×.84 吋,DL_ChannelBack,固定,鋼,C51-2 p.256–257；EP31 Fig. 5；CM-B 照片,B,,
 DL_ScaleSightScrew,刻度窗螺絲,D-5768,2,直徑約 .07 吋,DL_ScaleSight,固定,鋼,C51-2 p.257,C,S039,目錄沒有尺寸
 DL_AligningPiece,通道對位塊,D-1302,1,約 1 吋,DL_ChannelBack,固定,鋼,C51-2 p.257,B,,
 DL_SlideBar,傳送滑座橫桿,D-5487,1,缺口間距 1 em；長約 11.6 吋,,左右平移約 12.87 吋,鋼,C51-2 p.255；LMP p.100,B,,在面板架滑道內滑動

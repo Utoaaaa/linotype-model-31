@@ -62,19 +62,21 @@ KB_CopyScrew,稿架螺絲,,2,10-32,KB_CopyTray,固定,鋼,C51-1 p.6–7,C,S039,
 KB_CopyClip,稿夾鉸片,J-617,1,約 2.1×1.5 吋（兩葉合計）,KB_CopyTray,固定,鋼,C51-1 p.6–7；LINE49；CM-B DSC05526,B,,Copy holder finger hinge；上片 J-617、下片 J-618 合成一件
 KB_CopyClipWire,稿夾指桿,J-616,1,直徑約 .09、長約 6 吋,KB_CopyClip,固定,鋼,C51-1 p.6–7；CM-B DSC05526,B,,Copy holder finger；彎形照實機照片
 KB_DriveBelt,鍵盤傳動皮帶,,2,寬約 3/8 吋,,隨輪速循環；拆裝時彈性撐開,皮革,C51-1 p.3 後視圖,C,S057,中間軸到滾筒軸；實物是一條，為了拆解分成兩段，各包住一個輪子
-KB_Hinge,鍵盤轉軸托架,,1,約 2.2×4.7×2.5 吋,FR_Base,固定,鑄鐵,EP31 Fig. 6 的 14 號、步驟 87；CM-B DSC05526,B,,Y、Z 由 Fig. 6、X 由 photo_right 讀得；外形與鎖法 C 級；托架本身的料號查不到（S049）
-KB_PivotScrew,鍵盤樞軸螺絲,H-4039,1,直徑約 3/4 吋,KB_Hinge,固定；鍵盤繞它旋開,鋼,C51-1 p.6–7；EP31 Fig. 6 的 14 號、步驟 87；CM-B DSC05526,B,,Keyboard pivot screw (with spring)；X 由 photo_right 讀得
-KB_PivotSpring,鍵盤樞軸彈簧,H-4041,1,外徑 1 19/32、自由長 2 3/8、9/32 方線、5 1/2 圈,KB_Hinge,固定（托住鍵盤）,鋼,C51-1 p.6–7；C51-2 p.410；EP31 Fig. 6,A,,裝上後壓到約 2.2 吋
-KB_PivotWasherUpper,樞軸彈簧上墊圈,H-4040,1,外徑約 1.56 吋,KB_Hinge,固定,鋼,C51-1 p.6–7,B,,尺寸推定
-KB_PivotWasherLower,樞軸彈簧下墊圈,H-4042,1,外徑約 1.56 吋,KB_Hinge,固定,鋼,C51-1 p.6–7,B,,尺寸推定
+KB_PivotScrew,鍵盤樞軸螺絲,H-4039,1,頭對邊約 1.1、桿徑約 9/16、長約 5.3 吋,KB_Body,固定；鍵盤繞它旋開,鋼,C51-1 p.6–7；EP31 Fig. 6 的 14 號、步驟 87；LINE49；CM-B DSC05526,B,,Keyboard pivot screw (with spring)；頭在最下面，往上穿過彈簧與底座右耳，尾端鎖進鍵盤本體；X 取正面照、LINE49 與右側照的中間
+KB_PivotSpring,鍵盤樞軸彈簧,H-4041,1,外徑 1 19/32、自由長 2 3/8、9/32 方線、5 1/2 圈,KB_PivotScrew,固定（把鍵盤拉緊在底座右耳上）,鋼,C51-1 p.6–7；C51-2 p.410；EP31 Fig. 6,A,,裝上後壓到約 2.1 吋（Fig. 6）
+KB_PivotWasherUpper,樞軸彈簧上墊圈,H-4040,1,外徑約 1.56 吋,KB_PivotScrew,固定,鋼,C51-1 p.6–7,B,,尺寸推定
+KB_PivotWasherLower,樞軸彈簧下墊圈,H-4042,1,外徑約 1.56 吋,KB_PivotScrew,固定,鋼,C51-1 p.6–7,B,,尺寸推定
+KB_PivotSetScrew,樞軸螺絲的止動螺絲,B-85,1,3/8-16×3/4,KB_Body,固定,鋼,C51-1 p.6–7；EP31 Fig. 6,B,,Keyboard pivot screw set screw；由右側壁鎖入，位置由 Fig. 6 讀得
+KB_PivotSetShoe,止動螺絲墊塊,H-2491,1,約 .30×.30 吋,KB_Body,固定,鋼,C51-1 p.6–7,B,,Keyboard pivot screw set screw shoe；墊在 B-85 與樞軸螺絲之間；尺寸由目錄圖比例推定
 KB_CopyHook,稿鉤,H-1365,2,鋼線直徑 1/8 吋,KB_Body,固定,鋼,C51-1 p.6–7；EP31 Fig. 6 的 15 號、步驟 90,B,,Copy Hooks ×2；Y、Z 由 Fig. 6 讀得，X 在本體右側樑下
 KB_LockScrew,鍵盤鎖定螺絲,H-2492,1,直徑約 3/8、長約 8 3/8 吋,FR_Base,固定；轉開後鍵盤可旋開,鋼,C51-1 p.6–7；EP31 Fig. 12 的 6 號；CM-B DSC05526,B,,同名另有 H-2496；X、Y 由 photo_front × photo_right 交會
-KB_LockHandle,鎖定螺絲手把,H-2493,1,直徑約 1.1、長約 2.2 吋,KB_LockScrew,隨螺絲轉,鋼,C51-1 p.6–7；EP31 Fig. 12；CM-B DSC05526,B,,
+KB_LockHandle,鎖定螺絲手把,H-2493,1,直徑約 1、長約 2.6 吋,KB_LockScrew,隨螺絲轉,鋼,C51-1 p.6–7；EP31 Fig. 12；CM-B DSC05526,B,,
 KB_LockCollar,鎖定螺絲套環,H-2494,1,外徑約 5/8 吋,KB_LockScrew,隨螺絲轉,鋼,C51-1 p.6–7,B,,
 KB_LockBushing,鎖定螺絲襯套,H-2495,1,外徑約 5/8 吋,FR_Base,固定,鋼,C51-1 p.6–7,B,,
 KB_LockPin,鎖定螺絲橫銷,E-184,2,3/16×1,KB_LockHandle,固定,鋼,C51-1 p.6–7；EP31 Fig. 12,C,S039,手把與套環各一；數量推定
-KB_StopBracket,鍵盤止擋座,H-2487,1,約 1.4×1.3 吋,KB_Body,固定,鋼,C51-1 p.6–7；EP31 Fig. 5 的 5 號、步驟 89,B,,調整螺絲頂住立柱前面；形狀與高度 C 級
+KB_StopBracket,鍵盤止擋座,H-2487,1,約 1.7×1.9 吋,KB_Body,固定,鑄鐵,C51-1 p.6–7；EP31 Figs. 5、12、步驟 89；CM-B DSC05526,B,,Keyboard stop screw bracket；彎角形，鎖在鍵盤左前角；下端轂裡的調整螺絲頂住底座左耳的前緣
 KB_StopScrew,止擋座螺絲,G-304,2,1/4-24×3/4,KB_Body,固定,鋼,C51-1 p.6–7,C,S039,數量推定
-KB_StopAdjust,止擋調整螺絲,E-27,1,1/4-24,KB_StopBracket,固定（可調）,鋼,C51-1 p.6–7,C,S039,目錄長 1 吋；模型依立柱距離加長
+KB_StopDowel,止擋座定位銷,J-511,1,3/16×1/2,KB_Body,固定,鋼,C51-1 p.6–7；EP31 步驟 89,B,,Keyboard stop screw bracket dowel；位置推定
+KB_StopAdjust,止擋調整螺絲,E-27,1,1/4-24×1,KB_StopBracket,固定（可調）,鋼,C51-1 p.6–7,B,,Keyboard stop screw bracket adjusting screw
 KB_StopNut,止擋調整螺帽,J-463,1,1/4-24,KB_StopAdjust,固定（可調）,鋼,C51-1 p.6–7,B,,
-KB_Screw,鍵盤固定螺絲,,56,8-32 至 3/8-16,KB_Body,固定,鋼,C51-1 p.2–19 圖；EP5 步驟 28,C,S039,各螺絲的父零件為所鎖的件（側板、導板、鎖板、凸輪架框、齒輪護罩）；其中 10 支鎖鍵桿框架與它的左上、右上托架，2 支鎖鍵盤轉軸托架
+KB_Screw,鍵盤固定螺絲,,54,8-32 至 3/8-16,KB_Body,固定,鋼,C51-1 p.2–19 圖；EP5 步驟 28,C,S039,各螺絲的父零件為所鎖的件（側板、導板、鎖板、凸輪架框、齒輪護罩）；其中 10 支鎖鍵桿框架與它的左上、右上托架

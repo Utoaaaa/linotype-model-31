@@ -1,13 +1,18 @@
 物件名稱,零件名稱,原廠料號,數量,尺寸,父零件,運動方式,材質,來源,可信度,搜尋紀錄,備註
 DI_Beam,分類器梁,,1,長約 34.5 吋（含分類箱與離合器兩端）,FR_Arch,固定,鑄鐵,EP31 Figs. 6、7、11；C51-2 p.304；DSC05521、DSC05524、DSC05526,B,,四個長圓孔由三張照片交會；料號查不到
-DI_BracketL,分類螺桿左軸承座,,1,約 4×3 吋,DI_Beam,固定,鑄鐵,C51-2 p.308–311 圖,B,,只托兩支前螺桿；候選料號 G-3567，尚未列入核對清單
-DI_BracketR,分類螺桿右軸承座,,1,約 4×3 吋,DI_Beam,固定,鑄鐵,C51-2 p.308–311 圖,B,,托兩支前螺桿與離合器軸的左端，下端的眼托離合器桿長銷；候選料號 G-3568，尚未列入核對清單
+DI_BeamBoltLeft,分類器梁固定螺栓（左）,G-4029,1,5/8-11 × 1 5/16 吋,DI_Beam,固定,鋼,C51-2 p.304、308–309；實機正面、右側照,A,,由前面穿過拱架左凸耳鎖進梁的平座；頭中央的孔沒有做
+DI_BeamBoltRight,分類器梁固定螺栓（右）,G-3819,1,5/8-11 × 1 5/16 吋,DI_Beam,固定,鋼,C51-2 p.304、308–309；實機正面、左側照,A,,
+DI_SideAdjustLug,分類器側向調整螺絲座,G-2043,1,方塊約 .60 × .66 × 1.04 吋；柄 3/8 吋（推定）,DI_Beam,固定,鋼,C51-2 p.304、308–309；實機右側照,B,,31、32 型
+DI_SideAdjustScrew,分類器側向調整螺絲,G-2023,1,3/8-16 × 2 1/4 吋,DI_SideAdjustLug,固定（可調）,鋼,C51-2 p.304、308–309；實機右側照,A,,左端頂住拱架右凸耳為推定
+DI_SideAdjustNut,側向調整螺帽,I-186,2,3/8-16；對邊 5/8；厚 1/4 吋,DI_SideAdjustLug,固定,鋼,C51-2 p.304–305、308–309,A,,一個鎖緊調整螺絲、一個在梁背面鎖住螺絲座；厚度推定
+DI_BracketL,分類螺桿左軸承座,G-3567,1,約 4×3 吋,DI_Beam,固定,鑄鐵,C51-2 p.308–311 圖,B,,只托兩支前螺桿
+DI_BracketR,分類螺桿右軸承座,G-3568,1,約 4×3 吋,DI_Beam,固定,鑄鐵,C51-2 p.308–311 圖,B,,托兩支前螺桿與離合器軸的左端，下端的眼托離合器桿長銷
 DI_BracketDowel,右螺桿座定位銷,I-667,1,3/16 × 7/8 吋,DI_Beam,固定,鋼,C51-2 p.310–311,A,,位置為推定
-DI_BracketScrew,前螺桿座螺栓,A-13,2,1/2-12 × 1 3/4 吋,DI_Beam,固定,鋼,C51-2 p.310–311；LINE49、實機正面照,A,,右邊由前面、左邊由後面鎖入（左邊前面被推桿導軌擋住）；目錄另有鍵 G-3566，沒有做
+DI_BracketScrew,前螺桿座螺栓,A-13,2,1/2-12 × 1 3/4 吋,DI_Beam,固定,鋼,C51-2 p.310–311；LINE49、實機正面照,A,,兩邊都由梁的後面鎖入；右邊的末端和方板前面齊平（正面照）
 DI_Bar,分類軌（七層齒，分段）,G-204,3,7 層齒；層距 .050 吋；總長約 23 吋,DI_Beam,固定,黃銅,C51-2 p.304–309；LMP p.294、Fig. 6-18,B,,分段數推定為 3；段與段以搭接頭相連
 DI_BarScrew,分類軌固定螺絲,G-1584,2,3/8-16×2 1/4 吋,DI_Beam,固定,鋼,C51-2 p.304–309；EP31 Fig. 11,A,,由梁的後面鎖入；前端鎖護罩托架與螺帽 C-93
 DI_BarWasher,分類軌螺絲墊圈,D-107,2,孔 13/32；外徑 3/4；厚 1/8 吋,DI_Beam,固定,鋼,C51-2 p.304–309；C52 p.163（Table 28）,A,,
-DI_BarSpliceScrew,分類軌接段螺絲,,2,1/4-24 × 5/16 吋,DI_Bar,固定,鋼,C51-2 p.309,B,,候選料號 F-496，尚未列入核對清單；目錄列為齒軌入口段用，這裡用在三段的搭接頭（位置推定）
+DI_BarSpliceScrew,分類軌接段螺絲,F-496,2,1/4-24 × 5/16 吋,DI_Bar,固定,鋼,C51-2 p.309,B,,目錄列為齒軌入口段用，這裡用在三段的搭接頭（位置推定）
 DI_BarDowel,分類軌定位銷,F-463,4,3/16 × 5/8 吋,DI_Beam,固定,鋼,C51-2 p.309；C51-1 p.227（尺寸）,B,,由梁的背面打入；位置與數量推定
 DI_BackShaft,後螺桿翻轉軸,G-14,1,直徑 1.0；兩端軸頸 .50；長約 29.8 吋（推定）,DI_BackHingeLeft,繞軸擺動（示範不動）,鋼,C51-2 p.304–309；EP31 Fig. 11,B,,Fig. 11 梁後面的長圓管
 DI_BackHingeLeft,後螺桿翻轉軸鉸座（左）,G-7,1,約 .95 × 1.4 × 1.7 吋（推定）,DI_Beam,固定,鑄鐵,C51-2 p.304–309；LINE49、DSC05524 照片,B,,頂上的橫筒裝上鉤（p.305 剖面）
@@ -19,7 +24,7 @@ DI_BackArmRight,後螺桿臂（右）,G-15,1,軸心到螺桿心約 3.4 吋,DI_Ba
 DI_BackArmPin,後螺桿臂銷,G-16,2,5/16 × 1 3/4 吋,DI_BackArmLeft,固定,鋼,C51-2 p.304–309,B,,
 DI_BackAdjustScrew,後螺桿臂調整螺絲,G-113,2,3/8-16 × 13/16 吋,DI_BackArmLeft,固定,鋼,C51-2 p.304–309,A,,頂住梁的背面，定出後螺桿的位置；長度依 p.309（C52 p.143 印 1 3/16，不採）
 DI_BackAdjustNut,後螺桿臂調整螺帽,C-93,2,3/8-16；對邊 1/2；厚 1/8 吋,DI_BackArmLeft,固定,鋼,C51-2 p.304–309、409（Table 27）,A,,
-DI_BackCatch,後螺桿臂彈簧扣片,,1,約 1.45 × .26 × .055 吋（推定）,DI_BracketL,固定,鋼,C51-2 p.304–309,C,S039,候選料號 G-18，尚未列入核對清單；穿過左臂的方窗
+DI_BackCatch,後螺桿臂彈簧扣片,G-18,1,約 1.45 × .26 × .055 吋（推定）,DI_BracketL,固定,鋼,C51-2 p.304–309,C,S039,穿過左臂的方窗
 DI_BackCatchScrew,後螺桿臂扣片螺絲,B-99,1,8-32 × 3/8 吋,DI_BracketL,固定,鋼,C51-2 p.304–309,B,,
 DI_ScrewBack,後分類螺桿,G-2029,1,左旋；導程 1/2 吋；外徑約 1 吋,DI_BackArmLeft,連續旋轉,鋼,C51-2 p.308–309；LMP p.292,B,,
 DI_ScrewFrontUpper,前上分類螺桿,G-1881,1,右旋；導程 1/2 吋；外徑約 1 吋,DI_BracketL,連續旋轉,鋼,C51-2 p.310–311；LMP p.292,B,,
@@ -52,16 +57,16 @@ DI_GuardLeverLower,螺桿護罩操作桿（下）,G-4623,1,約 3.4 吋,MG_GuardS
 DI_GuardLeverPin,螺桿護罩操作桿（下）錐銷,,1,3/16 × 1 1/8 吋（推定）,DI_GuardLeverLower,固定,鋼,C51-2 p.316–317,C,S039,料號查不到
 DI_AligningPlate,字模對位條,,1,長 23；寬約 .48；厚 .04 吋（推定）,DI_Bar,固定,黃銅,LMP p.259（bar 背面有一條黃銅 aligning plate）、Fig. 6-18,C,S039,料號查不到；尺寸與高低為推定
 DI_ClutchShaft,分類器離合器軸,G-3079,1,長約 7.1 吋；直徑 1/2 吋（推定）,DI_ClutchBracket,連續旋轉,鋼,C51-2 p.332–333,B,,右端有長鍵槽；左軸頸與環槽在右螺桿座裡；左軸頸縮到直徑 .40，讓開大齒輪
-DI_ClutchShaftScrew,離合器軸端定位螺絲,,1,5/16 吋（推定）；尖端直徑 .11 吋,DI_BracketR,固定,鋼,C51-2 p.310–311、332–333；實機正面照,B,,候選料號 G-114，尚未列入核對清單；尖端插在軸左端的環槽裡，擋住軸向游動
+DI_ClutchShaftScrew,離合器軸端定位螺絲,G-114,1,5/16 吋（推定）；尖端直徑 .11 吋,DI_BracketR,固定,鋼,C51-2 p.310–311、332–333；實機正面照,B,,尖端插在軸左端的環槽裡，擋住軸向游動
 DI_ClutchGearPin,離合器軸齒輪銷,H-56,1,5/32 × 15/16 吋,DI_ClutchGear,連續旋轉,鋼,C51-2 p.332–333,A,,
-DI_ClutchShaftCollar,離合器軸環,,1,外徑 .66；寬 .21 吋（推定）,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.332–333（軸總成 G-3081 的圖）,B,,候選料號 G-2949，尚未列入核對清單；擋住皮帶輪的右面
-DI_ClutchShaftCollarPin,離合器軸環銷,,1,3/32 × 9/16 吋,DI_ClutchShaftCollar,連續旋轉,鋼,C51-2 p.332–333,A,,候選料號 G-702，尚未列入核對清單
-DI_ClutchStopScrew,墊圈凸緣止動螺絲,,1,10-32 × 7/16 吋,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.332–333；LMP Fig. 2-19（編號 33）,A,,候選料號 G-1549，尚未列入核對清單；鎖在軸上，限制墊圈凸緣的軸向游動
+DI_ClutchShaftCollar,離合器軸環,G-2949,1,外徑 .66；寬 .21 吋（推定）,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.332–333（軸總成 G-3081 的圖）,B,,擋住皮帶輪的右面
+DI_ClutchShaftCollarPin,離合器軸環銷,G-702,1,3/32 × 9/16 吋,DI_ClutchShaftCollar,連續旋轉,鋼,C51-2 p.332–333,A,,
+DI_ClutchStopScrew,墊圈凸緣止動螺絲,G-1549,1,10-32 × 7/16 吋,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.332–333；LMP Fig. 2-19（編號 33）,A,,鎖在軸上，限制墊圈凸緣的軸向游動
 DI_ClutchBracket,離合器軸座,G-2260,1,約 5.2 吋高,DI_Beam,固定,鑄鐵,C51-2 p.330–331；實機右側、正面照,B,,
 DI_ClutchBracketScrew,離合器軸座螺栓,A-13,1,1/2-12 × 1 3/4 吋,DI_Beam,固定,鋼,C51-2 p.330–331；LMP Fig. 1-19（編號 28）,A,,由梁的後面鎖入；實機正面照看到的是螺絲末端
 DI_ClutchBracketDowel,離合器軸座定位銷,G-240,2,3/16 × 3/4 吋,DI_ClutchBracket,固定,鋼,C51-2 p.330–331,B,,目錄 p.331 印 3/16、p.406 Table 22 印 .15625，兩處矛盾，採 p.331
 DI_ClutchPulley,分類器離合器皮帶輪,G-2380,1,V 形雙槽；外徑 4.5 吋,DI_Beam,連續旋轉,鑄鐵,C51-2 p.332–333；LMP Fig. 2-19,B,S027,外徑由同頁皮墊 3 1/8 吋的比例量得；左面的凹盤收兩個螺旋環
-DI_ClutchPulleyScrew,皮帶輪油孔螺絲,,1,8-32 × 約 1/4 吋（推定）,DI_ClutchPulley,連續旋轉,鋼,C51-2 p.332–333；LMP p.268（編號 27）,B,,候選料號 G-3574，尚未列入核對清單
+DI_ClutchPulleyScrew,皮帶輪油孔螺絲,G-3574,1,8-32 × 約 1/4 吋（推定）,DI_ClutchPulley,連續旋轉,鋼,C51-2 p.332–333；LMP p.268（編號 27）,B,,
 DI_ClutchGear,離合器軸齒輪,G-36,1,齒數推定,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.330–333,C,S027,
 DI_ClutchWasherFlange,離合器墊圈凸緣,G-3593,1,外徑 3 1/8；轂外徑 .86 吋,DI_ClutchShaft,連續旋轉；停機時軸向退開,鋼,C51-2 p.332–333；LMP Fig. 2-19（編號 9）,B,,空套在軸上，靠止動塊帶動凸緣 G-2001
 DI_ClutchWasher,離合器皮墊,G-394,1,內徑 1 1/2；外徑 3 1/8；厚 1/8 吋,DI_ClutchWasherFlange,連續旋轉,皮革,C51-2 p.409,A,,
@@ -69,14 +74,14 @@ DI_ClutchWasherScrew,離合器皮墊螺絲,C-231,2,8-32 × 5/16 吋,DI_ClutchWas
 DI_ClutchBankScrew,墊圈凸緣擋螺絲,G-955,1,頭直徑 .26 吋（推定）,DI_ClutchWasherFlange,連續旋轉,鋼,C51-2 p.332–333；LMP Fig. 2-19,B,,止動塊脫開後，擋住墊圈凸緣繼續轉
 DI_ClutchBalanceSpring,離合器平衡彈簧,G-3592,1,長 15/16；線徑 .063；3 1/2 圈；外徑約 5/8 吋,DI_ClutchShaftCollar,壓縮,鋼,C51-2 p.332–333、410（Table 29）；LMP p.265（編號 25）,B,,Table 29 印外徑 1/2，但內徑只剩 .374，套不進直徑 1/2 的軸；p.332 單件照寬長比 .66，換算外徑約 .62，照圖做
 DI_ClutchFlange,離合器凸緣,G-2001,1,外徑 1.59；長約 3.5 吋,DI_ClutchShaft,連續旋轉；停機時軸向移動,鋼,C51-2 p.332–333；LMP Fig. 2-19（編號 5）,B,,以鍵帶動軸
-DI_ClutchKey,離合器凸緣鍵,,1,長約 .64 吋（推定）,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.332–333；LMP p.265（編號 11）,B,,候選料號 G-34，尚未列入核對清單
-DI_ClutchKeyPin,離合器凸緣鍵銷,,2,3/32 × 11/16 吋,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.332–333,A,,候選料號 C-147，尚未列入核對清單
+DI_ClutchKey,離合器凸緣鍵,G-34,1,長約 .64 吋（推定）,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.332–333；LMP p.265（編號 11）,B,,
+DI_ClutchKeyPin,離合器凸緣鍵銷,C-147,2,3/32 × 11/16 吋,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.332–333,A,,
 DI_ClutchFlangeSpring,離合器凸緣彈簧,G-32,1,外徑 5/8 吋；長 1 13/16；線徑 .049；10 圈,DI_ClutchFlange,壓縮,鋼,C51-2 p.410；LMP p.264（編號 3）,A,,
 DI_ClutchSpringWasher,離合器凸緣彈簧墊圈,G-33,1,孔 .173；外徑 5/8；厚 1/8 吋,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.330–331；C52 p.163（Table 28）,A,,
 DI_ClutchSpringWasherScrew,離合器凸緣彈簧墊圈螺絲,BB-138,1,8-32 × 1/2 吋,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.330–331,A,,
 DI_ClutchSpringCollar,離合器彈簧環,G-2199,1,外徑 2.34；內徑 1.59 吋,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.332–333；LMP Fig. 1-19（編號 17）,B,,開口夾緊在凸緣上，轉動它可以調拉簧的力
 DI_ClutchSpringCollarScrew,離合器彈簧環夾緊螺絲,G-274,1,8-32 × 3/8 吋,DI_ClutchSpringCollar,連續旋轉,鋼,C51-2 p.332–333,A,,
-DI_ClutchSpringScrew,離合器拉簧螺絲,,2,約 8-32（推定）；有肩,DI_ClutchSpringCollar,連續旋轉,鋼,C51-2 p.332–333；LMP Fig. 1-19,B,,候選料號 J-1784，尚未列入核對清單
+DI_ClutchSpringScrew,離合器拉簧螺絲,J-1784,2,約 8-32（推定）；有肩,DI_ClutchSpringCollar,連續旋轉,鋼,C51-2 p.332–333；LMP Fig. 1-19,B,,
 DI_ClutchSpringHook,離合器拉簧掛鉤,G-2802,2,桿直徑 .09 吋（推定）,DI_ClutchWasherFlange,連續旋轉,鋼,C51-2 p.332–333；LMP Fig. 1-19,B,,
 DI_ClutchSpring,離合器拉簧,I-1027,2,外徑 1/4 吋；長 .896；線徑 .032,DI_ClutchSpringCollar,連續旋轉,鋼,C51-2 p.411；LMP p.266–267（編號 16）,A,,讓止動塊的斜面保持貼合
 DI_ClutchLeverSpring,離合器桿彈簧,G-58,1,外徑 11/32 吋；長 1；線徑 .024；8 圈,DI_BracketR,壓縮,鋼,C51-2 p.330–331、410,C,S027,裝在右螺桿座與桿的直立臂之間是推定：入口打開時把臂往後推；照片與圖都看不到它
@@ -87,32 +92,89 @@ DI_ClutchLeverScrew,離合器桿調整螺絲,B-236,1,1/4-24 × 1 1/4 吋,DI_Clut
 DI_ClutchLeverNut,離合器桿調整螺帽,B-237,1,1/4-24；對邊 1/2；厚 1/4 吋,DI_ClutchLeverBracket,固定,鋼,C51-2 p.338–339；C52 p.163（Table 27）,A,,
 DI_ClutchBearing,離合器軸承,,2,內徑 .40、1.20 吋（推定）,DI_ClutchBracket,固定,黃銅,C51-2 p.330–333 圖,C,S039,料號查不到
 DI_StopBlockWasher,止動塊（右；墊圈凸緣上）,G-1547,2,約 .7 × .25 × .3 吋（推定）,DI_ClutchWasherFlange,連續旋轉,鋼,LMP p.264–267（編號 7）；C51-2 p.332–333,B,,
-DI_StopBlockWasherScrew,止動塊螺絲（右）,,2,4-48 × 3/8 吋,DI_ClutchWasherFlange,連續旋轉,鋼,C51-2 p.332–333,A,,候選料號 J-794，尚未列入核對清單
-DI_StopBlockFlange,止動塊（左；凸緣上）,,2,約 .6 × .25 × .2 吋（推定）,DI_ClutchFlange,連續旋轉,鋼,LMP p.264–267（編號 8）；C51-2 p.332–333,B,S027,候選料號 G-1548（核對清單記 5、29、30 型；p.333 的螺絲 G-354 列到 31 型）
-DI_StopBlockFlangeScrew,止動塊螺絲（左）,,2,6-48 × 5/16 吋,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.332–333,A,,候選料號 G-354，尚未列入核對清單
+DI_StopBlockWasherScrew,止動塊螺絲（右）,J-794,2,4-48 × 3/8 吋,DI_ClutchWasherFlange,連續旋轉,鋼,C51-2 p.332–333,A,,
+DI_StopBlockFlange,止動塊（左；凸緣上）,G-1548,2,約 .6 × .25 × .2 吋（推定）,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.304、306、332–333；Finishing Procedure p.51；LMP p.264–267（編號 8）,B,S092,p.333 的機型欄只列 5·29·30，但 p.304（31 型總成 G-2381）與 p.306（32 型）的圖都標 G-1548，它的螺絲 G-354 也列到 31·32
+DI_StopBlockFlangeScrew,止動塊螺絲（左）,G-354,2,6-48 × 5/16 吋,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.332–333,A,,
 DI_ClutchCollar,離合器凸面環,G-1061,1,外徑 2.27；內徑 1.59 吋,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.332–333；LMP p.267（編號 24）,B,,左側面有四個凸面，尖頭螺絲往上頂時把凸緣推開
-DI_ClutchCollarScrew,離合器凸面環夾緊螺絲,,1,8-32 × 3/8 吋,DI_ClutchCollar,連續旋轉,鋼,C51-2 p.332–333,A,,候選料號 F-97，尚未列入核對清單
+DI_ClutchCollarScrew,離合器凸面環夾緊螺絲,F-97,1,8-32 × 3/8 吋,DI_ClutchCollar,連續旋轉,鋼,C51-2 p.332–333,A,,
 DI_ClutchSetScrew,滾花輪與凸面環止付螺絲,A-132,3,1/4-24 × 7/16 吋,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.330–333；LMP p.265（編號 14）,A,,滾花輪兩支、凸面環一支
 DI_ClutchPin,離合器桿長銷,G-1540,1,直徑 1/4（推定）；長約 5.2 吋,DI_BracketR,固定,鋼,C51-2 p.330–331；LMP Fig. 1-19（編號 18）,B,,穿過右螺桿座與離合器軸座下端的眼
 DI_ClutchPinScrew,離合器桿長銷止付螺絲,G-111,1,3/8-16 × 7/16 吋,DI_BracketR,固定,鋼,C51-2 p.330–331；LMP Fig. 1-19,A,,
 DI_ClutchLeverBracketDowel,離合器桿調整托架定位銷,D-396,1,.066 × 1/4 吋,DI_EntranceFrame,固定,鋼,C51-2 p.338–339、406,A,,
 DI_Knob,分類器起動滾花輪,G-2259,1,直徑約 2 吋,DI_ClutchFlange,連續旋轉,鋼,C51-2 p.330–331；LMP p.265（編號 13）；EP31 Fig. 6,B,,鎖在凸緣的柄端，不在軸上
 DI_Belt,分類器皮帶,G-2379,2,圓斷面約 5/16 吋,,循環；彈性（拆裝時撐開離開輪槽）,皮革,C51-2 p.313,B,,實機是一條；為了拆解動畫分成前後兩段，接縫在兩輪連線的兩端
-DI_BoxFront,分類箱前板,G-3645,1,約 3×2.6 吋,DI_Beam,固定,鋼,C51-2 p.282–287；LMP Fig. 6-18,B,,料號為整箱
-DI_BoxBack,分類箱後板,,1,約 3×2.6 吋,DI_Beam,固定,鋼,C51-2 p.282–287；LMP Fig. 6-18,B,,
-DI_BoxRail,分類箱上軌與下軌,,4,承托字模耳,DI_BoxFront,固定,鋼,LMP p.250–255；C51-2 p.282–287,B,,上軌、下軌各前後一
-DI_BoxBar,分類箱齒條,,1,7 層齒；約 1.6 吋,DI_BoxBack,固定,黃銅,LMP p.250–255,B,,料號查不到
+DI_BoxFront,分類箱前板,G-3313,1,約 2.4 × 2.5 × .10 吋,DI_BoxBracket,固定,鋼,C51-2 p.282–285；LMP Fig. 6-18,B,,整箱總成 G-3645（31 型、小星）
+DI_BoxBack,分類箱後板,G-3314,1,約 3.3 × 2.5 × .10 吋,DI_BoxBracket,固定,鋼,C51-2 p.283–285；LMP Fig. 6-18,B,,總成 G-3315；下段往右伸到抬升片止擋，上緣開口讓開抬升凸輪
+DI_BoxRailFrontUpper,分類箱前上軌,G-3581,1,長約 5 吋；截面約 .08 × .30 吋,DI_BoxFront,固定,鋼,C51-2 p.282–285；LMP p.250–255,B,,連彈簧的總成 G-3582
+DI_BoxRailBackUpper,分類箱後上軌,G-3583,1,長約 5 吋；截面約 .08 × .30 吋,DI_BoxBack,固定,鋼,C51-2 p.283–285；LMP p.250–255,B,,
+DI_BoxRailFrontLower,分類箱前下軌,G-1460,1,長約 4.4 吋；截面約 .08 × .27 吋,DI_BoxFront,固定,鋼,C51-2 p.282–285；LMP p.250–255,B,,
+DI_BoxRailBackLower,分類箱後下軌,G-645,1,長約 4.4 吋；截面約 .08 × .27 吋,DI_BoxBack,固定,鋼,C51-2 p.283–285；LMP p.250–255,B,,有讓辨別器鎖片通過的鑰匙孔（孔形推定）
+DI_BoxRailSpring,前上軌彈簧片,G-439,1,.015 × .075 吋；長約 1.8 吋（推定）,DI_BoxRailFrontUpper,固定（彈性）,鋼,C51-2 p.285；HL58「narrow flat spring in the front rail」,C,S089,平時弧頂剛好在字模身前緣外 .0005 吋；序號 62820 以後改用 G-4640
+DI_BoxRailSpringAux,前上軌輔助彈簧片,G-3318,1,.010 × .075 吋；長約 .9 吋（推定）,DI_BoxRailFrontUpper,固定（彈性）,鋼,C51-2 p.285,C,S089,墊在 G-439 後面
+DI_BoxRailSpringRivet,前上軌彈簧鉚釘,G-438,2,1/16 × 1/8 吋,DI_BoxRailFrontUpper,固定,鋼,C51-2 p.285,B,,位置推定
+DI_BoxBrace,分類箱前板撐條,G-220,1,約 .53 × 2.47 × .15 吋,DI_BoxFront,固定,鋼,C51-2 p.282、286–287,B,,厚度由螺絲長度反推；下面的孔圖上是空的
+DI_BoxBraceScrew,前板撐條螺絲,G-125,1,6-48 × 1/2 吋,DI_BoxBrace,固定,鋼,C51-2 p.282、286–287,A,,圓頭
+DI_BoxRailScrewThrough,前上軌螺絲（穿過撐條）,G-1998,1,6-48 × 11/32 吋,DI_BoxBrace,固定,鋼,C51-2 p.282、285,A,,圓頭
+DI_BoxDowelLong,分類箱長定位銷,G-164,2,3/32 × 3/8 吋,DI_BoxBracket,固定,鋼,C51-2 p.283、285、287,A,,前板撐條與後板各一
+DI_BoxDowelMedium,撐條與下軌定位銷,G-229,2,3/32 × 11/32 吋,DI_BoxBrace,固定,鋼,C51-2 p.282–287,A,,撐條短定位銷、後下軌長定位銷同一料號
+DI_BoxDowelShort,分類箱短定位銷,G-159,4,3/32 × 1/4 吋,DI_BoxBracket,固定,鋼,C51-2 p.282–285,B,,前板一、後板二、後上軌一；數量依 pp.282–283 看得到的
+DI_BoxPlateScrew,分類箱前後板螺絲,G-122,4,6-48 × 1/4 吋,DI_BoxBracket,固定,鋼,C51-2 p.282–285,B,,平頭；前後各兩支
+DI_BoxPlateScrewLong,分類箱後板長螺絲,G-117,1,6-48 × 3/8 吋,DI_BoxBracket,固定,鋼,C51-2 p.283、285,A,,
+DI_BoxRailScrewShort,前上軌螺絲、辨別器座短螺絲,G-121,2,6-48 × 5/32 吋,DI_BoxRailFrontUpper,固定,鋼,C51-2 p.282、285、287,A,,同一料號兩種用途
+DI_BoxRailScrewFlat,前上軌螺絲,G-123,1,6-48 × 5/32 吋,DI_BoxRailFrontUpper,固定,鋼,C51-2 p.282、285,A,,平頭
+DI_BoxRailScrewLower,前下軌螺絲、辨別器座長螺絲,F-267,3,6-48 × 3/16 吋,DI_BoxRailFrontLower,固定,鋼,C51-2 p.282–287,A,,前下軌兩支、辨別器座後面一支
+DI_BoxRailScrewBackUpper,後上軌螺絲,G-119,2,6-48 × 5/32 吋,DI_BoxRailBackUpper,固定,鋼,C51-2 p.283、285,A,,目錄同一料號列兩種長度
+DI_BoxRailScrewBackLower,後下軌短螺絲,G-119,1,6-48 × 1/4 吋,DI_BoxRailBackLower,固定,鋼,C51-2 p.283、285,A,,目錄同一料號列兩種長度
+DI_BoxRailScrewBackLong,後下軌長螺絲,G-118,1,6-48 × 5/16 吋,DI_BoxRailBackLower,固定,鋼,C51-2 p.283、285,A,,同時鎖住抬升片止擋 G-3190
+DI_BoxRailWasher,後下軌長螺絲彈簧墊圈,G-2852,1,外徑 .23；厚 .03 吋（推定）,DI_LiftStop,固定,鋼,C51-2 p.285,B,,
+DI_BoxRailDowelUpper,前上軌定位銷,G-162,1,3/32 × .162 吋,DI_BoxRailFrontUpper,固定,鋼,C51-2 p.282、285,A,,
+DI_BoxRailDowelLower,前下軌定位銷,G-163,2,3/32 × .190 吋,DI_BoxRailFrontLower,固定,鋼,C51-2 p.282、285,A,,
+DI_BoxRailDowelBack,後下軌短定位銷,G-228,1,3/32 × 9/32 吋,DI_BoxRailBackLower,固定,鋼,C51-2 p.283、285,A,,
+DI_BoxBar,分類箱齒條,G-2415,1,7 層齒；約 4 吋,DI_BoxBracket,固定（左端可微動）,黃銅,C51-2 p.282–287；LMP p.250–255,B,,小星；大星為 G-3309。實機序號在 62820 之前，尖端用 G-2413
+DI_BoxBarPin,分類箱齒條鉸銷,G-158,1,3/32 × 7/8 吋,DI_BoxBracket,固定,鋼,C51-2 p.282–287,A,,
+DI_BoxBarStopPin,分類箱齒條止銷,G-95,1,3/32 × 1 5/32 吋,DI_BoxBracket,固定,鋼,C51-2 p.282–287,A,,齒條上的孔較大，左端可上下微動（孔徑推定）
 DI_BoxBarPoint,分類箱齒條尖端,G-2413,1,尖端薄於字模 slot,DI_BoxBar,固定,鋼,C51-2 p.282–287；LMP p.252,B,,
+DI_BoxBarRivet,分類箱齒條尖端鉚釘,G-167,2,1/16 × .439 吋,DI_BoxBar,固定,鋼,C51-2 p.286–287,A,,
+DI_FontBlock,字體辨別器座,G-3193,1,約 .7 × .58 × .41 吋（推定）,DI_BoxRailBackLower,固定,鋼,C51-2 p.286–287；LMP 第 18 章,B,S088,
+DI_FontBlade,字體辨別器,G-614,1,厚 .030；寬 .20 吋,DI_FontRodShort,固定（換字號時前後移）,鋼,C51-2 p.286–287；LMP 第 18 章,B,S088,前後位置與厚度由字模底的字體缺口求得
+DI_FontRodShort,字體辨別器柱（短桿）,G-2872,1,直徑 .13 吋（推定）,DI_FontBlock,固定（換字號時前後移）,鋼,C51-2 p.286–287,B,S088,兩桿的總成 G-2874
+DI_FontRodLong,字體辨別器柱（長桿）,G-2873,1,直徑 .13；鈕徑 .58 吋,DI_FontRodShort,固定（換字號時前後移）,鋼,C51-2 p.283、286–287,B,S088,
+DI_FontSpringPlate,字體辨別器柱彈簧座片,G-1806,1,約 .62 × .25 × .05 吋,DI_FontBlock,固定,鋼,C51-2 p.283、286–287,B,,
+DI_FontSpring,字體辨別器柱彈簧,G-2389,1,外徑 .25；線徑 .020 吋（推定）,DI_FontSpringPlate,固定（換字號時伸縮）,鋼,C51-2 p.283、286–287,C,S089,
+DI_BoxGuardBracket,字模護擋托架,G-4040,1,約 1.6 × .75 吋,DI_BracketL,固定,鋼,C51-2 p.286–287；Finishing Procedure p.50,C,S087,總成 G-4041；鎖在左螺桿座前面為推定
+DI_BoxGuardPawl,字模護擋爪,G-4034,1,約 1.2 吋,DI_BoxGuardBracket,擺動,鋼,C51-2 p.286–287；Finishing Procedure p.50,B,S087,推桿離開正常位置時爪尖落進螺桿護罩左端的槽；平時不接觸字模；尾端比圖版長 .2 吋
+DI_BoxGuardPawlStud,字模護擋爪柱,G-4036,1,帶肩螺絲；長約 .17 吋（推定）,DI_BoxGuardBracket,固定,鋼,C51-2 p.286–287,B,S087,
+DI_BoxGuardPawlSpring,字模護擋爪彈簧,G-4037,1,扭簧；線徑 .020 吋（推定）,DI_BoxGuardBracket,扭轉；長腳彎曲,鋼,C51-2 p.286–287,C,S089,Table 29 沒有列
+DI_BoxGuardPawlSpringStud,字模護擋爪彈簧柱,G-4038,1,帶肩螺絲；長約 .28 吋（推定）,DI_BoxGuardBracket,固定,鋼,C51-2 p.286–287,B,S087,
+DI_BoxGuardPawlRivet,字模護擋爪彈簧鉚釘,G-4033,1,直徑 .09 吋（推定）,DI_BoxGuardPawl,隨爪,鋼,C51-2 p.286–287,B,S087,彈簧壓在桿上；滑座的臂推它的圓頭
+DI_BoxGuardPawlPin,字模護擋爪止銷,H-192,1,1/16 × 3/16 吋（推定）,DI_BoxGuardBracket,固定,鋼,C51-2 p.286–287,B,S087,
+DI_BoxGuardScrew,字模護擋螺絲,I-5036,1,10-32 × 7/16 吋（依圖比例）,DI_BracketL,固定,鋼,C51-2 p.286–287,B,S087,六角頭
+DI_BoxGuardWasher,字模護擋螺絲墊圈,I-2540,1,外徑 .44 吋（推定）,DI_BracketL,固定,鋼,C51-2 p.286–287,B,S087,
 DI_LiftCam,字模抬升凸輪,G-2042,1,每圈抬一次,DI_ScrewBack,隨後螺桿旋轉,鋼,C51-2 p.282–287、305,C,S028,
 DI_Lift,字模抬升片,G-3192,1,厚小於最薄字模,DI_LiftLever,上下平移,鋼,C51-2 p.282–287；LMP p.252,B,,
-DI_LiftLever,字模抬升桿,G-96,1,約 2.5 吋,DI_BoxBack,擺動,鋼,C51-2 p.282–287,B,,
-DI_LiftCamLever,抬升凸輪桿,G-435,1,約 2.5 吋,DI_BoxBack,擺動,鋼,C51-2 p.282–287,B,,
+DI_LiftLever,字模抬升桿,G-96,1,約 4 吋,DI_BoxBack,擺動,鋼,C51-2 p.282–287,B,,後面往上的耳伸進凸輪桿的眼，由 G-127 與 G-432 夾住
+DI_LiftCamLever,抬升凸輪桿,G-435,1,約 2.5 吋,DI_BoxBack,擺動,鋼,C51-2 p.282–287,B,,下方的 U 形叉由箱底繞到前面
+DI_LiftHub,抬升桿轂,G-90,1,錐形；大端直徑約 .72 吋（推定）,DI_BoxBack,固定,鋼,C51-2 p.282–285,B,,固定鉸銷 G-100
+DI_LiftHubScrew,抬升桿轂螺絲,G-354,2,6-48 × 5/16 吋,DI_LiftHub,固定,鋼,C51-2 p.283、285,A,,由後板後面鎖入
+DI_LiftHubSetScrew,抬升桿轂止付螺絲,G-156,1,8-32 × 5/16 吋,DI_LiftHub,固定,鋼,C51-2 p.282、285,A,,尖端在 G-100 的環槽裡
+DI_LiftStop,抬升片止擋,G-3190,1,厚 .045 吋；約 1.1 × 1.0 吋（推定）,DI_BoxBack,固定,鋼,C51-2 p.283、286–287；LMP p.251,B,S089,沒有字模時在最高點勾住抬升片
+DI_LiftStopPin,抬升片止銷,G-160,1,3/32 × 7/32 吋,DI_Lift,隨抬升片,鋼,C51-2 p.286–287,A,,
+DI_LiftSpringStud,抬升彈簧柱,G-2361,1,大端 .176；小端 .12 吋（推定）,DI_LiftLever,隨抬升桿,鋼,C51-2 p.286–287,B,,
+DI_LiftAdjustScrew,凸輪桿調整螺絲,G-127,1,3/8-16 × 5/8 吋,DI_LiftCamLever,隨凸輪桿,鋼,C51-2 p.283、286–287,A,,無頭
+DI_LiftAdjustNut,凸輪桿調整螺絲螺帽,C-93,1,3/8-16；對邊 1/2；厚 1/8 吋,DI_LiftCamLever,隨凸輪桿,鋼,C51-2 p.283、286–287,A,,
+DI_LiftLeverSpring,凸輪桿彈簧,G-432,1,外徑 9/32；長 1 3/8；線徑 .059 吋；12 圈,DI_LiftCamLever,隨凸輪桿（過載時壓縮）,鋼,C51-2 p.286–287、410（Table 29）,A,,p.286 印 A＝3/8 是漏字；序號 62820 以後改用 G-4641
+DI_LiftCamStop,凸輪桿止動螺絲,G-155,1,粗頭螺柱（推定）,DI_BoxBack,固定,鋼,C51-2 p.283、286–287,B,S089,擋住凸輪桿的右側，箱子拿下來時彈簧不會把桿拉過頭
+DI_LiftCamPin,抬升凸輪銷,D-181,1,1/8 × 5/8 吋,DI_LiftCam,隨後螺桿旋轉,鋼,C51-2 p.286–287,A,,
+DI_LiftSpringPost,後上軌特製螺絲（彈簧柱）,G-244,1,6-48；全長約 .5 吋（推定）,DI_BoxRailBackUpper,固定,鋼,C51-2 p.283、286–287,B,,回位彈簧 G-243 的右端掛在頸上
+DI_LiftRollStud,抬升滾子柱,G-102,1,直徑 .12 吋（推定）,DI_LiftCamLever,隨凸輪桿,鋼,C51-2 p.286–287,B,,
+DI_LiftRollPin,抬升滾子柱銷,G-103,1,.041 × .220 吋,DI_LiftRollStud,隨凸輪桿,鋼,C51-2 p.286–287,A,,擋住滾子上面
+DI_LiftRollRivet,抬升滾子柱鉚釘,G-157,1,.040 × .350 吋,DI_LiftCamLever,隨凸輪桿,鋼,C51-2 p.286–287,A,,把柱固定在凸輪桿上
 DI_LiftRoll,抬升滾子,G-101,1,直徑推定 0.4 吋,DI_LiftCamLever,滾動,鋼,C51-2 p.282–287,C,S028,
 DI_LiftSpring,抬升彈簧,G-98,1,外徑 7/32 吋；長 11/16；線徑 .016；13 圈,DI_LiftLever,伸縮,鋼,C51-2 p.410,A,,
-DI_BoxBracket,分類箱托架,,1,約 2.4×3 吋,DI_Beam,固定,鋼,C51-2 p.284–285,B,,候選料號 G-3311，尚未列入核對清單；舌片上緣開 U 形槽，鬆開手柄就能往下拿
-DI_LiftHinge,抬升桿與凸輪桿鉸銷,,1,直徑 1/4 吋（推定）,DI_BoxBack,固定,鋼,LMP p.250–255；C51-2 p.282–287,C,S028,候選料號 G-100，尚未列入核對清單
-DI_LiftPivot,抬升片支軸,,1,直徑 .14 吋（推定）,DI_LiftLever,隨抬升桿,鋼,LMP p.250–255,C,S028,料號查不到
-DI_LiftReturnSpring,抬升凸輪桿回位彈簧,,1,尺寸推定,DI_LiftCamLever,伸縮,鋼,LMP p.250–255；C51-2 p.282–287,C,S028,候選料號 G-243，尚未列入核對清單
+DI_BoxBracket,分類箱托架,G-3311,1,約 2.4×3 吋,DI_Beam,固定,鋼,C51-2 p.284–285,B,,舌片上緣開 U 形槽，鬆開手柄就能往下拿
+DI_LiftHinge,抬升桿與凸輪桿鉸銷,G-100,1,直徑 1/4 吋（推定）,DI_BoxBack,固定,鋼,LMP p.250–255；C51-2 p.282–287,C,S028,
+DI_LiftPivot,抬升片螺絲（支軸）,G-99,1,直徑 .14 吋（推定）,DI_LiftLever,隨抬升桿,鋼,C51-2 p.286–287；LMP p.250–255,B,S028,
+DI_LiftReturnSpring,抬升凸輪桿回位彈簧,G-243,1,尺寸推定,DI_LiftCamLever,伸縮；拆裝時兩端的鉤彈性撐開,鋼,LMP p.250–255；C51-2 p.282–287,C,S028,
 DI_BoxBolt,分類箱螺栓,G-106,1,1/2 吋 × 3 3/4 吋,DI_Beam,固定（轉手柄鬆緊）,鋼,C51-2 p.284–285、304–305,B,,由前面穿過托架的 U 形槽與梁，後端裝手柄；直徑由墊圈 G-107 的孔 .510 推得；螺紋規格查不到
 DI_BoxBoltWasher,分類箱螺栓墊圈,G-107,1,孔 .510；外徑 15/16；厚 1/8 吋,DI_Beam,固定,鋼,C51-2 p.284–285、304；C52 p.163（Table 28）,A,,
 DI_BoxHandle,分類箱螺栓手柄,G-108,1,轂長約 1.9 吋；球端離軸約 3.9 吋（推定）,DI_BoxBolt,固定（隨螺栓轉）,鋼,C51-2 p.284–285、305,B,,外形照 p.305 後視圖；球端位置由圖比例推得
@@ -120,39 +182,39 @@ DI_BoxHandlePin,分類箱螺栓手柄銷,H-56,1,5/32 × 15/16 吋,DI_BoxHandle,�
 DI_BoxLocatingPin,分類箱定位銷,G-246,2,3/16 × 15/32 吋,DI_BoxBracket,固定,鋼,C51-2 p.284–285,B,,數量由 G-3311 托架圖的兩個孔；梁上的直槽為推定
 DI_ShifterGuide,分類推桿導軌,G-241,1,長 15.28 吋,DI_Beam,固定,鋼,C51-2 p.280–281、304–305；實機正面、左側、右側照,B,,前面開口的 C 形槽；兩隻腳是第二升降板 28 的後擋
 DI_ShifterGuideScrew,分類推桿導軌螺絲,A-13,1,1/2-12 × 1 3/4 吋,DI_Beam,固定,鋼,C51-2 p.280–281、305,A,,由梁左臂的後面鎖入
-DI_ShifterLatch,分類推桿滑座止扣,,1,約 1.4 吋,DI_ShifterGuide,固定（清理時手動轉下）,鋼,C51-2 p.280–281、304；實機正面照,B,,候選料號 G-198，尚未列入核對清單
-DI_ShifterLatchScrew,分類推桿滑座止扣螺絲,,1,5/16 × 1 1/4 吋（推定）,DI_ShifterGuide,固定,鋼,C51-2 p.280–281、304,B,,候選料號 G-197，尚未列入核對清單；穿過導軌的耳鎖進梁左臂
-DI_ShifterSafetyScrew,分類推桿滑座安全止動螺絲,,1,1/4-24 × 1/2 吋,DI_ShifterGuide,固定,鋼,C51-2 p.280–281、304,A,,候選料號 G-277，尚未列入核對清單
-DI_ShifterStop,分類推桿導軌止動托架,,1,約 .4 × 1.2 × .4 吋,DI_ShifterGuide,固定,鋼,C51-2 p.280–281、304,B,,候選料號 G-4063，尚未列入核對清單；目錄 31、32 型另列 G-3396、E-1654、J-463 一組，是另一種型式
-DI_ShifterStopScrew,止動托架螺絲,,2,1/4-24 × 7/16 吋,DI_ShifterStop,固定,鋼,C51-2 p.280–281、304,A,,候選料號 F-5705，尚未列入核對清單
-DI_ShifterStopAdjust,滑座右端止動螺絲,,1,1/4-24 × 1/2 吋,DI_ShifterStop,固定（可調）,鋼,C51-2 p.280–281、304,A,,候選料號 F-14，尚未列入核對清單
+DI_ShifterLatch,分類推桿滑座止扣,G-198,1,約 1.4 吋,DI_ShifterGuide,固定（清理時手動轉下）,鋼,C51-2 p.280–281、304；實機正面照,B,,
+DI_ShifterLatchScrew,分類推桿滑座止扣螺絲,G-197,1,5/16 × 1 1/4 吋（推定）,DI_ShifterGuide,固定,鋼,C51-2 p.280–281、304,B,,穿過導軌的耳鎖進梁左臂
+DI_ShifterSafetyScrew,分類推桿滑座安全止動螺絲,G-277,1,1/4-24 × 1/2 吋,DI_ShifterGuide,固定,鋼,C51-2 p.280–281、304,A,,
+DI_ShifterStop,分類推桿導軌止動托架,G-4063,1,約 .4 × 1.2 × .4 吋,DI_ShifterGuide,固定,鋼,C51-2 p.280–281、304,B,,目錄 31、32 型另列 G-3396、E-1654、J-463 一組，是另一種型式
+DI_ShifterStopScrew,止動托架螺絲,F-5705,2,1/4-24 × 7/16 吋,DI_ShifterStop,固定,鋼,C51-2 p.280–281、304,A,,
+DI_ShifterStopAdjust,滑座右端止動螺絲,F-14,1,1/4-24 × 1/2 吋,DI_ShifterStop,固定（可調）,鋼,C51-2 p.280–281、304,A,,
 DI_ShifterStopNut,滑座右端止動螺絲螺帽,G-3398,1,1/4-24；對邊 3/8；厚 1/8 吋,DI_ShifterStop,固定,鋼,C51-2 p.280–281、304,A,,
-DI_ShifterSlide,分類推桿滑座,G-1590,1,平板長 4.65 吋；臂寬約 .6 吋,DI_ShifterGuide,左右平移,鋼,C51-2 p.278–279、304–305；LMP p.245；DSC05524,B,,滑座本體候選料號 G-1589，尚未列入核對清單；臂在分類箱前面往下，在箱底下往後鉤
-DI_ShifterSafetyPin,分類推桿滑座安全停止銷,,1,3/16 × .21 吋（推定）,DI_ShifterSlide,隨滑座,鋼,C51-2 p.278–279、305,B,,候選料號 G-404，尚未列入核對清單
-DI_ShifterBuffer,分類推桿滑座緩衝柱（推片）,,1,柱徑 1/4；長約 2 吋（推定）,DI_ShifterSlide,隨滑座（過載時退縮）,鋼,C51-2 p.278–279、305,B,,候選料號 G-2845，尚未列入核對清單；p.305 前端另有小銷 G-193，品名表查不到用途，沒有做
+DI_ShifterSlide,分類推桿滑座,G-1590,1,平板長 4.65 吋；臂寬約 .6 吋,DI_ShifterGuide,左右平移,鋼,C51-2 p.278–279、304–305；LMP p.245；DSC05524,B,,滑座本體為 G-1589；臂在分類箱前面往下，在箱底下往後鉤
+DI_ShifterSafetyPin,分類推桿滑座安全停止銷,G-404,1,3/16 × .21 吋（推定）,DI_ShifterSlide,隨滑座,鋼,C51-2 p.278–279、305,B,,
+DI_ShifterBuffer,分類推桿滑座緩衝柱（推片）,G-2845,1,柱徑 1/4；長約 2 吋（推定）,DI_ShifterSlide,隨滑座（過載時退縮）,鋼,C51-2 p.278–279、305,B,,p.305 前端另有小銷 G-193，品名表查不到用途，沒有做
 DI_ShifterBufferWasher,緩衝柱墊圈,E-525,1,孔 .255；外徑 7/16；厚 1/16 吋,DI_ShifterBuffer,隨滑座,鋼,C51-2 p.278–279、305；C52 p.163（Table 28）,A,,
-DI_ShifterBufferSpring,緩衝柱彈簧,,1,外徑 11/32 吋；自由長 1；線徑 .024；8 圈,DI_ShifterSlide,隨滑座（過載時壓縮）,鋼,C51-2 p.278–279、305、410,B,,品名表 p.279 是 G-4090（31 型），p.305 後視圖同一位置標 G-58；取 G-4090 為候選料號，尚未列入核對清單；尺寸用 Table 29 的 G-58
-DI_ShifterLink,分類推桿連桿,,1,約 14.8 吋,DI_ShifterSlide,平面運動,鋼,C51-2 p.278–279、304；LMP p.245；實機正面照,B,,帶兩個軸承塊；候選料號 B-633（組合 B-635），尚未列入核對清單
-DI_ShifterRod,分類推桿連桿的滑桿,,1,直徑 5/16 吋；長約 7.4 吋,DI_ShifterLever,平面運動,鋼,C51-2 p.278–279；LMP p.245；實機正面照,B,,候選料號 B-634，尚未列入核對清單
-DI_ShifterLinkScrewRight,連桿右端螺絲,,1,8-32 × .35 吋（推定）,DI_ShifterSlide,固定,鋼,C51-2 p.278–279、305,B,,候選料號 G-2370，尚未列入核對清單
-DI_ShifterLinkScrewLeft,連桿左端螺絲,,1,8-32 × 7/16 吋（推定）,DI_ShifterLever,固定,鋼,C51-2 p.278–279,B,,候選料號 B-636，尚未列入核對清單
+DI_ShifterBufferSpring,緩衝柱彈簧,G-4090,1,外徑 11/32 吋；自由長 1；線徑 .024；8 圈,DI_ShifterSlide,隨滑座（過載時壓縮）,鋼,C51-2 p.278–279、305、410,B,,品名表 p.279 是 G-4090（31 型），p.305 後視圖同一位置標 G-58；取 G-4090；尺寸用 Table 29 的 G-58
+DI_ShifterLink,分類推桿連桿,B-633,1,約 14.8 吋,DI_ShifterSlide,平面運動,鋼,C51-2 p.278–279、304；LMP p.245；實機正面照,B,,帶兩個軸承塊；組合 B-635
+DI_ShifterRod,分類推桿連桿的滑桿,B-634,1,直徑 5/16 吋；長約 7.4 吋,DI_ShifterLever,平面運動,鋼,C51-2 p.278–279；LMP p.245；實機正面照,B,,
+DI_ShifterLinkScrewRight,連桿右端螺絲,G-2370,1,8-32 × .35 吋（推定）,DI_ShifterSlide,固定,鋼,C51-2 p.278–279、305,B,,
+DI_ShifterLinkScrewLeft,連桿左端螺絲,B-636,1,8-32 × 7/16 吋（推定）,DI_ShifterLever,固定,鋼,C51-2 p.278–279,B,,
 DI_ShifterLinkNut,連桿兩端螺絲的螺帽,D-802,2,8-32；對邊 5/16；厚 1/8 吋,DI_ShifterSlide,固定,鋼,C51-2 p.278–279、305；C52 p.163（Table 27）,A,,
-DI_ShifterLeverScrew,推桿長桿螺絲,,2,3/8-16 × 5/8 吋,DI_ShifterLever,固定,鋼,C51-2 p.278–279；EP5 步驟 50；實機左側照,A,,候選料號 B-74，尚未列入核對清單
+DI_ShifterLeverScrew,推桿長桿螺絲,B-74,2,3/8-16 × 5/8 吋,DI_ShifterLever,固定,鋼,C51-2 p.278–279；EP5 步驟 50；實機左側照,A,,
 DI_ShifterHubSetScrew,推桿轂固定螺絲,B-85,1,3/8-16 × 3/4 吋,DI_ShifterArm,固定,鋼,C51-2 p.278–279,A,,把轂鎖在軸上；位置為推定
-DI_ShifterRiderScrew,從動件鉸鏈螺絲、止動螺絲,,2,5/16 吋 × 約 1 5/8 吋（推定）,DI_ShifterArm,固定,鋼,C51-2 p.278–279,B,,候選料號 B-77（目錄同一料號兩種用途），尚未列入核對清單；兩支都橫穿轂的側板
+DI_ShifterRiderScrew,從動件鉸鏈螺絲、止動螺絲,B-77,2,5/16 吋 × 約 1 5/8 吋（推定）,DI_ShifterArm,固定,鋼,C51-2 p.278–279,B,,目錄同一料號兩種用途；兩支都橫穿轂的側板
 DI_GearGuardBack,後螺桿齒輪護罩,G-1566,1,外徑 1.9 吋；厚 .05 吋,DI_BackArmRight,固定,鋼,C51-2 p.305、308–309；EP31 Fig. 11,B,,C 形環，開口朝前；Fig. 11 後螺桿右端的圓環
 DI_GearGuardFront,前螺桿齒輪護罩,G-1567,1,外徑 1.9 吋；厚 .05 吋,DI_BracketR,固定,鋼,C51-2 p.304、310–311,B,,罩住大齒輪的上前方
 DI_GearGuardScrew,齒輪護罩螺絲,BB-148,2,8-32 × 5/16 吋,DI_GearGuardBack,固定,鋼,C51-2 p.305、309、311,A,,圓頭；前後護罩各一
 DI_GearGuardDowel,前護罩定位銷,D-657,1,3/32 × 1/4 吋,DI_BracketR,固定,鋼,C51-2 p.310–311,A,,
-DI_BackHook,後螺桿臂上鉤,,2,柱塞約 .21 × 1 吋（推定）,DI_BackHingeLeft,固定（彈性退縮）,鋼,C51-2 p.305、308–309,B,,候選料號 G-129，尚未列入核對清單；後螺桿翻開後擋住兩臂
-DI_BackHookSpring,上鉤彈簧,,2,外徑 .200 吋；自由長 1/2；線徑 .048；6 圈,DI_BackHook,固定,鋼,C51-2 p.305、309、410（Table 29）,A,,候選料號 G-130，尚未列入核對清單
-DI_BackHookScrew,上鉤彈簧螺絲,,2,1/4-24 × 1/4 吋,DI_BackHingeLeft,固定,鋼,C51-2 p.305、309,A,,候選料號 G-131，尚未列入核對清單
+DI_BackHook,後螺桿臂上鉤,G-129,2,柱塞約 .21 × 1 吋（推定）,DI_BackHingeLeft,固定（彈性退縮）,鋼,C51-2 p.305、308–309,B,,後螺桿翻開後擋住兩臂
+DI_BackHookSpring,上鉤彈簧,G-130,2,外徑 .200 吋；自由長 1/2；線徑 .048；6 圈,DI_BackHook,固定,鋼,C51-2 p.305、309、410（Table 29）,A,,
+DI_BackHookScrew,上鉤彈簧螺絲,G-131,2,1/4-24 × 1/4 吋,DI_BackHingeLeft,固定,鋼,C51-2 p.305、309,A,,
 DI_ShifterBearing,推桿軸後軸承座,,1,約 1.4 × 1.4 × 2.4 吋（推定）,FR_CamBracketL,固定,鑄鐵,LMP p.245；EP31 Fig. 1,C,S025,鎖在左支架頂上；圖上被機架擋住，外形與分件為推定；料號查不到
 DI_ShifterBearingScrew,推桿軸後軸承座螺絲,,2,5/16 × 1 吋（推定）,DI_ShifterBearing,固定,鋼,LMP p.245,C,S025,料號查不到
-DI_ShifterSpringScrew,推桿拉簧掛簧螺絲,,1,3/8 吋六角頭 × 1 1/4 吋,FR_CamBracketL,固定,鋼,EP5 步驟 3c,B,,由左支架外側鎖穿腹板，內側露出的一段車細掛鉤（車細為推定）；料號待核對
+DI_ShifterSpringScrew,推桿拉簧掛簧螺絲,E-90,1,3/8-16 × 1 1/4 吋,FR_CamBracketL,固定,鋼,C51-2 p.278–279；EP5 步驟 3c,B,,六角頭；由左支架外側鎖穿腹板，內側露出的一段車細掛鉤（車細為推定）
 DI_ShifterWasher,推桿連桿彈簧墊圈,D-2463,1,孔 .3125；外徑 31/64；厚 3/32 吋,DI_ShifterRod,隨滑桿,鋼,C51-2 p.279、409（Table 28）,A,,
 DI_ShifterCotter,推桿彈簧墊圈開口銷,E-42,2,直徑 3/32 吋,DI_ShifterRod,隨滑桿、隨緩衝柱,鋼,C51-2 p.278–279、305,B,,連桿滑桿與滑座緩衝柱各一
-DI_ShifterArm,分類推桿轂,,1,圓管長約 7.8 吋（推定）,DI_ShifterShaft,繞軸擺動,鑄鐵,C51-2 p.278–279；EP31 Fig. 1（圖例 1）；實機左側照；LMP p.245（編號 84）,B,,候選料號 B-297，尚未列入核對清單；圓管長度與掛簧臂的走向為推定
+DI_ShifterArm,分類推桿轂,B-297,1,圓管長約 7.8 吋（推定）,DI_ShifterShaft,繞軸擺動,鑄鐵,C51-2 p.278–279；EP31 Fig. 1（圖例 1）；實機左側照；LMP p.245（編號 84）,B,,圓管長度與掛簧臂的走向為推定
 DI_MatrixTray,字模托盤（中）,I-5428,1,寬約 7.6 吋；斜長約 7.6 吋,DI_MatrixTraySupport,固定,鋼,C51-2 p.358–359；EP31 Fig. 11（編號 3）,B,,總成 I-5431；位置由 Fig. 11 的相機反算
 DI_MatrixTrayLeft,字模托盤（左）,I-5430,1,寬約 7.6 吋；左上角有缺口,DI_MatrixTraySupport,固定,鋼,C51-2 p.358–359；EP31 Fig. 11,B,,
 DI_MatrixTrayRight,字模托盤（右）,I-5429,1,寬約 7.6 吋,DI_MatrixTraySupport,固定,鋼,C51-2 p.358–359；EP31 Fig. 11,B,,
@@ -168,12 +230,12 @@ DI_PiChute,雜字滑槽（上）,J-1869,1,長約 3.5 吋,DI_EntranceFrame,固定
 DI_PiChuteScrew,雜字滑槽螺絲,B-217,2,8-32 × 1/4 吋,DI_PiChute,固定,鋼,C51-2 p.371；EP5 步驟 45,A,,
 DI_ShifterLinkSpring,分類推桿連桿彈簧,G-1408,1,外徑 15/32 吋；長 4 3/4；線徑 .044；46 圈,DI_ShifterLever,伸縮,鋼,C51-2 p.410,A,,正常循環中長度不變；過載時才伸縮
 DI_ShifterLever,分類推桿長桿,B-313,1,3/16 × 約 .9（下）→ .5（上）× 38.5 吋,DI_ShifterArm,繞軸擺動,鋼,C51-2 p.278–279、304；LMP p.245；實機左側、正面照,B,,上端銷由三張照片交會
-DI_ShifterShaft,分類推桿軸,,1,直徑 3/4 吋；長約 10 吋（推定）,DI_ShifterBearing,繞軸擺動,鋼,LMP p.245；EP5 步驟 21；EP31 Fig. 1,C,S025,前端架在鑄模齒輪臂的立耳上
+DI_ShifterShaft,分類推桿軸,B-78,1,直徑 3/4 吋；長約 10 吋（推定）,DI_ShifterBearing,繞軸擺動,鋼,C51-2 p.278–279；LMP p.245；EP5 步驟 21；EP31 Fig. 1,C,S025,前端架在鑄模齒輪臂的立耳上
 DI_ShifterRider,分類推桿凸輪從動件,B-76,1,約 3 吋,DI_ShifterArm,擺動,鋼,C51-2 p.278–279,B,,
 DI_ShifterRiderSpring,從動件彈簧,B-75,1,外徑 13/16 吋；長 3 27/32；線徑 .135；15 圈,DI_ShifterArm,壓縮,鋼,C51-2 p.410,A,,
 DI_ShifterSpring,分類推桿拉簧,B-79,1,外徑 .62 吋；線徑 .10（推定）；掛好長約 10 吋,DI_ShifterArm,伸縮,鋼,C51-2 p.278–279；EP5 步驟 21；EP31 Fig. 1,B,,外徑依 Fig. 1 的簧徑比（EP5 步驟 21 記直徑 1、長 8 吋）；單件照的掛柱在轂的中段，模型那裡放不下，移到後端、左支架內側
 DI_EntranceFrame,槽道入口框,I-3275,1,寬約 23.3 吋,DI_EntranceHingeBracket,固定（可掀開）,鑄鐵,C51-2 p.334–335,B,,
-DI_EntranceBracket,槽道入口托架,,2,約 14 吋高（法蘭 9 吋）；側板厚 .35 吋,FR_Arch,固定,鑄鐵,EP31 Fig. 6（編號 5）、Fig. 11；EP5 步驟 26a,B,,左右各一；外形由 Fig. 6 量得；左側依右側對稱、沒有窗（實機左側照），連接法蘭與側板的腹板為推定；料號查不到
+DI_EntranceBracket,槽道入口托架,,2,約 14 吋高（法蘭 9 吋）；側板厚 .35 吋,FR_Arch,固定,鑄鐵,EP31 Fig. 6（編號 5）、Fig. 10、Fig. 11；EP5 步驟 26a,B,,左右各一；外形由 Fig. 6 量得；左側的窗、斜筋與定位塊由 Fig. 10 量得和右側對稱，鉸眼旁多一道弧形凸緣；連接法蘭與側板的腹板為推定；料號查不到
 DI_EntranceBracketScrew,入口托架螺絲,D-131,4,3/8 吋圓柱頭 × 1 1/8、3/4 吋,FR_Arch,固定,鋼,EP5 步驟 26a；EP31 Fig. 6；C51-2 p.339,B,,每側長短各一；D-131 是長的，短的料號查不到
 DI_EntranceDowel,入口托架定位銷,,4,5/16 × 1 1/4 吋,FR_Arch,固定,鋼,EP5 步驟 26a；EP31 Fig. 6,B,,每側兩支；料號待核對
 DI_EntranceHingeBracket,槽道入口鉸座,I-5824,2,約 2 × 2 吋（推定）,DI_EntranceBracket,固定,鑄鐵,C51-2 p.334–337；EP31 Figs. 6、11,B,,右 I-5824、左 I-5897
@@ -198,4 +260,16 @@ DI_PartitionStrip,隔片鎖條（上，兩排槽的梳條）,I-3270,1,約 23 吋
 DI_PartitionScrew,隔片鎖條螺絲,D-2172,9,8-32 × 13/16 吋；無頭,DI_EntranceFrame,固定,鋼,C51-2 p.335（隔片鎖條螺絲）、p.235（登記名稱為 Assembler slide brake operating lever adjusting screw）,B,,同一料號兩處共用；規格見 p.235；數量與由橫軌後面頂住鎖條的做法為推定
 DI_EntranceSpring,槽道入口彈簧,I-1173,1,外徑 7/16 吋；長 3 1/2；線徑 .063,DI_EntranceFrame,伸縮,鋼,C51-2 p.411；EP31 步驟 120；EP5 步驟 41b,A,,只有一支；裝在左側
 DI_EntranceLatch,槽道入口鎖扣,I-1013,1,約 1.5 吋,DI_EntranceBracket,固定,鋼,C51-2 p.338–339,B,,裝在左側為推定
-DI_Screw,分類機構螺絲,,36,8-32 至 5/8 吋,DI_Beam,固定,鋼,C51-2 p.282–339 圖,C,S039,
+DI_BeamBoltWasher,分類器梁左螺栓墊圈,F-592,1,厚 1/16；外徑約 1.1 吋（推定）,DI_Beam,固定,鋼,C51-2 p.308–309,B,,目錄另有 F-593（1/32）、F-594（1/64）與可變厚的 G-4146：調整分類器左端前後位置用，這裡選一片
+DI_LevelScrew,齒軌垂直調整螺絲,E-194,2,3/8-16 × 1 3/16 吋,DI_Beam,固定（可調）,鋼,C51-2 p.304、308–309,B,S090,尖端頂住齒軌上緣為推定
+DI_LevelNut,齒軌垂直調整螺絲螺帽,C-93,2,3/8-16；對邊 1/2；厚 1/8 吋,DI_LevelScrew,固定,鋼,C51-2 p.304、308–309,A,,
+DI_BracketKey,前螺桿座導鍵,G-3566,2,約 .15 × .15 × .88 吋（依圖比例）,DI_Beam,固定,鋼,C51-2 p.310–311,B,S090,嵌在梁與螺桿座背面的橫槽
+DI_GearPin,後螺桿大齒輪銷,G-51,1,5/32 × 1 5/16 吋,DI_GearLarge,連續旋轉,鋼,C51-2 p.308–309,A,,
+DI_GearTimePin,後螺桿大齒輪定時銷,G-179,1,.120 × 9/16 吋,DI_GearLarge,連續旋轉,鋼,C51-2 p.308–309,B,S090,方位推定
+DI_GearUpperPin,前上螺桿小齒輪銷,H-56,1,5/32 × 15/16 吋,DI_GearUpper,連續旋轉,鋼,C51-2 p.310–311,A,,
+DI_GearLowerStopPin,前下齒輪止銷,D-1012,1,3/32 × 9/16 吋,DI_GearLower,連續旋轉,鋼,C51-2 p.310–311,B,S090,伸進下停止環的弧槽，限制兩者的相對轉角；弧槽推定
+DI_ClutchShaftWasher,離合器軸左端墊圈,G-3078,1,外徑約 .54；厚 .06 吋（推定）,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.304、332–333,B,,
+DI_ClutchShaftWasherScrew,離合器軸左端墊圈螺絲,G-282,1,10-28 × 3/8 吋,DI_ClutchShaft,連續旋轉,鋼,C51-2 p.304、332–333,A,,
+DI_PartitionPlateScrew,槽道入口隔片板螺絲,I-3335,2,直徑約 .10；長約 .55 吋（推定）,DI_EntranceFrame,固定,鋼,C51-2 p.334–335,B,,隔片板左右下角各一
+DI_EntrancePinSetScrew,槽道入口鉸銷止付螺絲,H-144,2,8-32 × 5/16 吋,DI_EntranceHingeBracket,固定,鋼,C51-2 p.334–335；EP5 步驟 41a,A,,
+DI_Screw,分類機構螺絲,,17,8-32 至 3/8 吋,DI_Beam,固定,鋼,C51-2 p.282–339 圖,C,S039,

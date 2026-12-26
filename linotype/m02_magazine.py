@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 from . import geom as g, m11_frame as _FR, params as P, path as W
-from .asm import nut_mesh, screw_mesh
+from .asm import nut_mesh, washer_mesh
 
 ES, EN = W.ES, W.EN
 FR = np.array([[1, 0, 0], [0, ES[0], EN[0]], [0, ES[1], EN[1]]], float)      # 欄向量＝X、坡向、法向
@@ -405,9 +405,6 @@ def cross_bar(i):
     return g.boolean(m, t)
 
 
-FS_E = (.62,)                       # 庫框側臂與擒縱端塊的鎖合螺絲 s：每座擒縱左右各一支（WT p.31：每組只鬆 2 支螺絲）
-
-
 LOCK_S = (1.95, 2.45)
 
 
@@ -434,23 +431,31 @@ FX = tuple(tuple(sorted((edge(0, d) + d * .02, edge(0, d) + d * .68))) for d in 
 ESC_D = (.36, -.40)         # 擒縱座兩端離左、右板邊
 ESC_X = (edge(0, -1) + ESC_D[0], edge(0, 1) + ESC_D[1])
 F_N = (N_BOT - .001 - BAR_T - .0015, -1.90)     # 橫樑頂、底（橫條坐在橫樑上）
-F_BEAM = (BARS[0], BARS[1], BARS[2])
+F_BEAM = BARS               # 每支橫條下面都有一道樑
 LIFT_S, LIFT_N = 7.4, -1.62 # 抬升凸輪軸 (s, n)
 LBAR_S = 8.93               # 抬升條中心 s：在凸輪板的尾端上方
 LIFT_UP = .56               # 取庫的抬升量：橫條底（n −1.331）要越過擒縱 pawl 頂（−.811），淨空 .04
 LCAM_L, LCAM_X = 1.45, 2.30 # 抬升凸輪板：軸心到尾端承壓點、半寬（C51-1 p.96 的 I-3291：約 7×3 吋的板，用兩個轂套在軸上）
 LCAM_A = math.degrees(math.asin((LIFT_UP + (-1.36 - LIFT_N)) / math.hypot(LCAM_L, -1.36 - LIFT_N)) - math.atan2(-1.36 - LIFT_N, LCAM_L))      # 抬滿所需的轉角
 
-RIB_N, RIB_F = -2.42, -2.10     # 後主樑、前橫樑中央的最低點（下一庫的板面在 −2.5，隔板鉚釘頭高 .032）
-RIB_B = (10.20, 12.00)          # 後主樑的 s 範圍：Fig. 7 由下後方看，亮面高約 2 吋＝樑高加底面的寬
-BRACE = ((4.85, 11.2), (6.65, 17.5))        # 後斜撐的兩端（離中線, s）：Fig. 7 的兩道深色斜條
+F_END = P.MAG_L                 # 庫框側臂的後端：和字模庫一樣長，最後一道樑托著端條（EP31 Fig. 7）
+RIB_N, RIB_F = -2.42, -2.10     # 主樑、前橫樑中央的最低點（下一庫的板面在 −2.5，隔板鉚釘頭高 .032；照片讀 −2.4…−3.0）
+# 三道主樑 (前面 s, 後面 s, 橫條後緣 s, 淺凹深, 直槽半寬, 直槽底到樑底, 中央最低 n)：Fig. 7 的亮面＝背面＋約 1/4 的底面，樑厚約 1.8 吋（C 級），各托住一支橫條
+RIBS = ((10.20, 12.00, BARS[1] + .60, .31, .31, .25, RIB_N), (16.30, 18.10, BARS[2] + .60, .50, .33, .25, RIB_N),
+        (23.50, F_END - .0005, BARS[3] + .47, .50, .28, .60, -2.36))           # 最後一道的下面是下一庫的護條，抬高 .06
+# 側臂後端讓開分配器入口：入口框的兩腿、鎖扣與調整螺絲貼著字模庫兩側，s 23.45 以後只留到板邊；左入口托架的側板從 s 20.5 起佔到 X 8.6；
+# 拱架右腿上段的內面在 X 32.50，庫框沿法向抬走時要從旁邊過
+F_KEEP = ((0, 8.87, 23.45), (0, 8.66, 20.2), (32.15, 45, 23.45), (32.44, 45, 22.0))
+RIB_B = RIBS[0][:2]             # 最前面那道主樑：滑柱頂座接在它下面
+BRACE = ((5.75, 11.8), (7.10, F_END - .40))        # 後斜撐的兩端（離中線, s）：Fig. 7 的兩道深色斜條，連續穿過後兩道樑
+WEDGE_N = -2.65                 # 最下面一框：頂座兩旁的樑下緣往中央斜降約 1.1 吋（Fig. 7）
 
 
-def _ribs():
-    """庫框的橫樑與斜撐（EP31 Fig. 7 的 15 號）。
+def _ribs(low=False):
+    """庫框的橫樑與斜撐（EP31 Fig. 7 的 15 號，升 3 格、沒放字模庫；三道亮樑都屬於最下面這一框）。
 
-    後主樑下緣由兩端往中央拱深，上緣中央有一段淺凹與一道圓底直槽；兩條斜撐由主樑下面穿過往後外張開。
-    最後一道座（s 17.2）只有兩側有料：照片由後下方看，主樑後面中間沒有東西擋住。
+    主樑下緣由兩端往中央拱深，上緣中央有一段淺凹（寬約 5.6 吋）與一道圓底直槽；兩條斜撐由最前面的主樑往後外張開。
+    low：最下面一框，最前面那道主樑的中段坐在滑柱頂座上。
     """
     s, t = [], []
     top, bot = F_N[0], F_N[1] + .05
@@ -458,18 +463,19 @@ def _ribs():
     c = F_BEAM[0]
     a, b = ends(c)
     s.append(g.ex("y", [(a, bot), (XS - 1.2, RIB_F), (XS + 1.2, RIB_F), (b, bot), (b, top - .1), (a, top - .1)], c - .23, c + .23))
-    c0, c1 = RIB_B
-    a, b = ends((c0 + c1) / 2)
-    s.append(g.ex("y", [(a, bot), (XS - .6, RIB_N), (XS + .6, RIB_N), (b, bot), (b, top - .1), (a, top - .1)], c0, c1))
-    # 橫條後面的樑身往上長到板底（Fig. 7：每一框都是一整片寬亮的背面）；取庫時抬升後的橫條由它上面越過
-    s.append(g.ex("y", [(a, top - .11), (b, top - .11), (b, N_BOT - .02), (a, N_BOT - .02)], BARS[1] + .60, c1))
-    slot = g.ex("y", g.hull_circles([(XS, RIB_N + .52, .27), (XS, top + 1, .27)], 24), c0 - .3, c1 + .3)
-    t += [g.ex("y", g.fillet([(XS - 2.7, top), (XS + 2.7, top), (XS + 2.7, top + 1), (XS - 2.7, top + 1)], [.12, .12, 0, 0]), c0 + .98, c1 + .3), slot]
+    for i, (c0, c1, cb, dp, r, web, nc) in enumerate(RIBS):
+        a, b = ends((c0 + c1) / 2)
+        w, n = (WING_X + .06, WEDGE_N) if low and i == 0 else (.6, nc)
+        s.append(g.ex("y", [(a, bot), (XS - w, n), (XS + w, n), (b, bot), (b, top - .1), (a, top - .1)], c0, c1))
+        # 橫條後面的樑身往上長到板底（Fig. 7：一整片寬亮的背面）；取庫時抬升後的橫條由它上面越過
+        s.append(g.ex("y", [(a, top - .11), (b, top - .11), (b, N_BOT - .02), (a, N_BOT - .02)], cb, c1))
+        q = N_BOT - .02 - dp
+        t += [g.ex("y", g.fillet([(XS - 2.8, q), (XS + 2.8, q), (XS + 2.8, q + 2), (XS - 2.8, q + 2)], [.12, .12, 0, 0]), cb - .02, c1 + .3),
+              g.ex("y", g.hull_circles([(XS, nc + web + r, r), (XS, top + 1, r)], 24), c0 - .3, c1 + .3)]
     t.append(g.box(XS - 2.8, XS + 2.8, F_BEAM[0] - .7, F_BEAM[0] + .7, top - .16, top + 1))
     for d in (-1, 1):
-        s.append(g.extrude(g.thick([(XS + d * 1.3, F_BEAM[0]), (XS + d * BRACE[0][0], RIB_B[0] + .3)], .40), -1.98, top - .04))
+        s.append(g.extrude(g.thick([(XS + d * 1.3, F_BEAM[0]), (XS + d * 5.50, RIB_B[0] + .3)], .40), -1.98, top - .04))
     t.append(g.box(XS - 9, XS + 9, LBAR_S - .47, LBAR_S + .47, -1.366, top + 1))    # 抬升條
-    t.append(g.box(XS - 6.3, XS + 6.3, 16.2, 18.5, -3, top + 1))                    # 最後一道座的中段
     return s, t
 
 
@@ -480,15 +486,15 @@ def cam_pocket():
 
 @functools.lru_cache(None)
 def frame_mesh(pins=True):
-    s = []
-    prof = g.fillet([(-.05, -.95), (3.6, -.95), (4.1, F_N[0]), (17.9, F_N[0]), (17.9, F_N[1]), (4.0, F_N[1]), (-.05, -1.78)], [.1, .3, 0, .15, .3, .5, .2])
-    for c in F_BEAM:
-        s.append(span([(c - .5, F_N[0] - .22), (c + .5, F_N[0] - .22), (c + .5, F_N[0]), (c - .5, F_N[0])], -.12, .12))
-    rb, rt = _ribs()
-    ribs = g.union(g.boolean(g.union(*s, *rb), rt), *[g.extrude(g.thick([(XS + d * BRACE[0][0], BRACE[0][1]), (XS + d * BRACE[1][0], BRACE[1][1])], .46), -2.0499, F_N[0] - .0401) for d in (-1, 1)])
+    s, key = [], []
+    prof = g.fillet([(-.05, -.95), (3.6, -.95), (4.1, F_N[0]), (F_END, F_N[0]), (F_END, F_N[1]), (4.0, F_N[1]), (-.05, -1.78)], [.1, .3, 0, .06, .3, .5, .2])
+    for c, w in zip(F_BEAM, (.5, .5, .5, .42)):
+        s.append(span([(c - w, F_N[0] - .22), (c + w, F_N[0] - .22), (c + w, F_N[0]), (c - w, F_N[0])], -.12, .12))
+    rb, rt = _ribs(not pins)
+    ribs = g.union(g.boolean(g.union(*s, *rb), rt), *[g.extrude(g.thick([(XS + d * BRACE[0][0], BRACE[0][1]), (XS + d * BRACE[1][0], BRACE[1][1])], .46), -2.1499, F_N[0] - .0401) for d in (-1, 1)])
     s = [ribs]
-    if not pins:                # 最下層：底面加厚成平座，坐在滑柱頂板上（Fig. 7）
-        low = g.box(0, 60, -5, 30, -5, F_N[1] + .0499)
+    if not pins:                # 最下層：底面加厚成平座，坐在滑柱頂板上（Fig. 7）；頂座後面的兩道樑和上面三框一樣拱深
+        low = g.union(g.box(0, 60, -5, RIB_B[0] - .01, -5, F_N[1] + .0499), g.box(XS - WING_X - .05, XS + WING_X + .05, RIB_B[0] - .1, RIB_B[1] + .06, -5, F_N[1] + .0499))
         s = [g.cut(g.union(ribs, g.box(XS - WING_X, XS + WING_X, 3.80, RIB_B[1], F_N[1] + .05, -1.42)), low, cam_pocket())]
     for i, d in enumerate((-1, 1)):
         a, b = FX[i]
@@ -496,19 +502,29 @@ def frame_mesh(pins=True):
         # 端塊座：把擒縱座的端塊鎖在側臂內側
         x0, x1 = sorted((FX[i][1 - i] + d * .05, ESC_X[i] + d * .303))
         q.append(g.box(x0, x1, .25, 1.0, -1.75, -1.02))
-        # 疊放腳：坐在下一庫側臂的上面，四庫一起升降；上面三框側臂外側的調整銷卡在 MG_FrameGuide 的開口槽內
+        # 上面三框的腳：最前面的坐在下一框的可調停靠柱上；接著兩個裝停靠柱、後腳裝調整螺絲，頭坐在下一框側臂的上面，四庫一起升降（見 _frame_fit）
+        eb = lambda e0, e1, *r, i=i, d=d: g.box(*sorted((FX[i][i] + d * e0, FX[i][i] + d * e1)), *r)     # e：離側臂外面，朝外為正
         if pins:
-            q += [g.box(a + .02, b - .02, 2.2, 3.2, -P.MAG_GAP - .9485, -1.7), g.box(a + .02, b - .02, 5.7, 6.7, F_N[0] - P.MAG_GAP + .0015, -1.8)]
+            q += [g.box(a + .02, b - .02, TAB_S[0] - .03, TAB_S[1] + .04, ADJ_N + .27 + .0015 - P.MAG_GAP, -1.7), g.box(a + .02, b - .02, 2.8, 3.4, STUD_N[0] + .331, -1.7), g.box(a + .02, b - .02, 5.8, 6.6, STUD_N[1] + .331, -1.8), g.box(a + .04, b - .04, ADJ_S - .45, ADJ_S + .45, STUD_N[1] + .60, -1.85)]
+            # 水平調整螺絲的吊耳：由側臂外側垂到下一框側臂旁邊；根部與舌的 s 錯開，三框的吊耳才不會相碰
+            q += [eb(-.1, .32, 5.05, 5.35, -2.10, -1.42), eb(.02, .3199, 4.25, 5.35, -3.80, -1.90), eb(.0201, .3198, 4.25, 5.0, -4.34, -3.79)]
+        # 側臂後端收窄的地方，內側用三角撐板接到最後一道樑
+        q.append(g.extrude([(x, y) for x, y in ((FX[i][1 - i] + d * .15, 22.0), (FX[i][1 - i] + d * .15, 23.7), (FX[i][1 - i] - d * 1.1, 23.7))][::-d], F_N[1] + .02, F_N[0] - .05))
         s += [lean(m, d) for m in q]
+        # 定位銷的座（垂在側臂下面）與定位耳（立在側臂上面，擋住上一框定位銷的頭）；銷沿 s，所以 X 不跟著板邊斜
         if pins:
-            x = arm_out(GS, d)
-            s.append(g.cyl((x - d * .1, GS, F_MID), (x + d * KEY_W, GS, F_MID), PIN_G, 20))
+            s.append(g.box(*((8.6605, 9.42) if d < 0 else (31.42, 32.18)), 20.95, 21.45, -2.40, -1.80))      # 座只夾住前端，銷的後半露在外面（Figs. 6、10）
+            # 導板鍵 I-5375 橫穿側臂；鍵長 1.74 比側臂厚很多，內側加一段凸座托住（C）
+            s.append(lean(eb(-1.40, -.5, KEY_S - .24, KEY_S + .24, F_MID - .25, -1.40), d))
+            key.append(lean(eb(-1.5, .1, KEY_S - .0955, KEY_S + .0955, F_MID - .0955, F_MID + .0955), d))
+        else:                   # 最下框：停靠片的座
+            key += [lean(eb(-.60, .05, 2.795, 3.405,-.95 - .0815, 0), d), lean(eb(-.70, .05, 5.935, 6.925, F_N[0] - .1015, 0), d)]
+        key.append(lean(eb(-.75, .05, TAB_S[0] - .01, TAB_S[1] + .56, TAB_N[0] - .0015, 0), d))     # 擒縱座兩端的耳坐的凹口；後面多留 .5，擒縱座要先往後退才拿得出來
+        h = LOC_X[i] + d * .2315
+        s.append(g.box(*sorted((h, h + d * .205)), 22.05, 22.27, -1.45, .39))
     m = g.union(*s)
-    t = [g.hole((arm_out(LIFT_S, -1) - 1, LIFT_S, LIFT_N), (arm_out(LIFT_S, 1) + 1, LIFT_S, LIFT_N), .2505, 28)]
-    for d in (-1, 1):
-        for c in FS_E:
-            x = arm_out(c, d)
-            t += [g.hole((x + d * .2, c, -1.35), (x - d * 1.2, c, -1.35), .127, 16), g.hole((x + d * .3, c, -1.35), (x - d * .04, c, -1.35), .22, 20)]     # 斜面上的螺絲座
+    t = key + [g.box(LP_X - .46, LP_X + .46, 16.2, LP_S, -1.95, 0),       # 字模庫定位片 I-440 的座
+               g.hole((arm_out(LIFT_S, -1) - 1, LIFT_S, LIFT_N), (arm_out(LIFT_S, 1) + 1, LIFT_S, LIFT_N), .2505, 28), *[g.box(x0, x1, c, 30, -5, 0) for x0, x1, c in F_KEEP]]
     return g.boolean(m, t)
 
 
@@ -517,8 +533,126 @@ def arm_out(s, d):
     return (FX[0][0] if d < 0 else FX[1][1]) + slope(d) * s
 
 
-GS, KEY_W, PIN_G = 8.6, .38, .17        # 導板槽底中心 s（夾在抬升凸輪軸與分框桿的轂之間）、調整銷伸出量、半徑
+GS = 8.6                                # 導板下段的基準 s（夾在抬升凸輪軸與分框桿的轂之間）
+G_REAR, SLOT, KEY_S = 9.84, (9.24, .236), 9.495     # 導板有槽那一段的後緣、槽底 s 與槽半寬、鍵的 s；C51-1 p.96 I-5892：槽寬約 .47、深約 .6
 F_MID = sum(F_N) / 2                    # 側臂中心 n
+# 庫框的定位與抬升附件（C51-1 pp.94–97）；(s, n) 以各框自己的庫面為準
+STUD_N = (-P.MAG_GAP - .95 + .0015, F_N[0] - P.MAG_GAP + .0015)     # 停靠柱、調整螺絲頭的底面：下一框側臂前段、後段的頂面
+TAB_S, TAB_N = (1.45, 2.10), (-1.2885, -1.12)       # 擒縱座兩端的耳（C）
+ADJ_N = TAB_N[1] + .246                 # 可調停靠柱 I-5036 頭的承面：耳上面依序是墊圈 .05、螺帽 .19
+ADJ_S = 19.2                            # 調整螺絲 I-2684 的 s（後段支點；C）
+LOC_X, LOC_N, LOC_S = (9.10, 31.80), -2.14, 21.0925     # 定位銷 I-5026 的 X、n、前端 s：Fig. 6 讀 s 21.0–22.3、升 1 格換算 n −2.1；X 依側臂位置（C）
+LP_X, LP_S = 19.2, BARS[2] - .55        # 字模庫定位片 I-440：第三支橫條的前緣（C）
+
+
+def _frame_fit(A, k):
+    """庫框互相定位與停靠的零件（C51-1 pp.94–95）、抬升凸輪軸的止動環與停靠柱（pp.96–97）。
+
+    擒縱座：最上面的用兩支螺絲鎖在庫框，下面三座各用兩支可調停靠柱 I-5036 穿過擒縱座鎖進庫框，六角頭托住上一框
+    （EP31 p.28「Adjusting Banking Studs screwed to Frames through Escapements」；Weights for Export 的 Model 31 Factory Strip 第 1、6、9、12 步）。
+    上面三框：停靠柱 I-5027、後腳 I-2684（附螺帽 J-463）的頭坐在下一框；最下框在對應的位置有停靠片與墊鈕。
+    定位銷 I-5026 的頭由外側靠著下一框的定位耳；水平調整螺絲 I-3878 頂住下一框側臂的外面。接法由零件外形與照片位置推定，C 級。
+    """
+    fr, tag, up = f"MG_Frame_{k + 1:03d}", dict(R=FR, local=True, bevel=0), (0, *EN)
+    o = at3(0, 0, 0, k)
+    # 字模庫定位片：舌擋住第三支橫條的前緣，字模庫不會順坡往下滑；抬升 .56 後舌（高 .31）就脫開
+    lp = A.add("MG_LocPiece", g.union(g.box(LP_X - .43, LP_X + .43, LP_S - .1495, LP_S - .0015, -1.93, -1.35), g.ex("y", g.fillet([(LP_X - .12, -1.36), (LP_X + .12, -1.36), (LP_X + .12, -1.02), (LP_X - .12, -1.02)], [0, 0, .06, .06]), LP_S - .1494, LP_S - .0016)),
+               o, parent=fr, idx=k + 1, **tag)
+    A.screw("MG_LocPieceScrew", .164, .40, at3(LP_X, LP_S - .1495, -1.64, k), (0, *ES), through=[lp.name], into=fr, parent=fr, hd=.27, hh=.10)
+    for e in (-1, 1):
+        A.pin("MG_LocPieceDowel", .09375, at3(LP_X + e * .30, LP_S - .149, -1.64 + e * .17, k), at3(LP_X + e * .30, LP_S - .149 + .3125, -1.64 + e * .17, k), through=[lp.name, fr], parent=fr, fit=.0005)
+    for i, d in enumerate((-1, 1)):
+        xm = lambda s, e=-.33: arm_out(s, d) + d * e
+        s, esc = sum(TAB_S) / 2, f"MG_EscapementBar_{k + 1:03d}"
+        if not k:
+            A.screw("MG_Screw", .25, TAB_N[1] - ADJ_N + .62, at3(xm(s), s, TAB_N[1], k), -EN3, "fil", through=[esc], into=fr, parent=fr)
+        else:
+            sc = A.screw("MG_BankStudAdj", .25, .62, at3(xm(s), s, ADJ_N, k), -EN3, "hex", through=[esc], into=fr, parent=fr, hd=.44, hh=.27)
+            w = .0515 if d < 0 and k > 1 else 0         # 墊圈 I-5877 只用在托住中間兩框的左邊（p.95）
+            if w:
+                A.add("MG_BankStudWasher", washer_mesh(.25, .44, .05), at3(xm(s), s, TAB_N[1] + .0015, k), parent=sc.name, **tag)
+            A.add("MG_BankStudNut", nut_mesh(.25, .19, .44), at3(xm(s), s, TAB_N[1] + .0015 + w, k), parent=sc.name, **tag)
+        if k < 3:
+            for s, nb in ((3.1, STUD_N[0]), (6.2, STUD_N[1])):
+                A.screw("MG_BankStud", .25, .20, at3(xm(s), s, nb + .3295, k), up, "hex", into=fr, parent=fr, hd=.45, hh=.3295)
+            sc = A.screw("MG_FrameAdjScrew", .25, 1.28, at3(xm(ADJ_S), ADJ_S, nb + .31, k), up, "fil", into=fr, parent=fr, hd=.56, hh=.31)
+            A.add("MG_FrameAdjNut", nut_mesh(.25, .20, .44), at3(xm(ADJ_S), ADJ_S, nb + .3985, k), parent=sc.name, **tag)
+            # 定位銷與止付螺絲：止付螺絲由外側鎖住銷桿（Fig. 10 看得到螺絲頭朝外）
+            x = LOC_X[i]
+            pn = g.cut(g.turned((0, 0, 0), (0, 1, 0), [(0, .18), (.02, .20), (.81, .20), (.8101, .23), (1.20, .23), (1.22, .21)], 32), g.box(-.5, .5, 1.16, 1.4, -.03, .03))
+            A.add("MG_FrameLocPin", pn, at3(x, LOC_S, LOC_N, k), parent=fr, **tag)
+            A.cut(fr, g.hole(at3(x, 20.8, LOC_N, k), at3(x, 21.95, LOC_N, k), .2005, 32))
+            A.screw("MG_LocPinScrew", .164, .25, at3(x + d * .4505, 21.22, LOC_N, k), (-d, 0, 0), "set", into=fr, parent=fr)
+            # 水平調整螺絲：沿側臂外面的法向，尖端頂住下一框；止付螺絲隔著墊塊由前面鎖住
+            nn, n = edge_n(d), -P.MAG_GAP - 1.60
+            A.screw("MG_HorizScrew", .25, .80, at3(arm_out(4.8, d), 4.8, n, k) - nn * .8015, nn, "sq", into=fr, parent=fr, hd=.29, hh=.25)
+            s = 4.8 - d * slope(d) * .17 - .131 *math.hypot(1, slope(d))
+            x = xm(s, .17)
+            A.pin("MG_HorizShoe", .16, at3(x, s, n, k), at3(x, s - .20, n, k), through=[fr], parent=fr)
+            A.screw("MG_HorizSetScrew", .164, .1875, at3(x, s - .2015 - .1875, n, k), (0, *ES), "set", into=fr, parent=fr)
+        else:
+            # 最下框：前面的停靠片是角片，立板鎖在側臂外面；後面的是平片，一支螺絲一支銷；調整螺絲坐在墊鈕上
+            eb = lambda e0, e1, *r: g.box(*sorted((FX[i][i] + d * e0, FX[i][i] + d * e1)), *r)
+            sh = A.add("MG_BankShoeLower", lean(g.union(eb(-.585, .0815, 2.80, 3.4, -1.03, -.95), eb(.0015, .0814, 2.8001, 3.3999, -1.80, -.951)), d), o, parent=fr, idx=i + 1, **tag)
+            for n in (-1.25, -1.60):
+                A.screw("MG_BankShoeScrew", .19, .375, at3(arm_out(3.1, d), 3.1, n, k) - edge_n(d) * .083, edge_n(d), through=[sh.name], into=fr, parent=fr, hd=.31, hh=.13)
+            xe = lambda e: FX[i][i] + d * e
+            sh = A.add("MG_BankShoeUpper", lean(g.extrude(g.fillet(g.ccw([(xe(-.64), 5.94), (xe(-.02), 5.94), (xe(-.02), 6.92), (xe(-.36), 6.92), (xe(-.64), 6.80)]), [.03, .03, .15, .15, .1]), F_N[0] - .10, F_N[0]), d), o, parent=fr, idx=i + 1, **tag)
+            A.screw("MG_BankShoeScrew", .19, .375, at3(xm(6.63, -.42), 6.63, F_N[0] + .001, k), (0, *-EN), through=[sh.name], into=fr, parent=fr, hd=.31, hh=.13)
+            A.pin("MG_BankShoeDowel", .125, at3(xm(6.73, -.15), 6.73, F_N[0], k), at3(xm(6.73, -.15), 6.73, F_N[0] - .375, k), through=[sh.name, fr], parent=fr, fit=.0005)
+            p = at3(xm(ADJ_S), ADJ_S, F_N[0], k)
+            A.add("MG_AdjBank", g.turned((0, 0, 0), (0, 0, 1), [(-.40, .07), (-.11, .07), (-.1099, .18), (0, .18)], 28), p, parent=fr, **tag)
+            A.cut(fr, g.hole(p - EN3 * .42, p + EN3 * .5, .0715, 20), g.hole(p - EN3 * .1115, p + EN3 * .5, .1815, 28))
+    _cam_stops(A, k)
+
+
+EN3 = np.array([0, *EN])
+CSTUD = (6.50, -1.60)                   # 抬升凸輪軸停靠柱 I-6069 的 (s, n)：左側臂外面（C）
+
+
+def _collar_angle(tip, r0, r1):
+    """左止動環的桿靠在停靠柱上緣時的方向（弧度，由 −s 往 −n）。桿的外形是兩個圓的外切包絡。"""
+    c = np.array([CSTUD[0] - LIFT_S, CSTUD[1] - LIFT_N])
+    L, a0 = float(np.hypot(*c)), math.atan2(-c[1], -c[0])          # 柱心離軸心的距離、方向
+    b = math.asin((r0 - r1) / tip)                          # 外切線相對中心線的夾角
+    # 柱心到外切線的距離＝柱半徑＋.0015：L·sin(θ + b) ＝ r0 + .205 + .0015
+    return a0 + math.asin((r0 + .2065) / L) - b
+
+
+def _cam_stops(A, k):
+    """抬升凸輪軸兩端的止動環（C51-1 pp.96–97）：左邊的環有桿，凸輪板放下時桿靠在側臂外面的停靠柱上；凸輪抬起時桿往下離開。"""
+    fr, ls, lc, tag = f"MG_Frame_{k + 1:03d}", f"MG_LiftCamShaft_{k + 1:03d}", f"MG_LiftCam_{k + 1:03d}", dict(R=FR, local=True, bevel=0)
+    p = at3(0, LIFT_S, LIFT_N, k)
+    for d in (-1, 1):
+        x0 = arm_out(LIFT_S, d)
+        rg = lambda a, b: sorted((x0 + d * a, x0 + d * b))
+        q = rg(.04 if d < 0 else .08, .44)       # 環的端面垂直軸線、側臂外面是斜的：右邊斜得多，離遠一點
+        s = [g.cyl((q[0], 0, 0), (q[1], 0, 0), .37, 36)]
+        t = [g.hole((x0 - 1, 0, 0), (x0 + 1, 0, 0), .2505, 32)]
+        if d < 0:
+            tip, r0, r1 = (.78, .30, .20) if k else (.80, .34, .12)
+            a = _collar_angle(tip, r0, r1)
+            u = (-math.cos(a), -math.sin(a))
+            s.append(g.ex("x", g.hull_circles([(0, 0, r0), (u[0] * tip, u[1] * tip, r1)], 40), *rg(.32, .4401)))
+            t.append(g.ex("x", g.thick([(0, 0), (u[0] * 1.2, u[1] * 1.2)], .09), *rg(.40, .60)))        # 桿面的直溝
+        elif not k:
+            s.append(g.ex("x", g.hull_circles([(0, 0, .34), (-.50, -.10, .10)], 36), *rg(.32, .4401)))
+        nm = ("MG_CamCollarL" if d < 0 else "MG_CamCollarR") + ("" if k else "U")
+        cl = A.add(nm, g.cut(g.union(*s), *t), p, parent=ls, idx=max(k, 1), **tag)
+        x = x0 + d * .18
+        A.pin("MG_CamCollarPin", .1875, p + (x, 0, 0) + EN3 * .4375, p + (x, 0, 0) - EN3 * .4375, through=[cl.name, ls], parent=cl.name)
+        if d < 0:
+            q = at3(x0 + slope(d) * (CSTUD[0] - LIFT_S), *CSTUD, k)
+            st = g.turned((0, 0, 0), (d, 0, 0), [(-.25, .10), (-.24, .11), (.02, .11), (.0201, .205), (.62, .205), (.64, .19)], 32)
+            A.add("MG_CamBankStud", st, q, parent=fr, **tag)
+            A.cut(fr, g.hole(q + (.27, 0, 0), q - (.5, 0, 0), .1105, 24))
+    # 止動螺絲 E-527：總成圖上凸輪板靠近轂的地方有螺絲孔；光桿朝上露出板面
+    A.screw("MG_CamStopScrew", .164, .50, at3(XS - .55, LIFT_S + .60, LIFT_N + .37, k), -EN3, "set", into=lc, parent=lc)
+    # 凸輪板上的擋條 I-3197：兩支螺絲，擋在抬升條前緣
+    m = g.cut(g.box(XS - .75, XS + .75, .80, 1.05, .1015, .30), g.box(XS - .28, XS + .28, .7, 1.2, .20, .5))
+    ms = A.add("MG_CamMagStop", m, p, parent=lc, idx=k + 1, **tag)
+    for e in (-1, 1):
+        A.screw("MG_CamMagStopScrew", .19, .36, at3(XS + e * .5, LIFT_S + .925, LIFT_N + .3015, k), -EN3, through=[ms.name], into=lc, parent=lc, hd=.24, hh=.11)
 
 
 def _magazine(A, k):
@@ -537,10 +671,10 @@ def _magazine(A, k):
         A.add("MG_BindingScrew", m, at3(x, s, 0, k), parent=up.name, **tag, bevel=0, idx=16 * k + i + 1, kind="screw")
     A.add("MG_LockingBar", lock_bar(), o, parent=up.name, **tag, bevel=0)
     A.add("MG_GuardStrip", guard_strip(), o, parent=up.name, **tag, bevel=0)
-    A.add("MG_LiftBar", span(g.rect(LBAR_S - .45, -1.36, LBAR_S + .45, N_BOT - .001), .3, -.3), o, parent=fr.name, **tag, bevel=.02)
+    A.add("MG_LiftBar" if k < 3 else "MG_LiftBarLower", span(g.rect(LBAR_S - .45, -1.36, LBAR_S + .45, N_BOT - .001), .3, -.3), o, parent=fr.name, **tag, bevel=.02)
     # 抬升凸輪軸與凸輪板（I-5896 總成）：板用兩個轂套在軸上、各一支銷；軸轉 LCAM_A 度，板尾把抬升條連同整座庫頂高 LIFT_UP
     xa, xb = arm_out(LIFT_S, -1), arm_out(LIFT_S, 1)
-    c = g.union(g.cyl((xa - .45, 0, 0), (xb + .45, 0, 0), .249, 24), g.cyl((xa - .40, 0, 0), (xa - .10, 0, 0), .36, 6))
+    c = g.cyl((xa - .45, 0, 0), (xb + .45, 0, 0), .249, 24)       # 兩端的止動環見 _cam_stops
     ls = A.add("MG_LiftCamShaft", c, at3(0, LIFT_S, LIFT_N, k), parent=fr.name, **tag, bevel=0)
     A.turn(ls, (1, 0, 0))
     lc = g.ex("z", g.fillet(g.rect(XS - LCAM_X, .20, XS + LCAM_X, LCAM_L + .12), .15), -.12, .10)
@@ -560,13 +694,6 @@ def _magazine(A, k):
         p = [(e + d * .03, -.9485), (e + d * .60, -.9485), (e + d * .60, .13), (e - d * .22, .13), (e - d * .22, .004), (e + d * .03, .004)]
         m = g.ex("y", p, .95, 1.35)
         A.add("MG_Latch", lean(m if g.signed_volume(m) > 0 else m.flip(), d), o, parent=fr.name, **tag, bevel=0, idx=2 * k + i + 1)
-    # 側臂鎖擒縱端塊的螺絲，左右各一；字模庫本身沒有螺絲，只坐在橫樑上
-    i = 2 * k
-    for q in (-1, 1):
-        for c in FS_E:
-            i += 1
-            A.add("MG_Screw", screw_mesh(.25, .95, "fil")[0], at3(arm_out(c, q) - q * .039, c, -1.35, k), FR @ g.rotm("y", 90 * q), fr.name, local=True, bevel=0,
-                  idx=i, kind="screw")
 
 
 # ── 換庫：升降滑柱、齒條與齒輪、彈簧鼓、蝸桿蝸輪、萬向接頭、曲柄 ────────────────
@@ -649,14 +776,15 @@ M_PW = 13.30                            # 停止 pawl 的 m（正常位置落在
 def _shoe():
     """停止片 (s, m)：貼在滑柱後面，四個缺口、間距一個庫距。"""
     b, f = SH_S[1] + .0005, SH_S[1] + .40
-    q = [(b, M_PW - .45), (f, M_PW - .45)]
+    top = M_PW - 1.18                       # 上緣：Fig. 7（升 3 格）讀 m 12.0；上緣中央開一道 .54 寬的槽，和頂座的直槽相連
+    q = [(b, top), (f, top)]
     for i in range(4):
         c = M_PW + P.MAG_GAP * i
         q += [(f, c - .20), (f - .24, c - .145), (f - .24, c + .145), (f, c + .20)]
     q += [(f, M_PW + 7.95), (b, M_PW + 7.95)]
     m = _slab(q, XS - SH_W, XS + SH_W)
     slot = lambda x, c: g.ex("y", g.hull_circles([(x, -c - .10, .137), (x, -c + .10, .137)], 20), b - 1, b + .2001)         # 螺絲的長圓孔
-    return g.cut(m, _slab([(b - 1, M_PIN - 2.35), (f + 1, M_PIN - 2.35), (f + 1, M_PIN), (b - 1, M_PIN)], XS - .52, XS + .52),       # 下端開叉，讓開扇形齒輪
+    return g.cut(m, g.ex("y", g.hull_circles([(XS, -M_PW + .72, .27), (XS, -M_PW + 3, .27)], 20), b - 1, f + 1), _slab([(b - 1, M_PIN - 2.35), (f + 1, M_PIN - 2.35), (f + 1, M_PIN), (b - 1, M_PIN)], XS - .52, XS + .52),       # 下端開叉，讓開扇形齒輪
                  *[slot(XS + d * SHOE_X, c) for d in (-1, 1) for c in SHOE_M])
 
 
@@ -674,20 +802,21 @@ def _elevating(A):
     s0, s1 = SH_S
     # 滑柱：斷面是後面開槽的方柱，槽裡嵌齒條；頂端張開成鎖庫框的平板與兩片肋（Fig. 7）
     line = S_DR - PIN_R
-    # 凸緣的側形（Fig. 7）：兩端直邊約 .6 吋，下緣斜到離中線 1.8 吋，再彎下去接滑柱
-    half = [(WING_X, 0), (WING_X, .40), (WING_X - .15, .60), (1.85, 1.35), (1.45, 1.60), (SH_W, 2.75)]
+    # V 形鑄件的側形（Fig. 7，升 3 格）：離座面 .95 吋以內兩端直邊，下緣斜到離中線 1.95 吋、深 2.6，再收到滑柱兩側、深 4.1
+    half = [(WING_X - .15, 0), (WING_X - .15, .95), (5.50, 1.45), (1.90, 2.58), (1.48, 2.91), (SH_W, 4.10)]
     wing = [(x, -M_TOP - n) for x, n in half] + [(-x, -M_TOP - n) for x, n in half[::-1]]
     sc = (s0 + s1) / 2
     sh = [g.box(XS - SH_W, XS + SH_W, s0, s1, -M_END, -M_TOP),
           g.ex("y", [(XS + x, n) for x, n in wing], s1 - .55, s1 - .0005),
           g.ex("z", g.fillet([(XS - WING_X, 3.80), (XS + WING_X, 3.80), (XS + WING_X, 11.05), (XS - WING_X, 11.05)], .5), -M_TOP - .40, -M_TOP)]
-    # 中央兩片往外張的肋，夾著一道圓底直槽
-    sh += [g.boolean(_slab([(s0, M_TOP), (s1 + .9, M_TOP), (s1 + .0005, M_TOP + 1.55), (s0, M_TOP + 1.55)], XS - 1.6, XS + 1.6),
-                     [g.ex("y", [(XS + d * .33, -M_TOP - 2), (XS + d * SH_W, -M_TOP - 2), (XS + d * SH_W, -M_TOP - 1.5), (XS + d * 1.15, -M_TOP), (XS + d * .33, -M_TOP)], 0, 20)], "INTERSECT") for d in (-1, 1)]
+    sh.append(g.box(XS - WING_X, XS + WING_X, 11.04, RIB_B[1] - .05, -M_TOP - .75, -M_TOP - .0005))        # 頂板後緣往下的厚邊（Fig. 7：接縫以下亮面高約 .9 吋）
+    # 中央兩片往外張的肋（離中線 1.28 收到 .90，下端在停止片上緣），夾著一道圓底直槽
+    sh += [g.boolean(_slab([(s0, M_TOP), (s1 + .9, M_TOP), (s1 + .9, M_TOP + .9), (s1 + .3, M_TOP + 2.75), (s0, M_TOP + 2.75)], XS - 1.6, XS + 1.6),
+                     [g.ex("y", [(XS + d * .33, -M_TOP - 3), (XS + d * .90, -M_TOP - 3), (XS + d * .90, -M_TOP - 2.7), (XS + d * 1.28, -M_TOP - 1.1), (XS + d * 1.28, -M_TOP), (XS + d * .33, -M_TOP)], 0, 20)], "INTERSECT") for d in (-1, 1)]
     n4 = -3 * P.MAG_GAP + LIFT_N                    # 最下層抬升凸輪軸與凸輪板：頂板上面留出空間
     sh = g.cut(g.union(*sh), g.box(XS - .50, XS + .50, line - .40, s1 + 1, -(M_END + 1), -(M_PIN - 2.6)), g.hole((XS - 7, LIFT_S, n4), (XS + 7, LIFT_S, n4), .29, 28),
                g.box(XS - LCAM_X - .06, XS + LCAM_X + .06, LIFT_S - .40, LIFT_S + LCAM_L + .28, n4 - .38, n4 + 3),
-               g.ex("y", g.hull_circles([(XS, -M_TOP - 2.0, .25), (XS, -M_TOP + 1, .25)], 24), s1 - .20, s1 + 2))
+               g.ex("y", g.hull_circles([(XS, -M_TOP - 3.25, .25), (XS, -M_TOP + 1, .25)], 24), s1 - .20, 11.0))
     sh = g.union(sh, _slab(_rack(), XS - .4995, XS + .4995))
     shaft = A.add("MG_ElevatingShaft", sh, o, parent=ELEV_SEAT, **tag)
     k = 3 * P.MAG_GAP
@@ -722,6 +851,9 @@ def _elevating(A):
           flat(XS - 3, XS + 3, up, up + 1, -15.25, -m0 + 1), flat(XS - .53, XS + .53, s1, up + 1, -M_PW - .86, -M_PW + .163),          # 爪槽往下長 .70（在爪座底下看不到）：爪座連爪要先往後、再往下，才讓得開拱架橫腹板
           flat(EAR_X[1] - .0015, 23.0, TB_S[0] - 3.5, TB_S[0], -24.0, -13.0), flat(18.0, EAR_X[0] + .0015, TB_S[0] - 3.5, TB_S[0], -24.0, -13.0),
           *[g.cyl((x, *ax), (x + d * 6, *ax), 4.42, 72) for x, d in ((DRUMS[1][0] - .02, 1), (DRUMS[0][1] + .02, -1))])
+    # 升降架在最低位置時，頂座的 V 形鑄件伸進軸殼上口：上口兩側照它的側形讓開
+    gw = [(x + .06, n) for x, n in half[-3:]] + [(SH_W + .05, half[-1][1] + .06)]
+    A.cut(brk, g.ex("y", [(XS + x, -M_TOP - n) for x, n in [(gw[0][0], 0)] + gw] + [(XS - x, -M_TOP - n) for x, n in ([(gw[0][0], 0)] + gw)[::-1]], s1 - .61, s1 + .06).xf(FR, o))
     for d in (-1, 1):                               # pawl 座下方兩側的大頭開槽螺絲（Fig. 7：離中線 1.17–1.24）
         p, u = at3(XS + d * 1.22, TB_S[1] - .40, -15.72), np.array([0, *ES])
         A.cut(brk, g.hole(p, p + u * 1.2, .44, 32))     # 平座直徑約 .9（Fig. 7 的 D 形亮面）
@@ -773,7 +905,8 @@ def _elevating(A):
     e = (b - a) / np.linalg.norm(b - a)             # 兩端的鉤繞過柱子的外側
     a, b = a - e * .0755, b + e * .0755
     L = float(np.linalg.norm(b - a))
-    A.add("MG_PawlSpring", g.helix_spring(L, .30, .045, 34, "hook").xf(g.basis(b - a, ref=(1, 0, 0)), a), a, parent=brk.name, bevel=0)
+    # 線圈長 2.6 吋，上端是一段直腳接到桿上（Fig. 7；照片上那段連接件看不清楚，做成彈簧自己的長鉤，C 級）
+    A.add("MG_PawlSpring", g.helix_spring(L, .30, .045, 34, f"hook+0+{L - .30 - 2.6:.4f}").xf(g.basis(b - a, ref=(1, 0, 0)), a), a, parent=brk.name, bevel=0)
     # 螺栓由右頰穿過舌片，鎖入左頰；定位銷三件對穿
     # 1 吋大螺栓 I-2514 由右頰穿過舌片與左頰，左邊是螺帽 I-2515；座面車成直徑 2 吋的平座（Fig. 8 側視圖的圓）
     xl, xr = _FR.CHEEK18[1][0], _FR.CHEEK18[0][1]       # #18 兩片夾板的外面
@@ -845,8 +978,11 @@ def _elevating(A):
     hs = A.add("MG_WormHousing", hs, (X_W, *ax), minus=hm, cast=dict(fillet=.15, round_=.06, voxel=.09), parent=brk.name)
     A.cut(hs, g.box(xf, xf + 1, 2, 13, 35, 47), g.hole((xb - 1, *ax), (xf, *ax), .502, 40), g.hole(wc - wd * 5, wc + wd * 5, .352, 32), g.hole(wc - wd * 2.02, wc + wd * 3.21, .75, 48),
           g.cyl(wc + wd * 3.2, wc + wd * 4, 2.0, 40), g.box(X_W - 2, X_W + 2, wc[1] - 1.6, wc[1] + 1.6, wc[2] - 2.5, wc[2] - 1.50))
-    dome = [(0, 0), (3.53, 0), (3.53, .14), (3.02, .14), (2.98, .20), (2.2, .42), (1.2, .55), (.62, .58), (.60, .80), (.52, .84), (0, .84)]
-    cvr = A.add("MG_WormCover", g.cut(cx(g.revolve(dome, 72), xf + .0005), g.revolve([(0, -.1), (2.90, -.1), (2.90, .06), (2.1, .28), (1.1, .41), (0, .41)], 72).xf(g.basis((1, 0, 0)), (xf + .0005, *ax)),
+    # 平凸緣（半徑 3.0–3.53）裡面是一整片往外鼓的圓頂，中央一個直徑 1.24 的低凸圓（EP31 Figs. 6、11；頂端只比凸緣高約 .4）
+    dz = lambda r: .15 + .36 * (1 - (r / 2.98) ** 2)
+    rs = np.linspace(2.98, .62, 14)
+    dome = [(0, 0), (3.53, 0), (3.53, .14), (3.02, .14), *[(float(r), float(dz(r))) for r in rs], (.61, .55), (.57, .58), (0, .58)]
+    cvr = A.add("MG_WormCover", g.cut(cx(g.revolve(dome, 72), xf + .0005), g.revolve([(0, -.1), (2.86, -.1), *[(float(r) * .96, float(dz(r)) - .13) for r in rs], (0, .36)], 72).xf(g.basis((1, 0, 0)), (xf + .0005, *ax)),
                                       g.hole((xf, *ax), (X_W + 1.66, *ax), .502, 40)), (xf, *ax), parent=hs.name, mat="CastIronPaint", bevel=0)
     for q in range(4):
         u = math.radians(10 + 90 * q)
@@ -861,19 +997,31 @@ def _elevating(A):
         A.screw("MG_WormCapScrew", .25, .50, wc + wd * 3.36 + wb[:, 0] * math.cos(u) * 1.10 + wb[:, 1] * math.sin(u) * 1.10, -wd, "fil", through=[cp.name], into=hs.name, parent=hs.name)
     _tie_rod(A, hs, wc[1], wc[2] - 1.50)
     # 軸殼下端的護罩（I-8068）與端蓋（I-8072）：升降滑柱的下端收在裡面
-    me = 39.0                                       # Fig. 11：殼延伸到畫面下緣外（下緣在殼面上讀 m 37.3–38.3），下端看不到，長度為推定
-    A.cut(brk, g.cut(flat(XS - 3, XS + 3, S_DR - 6, S_DR + 3, -m1 - .5, -m1 + .9), g.extrude(r4(TB_W - .14, TB_S[0] + .14, TB_S[1] - .14, 1.16), -m1 - 1, -m1 + 2).xf(FR, o)),
-          flat(XS - 3, XS + 3, S_DR - 6, S_DR + 3, -m1 - 1, -m1))
-    ring = lambda q: g.extrude(r4(TB_W - .1385 + q, TB_S[0] + .1385 - q, TB_S[1] - .1385 + q, 1.1615 + q), -me, -m1 + .898)
-    # 兩側各一個橢圓淺凸台，約 .5×1.3（Fig. 11；用途不明，照外形做）
-    oval = lambda d, m: g.ex("x", g.hull_circles([(8.75, -m - .40, .25), (8.75, -m + .40, .25)], 24), *sorted((XS + d * (TB_W - .10), XS + d * (TB_W + .03))))
-    cov = A.add("MG_BracketCover", g.cut(g.union(ring(.10), oval(-1, 32.55), oval(1, 30.8)), g.extrude(r4(TB_W - .1385, TB_S[0] + .1385, TB_S[1] - .1385, 1.1615), -me - 1, -m1 + 2),
-                                          g.box(XS + .35, XS + 1.0, TB_S[1] - .7, TB_S[1] + 1, -30.8, -30.1), g.box(XS + .35, XS + .85, TB_S[1] - .7, TB_S[1] + 1, -33.4, -32.9)), o, parent=brk.name, mat="SteelPaint", **tag)     # Fig. 11 看得到的兩個方窗
+    # 外形：C51-1 p.126 的圖是往下收窄的圓角矩形殼，上端每側兩個螺絲孔；m 與 s 由 EP31 Fig. 6 讀（上緣 m 28.4、接縫 38.4、下端 39.3；前面 s 由 5.15 收到 6.0，後面 9.85）
+    ma, me, mf, wk = 28.4, 38.4, 39.3, TB_W - .0385
+
+    def sec(q, a, b, at=None):
+        """護罩斷面往內縮 q，由 m＝a 到 b；前面隨 m 往後斜。at：不斜，整段都用 m＝at 的斷面。"""
+        f = 5.15
+        m = g.extrude(g.fillet([(XS - wk + q, f + q), (XS + wk - q, f + q), (XS + wk - q, 9.85 - q), (XS - wk + q, 9.85 - q)], [.5 - q, .5 - q, .7 - q, .7 - q]), -b, -a)
+        v = m.v.copy()
+        c = v[:, 1] < 7.5
+        v[c, 1] += ((-v[c, 2] if at is None else at) - ma) * .085
+        return type(m)(v, m.f, m.m)
+    # 鑄件下端伸進護罩裡的舌（到 m 31.6），護罩套在外面、由兩側鎖螺絲
+    A.fuse(brk, g.cut(g.extrude(g.fillet([(XS - wk + .1015, 5.65), (XS + wk - .1015, 5.65), (XS + wk - .1015, 9.74), (XS - wk + .1015, 9.74)], [.45, .45, .62, .62]), -31.6, -m1 + .3),
+                      g.box(XS - SH_W - .06, XS + SH_W + .06, s0 - .05, s1 + .5, -33, -m1 + 1), g.box(XS + .55, XS + 1.35, 9.0, 11, -30.85, -30.05)).xf(FR, o), crisp=True)     # 舌在方窗後面開孔
+    # 兩個橢圓淺凸台：右側面一個約 .5×1.3（Fig. 6，Fig. 11 看得到一角）、後面中央附近一個約 1.0×2.2（Fig. 11）；用途不明，照外形做
+    oval = [g.ex("x", g.hull_circles([(7.6, -30.15, .25), (7.6, -29.35, .25)], 24), XS + TB_W - .10, XS + TB_W + .03),
+            g.ex("y", g.hull_circles([(XS - .15, -33.4, .5), (XS - .15, -32.2, .5)], 32), 9.79, 9.92)]
+    cov = A.add("MG_BracketCover", g.cut(g.union(sec(0, ma, me), *oval), sec(.10, ma - 1, me + 1), _slab([(4, ma - 1), (7.4, ma - 1), (7.4, ma), (5.0, 30.5), (4, 30.5)], XS - 3, XS + 3),       # 前上角斜切（Fig. 6）
+                                          g.box(XS + .60, XS + 1.30, 9.15, 11, -30.8, -30.1), g.box(XS + .75, XS + 1.25, 9.15, 11, -33.05, -32.55)), o, parent=brk.name, mat="SteelPaint", **tag)     # Fig. 11 看得到的兩個方窗
     cov.props["axis"] = (0.0, float(EN[0]), float(EN[1]))       # 沿軸殼往下套出來
     for d in (-1, 1):
-        A.screw("MG_CoverSideScrew", .25, .30, at3(XS + d * (TB_W - .0385), S_DR - 1.6, -m1 + .45), (-d, 0, 0), "round", through=[cov.name], into=brk.name, parent=brk.name, hh=.10)
-    cap = g.union(g.extrude(r4(TB_W - .0385, TB_S[0] + .0385, TB_S[1] - .0385, 1.26), -me - .12, -me - .0005),
-                  g.cut(g.extrude(r4(TB_W - .14, TB_S[0] + .14, TB_S[1] - .14, 1.16), -me - .06, -me + .45), g.extrude(r4(TB_W - .20, TB_S[0] + .20, TB_S[1] - .20, 1.10), -me, -me + 1)))
+        for s, m in ((5.98, 31.13), (8.92, 31.27)):
+            A.screw("MG_CoverSideScrew", .25, .375, at3(XS + d * wk, s, -m), (-d, 0, 0), "round", through=[cov.name], into=brk.name, parent=brk.name, hh=.10)
+    # 端蓋是有深度的杯（p.126），外面與護罩齊平；內唇是直的，才能從收窄的護罩往下拔出來
+    cap = g.union(g.cut(sec(0, me + .0005, mf), sec(.12, me - 1, mf - .12)), g.cut(sec(.1015, me - .45, me + .20, me), sec(.18, me - 1, me + 1, me)))
     A.add("MG_BracketEndCap", cap, o, parent=cov.name, mat="SteelPaint", **tag)
     # 萬向接頭與下接軸
     cd = _d(CR_TILT)
@@ -1116,14 +1264,14 @@ def _joint(j, u, v, ru, rv):
 def _guides(A):
     """庫框導板（鎖在最下層庫框兩側）。"""
     o, tag = at3(0, 0, 0), dict(R=FR, local=True, bevel=0)
-    # 導板（C51-1 p.96 I-5892／5893、EP31 步驟 103）：一片平板，下端鎖在最下層庫框，三個開口槽各卡住上面一框的調整銷
+    # 導板（C51-1 p.96 I-5892／5893、EP31 步驟 103）：一片平板，下端鎖在最下層庫框，三個開口方槽各卡住上面一框的鍵；
+    # 每個槽底有一個孔往前通到導板前緣，裡面是調整塊的柄、調整銷、調整螺絲（圖版每個槽底都看得到孔）
     lo3 = F_MID - 3 * P.MAG_GAP
-    gp = [(GS - .80, lo3 - .32), (GS + .9, lo3 - .32)]          # 前緣讓開抬升凸輪軸的軸端
+    gp = [(GS - .80, lo3 - .32), (GS + .9, lo3 - .32), (GS + .9, lo3 + .9), (G_REAR, lo3 + .9)]     # 前緣讓開止動環，下段後緣讓開分框桿
     for k in (2, 1, 0):
         c = F_MID - k * P.MAG_GAP
-        r = PIN_G + .002
-        gp += [(GS + .9, c - r)] + [(GS + r * math.sin(t), c - r * math.cos(t)) for t in np.linspace(0, -math.pi, 11)] + [(GS + .9, c + r)]
-    gp += [(GS + .9, F_MID + .55), (GS - .45, F_MID + .55), (GS - .80, F_MID + .2)]
+        gp += [(G_REAR, c - SLOT[1]), (SLOT[0], c - SLOT[1]), (SLOT[0], c + SLOT[1]), (G_REAR, c + SLOT[1])]
+    gp += [(G_REAR, F_MID + .55), (GS - .45, F_MID + .55), (GS - .80, F_MID + .2)]
     for i, d in enumerate((1, -1)):     # d：朝內的 X 方向
         xf = FX[0][0] if d > 0 else FX[1][1]
         a, b = sorted((xf - d * .0015, xf - d * .33))
@@ -1132,17 +1280,35 @@ def _guides(A):
         fg = A.add("MG_FrameGuide", gm, o, parent="MG_Frame_004", mat="SteelPaint", idx=i + 1, **tag)
         nn = edge_n(-d)
         for s in (GS - .52, GS + .60):
-            A.screw("MG_BracketScrew", .3125, .95, at3(out(s), s, lo3), nn, through=[fg.name], into="MG_Frame_004", parent="MG_Frame_004")
-        for s in (GS - .12, GS + .20):
+            A.screw("MG_FrameGuideScrew", .3125, .75, at3(out(s), s, lo3), nn, through=[fg.name], into="MG_Frame_004", parent="MG_Frame_004")
+        for s, L, nm in ((GS - .12, .875, "MG_GuideDowel"), (GS + .20, .70, "MG_GuideDowelShort")):
             q = at3(out(s), s, lo3)
-            A.pin("MG_BracketPin", .25, q + nn * .02, q + nn * .90, through=[fg.name, "MG_Frame_004"], parent="MG_Frame_004")
+            A.pin(nm, .25, q + nn * .02, q + nn * (.02 + L), through=[fg.name, "MG_Frame_004"], parent="MG_Frame_004")
+        for k in range(3):
+            c = F_MID - k * P.MAG_GAP
+            j = 2 * k + i + 1
+            eb = lambda e0, e1, *r: g.box(*sorted((xf - d * e0, xf - d * e1)), *r)      # e：離側臂外面，朝外為正
+            # 鍵 I-5375：橫穿側臂，外端伸進槽裡
+            A.add("MG_GuideKey", lean(eb(-1.3985, .33, KEY_S - .094, KEY_S + .094, F_MID - .094, F_MID + .094), -d), at3(0, 0, 0, k), parent=f"MG_Frame_{k + 1:03d}", idx=j, **tag)
+            # 調整塊 I-5681：鞍口朝後，底托住鍵的前面；短柄插進槽底的孔，後面依序是調整銷與調整螺絲
+            xm = lambda s: xf - d * .166 + slope(-d) * s
+            f = SLOT[0]
+            bl = g.union(lean(eb(.006, .326, f + .0015, KEY_S - .0955, c - .2345, c + .2345), -d), *[lean(eb(.006, .326, f + .0016, KEY_S + .09, *sorted((c + e * .140, c + e * .2344))), -d) for e in (-1, 1)],
+                         g.cyl((xm(f - .12), f - .12, c), (xm(KEY_S - .12), KEY_S - .12, c), .0835, 24))
+            bk = A.add("MG_GuideAdjBlock", bl, o, parent=fg.name, idx=j, **tag)
+            ax = lambda s: at3(xm(s), s, c)         # 孔跟著導板的斜度走，才不會從板面穿出來
+            A.route(bk, [ax(1) - ax(0), (0, *ES)])      # 短柄沿斜孔退出來，由槽口往後拿
+            A.pin("MG_GuideAdjPin", .17, ax(f - .1215), ax(f - .9715), through=[fg.name], parent=fg.name, idx=j, fit=.0015)
+            A.cut(fg.name, g.hole(ax(f - .3), ax(f + .1), .0865))
+            A.screw("MG_GuideAdjScrew", .25, .37, ax(f - .9745) - .37 * (ax(1) - ax(0)) / np.linalg.norm(ax(1) - ax(0)), ax(1) - ax(0), "set", into=fg.name, parent=fg.name, idx=j)
+            A.cut(fg.name, g.hole(ax(f - 1.3), ax(GS - 1.2), .127, 20))
         # 壓條（I-5844／5845）：封住三個槽口，六支 8-32×3/8 平頭螺絲，每個槽上下各一（C51-1 p.96；EP31 Fig. 13 的 16、17 號）
         g0, g1 = F_MID - 2 * P.MAG_GAP - .70, F_MID + .54
-        gb = A.add("MG_GuideGib", lean(g.box(a, b, GS + .9015, GS + 1.03, g0, g1), -d), o, parent=fg.name, mat="SteelPaint", idx=i + 1, **tag)
+        gb = A.add("MG_GuideGib", lean(g.box(a, b, G_REAR + .0015, G_REAR + .13, g0, g1), -d), o, parent=fg.name, mat="SteelPaint", idx=i + 1, **tag)
         for k in range(3):
             for e in (-.42, .42):
-                xm = (a + b) / 2 + slope(-d) * (GS + 1.03)
-                sc = A.screw("MG_GibScrew", .164, .375, at3(xm, GS + 1.03, F_MID - k * P.MAG_GAP + e), -np.array([0, *ES]), "flat", through=[gb.name], into=fg.name, parent=fg.name, hd=.30)
+                xm = (a + b) / 2 + slope(-d) * (G_REAR + .13)
+                sc = A.screw("MG_GibScrew", .164, .375, at3(xm, G_REAR + .13,F_MID - k * P.MAG_GAP + e), -np.array([0, *ES]), "flat", through=[gb.name], into=fg.name, parent=fg.name, hd=.30)
                 A.route(sc, [(0, *(ES * .58)), (-d * 1.2, 0, 0), (0, *EN)])      # 庫框側臂擋住正後方：退出螺孔就往外側移
 
 
@@ -1344,11 +1510,14 @@ def _indicator(A):
     from . import m09_distributor as D9
     xs = D9._mx(D9.E_PLATE[1], -1)  # 左托架側板的外面；鉸座板的前面才有平面可以鎖
     arm = g.union(g.ex("x", g.thick([(4.95, 64.62), (6.55, 64.5), (7.25, 64.75), (8.05, 65.9), (8.65, 67.25)], [.95, .8, .8, .55, .42], .3), xe - .20, xe - .0015),
-                  g.box(xe - .20, xs - .0015, 4.36, 5.56, 64.18, 65.06),
+                  # 腳是兩螺絲、兩定位銷的圓角方板：Fig. 10 讀四角，加上鉸眼對齊的修正（09.md 2f）
+                  g.ex("x", g.fillet(g.ccw([(4.91, 65.40), (3.34, 64.27), (4.18, 63.27), (5.75, 64.20)]), .20), xe - .215, xs - .0015),
                   g.box(6.02, xe - .0025, 8.45, 8.85, 66.95, 67.38), g.ex("x", g.thick([(8.65, 67.30), (8.80, 63.40), (10.05, 62.55)], [.42, .40, .22], .2), 6.02, 6.16))
     ar = A.add("MG_IndicatorLever", arm, (xe, 7.0, 64.6), parent="DI_EntranceBracket_001", bevel=0, mat="SteelPaint")
-    for y, z in ((4.65, 64.62), (5.27, 64.62)):
-        A.screw("MG_IndicatorScrew", .25, 1.05, (xe - .20, y, z), (1, 0, 0), "fil", through=[ar.name], into="DI_EntranceBracket_001", parent="DI_EntranceBracket_001")
+    for y, z in ((4.84, 65.06), (4.24, 63.60)):
+        A.pin("MG_IndicatorDowel", .125, (xe - .21, y, z), (xe + .84, y, z), through=[ar.name, "DI_EntranceBracket_001"], parent="DI_EntranceBracket_001", fit=.0003)
+    for y, z in ((3.99, 64.24), (5.20, 64.35)):
+        A.screw("MG_IndicatorScrew", .25, 1.05, (xe - .215, y, z), (1, 0, 0), "fil", through=[ar.name], into="DI_EntranceBracket_001", parent="DI_EntranceBracket_001")
 
 
 GSH = (-5.45, 45.32)            # 護板軸 13 的軸心 (Y, Z)：EP31 Fig. 6 桿 23 的圓凸台
@@ -1429,7 +1598,9 @@ def verge_t(ch):
 def esc_bar():
     m = span([(.02, BAR_N[1]), (2.60, BAR_N[1]), (2.66, -1.20), (3.18, -1.20), (3.24, -1.36), (3.60, -1.36), (3.60, BAR_N[0]),
               (.02, BAR_N[0])], *ESC_D)
-    return g.boolean(m, _slots(-1.5, -.9, .0015, .0025))
+    # 兩端的耳：伸到側臂的凹口裡，由最上框的螺絲或下面三框的可調停靠柱鎖住
+    ear = [lean(g.box(*sorted((FX[i][i] - d * 1.2, FX[i][i] - d * .06)), *TAB_S, *TAB_N), d) for i, d in enumerate((-1, 1))]
+    return g.boolean(g.union(m, *ear), _slots(-1.5, -.9, .0015, .0025))
 
 
 PB_S = (.02, .52)
@@ -1453,10 +1624,11 @@ def _escapement(A, k):
     for i, (x0, x1) in enumerate(((a - .30, a), (b, b + .30))):
         # 端塊：鎖在擒縱座端面，承接鉸桿與推桿導條
         m = g.ex("x", [(.02, BAR_N[0]), (.02, PL_N - .19), (.52, PL_N - .19), (1.05, -1.72), (1.50, -1.72), (1.90, BAR_N[0])], x0, x1,
-                 [g.hcircle(*HINGE, .072, 20)] + [g.hcircle(c, -1.35, .127, 16) for c in FS_E])
+                 [g.hcircle(*HINGE, .072, 20)])
         # 下緣讓開下一層庫最前面的夾合螺絲頭：螺絲頭要能留在庫上，擒縱座整組才拿得走
         x, s = screw_at()[8 * i]
-        m = g.cut(lean(m, (-1, 1)[i]), g.cyl((x, s, -P.MAG_GAP - .3), (x, s, -P.MAG_GAP + .22), .32, 28))
+        m = g.cut(lean(m, (-1, 1)[i]), g.cyl((x, s, -P.MAG_GAP - .3), (x, s, -P.MAG_GAP + .22), .32, 28),
+                  g.box(x0 - 1, x1 + 1, TAB_S[0] - .01, 2.5, TAB_N[0] - .0015, 0))       # 擒縱座的耳由端塊上面跨過去
         A.add("MG_EscEndPiece", m, at3(0, 0, 0, k), parent=bar.name, **tag, bevel=0, idx=2 * k + i + 1)
     ha, hb = (edge(HINGE[0], d) + q for d, q in ((-1, ESC_D[0] - .32), (1, ESC_D[1] + .32)))
     rod = A.add("MG_HingeRod", g.cyl((ha, 0, 0), (hb, 0, 0), .0715, 16), at3(0, *HINGE, k),
@@ -1632,8 +1804,8 @@ def _takedown(A):
         A.route(f"MG_TieRodPin_{i:03d}", [(1, 0, 0)])
     # 抬出下叉口、往前退出上叉口，移到右邊再降到蝸輪箱托架下面，往後抽出
     A.unit("升降拉桿", ["MG_TieRodEnd_001", "MG_TieRodEnd_002"], [(0, 0, 1.40), (0, -1.1, 0), (2.6, 0, 0), (0, .9, 0), (0, 0, -2.2), (0, 1, 0)])
-    # 擒縱座：推桿前端在字模護板下面，先抬 .19、往後 .5 讓開，再抬 .2 越過庫框
-    esc = [v(0, .19, 0), v(0, 0, .5), v(0, .2, 0), v(0, 0, .7), off]
+    # 擒縱座：推桿前端在字模護板下面，先抬 .19、往後 .5 讓開，再抬 .25 讓兩端的耳越過側臂
+    esc = [v(0, .19, 0), v(0, 0, .5), v(0, .25, 0), v(0, 0, .7), off]
     for k in range(4):
         q = f"_{k + 1:03d}"
         A.unit(f"鎖扣 {k + 1}", [f"MG_Latch_{2 * k + i:03d}" for i in (1, 2)], [off])
@@ -1661,6 +1833,7 @@ def _takedown(A):
 def build(A):
     for k in range(4):
         _magazine(A, k)
+        _frame_fit(A, k)
         _escapement(A, k)
     _elevating(A)
     _levers(A)

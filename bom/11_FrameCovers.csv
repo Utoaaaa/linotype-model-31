@@ -88,6 +88,7 @@ FR_OutletConduit,蛇皮管,,1,外徑約 .54 吋、節距約 .17 吋,FR_OutletBox
 FR_BoltLarge,機架螺栓,,27,3/8-16 至 3/4-10,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 1、6、11；C51-1 p.221,B,,數量與長度依 Model 5 安裝說明，位置由 Model 31 照片；15、18 號件的螺栓 C 級
 FR_BoltWasher,立柱左前螺栓墊圈,,1,外徑約 1 1/2 吋,FR_Column,固定,鋼,EP5 步驟 1（Model 5）,B,,厚度未給，取 .10 吋
 FR_Dowel,機架定位銷,,14,直徑 1/4–1/2 吋,FR_Column,固定,鋼,EP5 步驟 1–30（Model 5）；EP31 Figs. 7、11；C51-1 p.221,B,,數量與尺寸依 Model 5 安裝說明；15 號件的銷 C 級；拱架左腳那支的位置由 EP31 Figs. 7、11 交會
+FR_ArchBossBolt,拱架上梁凸台螺栓,,2,5/8-11 × 1 吋,FR_Arch,固定,鋼,CM-B 三張照片（Model 31 No. 62558）,C,S085,六角頭；頭的大小與位置由照片交會，長度推定；實機左邊那支鎖著後加的給錠機吊架，原本的用途查不到
 FR_ShieldScrew,模盤護罩螺絲,B-99,3,8-32 × 3/8 吋,FR_MoldDiskShield,固定,鋼,C51-1 p.221；C52 p.30–31,A,,平頭；三個孔位由 C52 p.30 單件照讀得。C51-1 p.220 圖版把它和 D-1548 的引線標反了
 FR_ShieldSupportScrew,模盤護罩支承螺絲,D-232,1,8-32 × 1/4 × .317 吋,FR_MoldDiskShield,固定,鋼,C52 p.30–31；C51-1 p.220–221,B,,鎖在傳送通道後板左端的垂耳上；有肩，肩的尺寸與 X 位置 C 級
 FR_PlateRivet,銘板與鑄模名牌鉚釘,A-785,4,直徑約 .11 吋,FR_CoverUpperLeft,固定,鋼,C51-1 pp.220–221；CM-B 照片,B,,四角各一，位置依照片；目錄沒有印尺寸

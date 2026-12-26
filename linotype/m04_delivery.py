@@ -156,7 +156,7 @@ def _at(x, z, pts):
 
 # 傳送 pawl：樞軸、鉤、尾端；凸起在短指座上，銷在升降架上（X 相對短指左面、Z 相對滑座頭銷）
 PW = np.array((X0 - 1.144, ZP + .88))
-PIN_X, PIN_Y, PIN_TOP = P.ELEV_X[1] - .18, FY0 - .14, ZP - .27    # 升降架右端以內；頂端在短指座頸部之下
+PIN_X, PIN_Y, PIN_TOP = P.ELEV_X[1] - .62, FY0 - .14, ZP - .27    # 右導條左邊、pawl 的腳（X 10.12 起）底下 C：C51-2 p.240–241 的組合圖沒有標出釋放線；頂端在短指座頸部之下
 _r = math.hypot(1.135, 0.27)
 PW_BODY = _at(*PW, [(-.10, -.11), (1.61, -.11), (1.61, .01), (1.15, .07), (-.10, .13)])
 PW_HOOK = _at(*PW, [(.67, -.09), (1.05, -.39), *[(math.sqrt(_r ** 2 - d * d), -d) for d in (.39, .33, .27, .2, .12)]])
@@ -189,7 +189,7 @@ LT = np.array((P.ELEV_X[0] + .80, ZP - 1.17))
 LT_TAIL = (LT[0] + .70, LT[1] + 1.04)
 LT_NOSE = _at(*LT, [(-.26, -1.53), (.02, -1.53), (.02, -1.44), (-.04, -1.34), (-.26, -.90)])
 _NOSE = [LT_NOSE[:4] + _at(*LT, [(-.26, -1.34)]), _at(*LT, [(-.26, -1.34)]) + LT_NOSE[3:]]     # 外形在 (−.04, −1.34) 內凹，拆成兩塊凸的給 _clear
-LIP =_at(*LT, [(-.20, -1.90), (.15, -1.90), (.15, -1.538), (-.20, -1.538)])
+LIP =_at(*LT, [(-.20, -1.90), (-.10, -1.90), (-.10, -1.538), (-.20, -1.538)])        # 右緣止於 X 5.90：護板 D-4413 的左緣在 5.92
 _free = X0 - (P.ELEV_X[0] - W.ELEV_CLEAR)            # 升降架可以落下時滑座已走的距離
 TRAIL = (LT_TAIL[0] + .17 + _free - .5, LT_TAIL[0] + TR + .35, ZP - .20, ZP + .38)   # 前端 X、後端 X、下緣 Z、上緣 Z
 _TIP = [(LT_TAIL[0] + .06 * math.cos(a), LT_TAIL[1] + .06 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 25)[:-1]]
@@ -281,7 +281,7 @@ def _delivery(A):
     up = add("DL_LongFingerUpper", g.ex("y", g.fillet([(XL - .95, zb), (XL - .95, zb - .12), (XL - .26, zh), (XL, zh), (XL, zb)],
                                                       [0, .05, .1, 0, 0]), YL - .24, YL + .24), (XL, YL, zh + .4), parent=lb)
     # 下段 D-3260（C51-2 p.254：全長約 5.0、銷孔離尖端約 1.35）：上端兩片平行尖叉夾住上段的舌，正常時直立。
-    # 尖端頂到指座底，下端因此在 Z 35.5，剛好高過組字器推指與間隔楔緩衝（到 35.44，用整段行程掃過）
+    # 尖端頂到指座底，下端因此在 Z 35.5，剛好高過組字器推指與間隔楔緩衝（到 35.33，用整段行程掃過）
     zq, ze = zb - 1.32, zb - 1.32 - 3.60
     A.cut(up, *[g.box(XL - .255, XL + .1, YL + s * .165 - .10, YL + s * .165 + .10, zh - 1, zb - .002) for s in (-1, 1)])      # 讓出兩片尖叉的位置，中間留下舌
     A.fuse(up, g.ex("y", g.hull_circles([(XL - .12, zq, .115), (XL - .12, zh + .1, .115)]), YL - .064, YL + .064), crisp=True)
@@ -512,8 +512,10 @@ def _interlock(A):
         A.add("DL_ReleasingBarWasher", g.cyl((x, bb - .184, p[2]), (x, bb - .144, p[2]), .15, 28, bore=.086), (x, bb - .18, p[2]), parent=tr, bevel=0)
         A.add("DL_ReleasingBarNut", g.cut(g.nut_ring((x, bb - .143, p[2]), (0, 1, 0), .082, .125, .156), g.hole((x, bb - 1, p[2]), (x, bb + 1, p[2]), .084)), (x, bb - .1, p[2]), parent=tr, bevel=0)
     # 鎖扣上下通過的窗
-    A.cut("FR_FacePlate", g.box(LT[0] - .70, LT[0] + 1.25, FY0 - 1, FY1 + 1, LT[1] - .3, ZP - .42),
-          g.box(LT[0] - .70, LT[0] - .20, FY0 - 1, FY1 + 1, LT[1] - 2.6, LT[1] - .2))
+    # 滑道凸緣前面的缺口：尾端由下面伸進滑道，掃過 X 5.92–6.91，只切到鎖扣背面，不貫穿。照片上這一段被滑座的長手指擋住，C
+    # 左導條座裡側的淺槽：鉤子往左擺開時到 X 5.49（Z 36.5–38.7），被導條擋在後面看不到，C
+    A.cut("FR_FacePlate", g.box(LT[0] - .10, LT[0] + .95, FY0 - 1, -15.94, LT[1] + .2, ZP - .42),
+          g.ex("y", [(5.45, 36.3), (5.72, 36.3), (5.72, 39.55), (5.66, 39.55), (5.66, 38.90), (5.45, 38.72)], FY0 - 1, -15.76))
     y0, y1 = FY0 - .21, FY0 - .035
     pw = A.add("DL_Pawl", g.union(*[g.ex("y", q, y0, y1) for q in (PW_BODY, PW_HOOK, PW_LEG, PW_FOOT)], g.cyl((PW[0], y0, PW[1]), (PW[0], FY0 - .01, PW[1]), .17)),
                (PW[0], FY0 - .12, PW[1]), parent="FR_FacePlate", bevel=0)
@@ -557,7 +559,7 @@ def _interlock(A):
     for it in (pin, lt):
         A.drive(it, "z", "kbd", W.elev_slide, marks())
     (lx0, lz0), (lx1, lz1) = LIP[0], LIP[2]
-    sbar = A.add("AS_ElevStopBar", [g.box(lx0 - 1.5, lx1, FY1, FY1 + .28, lz1 - .64, lz1), g.box(lx0, lx1, f1 + .02, FY1 + .28, lz0, lz1)],
+    sbar = A.add("AS_ElevStopBar", [g.box(lx0 - 1.5, lx1, FY1, FY1 + .28, lz1 - .64, lz1), g.box(lx0, lx1, f1 + .02, FY1 + .20, lz0, lz1)],
                  (lx0 - .8, FY1 + .1, lz1), parent="FR_FacePlate")
     for x in (lx0 - 1.2, lx0 - .78):
         A.screw("DL_StopBarScrew", .19, .55, (x, FY1 + .28, lz1 - .34), (0, -1, 0), "fil", through=[sbar], into="FR_FacePlate", hh=.10, hd=.30, parent=sbar)
@@ -582,17 +584,27 @@ def _channel(A):
         e = 2.35 / 2                                      # 超橢圓指數 2.35：照片的弧比橢圓飽滿
         w0, w1 = math.acos(((z0 - zb) / (rz + d)) ** e), math.asin(((x0 - a) / (rx + d)) ** e)
         return [(a + (rx + d) * max(math.sin(w), 0) ** (1 / e), zb + (rz + d) * max(math.cos(w), 0) ** (1 / e)) for w in np.linspace(w0, w1, 32)]
-    out = [(b, zb), (b, top), (a, top), *bow(0, a, zb)[::-1]]
-    zl, zo = zb + .75, ZD - .40                          # 開口下緣、上緣（上緣留給前軌）
-    hole = [*bow(.42, a + 2.79, zl), *[(a + 3.09 - .30 * math.cos(w), zo - .30 + .30 * math.sin(w)) for w in np.linspace(0, math.pi / 2, 8)], (b - .60, zo), (b - .60, zl)]
-    dish = [*bow(.30, a + .34, zl), (a + .34, top - .50), (b - .35, top - .50), (b - .35, zl)]
+    # 前板的頂緣在前軌 D-1123 的帽緣下面：實機正面照 Z 39.5 有一道接縫，上面才是軌（D-1123 比例高 1.7 吋）
+    tp = ZD + .84
+    out = [(b, zb), (b, tp), (a, tp), *bow(0, a, zb)[::-1]]
+    zl, zo = zb + .75, ZD - .34                          # 開口下緣、上緣（照片 Z 38.33，三張交會殘差 .04–.05）
+    hole = [*bow(.42, a + 2.79, zl), *[(a + 3.09 - .30 * math.cos(w), zo - .30 + .30 * math.sin(w)) for w in np.linspace(0, math.pi / 2, 8)], (b - .20, zo), (b - .20, zl)]
+    dish = [*bow(.30, a + .42, zl), (a + .42, ZD + .38), (b - .20, ZD + .38), (b - .20, zl)]
     # 後板左端的垂耳：寬 .5、圓底在頂緣以下 3.64（EP31 Fig. 5：X −1.70…−1.21、底 Z 36.29）
     ends = [(b, zb), (b, top), (a, top), *[(a + x, top - z) for x, z in ((.03, 3.40), (.10, 3.56), (.28, 3.64), (.45, 3.56), (.53, 3.40), (.56, 2.90), (.66, 2.50), (.88, 2.26), (1.36, 2.02), (1.95, 1.92), (2.60, 2.05), (3.35, 2.60), (3.85, 3.35), (4.10, 4.30))], (a + 4.15, zb)]
-    y0, y1 = YL - .70, YL - .385
-    xr = (a + .31, a + 3.36)                              # 前軌兩支螺絲 D-34（同圖 X −1.43、1.62），頭下有小凸台
+    # 前後位置：四張照片交會的前板正面比後板正面往前 1.13–1.18（後板鎖在面板架上，Y 已定）
+    y0, y1, ym = YL - .74, YL - .385, YL - .50            # 前板正面、軌的內面、前板與前軌的接合面
+    yk = YL + .54                                         # 後板與後軌的接合面
+    zr = ZD + .29                                         # 三個圓耳螺絲座的高度：四張照片 Z 38.96，殘差 .01–.04
+    xr, xu = (-1.42, 1.68), 4.76                          # 前軌兩支 D-34；右邊第三個耳由安全桿的上螺絲 D-2916 鎖（D-1477 圖版也是三個孔）
     bk =A.add("DL_ChannelBack", g.union(g.ex("y", ends, YL + .385, FY0), g.common(g.box(a, b, YL + .297, YL + .40, ZD - .60, ZD - .30), g.ex("y", ends, YL, FY0))), (0, YL + .6, ZD), parent="FR_FacePlate")
-    fr = A.add("DL_ChannelFront", g.cut(g.union(g.ex("y", out, y0, y1), g.box(a, b, YL - .40, YL - .297, ZD - .60, ZD - .30), g.box(2.62, 5.0, y0, YL + .383, zb, zb + .73), *[g.cyl((x, y0 - .10, ZD - .15), (x, y0 + .2, ZD - .15), .20, 28) for x in xr]),
-                                        g.ex("y", g.ccw(hole), y0 - 1, YL - .2), g.ex("y", g.ccw(dish), y0 - 1, y0 + .10)), (0, YL - .5, ZD), parent="FR_FacePlate")
+    A.cut(bk, g.box(a - 1, b + 1, YL, yk, ZD - .302, top + 1))                              # 後軌的座
+    # 前板：外框加左下大弧是凸邊，框內凹下 .12；三個圓耳由上邊垂下來
+    ears = [g.ex("y", g.hull_circles([(x, zr, .23), (x, zr + .25, .23)]), y0, ym) for x in (*xr, xu)]
+    fr = A.add("DL_ChannelFront", g.union(g.cut(g.union(g.cut(g.ex("y", out, y0, y1), g.box(a - 1, b + 1, ym, YL, ZD - .302, top + 1)), g.box(a, b, YL - .40, YL - .297, ZD - .60, ZD - .302), g.box(2.62, 5.0, y0, YL + .383, zb, zb + .73)),
+                                                g.ex("y", g.ccw(hole), y0 - 1, YL - .2), g.ex("y", g.ccw(dish), y0 - 1, y0 + .12)),
+                                          *ears, *[g.cyl((x, y0 - .06, zr), (x, y0 + .2, zr), .18, 28) for x in xr]), (0, YL - .5, ZD), parent="FR_FacePlate")
+    A.cut(fr, g.hole((.25, y0 - 1, ZD - .35), (.25, y0 + .2, ZD - .35), .05))                # 凹面左段的小孔（照片 X .25、Z 38.32，D-1477 圖版同）
     # 前板 E-38 3/8-16×7/8 與定位銷 D-572：由下緣的實心腳鎖過後板進面板；後板 E-100 3/8-16×3/4 兩支
     A.fuse("FR_FacePlate", g.box(3.1, 4.85, FY0, FY1, zb - .02, ZD - 1.2))
     q = (3.60, FY0 - .60, zb + .37)
@@ -600,20 +612,47 @@ def _channel(A):
     A.screw("DL_ChannelFrontScrew", .375, .875, q, (0, 1, 0), "fil", through=[fr, bk], into="FR_FacePlate", parent=fr, hh=.22, hd=.5625)
     A.pin("DL_ChannelFrontDowel", .1875, (4.55, FY0 - .60, q[2]), (4.55, FY0 + .2125, q[2]), through=[fr, bk, "FR_FacePlate"], parent=bk, fit=.001)
     A.cut(fr, g.hole((4.55, y0 - 1, q[2]), (4.55, FY0 - .5, q[2]), .0955))
-    for x, z in ((a + 3.55, top - 2.04), (b - .85, top - 3.99)):
+    # 右下的一支：D-5563 單件圖的比例會落在 X 4.8，但 Fig. 5 從安全桿左邊看得到它的左半，讀得 X 4.36、Z 35.96（單張照片，前後位置用後板的）
+    for x, z in ((a + 3.55, top - 2.04), (4.38, ZD - 2.71)):
         A.screw("DL_ChannelScrew", .375, .75, (x, YL + .385, z), (0, 1, 0), "fil", through=[bk], into="FR_FacePlate", parent=bk, hh=.18, hd=.5625, seat=.20)
-    # 後板的刻度窗 D-5767（C51-2 p.256 D-5769）：小框加兩支鉚入的 D-5768
-    (xs, zs), ys = (b - 1.90, top - 3.82), YL + .385
-    st = A.add("DL_ScaleSight", g.ex("y", g.rrect(xs - .46, zs - .42, xs + .46, zs + .42, .10), ys - .05, ys - .001, [g.rrect(xs - .30, zs - .24, xs + .30, zs + .24, .04)[::-1]]), (xs, ys, zs), parent=bk, bevel=0)
-    A.cut(bk, g.box(xs - .22, xs + .22, ys - 1, ys + .12, zs - .16, zs + .16))
-    for x in (xs - .385, xs + .385):
-        A.screw("DL_ScaleSightScrew", .07, .18, (x, ys - .051, zs), (0, 1, 0), "round", through=[st], into=bk, parent=st, hh=.035, hd=.12)
-    for it, y0, y1, nm in ((fr, YL - .384, YL - .297, "DL_ChannelRailFront"), (bk, YL + .297, YL + .384, "DL_ChannelRailBack")):
-        A.add(nm, g.box(a + .003, b - .003, y0, y1, ZD - .30, ZD - .003), (0, (y0 + y1) / 2, ZD - .15), parent=it)
-    for x in xr:
-        A.screw("DL_ChannelRailScrew", .164, .50, (x, YL - .80, ZD - .15), (0, 1, 0), "fil", through=[fr], into="DL_ChannelRailFront", parent=fr, hh=.10, hd=.27)
-    A.add("DL_AligningPiece", g.ex("x", g.fillet([(YL + .50, top), (FY0, top), (FY0, top + .345), (YL + .64, top + .345), (YL + .50, top + .205)], [0, 0, 0, .03, .03]), a, a + 1.0),
-          (a, YL + .6, top), parent=bk)
+    for p in ((2.27, ZD - .92), (3.98, ZD - 2.98)):       # 後板定位銷 D-331 1/8×9/16：D-1549 圖版右下大孔的左邊有一個小孔；另一支的位置圖上看不到 C
+        A.pin("DL_ChannelDowel", .125, (p[0], YL + .40, p[1]), (p[0], YL + .9625, p[1]), through=[bk, "FR_FacePlate"], parent="FR_FacePlate", fit=.0005)
+    # 後板的刻度窗 D-5767（C51-2 p.256 D-5769）：四面斜下去的框，左右兩個小耳各一支鉚入的 D-5768。位置由 Fig. 5 與兩張實機照交會（X 2.61–3.82、Z 36.22，殘差 .03–.06）
+    (xs, zs), ys = (3.22, ZD - 2.45), YL + .385
+    bev = g.loft([[(xs + i * w, y, zs + j * h) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for w, h, y in ((.42, .32, ys - .09), (.24, .15, ys + .02))])
+    st = A.add("DL_ScaleSight", g.cut(g.union(g.box(xs - .50, xs + .50, ys - .08, ys - .001, zs - .42, zs + .42), g.ex("y", g.hull_circles([(xs - .57, zs, .075), (xs + .57, zs, .075)]), ys - .03, ys - .001)),
+                                      bev, g.box(xs - .24, xs + .24, ys - 1, ys + 1, zs - .15, zs + .15)), (xs, ys, zs), parent=bk, bevel=0)
+    A.cut(bk, g.box(xs - .24, xs + .24, ys - 1, FY0 + .1, zs - .15, zs + .15))
+    for x in (xs - .57, xs + .57):
+        A.screw("DL_ScaleSightScrew", .07, .18, (x, ys - .031, zs), (0, 1, 0), "round", through=[st], into=bk, parent=st, hh=.035, hd=.11)
+    # 軌：高 1.6 吋的板，下緣一條唇托住字模下耳，上緣承間隔楔的耳；前軌的頂端是帽緣，蓋住前板的頂緣
+    A.add("DL_ChannelRailFront", g.union(g.box(a + .003, b - .003, ym + .001, y1, ZD - .30, top), g.box(a + .003, b - .003, y1 - .05, YL - .297, ZD - .30, ZD - .003), g.box(a + .003, b - .003, y0 + .02, y1, tp + .002, top)), (0, y1, ZD - .15), parent=fr)
+    A.add("DL_ChannelRailBack", g.union(g.box(a + .003, b - .003, -y1 + 2 * YL, yk - .001, ZD - .30, top), g.box(a + .003, b - .003, YL + .297, YL + .43, ZD - .30, ZD - .003)), (0, YL + .4, ZD - .15), parent=bk)
+    for x in xr:                                          # 螺絲尖停在上下耳之間：那裡字模與間隔楔套只有半厚 .28
+        A.screw("DL_ChannelRailScrew", .164, .50, (x, y0 - .06, zr), (0, 1, 0), "fil", through=[fr], into="DL_ChannelRailFront", parent=fr, hh=.10, hd=.27)
+    for x in (*xr, xu):                                   # A-112 8-32×3/8 三支：D-2296 圖版三個孔，頭在通道這一面，沉到耳的後面
+        A.screw("DL_ChannelBackRailScrew", .164, .375, (x, -y1 + 2 * YL, zr), (0, 1, 0), "flat", through=["DL_ChannelRailBack"], into=bk, parent=bk, hd=.29)
+    ap = A.add("DL_AligningPiece", g.ex("x", g.fillet([(YL + .50, top), (FY0, top), (FY0, top + .345), (YL + .64, top + .345), (YL + .50, top + .205)], [0, 0, 0, .03, .03]), a, a + 1.0),
+               (a, YL + .6, top), parent=bk)
+    A.screw("DL_AligningPieceScrew", .138, .56, (a + .5, YL + .70, top + .345), (0, 0, -1), "flat", through=[ap], into=bk, parent=ap, hd=.24)
+    # 輔助行安全桿 D-2915（C51-2 p.256；LINE49 p.5「Auxiliary Line Safety」：設在鑄大字面時，不讓升降架裡抬高的行送過來）。
+    # 四張照片交會：上螺絲 X 4.75、Z 38.96；圓片 5.48、36.08；下螺絲 4.76、34.61；桿寬 .42，正面在前板正面之前 .3
+    yl, tl = y0 - .33, .10                                # D-2916 圖版：肩長約 .33，桿與墊圈都套在肩上
+    zu, zd, kn = zr, zb + .24, (5.48, ZD - 2.59)
+    bar = [(4.45, zu), (4.40, zd), (4.88, zd), (4.84, kn[1] - .55), (4.82, zu)]
+    lv = A.add("DL_AuxSafetyLever", g.union(g.ex("y", g.ccw(bar), yl, yl + tl), g.ex("y", g.circle(xu, zu, .25, 40), yl, yl + tl), g.ex("y", g.circle(xu, zd, .25, 40), yl, yl + tl), g.box(4.30, 4.60, yl, yl + tl, zd - .25, zd + .30),
+                                            g.ex("y", g.circle(*kn, .36, 48), yl, yl + tl), g.ex("y", [(4.6, kn[1] - .12), (4.95, kn[1] - .12), (kn[0] - .10, kn[1] - .33), (kn[0] - .10, kn[1] + .33), (4.95, kn[1] + .12), (4.6, kn[1] + .12)], yl, yl + tl)),
+               (xu, yl, zu), parent=fr, bevel=.02)
+    A.cut(lv, g.ex("y", g.hull_circles([(xu, zu - .06, .116), (xu, zu + .06, .116)]), yl - 1, YL), g.ex("y", g.hull_circles([(xu - .06, zd, .111), (xu + .06, zd, .111)]), yl - 1, YL))
+    wa = A.add("DL_AuxSafetySpacer", g.cyl((xu, yl + tl + .002, zu), (xu, y0 - .001, zu), .28, 40, bore=.114), (xu, y0, zu), parent=fr, bevel=0)
+    s = A.screw("DL_AuxSafetyScrewUpper", .164, .77, (xu, yl - .002, zu), (0, 1, 0), "round", through=[lv, wa, fr], into="DL_ChannelRailFront", parent=fr, hh=.10, hd=.58)
+    A.fuse(s, g.cyl((xu, yl - .004, zu), (xu, y0 - .001, zu), .11, 32))
+    # 下托座 D-2945：長方板，兩支 G-1635 6-48×7/16 沉頭螺絲鎖在前板下緣的實心腳，D-2944 鎖在托座上
+    br = A.add("DL_AuxSafetyBracket", g.box(4.12, 5.10, yl + tl + .004, y0 - .001, zb + .02, zb + .71), (xu, y0, zd), parent=fr, bevel=.01)
+    for x, z in ((4.29, zb + .57), (4.975, zb + .14)):
+        A.screw("DL_AuxSafetyBracketScrew", .138, .4375, (x, yl + tl + .004, z), (0, 1, 0), "flat", through=[br], into=fr, parent=br, hd=.22, seat=.015)
+    s = A.screw("DL_AuxSafetyScrewLower", .19, .32, (xu, yl - .002, zd), (0, 1, 0), "round", through=[lv], into=br, parent=br, hh=.10, hd=.58)
+    A.fuse(s, g.cyl((xu, yl - .004, zd), (xu, yl + tl + .003, zd), .106, 32))
 
 
 # ── 第一升降臂：滑座與夾板 ───────────────────────────────────

@@ -95,13 +95,13 @@ def look(name, eye, target, lens=50, up=(0, 0, 1), roll=0):
 
 C0 = (9.0, 0.0, 40.0)
 STD = {
-    "front": lambda: look("front", (8, -190, 44), (8, 0, 40), 80),
-    "back": lambda: look("back", (8, 190, 46), (8, 0, 40), 80),
-    "left": lambda: look("left", (-190, 0, 46), (0, 0, 40), 80),
-    "right": lambda: look("right", (210, 0, 46), (0, 0, 40), 80),
-    "top": lambda: look("top", (9, 0, 270), (9, 0.001, 0), 95, up=(0, 1, 0)),
-    "iso_front": lambda: look("iso_front", (-95, -150, 86), (9, 0, 39), 72),
-    "iso_back": lambda: look("iso_back", (120, 140, 92), (9, 0, 39), 72),
+    "front": lambda: look("front", (12, -205, 42), (12, 0, 37.5), 74),
+    "back": lambda: look("back", (12, 205, 44), (12, 0, 37.5), 74),
+    "left": lambda: look("left", (-205, 1, 44), (0, 1, 37.5), 74),
+    "right": lambda: look("right", (225, 1, 44), (0, 1, 37.5), 74),
+    "top": lambda: look("top", (11, 1, 270), (11, 1.001, 0), 95, up=(0, 1, 0)),
+    "iso_front": lambda: look("iso_front", (-95, -150, 86), (10, 0, 37.5), 64),
+    "iso_back": lambda: look("iso_back", (120, 140, 92), (11, 0, 37), 64),
 }
 
 

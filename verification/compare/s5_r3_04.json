@@ -270,6 +270,48 @@
     "DL_O*"
    ],
    "render": "verification/compare/img/s5_r3_04_15.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_front.jpg",
+   "source": "實機正面照（傳送通道與輔助行安全桿）",
+   "crop": [
+    795,
+    1340,
+    985,
+    1480
+   ],
+   "view": "photo_front",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_16.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_left.jpg",
+   "source": "實機左側照（傳送通道與輔助行安全桿）",
+   "crop": [
+    1080,
+    1350,
+    1270,
+    1550
+   ],
+   "view": "photo_left",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_17.jpg"
+  },
+  {
+   "photo": "research/refimg/commons/wp_right.jpg",
+   "source": "實機右側照（傳送通道與輔助行安全桿）",
+   "crop": [
+    350,
+    1245,
+    570,
+    1450
+   ],
+   "view": "photo_right",
+   "state": "cam=0",
+   "hide": [],
+   "render": "verification/compare/img/s5_r3_04_18.jpg"
   }
  ],
  "diffs": [
@@ -475,17 +517,38 @@
    "text": "氣缸 #29：Fig. 1 在後壁圓角窗的右邊，中心 X 13.2–13.9；模型 11.6，擋在窗前",
    "status": "fixed",
    "resolution": "2d：傳動組右移（DRIVE2）後放在 X 13.25，鎖在展寬後壁的背面；氣缸臂加長到 6.4，連桿才離開缸口。缸心在窗右緣以右 .85，照片讀 .9。Fig. 1 相機重解後（0e19879）絕對 X 讀成缸 11.5、窗右緣 10.7，兩者一起偏左約 1.7，所以疊圖上缸與窗都差一截；窗的位置由主控決定"
+  },
+  {
+   "id": "s5r3-04-18",
+   "severity": "major",
+   "text": "輔助行安全桿（D-2915、2916、2918、2944、2945、G-1635）：四張照片都在傳送通道前板右端，模型整組漏做",
+   "status": "fixed",
+   "resolution": "照交會位置補上：上螺絲 (4.75, 38.96)、圓片 (5.48, 36.08)、下螺絲 (4.76, 34.61)。用途依 LINE49 p.5（鑄大字面時擋住抬高的行），示範行不用，停在平常位置"
+  },
+  {
+   "id": "s5r3-04-19",
+   "severity": "major",
+   "text": "傳送通道前板：照片有三個圓耳、深色凹面、左下弧的凸邊、頂緣上方一條軌的帽緣（接縫 Z 39.5）；模型是平面，軌螺絲偏低，刻度窗較窄",
+   "status": "fixed",
+   "resolution": "凹面深 .12，三支螺絲在 Z 38.96，前後軌改成全高的板；刻度窗 X 2.61–3.82、Z 36.22；開口上緣與左上角對到照片。凹面在圓耳旁的角比照片直"
+  },
+  {
+   "id": "s5r3-04-20",
+   "severity": "minor",
+   "text": "實機照片裡通道右端外側（X 5.5–5.8、Z 38.9–39.5）有一片尖的板與另一片淺色件，可能是閘門操作凸輪 D-6068；模型沒有",
+   "status": "accepted",
+   "resolution": "目錄只有單件照，裝在哪裡沒有圖；它要配合升降架閘門的開閉，閘門由 03 重做時一起決定"
   }
  ],
  "digest": {
-  "04": "f49822b2172d5467f0a0"
+  "04": "441d94427e9a141a7dce"
  },
  "style": "clay",
  "viewed": {
   "digest": {
-   "04": "f49822b2172d5467f0a0"
+   "04": "441d94427e9a141a7dce"
   },
   "by": "D",
-  "date": "2026-12-24"
+  "date": "2026-12-25"
  }
 }

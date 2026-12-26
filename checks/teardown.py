@@ -37,14 +37,23 @@ class Teardown:
         self.W = collide.World(M, set(self.names))
         self._curves()
         self._events()
-        self.clips = {n: M.items[n].drv["key:open"] for n in self.names if M.items[n].drv.get("key:open", (None,))[0] == "disasm"}
+        # 拆解中會變形的零件：{物件: [(形狀鍵, 驅動)]}——撐開的彈性夾（open）、沿中線抽出的軟管（pull001…）
+        self.forms = {n: q for n in self.names if (q := sorted((k[4:], d) for k, d in M.items[n].drv.items() if k.startswith("key:") and d[0] == "disasm"))}
         lo, hi = [], []
-        self._small, self._tr = {}, {}
+        self._small, self._tr, self._form = {}, {}, {}
         for n in self.names:
             v = self.verts(n)
             lo.append(v.min(0))
             hi.append(v.max(0))
         self.lo, self.hi = np.array(lo), np.array(hi)
+        # 連同全部變形後的形狀一起包住的盒子，篩選「誰可能碰到誰」用
+        self.wlo, self.whi = self.lo.copy(), self.hi.copy()
+        for n, q in self.forms.items():
+            R, t = self.pose[n]
+            for k, _ in q:
+                v = M.items[n].keys[k] @ R.T + t
+                i = self.no[n]
+                self.wlo[i], self.whi[i] = np.minimum(self.wlo[i], v.min(0)), np.maximum(self.whi[i], v.max(0))
 
     # ── 位移曲線 ──────────────────────────────────────────
     def _own(self, it):
@@ -135,33 +144,41 @@ class Teardown:
         self.events = [(k[0], k[1], np.array(k[2:]), v) for k, v in sorted(ev.items())]
 
     # ── 形狀 ─────────────────────────────────────────────
-    def verts(self, n, e=collide.EPS, open_=0.0):
-        """原位（拆解位移為 0）的世界座標頂點，內縮 e；彈性夾用當下的撐開程度。"""
-        k = n, round(e, 9), round(open_, 3)
+    def verts(self, n, e=collide.EPS, form=()):
+        """原位（拆解位移為 0）的世界座標頂點，內縮 e；會變形的零件用當下的形狀（form_at）。"""
+        k = n, round(e, 9), form
         v = self._small.get(k)
         if v is None:
             R, t = self.pose[n]
             it = self.M.items[n]
-            if open_:
-                q = it.final.v + open_ * (it.keys["open"] - it.final.v)
+            if form:
+                q = it.final.v + sum(w * (it.keys[key] - it.final.v) for key, w in form)
                 v = self.W.solid(n).shrink(q, e)
             else:
                 v = self.W.small(n, self.zero, e)
             v = v @ R.T + t
             if e == collide.EPS:
+                if len(self._small) > 9000:
+                    self._small.clear()
                 self._small[k] = v
         return v
 
-    def open_at(self, n, s):
-        d = self.clips.get(n)
-        return 0.0 if d is None else float(d[1].evaluate(s * d[2]))
+    def form_at(self, n, s):
+        """disasm＝s 時的形狀：((形狀鍵, 權重), …)，沒有變形就是空的。直接讀檔案裡的驅動曲線。"""
+        q = self.forms.get(n)
+        if not q:
+            return ()
+        k = n, round(s, 9)
+        if k not in self._form:
+            self._form[k] = tuple((key, w) for key, d in q if (w := round(float(d[1].evaluate(s * d[2])), 4)))
+        return self._form[k]
 
-    def tree(self, n, e=collide.EPS, open_=0.0, off=None):
-        k = n, round(e, 9), round(open_, 3), None if off is None else tuple(np.round(off, 7))
+    def tree(self, n, e=collide.EPS, form=(), off=None):
+        k = n, round(e, 9), form, None if off is None else tuple(np.round(off, 7))
         if k not in self._tr:
             if len(self._tr) > 6000:
                 self._tr.clear()
-            v = self.verts(n, e, open_)
+            v = self.verts(n, e, form)
             self._tr[k] = collide._tree(v if off is None else v + off, self.W.solid(n).f)
         return self._tr[k]
 
@@ -176,7 +193,7 @@ class Teardown:
     def meet(self, a, b, da, db, s):
         """a、b 各自位移 da、db 時是否互穿。"""
         e = self.eps(a, b)
-        oa, ob = self.open_at(a, s), self.open_at(b, s)
+        oa, ob = self.form_at(a, s), self.form_at(b, s)
         rel = da - db
         va, vb = self.verts(a, e, oa) + rel, self.verts(b, e, ob)
         la, ha, lb, hb = va.min(0), va.max(0), vb.min(0), vb.max(0)
@@ -205,7 +222,7 @@ class Teardown:
                     if j < k:
                         moving[T] = True
             still = ~inS & ~other
-            lo, hi = self.lo + P, self.hi + P
+            lo, hi = self.wlo + P, self.whi + P
             L = float(np.linalg.norm(d))
             n = max(1, math.ceil(L * MM / STEP))
             u = np.arange(1, n + 1) / n
@@ -230,30 +247,33 @@ class Teardown:
                 n = max(1, math.ceil(1.5 * (L + far) * MM / STEP))
                 for s in a + (b - a) * np.arange(1, n + 1) / n:
                     Q = self.at(s)
-                    l, h = self.lo + Q, self.hi + Q
+                    l, h = self.wlo + Q, self.whi + Q
                     q = both[np.all(l[both] <= h[S].max(0), axis=1) & np.all(h[both] >= l[S].min(0), axis=1)]
                     for j in q.tolist():
                         for i in S[np.all(l[S] <= h[j], axis=1) & np.all(h[S] >= l[j], axis=1)].tolist():
                             count += 1
                             if self.meet(self.names[i], self.names[j], Q[i], Q[j], s):
                                 out.setdefault(tuple(sorted((self.names[i], self.names[j]))), []).append(round(float(s), 6))
-        # 彈性夾撐開與彈回時本身的變形也要掃過
-        for k, n in enumerate(sorted(self.clips)):
+        # 彈性夾撐開與彈回、軟管沿中線抽出時本身的變形也要掃過：表面任何一點每走 STEP mm 至少取一個位置（每段至少七個）
+        todo = [(n, a, b) for n, q in sorted(self.forms.items()) for xs in [sorted({round(p.co.x / d[2], 9) for _, d in q for p in d[1].keyframe_points})] for a, b in zip(xs, xs[1:])]
+        for k, (n, a, b) in enumerate(todo):
             if k % of != part:
                 continue
-            d = self.clips[n]
-            xs = [p.co.x / d[2] for p in d[1].keyframe_points]
-            for a, b in zip(xs, xs[1:]):
-                if abs(self.open_at(n, a) - self.open_at(n, b)) < 1e-6:
-                    continue
-                for s in np.linspace(a, b, 7):
-                    Q, i = self.at(s), self.no[n]
-                    v = self.verts(n, open_=self.open_at(n, s)) + Q[i]
-                    for j in np.flatnonzero(np.all(self.lo + Q <= v.max(0), axis=1) & np.all(self.hi + Q >= v.min(0), axis=1)).tolist():
-                        if j != i:
-                            count += 1
-                            if self.meet(n, self.names[j], Q[i], Q[j], s):
-                                out.setdefault(tuple(sorted((n, self.names[j]))), []).append(round(float(s), 6))
+            i = self.no[n]
+            va, vm, vb = (self.verts(n, form=self.form_at(n, s)) for s in (a, (a + b) / 2, b))
+            far = float(max(np.linalg.norm(vm - va, axis=1).max(), np.linalg.norm(vb - va, axis=1).max())) * MM
+            if far < 1e-5:
+                continue
+            for s in np.linspace(a, b, max(7, math.ceil(1.5 * far / STEP) + 1)):
+                Q = self.at(s)
+                v = self.verts(n, form=self.form_at(n, s)) + Q[i]
+                box = [(p.min(0), p.max(0)) for p in np.array_split(v, max(1, min(40, len(v) // 40)))]     # 長軟管切段比盒子，才不會把半台機器都算進來
+                near = np.any([np.all(self.wlo + Q <= h, axis=1) & np.all(self.whi + Q >= l, axis=1) for l, h in box], axis=0)
+                for j in np.flatnonzero(near).tolist():
+                    if j != i:
+                        count += 1
+                        if self.meet(n, self.names[j], Q[i], Q[j], s):
+                            out.setdefault(tuple(sorted((n, self.names[j]))), []).append(round(float(s), 6))
         return out, count
 
 
